@@ -1,4 +1,16 @@
-# coro_rpc 线程位置与队头阻塞探针
+# Supplemental 实验与模块导航
+
+模块职责、依赖关系、验证层级与整理路线见 [模块说明](MODULES.md)，可执行目录为 [modules.json](modules.json)。
+
+```bash
+python3 tools/check_modules.py list
+python3 tools/check_modules.py check --repo /path/to/latest-master
+python3 tools/check_modules.py test --repo /path/to/latest-master --out results/module-check-new
+```
+
+命令从仓库根目录执行。当前旧 checkout 缺失的主干模块会明确列出；离线测试不启动 SDK、Worker 或性能负载。历史线程探针的复现说明保留如下。
+
+## coro_rpc 线程位置与队头阻塞探针
 
 其他实验、验证入口及结果边界见 [实验索引](experiments.md)。
 

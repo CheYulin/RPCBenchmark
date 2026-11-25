@@ -2,6 +2,10 @@
 
 ## 1. Scope and verified state
 
+The SHA-pinned SDK builders stage the frozen client/ABI files from this directory.
+The maintained implementation lives in [src/capture](../../src/capture/README.md).
+The historical evidence below retains its original source and artifact identities.
+
 This opt-in driver integrates the unchanged ABI2 collector with an actual measurement `libdatasystem.so`.
 It preserves the existing fixed-arrival planner, producer, public SDK options, queue/deadline accounting and
 three API begin/end/validation clock statements. The collector/provider and its sole TLS live in the SDK;

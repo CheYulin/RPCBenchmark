@@ -12,9 +12,9 @@ import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-sys.path.insert(0, str(ROOT / "tests"))
+sys.path.insert(0, str(ROOT / "src"))
 import run_matrix as lab
-from pipeline_smoke import parse_output, validate
+from rpcbench.validation.native import parse_output, validate
 
 
 def run_case(args, groups, payload, concurrency, depth, caller, repeat):
@@ -43,6 +43,7 @@ def run_case(args, groups, payload, concurrency, depth, caller, repeat):
             client = groups.launch("client", set(args.client_cpus), client_cmd,
                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=0)
             warmup = lab.wait_for_warmup(client, args.warmup + 12)
+            cpu_started = time.monotonic()
             cpu_begin = groups.cpu()
             samples = [lab.sample(server, client)]
             observed = lab.socket_count(port)
@@ -53,6 +54,7 @@ def run_case(args, groups, payload, concurrency, depth, caller, repeat):
                 except subprocess.TimeoutExpired:
                     samples.append(lab.sample(server, client))
             cpu_end = groups.cpu()
+            cpu_finished = time.monotonic()
             samples.append(lab.sample(server, client))
             stdout, stderr = client.communicate(timeout=2)
             (case / "client.stdout").write_bytes(stdout)
@@ -75,6 +77,10 @@ def run_case(args, groups, payload, concurrency, depth, caller, repeat):
             for role in cpu_begin:
                 for name in ("usage_usec", "user_usec", "system_usec"):
                     summary[f"{role}_{name}"] = cpu_end[role][name] - cpu_begin[role][name]
+            # Sum these point samples only within the same runner/memory contract.
+            summary.update({key: samples[0][key] for key in ("server_rss_kib", "client_rss_kib")})
+            summary["cpu_window_s"] = cpu_finished - cpu_started
+            summary["cpu_window"] = "WARMUP_DONE to process exit; sampled cgroup usage"
             lab.write_json(case / "result.json", summary)
             return summary
     finally:

@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-11",
+  "host": "tiantiyun-80c128g",
+  "profile": "fixed worker polling IPC vs native RPC; full-byte Echo",
+  "compiler": "GCC 11.5 Release, iceoryx2 Rust 1.89 Release",
+  "source_sha256": {
+    "src/lab.h": "14b56b035cd2581f303bbf9f83a4572c03b5dacd39b38811b5fdbe526a0b4787",
+    "src/lab.cpp": "1530d9676644cf208c9f85d12ed61e84cae38b6dce76167842e4ce7f1d86d9b9",
+    "src/brpc.cpp": "87ed6f747a3526c47c829d8489172e84b820e8bd07b38c8ded9ff4bb11c8d08b",
+    "src/coro.cpp": "9080d4c021dc8e04122b0b9d5e52859e485ea94968e62ec72a93f5a482bc6c42",
+    "supplemental/ipc/concurrent.cpp": "47d8e27322a43127602dbc9ec062af0dcd46bef0fe30af48a887c3c9f30422ab",
+    "supplemental/ipc/run_concurrency.py": "f57ea6d3ca18c75f6e5e9011652971feed181bc2aef867a49451206a9c5ffa48",
+    "tests/histogram.cpp": "8b0a3f93a23c52859cf26e388c40565c833c9a031ba3b7aed6f90d9e91eb33bb"
+  },
+  "iceoryx2_commit": "6d0334061cd2f1494fee9c1661b1dc13f3caea55",
+  "iceoryx2_archive_sha256": "0e4d2de7b20d9679255c1a6988b4fe1e819f304a9b2caad91c99202760cd2e2c",
+  "rust_packages": [
+    {
+      "name": "rustc",
+      "url": "https://rsproxy.cn/dist/2025-08-07/rustc-1.89.0-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "b42c254e1349df86bd40bc28fdf386172a1a46f2eeabe3c7a08a75cf1fb60e27"
+    },
+    {
+      "name": "cargo",
+      "url": "https://rsproxy.cn/dist/2025-08-07/cargo-1.89.0-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "99fc10be2aeedf2c23a484f217bfa76458494495a0eee33e280d3616bb08282d"
+    },
+    {
+      "name": "rust-std",
+      "url": "https://rsproxy.cn/dist/2025-08-07/rust-std-1.89.0-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "2719470dcd78b3f97d78b978c8f85a1a58d84ff11b62558294621c01bca34d49"
+    }
+  ],
+  "remote_results": "/opt/rpc-ipc-validation-20261111/concurrent-matrix-v3",
+  "histogram_schema": "us1_then_log64_v2",
+  "cpu_window": "WARMUP_DONE to flushed report; wall-time denominator; teardown separate",
+  "supersedes": "matrix-v2: latency valid, CPU included teardown; retained for audit, excluded from final charts",
+  "build_scripts_sha256": {
+    "supplemental/ipc/CMakeLists.txt": "df1ffbc2fe79bc36f705257801a9a3ef18e3c4af6dd70b0c76bda719fdf9d5c7",
+    "supplemental/ipc/build-rpc-v2.sh": "0a1f99f9e157641c1b8afb16df359b06906c8b4c8c1d1459ae8a89ca8fb99f29",
+    "supplemental/ipc/build-iceoryx2.sh": "fcd6d3c8cf517cb84d1ac45543c17a297b464663f556dc5a384db89b03c6474c"
+  },
+  "cases": 300,
+  "success": 265321137,
+  "errors": 0,
+  "cleanup": {
+    "cgroups_matching_rpc_ipc": 0,
+    "shm_names_matching_rpc_ipc": 0
+  },
+  "versions": {
+    "boost": "1.87.0",
+    "cpp_ipc": "2e28547cd32b22c2e1f2c85d22d0882810838503",
+    "brpc": "1.15.0",
+    "yalantinglibs": "45c6463c0afbcc46262e373effa30635be3846a0",
+    "iceoryx2": "6d0334061cd2f1494fee9c1661b1dc13f3caea55"
+  },
+  "libbrpc_sha256": "5b7b8aa555f3752d0a7bfd04f3fb47bfbbc101843c9291957f71788ec8f54785",
+  "summary_sha256": "594f4eedec71c7e6240eb508939ec4a72b6d291c3c17cb5851e6315db82e24d1",
+  "publication": {
+    "url": "https://yche.me/perf/ipc-rpc-comparison-20261111/index.html",
+    "site_commit": "052b81cc79b371945ead18f6d4494162348cffbd",
+    "browser_widths": [
+      1440,
+      900,
+      390
+    ],
+    "online_summary_sha256": "594f4eedec71c7e6240eb508939ec4a72b6d291c3c17cb5851e6315db82e24d1"
+  },
+  "raw_archive_sha256": "fe69fdd9adfa365ef852a74a8f4a77ec0bd8797c0ac9355c7f8423f2896d8975"
+}

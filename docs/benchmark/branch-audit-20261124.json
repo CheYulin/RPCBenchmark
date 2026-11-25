@@ -1,0 +1,117 @@
+{
+  "main": "origin/master",
+  "main_sha": "111ffc6f0d11895fb3b5c3e02ca6933e16e55745",
+  "current_sha": "02cce72d0c6c2b77f04a5a522307f05eb3394e80",
+  "current_branch": "master",
+  "current_behind": 43,
+  "branches": [
+    {
+      "ref": "codex/coro-bulk-io-20261111",
+      "sha": "e37160a09b4e1c2e00a64a16b3f66ba13a587378",
+      "is_ancestor": true,
+      "commits_not_in_main": 0,
+      "cherry": []
+    },
+    {
+      "ref": "codex/coro-caller-io-20261111",
+      "sha": "62b0a92f57bcb8863d3ec1993babbd7fe3d2e82e",
+      "is_ancestor": true,
+      "commits_not_in_main": 0,
+      "cherry": []
+    },
+    {
+      "ref": "codex/coro-ds-overhead-20261111",
+      "sha": "3ac63f022fe538ebc7e895e80d8aaaa1688220b3",
+      "is_ancestor": true,
+      "commits_not_in_main": 0,
+      "cherry": []
+    },
+    {
+      "ref": "master",
+      "sha": "02cce72d0c6c2b77f04a5a522307f05eb3394e80",
+      "is_ancestor": true,
+      "commits_not_in_main": 0,
+      "cherry": []
+    },
+    {
+      "ref": "origin/codex/coro-bulk-io-20261111",
+      "sha": "e37160a09b4e1c2e00a64a16b3f66ba13a587378",
+      "is_ancestor": true,
+      "commits_not_in_main": 0,
+      "cherry": []
+    },
+    {
+      "ref": "origin/codex/coro-ds-overhead-20261111",
+      "sha": "fc8e9f0ef8364a87c4cf2fe52ef358003c8b3af9",
+      "is_ancestor": true,
+      "commits_not_in_main": 0,
+      "cherry": []
+    },
+    {
+      "ref": "origin/codex/rpc-framework-lab",
+      "sha": "02cce72d0c6c2b77f04a5a522307f05eb3394e80",
+      "is_ancestor": true,
+      "commits_not_in_main": 0,
+      "cherry": []
+    }
+  ],
+  "worktrees": [
+    {
+      "path": "/Users/yche/workspace/git-repos/RPCBenchmark",
+      "status": [
+        " M .gitignore",
+        " M CMakeLists.txt",
+        " M README.md",
+        " M src/lab.cpp",
+        " M src/lab.h",
+        "?? bench.py",
+        "?? benchlib/",
+        "?? docs/",
+        "?? experiments/",
+        "?? requirements-benchmark-yaml.txt",
+        "?? supplemental/ipc/",
+        "?? tests/benchmark_tool_test.py",
+        "?? tests/histogram.cpp",
+        "?? tools/branch_audit.py"
+      ]
+    },
+    {
+      "path": "/Users/yche/.codex/worktrees/rpcbenchmark-baseline/RPCBenchmark",
+      "status": []
+    },
+    {
+      "path": "/Users/yche/.codex/worktrees/rpcbenchmark-coro-experiments/RPCBenchmark",
+      "status": []
+    },
+    {
+      "path": "/Users/yche/workspace/git-repos/RPCBenchmark-worktrees/coro-bulk-io",
+      "status": []
+    },
+    {
+      "path": "/Users/yche/workspace/git-repos/RPCBenchmark-worktrees/coro-caller-io",
+      "status": []
+    }
+  ],
+  "scope": "Local refs and configured remote-tracking refs; uncommitted/untracked files are not branch commits.",
+  "cleanup": {
+    "date": "2026-11-24",
+    "merge_needed": false,
+    "remote_deleted": [
+      "codex/coro-bulk-io-20261111",
+      "codex/coro-ds-overhead-20261111",
+      "codex/rpc-framework-lab"
+    ],
+    "local_deleted": [
+      "codex/coro-bulk-io-20261111",
+      "codex/coro-ds-overhead-20261111",
+      "codex/coro-caller-io-20261111"
+    ],
+    "worktrees_preserved": true,
+    "dirty_master_preserved": true,
+    "remaining_refs": [
+      "* master                02cce72 [origin/master: behind 43] Add Bazel builds and smoke tests for both RPC frameworks",
+      "  remotes/origin/HEAD   -> origin/master",
+      "  remotes/origin/master 111ffc6 bench: preserve experimental server request marker sources"
+    ]
+  }
+}

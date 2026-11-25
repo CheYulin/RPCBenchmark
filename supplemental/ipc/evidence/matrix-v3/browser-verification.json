@@ -1,0 +1,92 @@
+{
+  "viewports": [
+    {
+      "width": 1440,
+      "metrics": {
+        "overflow": false,
+        "navWidth": 236,
+        "navFont": "12px",
+        "captionCentered": true,
+        "chartResize": true,
+        "font": "\"Microsoft YaHei\", 微软雅黑, \"PingFang SC\", \"Noto Sans CJK SC\", -apple-system, \"system-ui\", \"Segoe UI\", sans-serif"
+      },
+      "toggleWidths": [
+        686,
+        556
+      ],
+      "errors": [],
+      "httpErrors": [
+        [
+          401,
+          "https://yche.me/site-api/admin/pages"
+        ]
+      ],
+      "download": true
+    },
+    {
+      "width": 900,
+      "metrics": {
+        "overflow": false,
+        "navWidth": 236,
+        "navFont": "12px",
+        "captionCentered": true,
+        "chartResize": true,
+        "font": "\"Microsoft YaHei\", 微软雅黑, \"PingFang SC\", \"Noto Sans CJK SC\", -apple-system, \"system-ui\", \"Segoe UI\", sans-serif"
+      },
+      "toggleWidths": [
+        850,
+        590
+      ],
+      "errors": [],
+      "httpErrors": [
+        [
+          401,
+          "https://yche.me/site-api/admin/pages"
+        ]
+      ],
+      "download": false
+    },
+    {
+      "width": 390,
+      "metrics": {
+        "overflow": false,
+        "navWidth": 0,
+        "navFont": "12px",
+        "captionCentered": true,
+        "chartResize": true,
+        "font": "\"Microsoft YaHei\", 微软雅黑, \"PingFang SC\", \"Noto Sans CJK SC\", -apple-system, \"system-ui\", \"Segoe UI\", sans-serif"
+      },
+      "toggleWidths": [
+        356,
+        356,
+        356
+      ],
+      "errors": [],
+      "httpErrors": [
+        [
+          401,
+          "https://yche.me/site-api/admin/pages"
+        ]
+      ],
+      "download": false
+    }
+  ],
+  "portal": {
+    "t": "本机 IPC × RPC：消息大小、并发与运行开销",
+    "p": "perf/ipc-rpc-comparison-20261111/index.html",
+    "d": "2026-11-11",
+    "u": "2026-11-11",
+    "c": "perf",
+    "g": "rpc",
+    "e": "tiantiyun 五库实测：iceoryx2 C++、cpp-ipc、Boost MQ、coro_rpc、bRPC；300 轮 payload/并发扫描，P99/P99.9 与 CPU/PSS/线程/FD 开销。",
+    "tg": [
+      "IPC",
+      "iceoryx2",
+      "bRPC",
+      "coro_rpc",
+      "P99",
+      "P999",
+      "共享内存"
+    ]
+  }
+}

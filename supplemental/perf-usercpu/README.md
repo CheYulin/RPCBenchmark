@@ -1,6 +1,6 @@
 # Offline user-CPU sample aggregation
 
-This directory contains a standard-library Python parser and nine synthetic tests. It does not record events, attach to processes, launch a workload, or validate a profiler's ownership and cleanup. No actual profiles, identities, runtime images, or environment-specific manifests are included. Synthetic path/address strings in the tests exercise redaction; they are not captured data.
+The standard-library parser lives in `rpcbench.analysis.perf`. This directory retains the compatibility import and field layout. It does not record events, attach to processes, launch a workload, or validate a profiler's ownership and cleanup. No actual profiles, identities, runtime images, or environment-specific manifests are included. Synthetic path/address strings in the tests exercise redaction; they are not captured data.
 
 The output describes sampled user-mode CPU stacks. It cannot explain wall waits or RPC P99 by itself, establish a causal latency change, or promise a Get/Set optimization. A complete record stream and a successful workload are separate from performance acceptance.
 
@@ -42,10 +42,10 @@ The parser supplies no PID discovery, recording controller, symbol server, or be
 
 ## Tests
 
-From this directory:
+From the repository root:
 
 ```sh
-python3 -B -m unittest -v test_parse_perf_script
+PYTHONPATH=src:tests/support python3 -B -m unittest discover -s tests/unit/observation/perf -v
 ```
 
 All fixtures are invented. The tests cover leaf/inclusive accounting, role exclusion, redaction, bounded output, loss/throttle records, byte order, truncation/compression, and warning uncertainty. Passing them does not certify an actual SDK or profiler run.

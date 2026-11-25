@@ -1,4 +1,3 @@
-import ast
 import copy
 import json
 from pathlib import Path
@@ -7,28 +6,15 @@ from fixed_case_fixture import create_case
 import unittest
 
 from validate_bounded_arrival import ADMISSION_PROFILE
+from rpcbench.validation.sdk.case import validate_ready as validate_ready_profile
 
-HERE = Path(__file__).resolve().parent
 with tempfile.TemporaryDirectory(prefix='bounded-ready-fixture-') as directory:
     case = create_case(Path(directory), mode='off', smoke=True)
     ORIGINAL = json.loads((case['case']/'ready.json').read_text())
 
 
 def validate_ready(value, metric, arrivals):
-    tree = ast.parse((HERE / 'validate_bounded_case.py').read_text())
-    names = {'need', 'exact_fields', '_ready_admission_profile'}
-    definitions = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name in names]
-    namespace = dict(ADMISSION_PROFILE=ADMISSION_PROFILE)
-    exec(compile(ast.Module(body=definitions, type_ignores=[]), 'actual_adapter_ready_functions', 'exec'), namespace)
-    function = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == 'validate_case')
-    shape = next(node for node in ast.walk(function) if isinstance(node, ast.Call)
-                 and isinstance(node.func, ast.Name) and node.func.id == 'exact_fields'
-                 and isinstance(node.args[0], ast.Name) and node.args[0].id == 'ready')
-    namespace['exact_fields'](value, ast.literal_eval(shape.args[1]), 'ready')
-    if '_ready_admission_profile' in namespace:
-        assert any(isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
-                   and node.func.id == '_ready_admission_profile' for node in ast.walk(function))
-        namespace['_ready_admission_profile'](value, metric, arrivals)
+    validate_ready_profile(value, metric, arrivals, ADMISSION_PROFILE)
 
 
 class ReadySchema(unittest.TestCase):

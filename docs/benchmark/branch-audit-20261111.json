@@ -1,0 +1,89 @@
+{
+  "main": "origin/master",
+  "main_sha": "411bf81c77bf55e3b18b6da477c27699288f0bd8",
+  "current_sha": "02cce72d0c6c2b77f04a5a522307f05eb3394e80",
+  "current_branch": "master",
+  "current_behind": 14,
+  "branches": [
+    {
+      "ref": "codex/coro-bulk-io-20261111",
+      "sha": "e37160a09b4e1c2e00a64a16b3f66ba13a587378",
+      "is_ancestor": true,
+      "commits_not_in_main": 0,
+      "cherry": []
+    },
+    {
+      "ref": "codex/coro-caller-io-20261111",
+      "sha": "0340f0f65fb01c05c0128c58021e0ea9c9201e95",
+      "is_ancestor": true,
+      "commits_not_in_main": 0,
+      "cherry": []
+    },
+    {
+      "ref": "codex/coro-ds-overhead-20261111",
+      "sha": "3ac63f022fe538ebc7e895e80d8aaaa1688220b3",
+      "is_ancestor": true,
+      "commits_not_in_main": 0,
+      "cherry": []
+    },
+    {
+      "ref": "master",
+      "sha": "02cce72d0c6c2b77f04a5a522307f05eb3394e80",
+      "is_ancestor": true,
+      "commits_not_in_main": 0,
+      "cherry": []
+    },
+    {
+      "ref": "origin/codex/coro-bulk-io-20261111",
+      "sha": "e37160a09b4e1c2e00a64a16b3f66ba13a587378",
+      "is_ancestor": true,
+      "commits_not_in_main": 0,
+      "cherry": []
+    },
+    {
+      "ref": "origin/codex/coro-ds-overhead-20261111",
+      "sha": "fc8e9f0ef8364a87c4cf2fe52ef358003c8b3af9",
+      "is_ancestor": true,
+      "commits_not_in_main": 0,
+      "cherry": []
+    },
+    {
+      "ref": "origin/codex/rpc-framework-lab",
+      "sha": "02cce72d0c6c2b77f04a5a522307f05eb3394e80",
+      "is_ancestor": true,
+      "commits_not_in_main": 0,
+      "cherry": []
+    }
+  ],
+  "worktrees": [
+    {
+      "path": "/Users/yche/workspace/git-repos/RPCBenchmark",
+      "status": [
+        " M CMakeLists.txt",
+        " M README.md",
+        " M src/lab.cpp",
+        " M src/lab.h",
+        "?? supplemental/ipc/",
+        "?? tests/histogram.cpp",
+        "?? tools/branch_audit.py"
+      ]
+    },
+    {
+      "path": "/Users/yche/.codex/worktrees/rpcbenchmark-baseline/RPCBenchmark",
+      "status": []
+    },
+    {
+      "path": "/Users/yche/.codex/worktrees/rpcbenchmark-coro-experiments/RPCBenchmark",
+      "status": []
+    },
+    {
+      "path": "/Users/yche/workspace/git-repos/RPCBenchmark-worktrees/coro-bulk-io",
+      "status": []
+    },
+    {
+      "path": "/Users/yche/workspace/git-repos/RPCBenchmark-worktrees/coro-caller-io",
+      "status": []
+    }
+  ],
+  "scope": "Local refs and configured remote-tracking refs; uncommitted/untracked files are not branch commits."
+}

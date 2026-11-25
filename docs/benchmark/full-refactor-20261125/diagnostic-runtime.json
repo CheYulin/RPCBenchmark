@@ -1,0 +1,200 @@
+{
+  "archived_utc": "2026-11-25T08:26:57.745220+00:00",
+  "host": "tiantiyun-80c128g",
+  "compiler": "c++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+  "remote_root": "/opt/rpc-full-refactor-20261125/diagnostics-W2HIJU",
+  "marker": {
+    "started_utc": "2026-11-25T08:10:31Z",
+    "finished_utc": "2026-11-25T08:10:36Z",
+    "enabled_cases": 7,
+    "disabled_cases": 1,
+    "canonical_legacy_output_equal": true,
+    "reports": {
+      "0": "1 default-off business seam passed",
+      "1": "7 enabled cases passed"
+    },
+    "disabled_symbols_absent": [
+      "g_privateServerRequestId",
+      "NextRequestId",
+      "DSPrivateCoroServerRequestPhase"
+    ],
+    "nm_sha256": "1ee2c6e6d776307884e3d5dfe262ac11a4cab58426f0ef598518190da0f5d764",
+    "source_and_binary_sha256": {
+      "marker-canonical-0": "b64e6f6b31753f3eb0276565fbd6c49185de72ec7e2e70c711961964f7796c74",
+      "marker-canonical-1": "c49455cc32380020c11cfb20c0b6c15e33947d996f27cc1951d37a3cfa530d7f",
+      "marker-legacy-0": "4ca5bba240a218fe3b456463fddc40fc29074824e19c1465c3832218119d76a0",
+      "marker-legacy-1": "141bc77aaa05d571478ff0537a47f338ab8fa75c7f35bfe192244e39c6c81bf1",
+      "src/reporting/diagnostics/private_request_marker.h": "83bb0bb70b16ec82f7358ac47a8be3dfc7f2f6cc1ae35e4286b2b2b6d373ec2e",
+      "tests/unit/reporting/private_request_marker_test.cpp": "6c2ac587787bf2b5c6fa4581b88e4a4544f705af1c97d1513dcd2d1278ff326a",
+      "supplemental/server-request-markers/invoke_admitted_seam.inc": "24cbad3f6c9cefc213a095d83efeb0f2a0e51d22164812646b47c2effb5fbfaa"
+    },
+    "compiler_flags": [
+      "-std=c++20",
+      "-O2",
+      "-pthread",
+      "-DDS_PRIVATE_CORO_REQUEST_MARKERS=<0|1>"
+    ],
+    "verified_scope": "admitted dispatch unit seam"
+  },
+  "bthread_init_order": {
+    "started_utc": "2026-11-25T08:23:02Z",
+    "finished_utc": "2026-11-25T08:23:05Z",
+    "scope": "standalone selected bRPC build, own subprocess maps only",
+    "run_limit_seconds": 15,
+    "exit_codes": {
+      "canonical-early8": 0,
+      "canonical-late8": 0,
+      "legacy-early8": 0,
+      "legacy-late8": 0
+    },
+    "compiler_flags": [
+      "-O2",
+      "-std=gnu++17",
+      "-pthread"
+    ],
+    "brpc_prefix": "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_brpc_upstream-build/output",
+    "sysroot": "/opt/rpc-framework-lab-tiantiyun-20261108/sysroot/usr",
+    "source_and_binary_sha256": {
+      "init-evidence-v3/probe-canonical": "870c2ff9e6b347d21e8917c94b53ef81b160446d9c962eb531048d6540d16f92",
+      "init-evidence-v3/probe-legacy": "870c2ff9e6b347d21e8917c94b53ef81b160446d9c962eb531048d6540d16f92",
+      "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_brpc_upstream-build/output/lib/libbrpc.so": "338c4945191d28d8bb3af556e0a3eb52395f72ab3a03a03e0adc7007be40aa4d",
+      "src/runtime/diagnostics/bthread_concurrency_probe.cpp": "9641123c907b6ed404fef697e4a5c9108026966d9217c2012227cfd896d4fb69"
+    },
+    "loader_dependency_sha256": {
+      "canonical": "bb22c4f42571172064bfcdc7a7389b8ac5f485a2971c4534d9ab803c52a263bc",
+      "legacy": "e65f77b26b7579c110d28cc73aa341334f74f568efbe06194853cf672091348f"
+    },
+    "runs": {
+      "canonical": {
+        "early8": {
+          "schema": "PRIVATE_BTHREAD_CONCURRENCY_AUDIT_V1",
+          "status": "AUDIT_CALLS_COMPLETED",
+          "mode": "early8",
+          "requested_concurrency": 8,
+          "getter_entry": 9,
+          "early_set_return": 0,
+          "getter_after_early": 8,
+          "channel_init_return": 0,
+          "warm_start_return": 0,
+          "warm_join_return": 0,
+          "getter_initialized": 8,
+          "late_set_return": -1,
+          "getter_final": 8,
+          "callback_start_requested": 8,
+          "callback_started": 8,
+          "callback_completed": 8,
+          "callback_start_error": 0,
+          "callback_join_error": 0,
+          "native_carriers_observed_lower_bound": 8,
+          "owned_native_threads_entry": 2,
+          "owned_native_threads_initialized": 11,
+          "owned_native_threads_final": 11,
+          "actual_carrier_total_proven": false,
+          "own_maps_copied": true,
+          "SDK_executed": false,
+          "performance_qualified": false
+        },
+        "late8": {
+          "schema": "PRIVATE_BTHREAD_CONCURRENCY_AUDIT_V1",
+          "status": "AUDIT_CALLS_COMPLETED",
+          "mode": "late8",
+          "requested_concurrency": 8,
+          "getter_entry": 9,
+          "early_set_return": -1,
+          "getter_after_early": 9,
+          "channel_init_return": 0,
+          "warm_start_return": 0,
+          "warm_join_return": 0,
+          "getter_initialized": 9,
+          "late_set_return": 1,
+          "getter_final": 9,
+          "callback_start_requested": 9,
+          "callback_started": 9,
+          "callback_completed": 9,
+          "callback_start_error": 0,
+          "callback_join_error": 0,
+          "native_carriers_observed_lower_bound": 9,
+          "owned_native_threads_entry": 2,
+          "owned_native_threads_initialized": 12,
+          "owned_native_threads_final": 12,
+          "actual_carrier_total_proven": false,
+          "own_maps_copied": true,
+          "SDK_executed": false,
+          "performance_qualified": false
+        }
+      },
+      "legacy": {
+        "early8": {
+          "schema": "PRIVATE_BTHREAD_CONCURRENCY_AUDIT_V1",
+          "status": "AUDIT_CALLS_COMPLETED",
+          "mode": "early8",
+          "requested_concurrency": 8,
+          "getter_entry": 9,
+          "early_set_return": 0,
+          "getter_after_early": 8,
+          "channel_init_return": 0,
+          "warm_start_return": 0,
+          "warm_join_return": 0,
+          "getter_initialized": 8,
+          "late_set_return": -1,
+          "getter_final": 8,
+          "callback_start_requested": 8,
+          "callback_started": 8,
+          "callback_completed": 8,
+          "callback_start_error": 0,
+          "callback_join_error": 0,
+          "native_carriers_observed_lower_bound": 8,
+          "owned_native_threads_entry": 2,
+          "owned_native_threads_initialized": 11,
+          "owned_native_threads_final": 11,
+          "actual_carrier_total_proven": false,
+          "own_maps_copied": true,
+          "SDK_executed": false,
+          "performance_qualified": false
+        },
+        "late8": {
+          "schema": "PRIVATE_BTHREAD_CONCURRENCY_AUDIT_V1",
+          "status": "AUDIT_CALLS_COMPLETED",
+          "mode": "late8",
+          "requested_concurrency": 8,
+          "getter_entry": 9,
+          "early_set_return": -1,
+          "getter_after_early": 9,
+          "channel_init_return": 0,
+          "warm_start_return": 0,
+          "warm_join_return": 0,
+          "getter_initialized": 9,
+          "late_set_return": 1,
+          "getter_final": 9,
+          "callback_start_requested": 9,
+          "callback_started": 9,
+          "callback_completed": 9,
+          "callback_start_error": 0,
+          "callback_join_error": 0,
+          "native_carriers_observed_lower_bound": 9,
+          "owned_native_threads_entry": 2,
+          "owned_native_threads_initialized": 12,
+          "owned_native_threads_final": 12,
+          "actual_carrier_total_proven": false,
+          "own_maps_copied": true,
+          "SDK_executed": false,
+          "performance_qualified": false
+        }
+      }
+    },
+    "pre_runtime_attempts": [
+      {
+        "exit_code": 2,
+        "probe_started": false,
+        "reason": "bRPC bthread headers missing under older bin prefix"
+      },
+      {
+        "exit_code": 2,
+        "probe_started": false,
+        "reason": "protobuf headers missing without selected dependency sysroot"
+      }
+    ]
+  },
+  "actual_sdk_worker_validation": "pending",
+  "performance_qualified": false
+}

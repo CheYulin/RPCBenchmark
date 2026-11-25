@@ -1,0 +1,43 @@
+{
+  "status": "in_progress",
+  "remote_root": "/opt/rpc-full-refactor-20261125",
+  "host": "tiantiyun-80c128g",
+  "benchmark": {
+    "output": "benchmark-blocking",
+    "expected_cases": 72,
+    "started_utc_file": "benchmark-started-utc.txt",
+    "finished_utc_file": "benchmark-finished-utc.txt",
+    "exit_file": "benchmark-exit.txt",
+    "parameters": {
+      "engines": [
+        "boost-poll",
+        "boost-block",
+        "iox-poll",
+        "iox-block"
+      ],
+      "payloads": [
+        64,
+        4096
+      ],
+      "concurrencies": [
+        1,
+        32,
+        128
+      ],
+      "repeats": 3,
+      "workers": 1,
+      "seconds": 3
+    },
+    "status": "passed",
+    "exit_code": 0,
+    "actual_cases": 72,
+    "started_utc": "2026-11-25T07:44:01Z",
+    "finished_utc": "2026-11-25T07:52:06Z"
+  },
+  "pending": [
+    "Run refactored shared IPC lifecycle ST (old drivers already passed on new binaries)",
+    "Remaining SDK/capture/diagnostics/orchestration modularization, all-source review",
+    "Unified suites/acceptance/leaderboard and final RPC+IPC comparison",
+    "Final commit/rebase/CMake+Bazel+UT/ST/performance acceptance and publication"
+  ]
+}

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-c++"
+	tests="13"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="localhost.localdomain"
+	time="24"
+	timestamp="2026-11-25T15:59:45"
+	>
+	<testcase name="rpc_histogram_test" classname="rpc_histogram_test" time="0.0492544" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="rpc_core_contract_test" classname="rpc_core_contract_test" time="0.00577376" status="run">
+		<properties/>
+		<system-out>WARMUP_DONE successes=2
+{"framework":"contract","workers":4,"concurrency":2,"payload":256,"elapsed_s":1.000,"attempts":2,"success":2,"rpc_errors":0,"mismatches":0,"errors":0,"active_lanes":2,"drained":1,"rps":2.000,"samples":2,"mean_us":500618.000,"p50_us":1248,"p95_us":1000002,"p99_us":1000002,"p999_us":1000002,"max_us":1000002.000,"histogram_schema":"us1_then_log64_v2","histogram":[[1248,1],[1007616,1]]}
+{"framework":"errors","workers":4,"concurrency":2,"payload":256,"elapsed_s":1.000,"attempts":4,"success":2,"rpc_errors":1,"mismatches":1,"errors":2,"active_lanes":2,"drained":3,"rps":2.000,"samples":2,"mean_us":500618.000,"p50_us":1248,"p95_us":1000002,"p99_us":1000002,"p999_us":1000002,"max_us":1000002.000,"histogram_schema":"us1_then_log64_v2","histogram":[[1248,1],[1007616,1]]}
+</system-out>
+	</testcase>
+	<testcase name="rpc_result_contracts" classname="rpc_result_contracts" time="0.0523529" status="run">
+		<properties/>
+		<system-out>...
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="rpc_brpc_smoke" classname="rpc_brpc_smoke" time="2.18606" status="run">
+		<properties/>
+		<system-out>brpc: 32795 valid replies
+</system-out>
+	</testcase>
+	<testcase name="rpc_coro_smoke" classname="rpc_coro_smoke" time="2.13826" status="run">
+		<properties/>
+		<system-out>coro_rpc: 92143 valid replies
+</system-out>
+	</testcase>
+	<testcase name="rpc_coro_pooled_smoke" classname="rpc_coro_pooled_smoke" time="2.13486" status="run">
+		<properties/>
+		<system-out>coro_rpc: 60742 valid replies
+</system-out>
+	</testcase>
+	<testcase name="rpc_caller_io_drain" classname="rpc_caller_io_drain" time="0.00609029" status="run">
+		<properties/>
+		<system-out>PASS done is not queued followup drained
+PASS empty ready queue is not outstanding work drained
+PASS stopped flag is not cancellation
+PASS natural idle still requires all roots complete
+PASS natural empty work accepted
+checks=5 failures=0
+</system-out>
+	</testcase>
+	<testcase name="rpc_caller_io_drain_negative" classname="rpc_caller_io_drain_negative" time="0.00332207" status="run">
+		<properties/>
+		<system-out>FAIL done is not queued followup drained
+FAIL empty ready queue is not outstanding work drained
+FAIL stopped flag is not cancellation
+PASS natural idle still requires all roots complete
+FAIL natural empty work accepted
+checks=5 failures=4
+</system-out>
+	</testcase>
+	<testcase name="rpc_caller_io_asio" classname="rpc_caller_io_asio" time="0.00808087" status="run">
+		<properties/>
+		<system-out>PASS done before followup is observable
+PASS real followup drained
+PASS real timer cancel handler drained
+PASS restart after natural stop
+PASS unresolved timer is not idle
+PASS retain owner and drain after failed deadline
+PASS ready callback chain cannot bypass deadline
+PASS ready chain owner retained until final drain
+PASS all real callbacks on owner thread
+checks=9 failures=0
+</system-out>
+	</testcase>
+	<testcase name="rpc_caller_io_lifecycle" classname="rpc_caller_io_lifecycle" time="4.53612" status="run">
+		<properties/>
+		<system-out>{"verified": true, "checks": ["bytes/route/threads/c1", "bytes/route/threads/c32", "reconnect/restart/immediate-dtor/repeated-fd-thread", "disconnect/error-drain/reconnect", "mismatch counted", "native timeout/error-drain/immediate-dtor", "connect-refused/dtor"], "performance_claim": false}
+</system-out>
+	</testcase>
+	<testcase name="rpc_coro_mixed_smoke" classname="rpc_coro_mixed_smoke" time="2.18844" status="run">
+		<properties/>
+		<system-out>mixed tiny/bulk: payload, counts, depth and common timebase passed
+</system-out>
+	</testcase>
+	<testcase name="rpc_coro_pipeline_checks" classname="rpc_coro_pipeline_checks" time="4.41298" status="run">
+		<properties/>
+		<system-out>native pipeline barrier/reverse responses, full bytes, errors and histograms: PASS
+</system-out>
+	</testcase>
+	<testcase name="rpc_coro_pipeline_lifecycle" classname="rpc_coro_pipeline_lifecycle" time="7.09546" status="run">
+		<properties/>
+		<system-out>{"verified": true, "connections": 128, "normal": 3, "timeout": 3, "connect_error": 3}
+</system-out>
+	</testcase>
+</testsuite>

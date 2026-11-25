@@ -1,0 +1,391 @@
+{
+  "schema_version": 2,
+  "run_id": "7076fc06638c45928825fe8a2075bf9e",
+  "batch_id": "7076fc06638c45928825fe8a2075bf9e",
+  "status": "complete",
+  "started_utc": "2026-11-25T08:27:20.533032+00:00",
+  "host": "localhost.localdomain",
+  "platform": "Linux-5.14.0-514.el9.x86_64-x86_64-with-glibc2.34",
+  "environment": {
+    "host": "localhost.localdomain",
+    "kernel": "5.14.0-514.el9.x86_64",
+    "arch": "x86_64",
+    "cpu_model": "Intel(R) Xeon(R) Gold 6138 CPU @ 2.00GHz",
+    "topology": {
+      "15": {
+        "package": "1",
+        "core": "11",
+        "thread_siblings": "15,55",
+        "numa_nodes": [
+          "node1"
+        ],
+        "governor": null
+      },
+      "16": {
+        "package": "0",
+        "core": "9",
+        "thread_siblings": "16,56",
+        "numa_nodes": [
+          "node0"
+        ],
+        "governor": null
+      },
+      "18": {
+        "package": "0",
+        "core": "10",
+        "thread_siblings": "18,58",
+        "numa_nodes": [
+          "node0"
+        ],
+        "governor": null
+      },
+      "20": {
+        "package": "0",
+        "core": "16",
+        "thread_siblings": "20,60",
+        "numa_nodes": [
+          "node0"
+        ],
+        "governor": null
+      },
+      "22": {
+        "package": "0",
+        "core": "20",
+        "thread_siblings": "22,62",
+        "numa_nodes": [
+          "node0"
+        ],
+        "governor": null
+      },
+      "24": {
+        "package": "0",
+        "core": "17",
+        "thread_siblings": "24,64",
+        "numa_nodes": [
+          "node0"
+        ],
+        "governor": null
+      },
+      "26": {
+        "package": "0",
+        "core": "19",
+        "thread_siblings": "26,66",
+        "numa_nodes": [
+          "node0"
+        ],
+        "governor": null
+      },
+      "28": {
+        "package": "0",
+        "core": "18",
+        "thread_siblings": "28,68",
+        "numa_nodes": [
+          "node0"
+        ],
+        "governor": null
+      },
+      "30": {
+        "package": "0",
+        "core": "28",
+        "thread_siblings": "30,70",
+        "numa_nodes": [
+          "node0"
+        ],
+        "governor": null
+      }
+    },
+    "cgroup_limits": {
+      "system.slice/sshd.service": {
+        "cpu.max": "max 100000",
+        "cpuset.cpus.effective": "0-79",
+        "cpuset.mems.effective": "0-1"
+      },
+      "system.slice": {
+        "cpu.max": "max 100000",
+        "cpuset.cpus.effective": "0-79",
+        "cpuset.mems.effective": "0-1"
+      },
+      ".": {
+        "cpu.max": null,
+        "cpuset.cpus.effective": "0-79",
+        "cpuset.mems.effective": "0-1"
+      }
+    },
+    "runner_environment": {
+      "LD_LIBRARY_PATH": "/opt/rpc-framework-lab-tiantiyun-20261108/sysroot/usr/lib64",
+      "LD_PRELOAD": null,
+      "LD_AUDIT": null
+    }
+  },
+  "environment_sha256": "2451825c885f4d8f26201a4feecde032fe4537a87c9af913f4c0ef66b678c980",
+  "git": {
+    "head": null,
+    "branch": null,
+    "status": null,
+    "dirty": null,
+    "tracked_patch_sha256": null
+  },
+  "config_sha256": "17bcb56c10a062badaf9f35ea5af59458b72d3ac818ffef5581e39a0c3c26e7a",
+  "plan_sha256": "247e8b3e926cad9981c4dd40a07d476941957577f30bb01b9cb9a85afd5e7542",
+  "source_sha256": "c21361e373332faf154eccfb56e9e7d4e40041f425c57a397c528bca751cfba4",
+  "file_sha256_before": {
+    "/opt/rpc-full-refactor-20261125/native-stage1/.bazelversion": "910121d8fda1ee513d664110f94bef46c4791698010db514c2a71cc1932bc3cf",
+    "/opt/rpc-full-refactor-20261125/native-stage1/BUILD.bazel": "145bd51c735281059e8906aee17c693c7ad8cc8c4ff1e2d0d393aed55122cfe0",
+    "/opt/rpc-full-refactor-20261125/native-stage1/CMakeLists.txt": "bd5e9767997b2eaa024f57a7b8c3c3d1ba88bd3131274ba7afe4013484d67949",
+    "/opt/rpc-full-refactor-20261125/native-stage1/MODULE.bazel": "63d33d2bc5b463f7f862ba0d8ad5f2a521cfb734ec9c14d17f367d31cf0dabab",
+    "/opt/rpc-full-refactor-20261125/native-stage1/MODULE.bazel.lock": "264dbb504e8ee1e494a1e4458316271de65dc31dfc154414d670f511602384c9",
+    "/opt/rpc-full-refactor-20261125/native-stage1/bench.py": "e3f14cde6134be79bd3b553eebc107128e2393ae628a41cce04b32548b2222cc",
+    "/opt/rpc-full-refactor-20261125/native-stage1/benchlib/__init__.py": "bd25120b25c46ab8ee9a63b39b68f394aea053e8fa6283fe5c03497541dfcf90",
+    "/opt/rpc-full-refactor-20261125/native-stage1/benchlib/cli.py": "ba37f131c7d2b845fce179fc97eab01e930499ecfe2ae312fac1288a60d602e1",
+    "/opt/rpc-full-refactor-20261125/native-stage1/benchlib/compare.py": "915f97d99a353393af6563c7e6ee6f6925b3cddb4b1fe5140b098bfb9bd4c77a",
+    "/opt/rpc-full-refactor-20261125/native-stage1/benchlib/config.py": "815c3ba5460d7f303390cdef5503656a61bc39674886b062a0d57ecfcb419065",
+    "/opt/rpc-full-refactor-20261125/native-stage1/benchlib/engine.py": "9bd1af973c7f9885b37476e9e3f2e849f58ba96d5f18b452f8396cb38542fa35",
+    "/opt/rpc-full-refactor-20261125/native-stage1/benchlib/history.py": "2260158fa245d0b3e2c2e8aa3b973b191af2e645b6d477120bb5dbb76f27c83e",
+    "/opt/rpc-full-refactor-20261125/native-stage1/benchlib/identity.py": "3dc4c7a17bbf9a76b4da84454d7d2f547954a4353dcbc803e3bce7cf2db49435",
+    "/opt/rpc-full-refactor-20261125/native-stage1/benchlib/report.py": "15aab3a9da073e0e5afcc1521768cbcd070d58dbcd6c220f6369c73eb5823b48",
+    "/opt/rpc-full-refactor-20261125/native-stage1/benchlib/results.py": "6addae42456a15f48e349bb5c43acc97d01eab43a06e3155e12da2d447db785d",
+    "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/rpc_brpc": "92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+    "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/rpc_coro": "6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/CMakeLists.txt": "63d7e01d0d9ba652d3482b0060923fd8334341e285d598072d47aa01d369c9b7",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/README.md": "3d17e4d661ef71b862e152744199a2d3ca380bd2c06daa036157e302b4878d8e",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/benchmark/config.cpp": "ca7c8216ab75ee644625e36c8e63c3c0046115bcdc2418a6e640102c2107ca03",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/benchmark/config.h": "1b9716876c93ea2f33281e1af75238230337376ffb7216ddc3fa3e9378e00839",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/benchmark/measurement.cpp": "151435b08e2f3c38161d0bd79ba82abab11058d20e1e4e79a39026e9074dce35",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/benchmark/measurement.h": "4f807eb0ae3e0f1b5168cb135449421b9d77d5a6bc23ddbcd93256a588fd9611",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/benchmark/time.h": "3bc790e187392703c80deb58c3db42093e223d141db663d054aa255a371acfeb",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/brpc.cpp": "07afdc8a5f810a25811a6ea137bbbca3865b704c7d7d2d86888c78577866da9a",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/capture/README.md": "6a2694267bda199643946a86c3ea517117c2258e2a2b9dd3fc21f3c1568936e5",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/capture/abi/capture_abi.h": "d8a60b80a6cfbe4b2055a0ac8c1848a25ead7057556a73f3489bd4c378ca1a2c",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/capture/abi/capture_observe.h": "a9b2208e937dcea650443755759744eecbd355e0f7cb8b668209fe3a8cb0fc3a",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/capture/client/capture_helper.cpp": "17d2eb3838ae9072fb14a8efc415fdd1f2603abf70642a6dabb6c565dccecd63",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/capture/client/capture_helper.h": "7ebb1c47d967af8ae250fea081f1469e9573c1badf98cf76691dc4f71303b35a",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/capture/core/capture.cpp": "cd5425a84c636629e718206062ceb00f1f8a73eadddaf1b209232b070ab40a7b",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/coro.cpp": "bf57f369a9bd5dd7b9db966ab8ef7637068bbdbfe67a3ef3f15098b1ffc2142e",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/coro_pipeline.cpp": "09d1f365a0559b56be76d5419a74cd442b3ee49f664bfcee5d423d69840de760",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/echo.proto": "ae209e79c62096dec49abec399f780f4d961b74a7b810c13762c1301c6fa139c",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/execution/admission/arrival_loop.h": "9ab8b4fcb4be173bf46556ff4f513735d3e500365de19e02a8af783dd755a3dd",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/execution/admission/bounded_admission.h": "5a9ad8423b9a510245a61341ea6715084ac0f275820e4bb43160b4538fa3ed45",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/execution/admission/owner8_admission.h": "4fe9ad84b1ed07d3740855df163cb2611317f35031437e89a083a68e52e177a2",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/execution/admission/owner8_profile.h": "ac570078bc76e0f14cc1983b67172e3db8303844d1200dd0793c09c587bce206",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/execution/admission/owner8_queued_admission.h": "60bb692fdaa60a740fb437440dbc12121673b48403027b1936fe4b7a223a6145",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/execution/caller_owned_io/drain.h": "1ccb6675e95aba41f4d8bc5154649b853e6c509edc35e9622542b43b679a35a9",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/execution/dispatch/native_bthread_notify_batch.cpp": "670eb9e4acb5b03e8b5a27e70113ff212e45cbaec7aa23a00f36c58b3dbee9d1",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/execution/dispatch/native_bthread_notify_batch.h": "6e61c75fc413f911d75785cbf32feb7ea672fab711d11add86cb3001a202ae7d",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/execution/dispatch/parent_bthread_dispatcher.cpp": "54225f966cb93f31630a540f271fe90bd81d57e3bd271728f74489723093e312",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/execution/dispatch/parent_bthread_dispatcher.h": "9b0ba7ff04f9f6d7c80e6d48e89b0b2a580637eedc15f440d6386ffe66599622",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/lab.cpp": "20f5be11302acfb767882e7c4a9f008c550bceb2cd405df239645f8056fad853",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/lab.h": "fa2f833bd17ed584ad5ccd57e3a7c123037b943dc18181f4f1eb68bc62834e90",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/reporting/diagnostics/private_request_marker.h": "83bb0bb70b16ec82f7358ac47a8be3dfc7f2f6cc1ae35e4286b2b2b6d373ec2e",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/reporting/json_report.cpp": "d351220f81876af0fa9dbda2b2ad09bb16534903b438d43765a242bdf2727fb2",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/reporting/json_report.h": "55a3040447aa04d45be10dcbc2ca838d45007b9543e0bc17a2d27a2359e441c6",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/__init__.py": "ebb1288b4d6efe21085657e5b76cdde114aba813f8f569b91da3b7943ca2d77f",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/analysis/__init__.py": "f6e97c471023d98296a920e85116396f590ba7bb83f66f4bf6793189d9ca0a16",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/analysis/full_sched.py": "00f2cf0bf99d849160bec8edee643137416582bfcc546810bf3e4436622bf78e",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/analysis/intervals.py": "184ac8fd07c0a22b1be64fe2c23f30f6ed65a16f7fa6e9593c3b657048f7dcfd",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/analysis/perf.py": "57f7671aacc47d9770949a77e1af09af6f84bb269a55a2b31a10bebb304f10ef",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/analysis/pod.py": "3f7f5e02ff62f4d85637782793edfe19c0568ba170630ef98e5279cff7efe878",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/analysis/selection.py": "6ee8085ba49143271bc9c86dbd5ba5687461a3767ec93bd1c7346d5b569745ee",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/analysis/wait_join.py": "074cfd0b4226df0b9bed07ca203590116a3d0c4fee159c3f348f32fe7397d164",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/build/__init__.py": "70a862f74587ae54afc369f1b764f72eb1bb06272d2b61ed430515e392b73a1a",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/build/source_bundle.py": "099ac5cc09d75fa485fdcd922a6ae853ba5e1b45c5e117e852f3824e5e31fdc5",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/observe/__init__.py": "c821282e260d76dc5b749b8bc81c80192b311473fd631fb1f59ff82fcc2d589d",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/observe/exact_profile.py": "0141a147d28e75ad5a8b5e46e6e697e327b1150da691394af4c0977102a3beba",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/observe/intervals.bpf.c": "0ffdec65332741d0a8fe5d5749a8548d9a5053917eebe93fd925c23336fd4796",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/observe/observe.bpf.c": "8641e4355d225a6a7090559ae62dff0f006de581b3aa3065b77f2a5e4168933f",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/observe/owned_sched8.bpf.c": "637c048f275203c44278d2b10ae51c65a78366ac1eb207fe3b137a3ebe4800e7",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/observe/owned_sched8.py": "a829e20ea0a5f0aa70fa93ff1c03065b3577e67a83a6d9efdbddd06a3193b64a",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/observe/pod.py": "6073993ac7975817b7d86277d856a30b743c48294f86a8f2ee3974f51d59921c",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/observe/sampled.py": "3bee714ab4625114be02a827528a9862c11326d2850c8a60566d072e9c5b7300",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/validation/__init__.py": "b34e85bd0a725859cac07d1557d1a1aa87ed3b2596d46325d339597ab1917cf6",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/validation/native.py": "c8e500fb6278e8c648672e3ba181163842cbe60891a15c69a2f2d19cb4df7751",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/validation/sdk/__init__.py": "6e59bf70bb24cfc1b46ca9d165f4fe19d95b18dd4e984a2af1eb122b52c1644d",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/validation/sdk/bounded32.py": "da5eac1ca63473dbc613da098981ca10203d2ac17b49118193447a469195f951",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/validation/sdk/bounded_case.py": "7dd6561c6345edfb5dbef0f40f772dc1169d016966d78cd0e99a40716bc847da",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/validation/sdk/case.py": "05e5a2b5f4a2b83b438c29ef7139ec01f0979c724036ecac79484f010ed1ec50",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/validation/sdk/finite_analysis.py": "2741f25301bb7820dbf701dfb61669715a264ecbb838b0109ab3eaab71350e92",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/validation/sdk/finite_calibration.py": "b00ce10bd75c02f12869aa42d275687056ae6fdfa6fb97c6a45cc1a60163faf3",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/validation/sdk/finite_case.py": "137333ea351157c93defcc99d75d175be73fab71e274cddcddce52ac13a0812a",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/validation/sdk/geometry.py": "3d84e2b0102ae94a6daf851cff40f7916e8bceea86deed2ecfa717b6b9f2345b",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/validation/sdk/owner8.py": "49caad55579d27b52b67b655a36d002264077a7425dfcff37457317cf0d4b4a4",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/validation/sdk/owner8_case.py": "07c73c4434a21f0a0f38d2d5da15ff28017edecca334f7dbd66d2925ccce88b8",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/validation/sdk/owner8_geometry.py": "6c91b299aeef1d0f6fdd2fc31096aa6028cf5ad847e977f84ddf8cc418c5d992",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/validation/sdk/queued8.py": "5a6ce46374332886b00dac71b4db0ba323a1b61fea8f918d369101660442f7d9",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/validation/sdk/queued_case.py": "bf1482de763e055a4fda007087f33f47ac24ed3bfbab3f12ce85c6b933b638d7",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/validation/sdk/queued_geometry.py": "1c25a8277ebe2204128bf0c49c42c401bb2122ab2d38748a132b5dc64a54dd92",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/validation/sdk/strict32.py": "9a4c62a488c5ad493d15178242a56e465669c38a5c80cca504f978d87703a21a",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/rpcbench/validation/sdk/strict_case.py": "5f10f2636a08723c233043f6b44196686881aba154723fd61aeb45d1bbf00bd8",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/runtime/diagnostics/bthread_concurrency_probe.cpp": "9641123c907b6ed404fef697e4a5c9108026966d9217c2012227cfd896d4fb69",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/runtime/shutdown.cpp": "2d734bd3a6c6df4fb84e5dfa3bba96b85ce1d26231c9969181c77b308d3151be",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/runtime/shutdown.h": "7de65ccc4c0309e91b071fac1ec7868fa9e84178a17283afcdee60f751777d86",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/transports/brpc/echo_main.cpp": "436166d5f13d5635514adec1ab65f3b885d6034a3248b14e8ef0a99119469ffa",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/transports/coro/caller_owned_main.cpp": "48b9897d2e70f8773a135edab110459b1d255b9083bf761a56e651d06e6b3244",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/transports/coro/diagnostics/closed_probe.cpp": "1e8b45ca7b90e7cfee1cd33267f7a63f3581717fb798c4fdae878c2a9dc8cf11",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/transports/coro/diagnostics/core_native_notify_probe.cpp": "3374ef83434e19b5c7f93aff57575e7702a3afda76b7ba45e418724b11e079cc",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/transports/coro/diagnostics/core_parent_probe.cpp": "8a2c72f6caf6ac67f783e585a8d6cb8681336a27d7eb9e62966e7527bae26706",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/transports/coro/diagnostics/echo_server_only.cpp": "261da19853436e114fe84f7c87d29b7b8205da4788d333f0cbd3d4c3ec9b78c3",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/transports/coro/diagnostics/native_bthread_notify_batch_diagnostic.cpp": "76ac9898c290bced59a5fbb2949387263333cd9bc308a9a6e86d5972ce02446a",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/transports/coro/diagnostics/native_notify_diagnostics.cpp": "8be8364fb95745c64fdca2ef09b06429e81114b6ade1faa5d53e8336170cb299",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/transports/coro/diagnostics/native_notify_diagnostics.h": "63a81325628a887f01c6fcdfbdc351532fa297357f8e5db39d148d42871dcee1",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/transports/coro/diagnostics/notify_echo_server_only.cpp": "5a7198611c538be094f1bd2fcb4dce751f8f5e9af47186919602395863b0b971",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/transports/coro/diagnostics/shared_owner_probe.cpp": "a306ee69d08db3a0d86ffdda6485ff16d765808bad90cae1a10217fc0e123dd8",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/transports/coro/echo_main.cpp": "25e88b98ec66dce65919defa3b36239bd3ba38910d7b89114b71aa9c1588ae45",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/transports/coro/mixed_main.cpp": "a91aa493e7a2aeb999ff4314bf9b76aeb0e9ef602451f31a7b5438508c456c9d",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/transports/coro/pipeline.cpp": "f387dea2fb9f9bcf7a0ffa386892593032bfa911f91ff4cf6f566cf4726db086",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/transports/coro/pipeline.h": "e65433f99539db5a76e37e3c7865146a3b07e8af53771bf0d846d46c60f87bb3",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/transports/coro/pipeline_main.cpp": "bbd094ae61a705b2a63751559d6a4dec4bfdb3906018067e35cff0269eb867f3",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/transports/ipc/adaptive_main.cpp": "5090435693a54a16aa301e720038f343f62943390b352467671473e7e0cac57b",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/transports/ipc/blocking_main.cpp": "e9fed2d45a59540fd5e15220d2541db4550ee3046b2134318df05a894e84317e",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/transports/ipc/boost_probe_main.cpp": "34b7f4038d77924be2ceedba01d4f1d3c0038b1c5d811ff9451cc07f5e665781",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/transports/ipc/cpp_probe_main.cpp": "0f4c2a8b7c0bbfb0a6ebcab68a83e42453e73e3a9378544a55989cd15bbf9d97",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/transports/ipc/notification_transport.h": "f85cd260332d1ea89034d7591533580000b4010832fa584e687e1df80479624f",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/transports/ipc/polling_main.cpp": "47d8e27322a43127602dbc9ec062af0dcd46bef0fe30af48a887c3c9f30422ab",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/workload/echo.cpp": "99bc86e857fc6060b91a135b6b0dd34074dfe896d96e054e8ad8305d41e62cd6",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/workload/echo.h": "71455bf24621aab8a1f5bf790a83c1ac6e2e4d06a07006fb165602064f057378",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/workload/sdk/anchor_probe.cpp": "51091d8cd1fbe97b779e1b419b5bbffe9644170e48596d73bbe71a0e2355945e",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/workload/sdk/bounded_callers_sdk.cpp": "41cf09f1fd96f78c85905fadea69ec30e6a34493805a435d9a802d502f822e64",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/workload/sdk/closed_loop_plan.h": "14f40725eabf048816b6b92aa3b6ac604aab3d274588c77acee2f496978dc22d",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/workload/sdk/closed_loop_sdk.cpp": "976cc1f992685e1a86afd55b1367c447de0f440a3a877036b4966a01c631f209",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/workload/sdk/fixed_owner_plan.cpp": "64ef183f73dc7d79e096b66a28be5bc568c1ae2a441083def4a521a51df71962",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/workload/sdk/fixed_owner_plan.h": "56c6cd83d3c840976da517977d79979204044d639bdfa479059baf12340eae2d",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/workload/sdk/owner8_callers_sdk.cpp": "50efed0f5386508cf5bcf4c3147905fb8472bbe0a4293f7d97b240927954a197",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/workload/sdk/owner8_queued_callers_sdk.cpp": "6a2cab7f48f5c3846c26aaa16102f622a510e6309e4a5138be3a5f4e79ee8161",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/workload/sdk/paced_callers_sdk.cpp": "09d995be2b38e1b0c6a09194d1abd5b0c0a0f7eab178e99f276f914e1414f78f",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/workload/sdk/paced_sdk.cpp": "7f5dc78a56d66b6f9d02ca3fb4f71e226a5523c923b734ffff8c3f128e38540e",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/workload/sdk/pacer.h": "627eb465b2029b2cbadf95134f3f5ab7d30bcce9b101c173aaf9829c91f16722",
+    "/opt/rpc-full-refactor-20261125/native-stage1/src/workload/sdk/priming_gate.h": "a19dd7bb39e9b8355586f1e19ceff4bbd1b18f26050c04f596dfd28db95df752",
+    "/opt/rpc-full-refactor-20261125/native-stage1/tools/run_matrix.py": "5fe04b3708029b4b2cb10717af1c2eaa9ea39313b9fa7180fe6137db5d5297e6"
+  },
+  "jobs": [
+    {
+      "id": "native-rpc",
+      "status": "complete",
+      "started_utc": "2026-11-25T08:27:20.571572+00:00",
+      "binaries": {
+        "rpc_brpc": {
+          "binary_sha256": "92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+          "revision": "stage1-source-tar-sha256:655029dbaa72f7e877cda9f89eb44737f30e842b6628c6e9d4de29b1ffc95f2a",
+          "dependencies": {
+            "apache-brpc-1.15.0-src.tar.gz": "0bc8c2aee810c96e6c77886f828fbfdf32ae353ce997eb46f2772c0088010c35",
+            "ylt-45c6463.tar.gz": "baa6b5c9ffcc0af8252742bba8f0fb9c6d37387c13b2ff5b26d29c6aaff6ee37",
+            "libbrpc.so": "338c4945191d28d8bb3af556e0a3eb52395f72ab3a03a03e0adc7007be40aa4d",
+            "libprotobuf.so.25": "abe5e92d576f7045ce11657251adff0440ad7fb1d3ddbc07616e0f922cb7f1ed",
+            "libgflags.so.2.2": "2eca6f7fdd79578c4112e472dad33342c94ab6e42f99e953e821b2c4362602cc",
+            "libleveldb.so.1": "c546207e7de686131a2645d797690d4aea4d1baf5132123a5d3da97a7136a0ed",
+            "libprotoc.so.25": "250cf205ba1c934aa2141746ae17adeaac985892c25e99c350d8428352067038",
+            "libz.so.1": "ae0b0485bffccd7b374451b52938f67e109c237a4a98679792d5dc1a31270289",
+            "libcrypto.so.3": "776d95d60781f766b1806a64615fbd16af8658fbb63c569efbc5ace42adba6b3",
+            "libssl.so.3": "b267c473b7e4f36979813529f30f6607209e1d8b1aee622779adec36297f77d9",
+            "libstdc++.so.6": "b44435e3ee2bd7f5318bff689d2da78f47071ae7226ee8bb483f4e70680aa386",
+            "libm.so.6": "115dfcb485b3ccbf1f4f55f074349e9ecf70b308d75e6de156397be1d8c1acd8",
+            "libgcc_s.so.1": "2e94b37b721710ff4aa19a3fc0b080378d05f42efa19d2c643c0a2f611268c7c",
+            "libc.so.6": "b96dd981eb1d4f1523a0d60af1f9cfcd293b15ed4f56f8109cb8ef9a32271fb4",
+            "libsnappy.so.1": "679878afcc17cbc1f4ff57776bafa967d2c95825be912481fc6d8d39f9577c70"
+          },
+          "compiler": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+          "flags": [
+            "-I/opt/rpc-full-refactor-20261125/native-stage1/build-cmake",
+            "-I/opt/rpc-full-refactor-20261125/native-stage1/src",
+            "-isystem",
+            "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_brpc_upstream-src/src",
+            "-isystem",
+            "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_brpc_upstream-build",
+            "-isystem",
+            "/opt/rpc-framework-lab-tiantiyun-20261108/sysroot/usr/include",
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++20"
+          ],
+          "provenance": "declared-hash-verified"
+        },
+        "rpc_coro": {
+          "binary_sha256": "6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc",
+          "revision": "stage1-source-tar-sha256:655029dbaa72f7e877cda9f89eb44737f30e842b6628c6e9d4de29b1ffc95f2a",
+          "dependencies": {
+            "apache-brpc-1.15.0-src.tar.gz": "0bc8c2aee810c96e6c77886f828fbfdf32ae353ce997eb46f2772c0088010c35",
+            "ylt-45c6463.tar.gz": "baa6b5c9ffcc0af8252742bba8f0fb9c6d37387c13b2ff5b26d29c6aaff6ee37",
+            "libstdc++.so.6": "b44435e3ee2bd7f5318bff689d2da78f47071ae7226ee8bb483f4e70680aa386",
+            "libm.so.6": "115dfcb485b3ccbf1f4f55f074349e9ecf70b308d75e6de156397be1d8c1acd8",
+            "libgcc_s.so.1": "2e94b37b721710ff4aa19a3fc0b080378d05f42efa19d2c643c0a2f611268c7c",
+            "libc.so.6": "b96dd981eb1d4f1523a0d60af1f9cfcd293b15ed4f56f8109cb8ef9a32271fb4"
+          },
+          "compiler": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+          "flags": [
+            "-I/opt/rpc-full-refactor-20261125/native-stage1/src",
+            "-isystem",
+            "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_ylt_upstream-src/include",
+            "-isystem",
+            "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_ylt_upstream-src/include/ylt/thirdparty",
+            "-isystem",
+            "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_ylt_upstream-src/include/ylt/standalone",
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++20"
+          ],
+          "provenance": "declared-hash-verified"
+        }
+      },
+      "runner_sha256": "aaa258fd8eda3839cf3007b2fc7e1da92dd5ddfc9d00260954ec1588212642a9",
+      "runner_file_sha256": {
+        "tools/run_matrix.py": "5fe04b3708029b4b2cb10717af1c2eaa9ea39313b9fa7180fe6137db5d5297e6"
+      },
+      "expected_cases": 36,
+      "argv": [
+        "python3",
+        "/opt/rpc-full-refactor-20261125/native-stage1/tools/run_matrix.py",
+        "--out",
+        "/opt/rpc-full-refactor-20261125/native-stage1/native-ranked/native-rpc/raw",
+        "--server-cpus",
+        "16,18,20,22",
+        "--client-cpus",
+        "24,26,28,30",
+        "--monitor-cpu",
+        "15",
+        "--seconds",
+        "3",
+        "--rounds",
+        "3",
+        "--warmup",
+        "1",
+        "--timeout-ms",
+        "1000",
+        "--require-cgroup",
+        "--build",
+        "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake",
+        "--engine",
+        "brpc",
+        "--engine",
+        "coro",
+        "--case",
+        "64B-c1",
+        "--case",
+        "64B-c32",
+        "--case",
+        "64B-c128",
+        "--case",
+        "4KiB-c1",
+        "--case",
+        "4KiB-c32",
+        "--case",
+        "4KiB-c128"
+      ],
+      "log": "native-rpc/runner.log",
+      "cases": 36,
+      "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+      "exit_code": 0,
+      "elapsed_s": 150.73015243397094
+    }
+  ],
+  "acceptance": {
+    "min_repeats": 3,
+    "min_p99_samples": 1000,
+    "min_p999_samples": 10000,
+    "tie_fraction": 0.01,
+    "p99_slo_us": 20
+  },
+  "acceptance_sha256": "36f398daff15a13d11f22b7b00181f9a52b0583db6dece729e777e2a1171c1f5",
+  "validation_version": "runner-matrix-v2",
+  "exclusive_scope": "Only other bench.py runs by this Unix user; external jobs are not excluded.",
+  "finished_utc": "2026-11-25T08:29:51.322256+00:00",
+  "elapsed_s": 150.78924617287703,
+  "dataset_sha256": "02a3e66cedeb906ba9bd8fa304af6214084f92609bd9ad07ab609be08300bc0d"
+}

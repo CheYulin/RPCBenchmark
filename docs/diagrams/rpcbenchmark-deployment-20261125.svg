@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="805" viewBox="0 0 1140 805" role="img" aria-labelledby="title"><title id="title">部署视图：控制端、Linux 测试机与报告站点</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#52697b"/></marker></defs><style>text{font-family:"Microsoft YaHei",sans-serif;fill:#203344;font-size:14px}.title{font-size:16px;font-weight:700}.path{font-size:12px;fill:#486275}.label{font-size:12px;fill:#354f62}.edge{fill:none;stroke:#52697b;stroke-width:1.7;marker-end:url(#arrow)}.planned{stroke-dasharray:6 4}</style><rect width="1140" height="100%" fill="#fff"/>
+<rect x="25" y="30" width="280" height="175" rx="8" fill="#eef8f2" stroke="#97c9ad"/>
+<text class="title" x="41" y="57">开发 / 控制端</text>
+<text x="41" y="82">代码提交与依赖锁定</text>
+<text x="41" y="104">YAML / JSON 实验配置</text>
+<text x="41" y="126">SSH / 文件同步：由操作者执行</text>
+<text x="41" y="148">bench.py 没有内置远程调度</text>
+<rect x="360" y="30" width="750" height="580" rx="10" fill="#fcfdff" stroke="#9db8ce"/>
+<text class="title" x="380" y="58">tiantiyun-80c128g / Linux 测试机</text>
+<rect x="390" y="90" width="320" height="90" rx="8" fill="#f0f6fc" stroke="#a1bfd9"/>
+<text class="title" x="406" y="117">独立构建目录</text>
+<text x="406" y="142">CMake / Bazel + 固定依赖</text>
+<text x="406" y="164">当前提交 → 新二进制</text>
+<rect x="760" y="90" width="320" height="90" rx="8" fill="#eef8f2" stroke="#97c9ad"/>
+<text class="title" x="776" y="117">运行控制进程</text>
+<text x="776" y="142">bench.py → runner</text>
+<text x="776" y="164">CPU / cgroup · timeout · cleanup</text>
+<path class="edge" d="M305 128 H390"/>
+<text class="label" x="311" y="113">D1 · SSH</text>
+<path class="edge" d="M710 135 H760"/>
+<text class="label" x="719" y="120">产物</text>
+<rect x="405" y="300" width="280" height="110" rx="8" fill="#f0f6fc" stroke="#a1bfd9"/>
+<text class="title" x="421" y="327">Server 进程</text>
+<text x="421" y="352">独立 PID · server_cpus</text>
+<text x="421" y="374">RPC 服务 / IPC 服务端</text>
+<text x="421" y="396">退出与资源清理受控</text>
+<rect x="775" y="300" width="280" height="110" rx="8" fill="#f0f6fc" stroke="#a1bfd9"/>
+<text class="title" x="791" y="327">Client 进程</text>
+<text x="791" y="352">独立 PID · client_cpus</text>
+<text x="791" y="374">并发请求、校验与统计</text>
+<text x="791" y="396">等待在途请求排空后退出</text>
+<path class="edge" d="M925 180 V300" marker-start="url(#arrow)"/>
+<text class="label" x="936" y="256">D2 · argv / 标记</text>
+<path class="edge" d="M795 180 V235 H545 V300" marker-start="url(#arrow)"/>
+<text class="label" x="564" y="224">D2 · 启停 / READY</text>
+<path class="edge" d="M775 333 H685"/>
+<text class="label" x="692" y="322">D3 请求</text>
+<path class="edge" d="M685 385 H775"/>
+<text class="label" x="708" y="375">响应</text>
+<rect x="405" y="440" width="650" height="65" rx="8" fill="#f8fafb" stroke="#c5d1da"/>
+<text class="title" x="421" y="467">同机数据通道（按 runner 二选一）</text>
+<text x="421" y="492">RPC：loopback TCP；IPC：共享内存 / 队列 / 通知</text>
+<rect x="405" y="530" width="650" height="65" rx="8" fill="#eef8f2" stroke="#97c9ad"/>
+<text class="title" x="421" y="557">本次运行证据目录</text>
+<text x="421" y="582">config / plan / manifest · raw logs / JSON · dataset / HTML</text>
+<path class="edge" d="M1080 150 H1094 V562 H1055"/>
+<text class="label" x="1066" y="520">D4</text>
+<rect x="25" y="265" width="280" height="220" rx="8" fill="#fff8e9" stroke="#d6b86b" stroke-dasharray="6 4"/>
+<text class="title" x="41" y="292">扩展部署边界</text>
+<text x="41" y="317">SDK driver ↔ Worker</text>
+<text x="41" y="339">BPF / observer 需要单独环境</text>
+<text x="41" y="361">尚未纳入统一 runner</text>
+<text x="41" y="383">不能据此假设与原生 Echo</text>
+<text x="41" y="405">具有相同进程、端口或资源拓扑</text>
+<rect x="360" y="670" width="750" height="110" rx="8" fill="#eef8f2" stroke="#97c9ad"/>
+<text class="title" x="376" y="697">xqyun-32c32g / 报告站点</text>
+<text x="376" y="722">/var/www/html：经验证的 HTML、图与索引</text>
+<text x="376" y="744">Git 记录 → yche.me；站点不执行 benchmark</text>
+<path class="edge planned" d="M730 595 V670"/>
+<text class="label" x="745" y="641">D5 · 验证后显式发布（不在计时区间）</text>
+<rect x="25" y="670" width="280" height="110" rx="8" fill="#f8fafb" stroke="#c5d1da"/>
+<text class="title" x="41" y="697">读者浏览器</text>
+<text x="41" y="722">yche.me：阅读 / 搜索 / 图示</text>
+<text x="41" y="744">只访问报告，不连接被测进程</text>
+<path class="edge" d="M305 725 H360" marker-start="url(#arrow)"/>
+<text class="label" x="308" y="709">HTTPS</text>
+</svg>

@@ -1,0 +1,2458 @@
+{
+  "generated_utc": "2026-11-25T08:37:54.626807+00:00",
+  "head": "111ffc6f0d11895fb3b5c3e02ca6933e16e55745",
+  "scope": "All tracked and unignored source/build/patch files; includes uncommitted work. Every entry requires review, not a claim of completion.",
+  "counts": {
+    "benchlib": 9,
+    "build-or-entry": 5,
+    "capture": 8,
+    "core-diagnostics": 24,
+    "ipc": 37,
+    "native-rpc": 29,
+    "observability": 21,
+    "sdk-workloads": 85,
+    "src/CMakeLists.txt": 1,
+    "src/benchmark": 5,
+    "src/brpc.cpp": 1,
+    "src/capture": 5,
+    "src/coro.cpp": 1,
+    "src/coro_pipeline.cpp": 1,
+    "src/echo.proto": 1,
+    "src/execution": 10,
+    "src/lab.cpp": 1,
+    "src/lab.h": 1,
+    "src/reporting": 3,
+    "src/rpcbench": 47,
+    "src/runtime": 3,
+    "src/transports": 22,
+    "src/workload": 14,
+    "tests": 58,
+    "tools": 12
+  },
+  "files": [
+    {
+      "path": "BUILD.bazel",
+      "module": "build-or-entry",
+      "disposition": "review-required",
+      "sha256": "94fe2c6550504c5d774d3b67667cff8f95d04cd2cf3a2a5d835e5a00e3ea1c9a"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "module": "build-or-entry",
+      "disposition": "review-required",
+      "sha256": "90c8d23d835ec7b9940c4bb202830fb55e66d1921f6708c1591687dd4ff580fd"
+    },
+    {
+      "path": "MODULE.bazel",
+      "module": "build-or-entry",
+      "disposition": "review-required",
+      "sha256": "63d33d2bc5b463f7f862ba0d8ad5f2a521cfb734ec9c14d17f367d31cf0dabab"
+    },
+    {
+      "path": "bench.py",
+      "module": "build-or-entry",
+      "disposition": "review-required",
+      "sha256": "e3f14cde6134be79bd3b553eebc107128e2393ae628a41cce04b32548b2222cc"
+    },
+    {
+      "path": "benchlib/__init__.py",
+      "module": "benchlib",
+      "disposition": "orchestration-review-required",
+      "sha256": "bd25120b25c46ab8ee9a63b39b68f394aea053e8fa6283fe5c03497541dfcf90"
+    },
+    {
+      "path": "benchlib/cli.py",
+      "module": "benchlib",
+      "disposition": "orchestration-review-required",
+      "sha256": "ba37f131c7d2b845fce179fc97eab01e930499ecfe2ae312fac1288a60d602e1"
+    },
+    {
+      "path": "benchlib/compare.py",
+      "module": "benchlib",
+      "disposition": "orchestration-review-required",
+      "sha256": "915f97d99a353393af6563c7e6ee6f6925b3cddb4b1fe5140b098bfb9bd4c77a"
+    },
+    {
+      "path": "benchlib/config.py",
+      "module": "benchlib",
+      "disposition": "orchestration-review-required",
+      "sha256": "815c3ba5460d7f303390cdef5503656a61bc39674886b062a0d57ecfcb419065"
+    },
+    {
+      "path": "benchlib/engine.py",
+      "module": "benchlib",
+      "disposition": "orchestration-review-required",
+      "sha256": "645fcd5060bde985f53e15794c9b58d4909fda43ba53909502eea589b0d1e190"
+    },
+    {
+      "path": "benchlib/history.py",
+      "module": "benchlib",
+      "disposition": "orchestration-review-required",
+      "sha256": "2260158fa245d0b3e2c2e8aa3b973b191af2e645b6d477120bb5dbb76f27c83e"
+    },
+    {
+      "path": "benchlib/identity.py",
+      "module": "benchlib",
+      "disposition": "orchestration-review-required",
+      "sha256": "3dc4c7a17bbf9a76b4da84454d7d2f547954a4353dcbc803e3bce7cf2db49435"
+    },
+    {
+      "path": "benchlib/report.py",
+      "module": "benchlib",
+      "disposition": "orchestration-review-required",
+      "sha256": "15aab3a9da073e0e5afcc1521768cbcd070d58dbcd6c220f6369c73eb5823b48"
+    },
+    {
+      "path": "benchlib/results.py",
+      "module": "benchlib",
+      "disposition": "orchestration-review-required",
+      "sha256": "6addae42456a15f48e349bb5c43acc97d01eab43a06e3155e12da2d447db785d"
+    },
+    {
+      "path": "src/CMakeLists.txt",
+      "module": "src/CMakeLists.txt",
+      "disposition": "canonical-review-required",
+      "sha256": "63d7e01d0d9ba652d3482b0060923fd8334341e285d598072d47aa01d369c9b7"
+    },
+    {
+      "path": "src/benchmark/config.cpp",
+      "module": "src/benchmark",
+      "disposition": "canonical-review-required",
+      "sha256": "ca7c8216ab75ee644625e36c8e63c3c0046115bcdc2418a6e640102c2107ca03"
+    },
+    {
+      "path": "src/benchmark/config.h",
+      "module": "src/benchmark",
+      "disposition": "canonical-review-required",
+      "sha256": "1b9716876c93ea2f33281e1af75238230337376ffb7216ddc3fa3e9378e00839"
+    },
+    {
+      "path": "src/benchmark/measurement.cpp",
+      "module": "src/benchmark",
+      "disposition": "canonical-review-required",
+      "sha256": "151435b08e2f3c38161d0bd79ba82abab11058d20e1e4e79a39026e9074dce35"
+    },
+    {
+      "path": "src/benchmark/measurement.h",
+      "module": "src/benchmark",
+      "disposition": "canonical-review-required",
+      "sha256": "4f807eb0ae3e0f1b5168cb135449421b9d77d5a6bc23ddbcd93256a588fd9611"
+    },
+    {
+      "path": "src/benchmark/time.h",
+      "module": "src/benchmark",
+      "disposition": "canonical-review-required",
+      "sha256": "3bc790e187392703c80deb58c3db42093e223d141db663d054aa255a371acfeb"
+    },
+    {
+      "path": "src/brpc.cpp",
+      "module": "src/brpc.cpp",
+      "disposition": "canonical-review-required",
+      "sha256": "07afdc8a5f810a25811a6ea137bbbca3865b704c7d7d2d86888c78577866da9a"
+    },
+    {
+      "path": "src/capture/abi/capture_abi.h",
+      "module": "src/capture",
+      "disposition": "canonical-review-required",
+      "sha256": "d8a60b80a6cfbe4b2055a0ac8c1848a25ead7057556a73f3489bd4c378ca1a2c"
+    },
+    {
+      "path": "src/capture/abi/capture_observe.h",
+      "module": "src/capture",
+      "disposition": "canonical-review-required",
+      "sha256": "a9b2208e937dcea650443755759744eecbd355e0f7cb8b668209fe3a8cb0fc3a"
+    },
+    {
+      "path": "src/capture/client/capture_helper.cpp",
+      "module": "src/capture",
+      "disposition": "canonical-review-required",
+      "sha256": "17d2eb3838ae9072fb14a8efc415fdd1f2603abf70642a6dabb6c565dccecd63"
+    },
+    {
+      "path": "src/capture/client/capture_helper.h",
+      "module": "src/capture",
+      "disposition": "canonical-review-required",
+      "sha256": "7ebb1c47d967af8ae250fea081f1469e9573c1badf98cf76691dc4f71303b35a"
+    },
+    {
+      "path": "src/capture/core/capture.cpp",
+      "module": "src/capture",
+      "disposition": "canonical-review-required",
+      "sha256": "cd5425a84c636629e718206062ceb00f1f8a73eadddaf1b209232b070ab40a7b"
+    },
+    {
+      "path": "src/coro.cpp",
+      "module": "src/coro.cpp",
+      "disposition": "canonical-review-required",
+      "sha256": "bf57f369a9bd5dd7b9db966ab8ef7637068bbdbfe67a3ef3f15098b1ffc2142e"
+    },
+    {
+      "path": "src/coro_pipeline.cpp",
+      "module": "src/coro_pipeline.cpp",
+      "disposition": "canonical-review-required",
+      "sha256": "09d1f365a0559b56be76d5419a74cd442b3ee49f664bfcee5d423d69840de760"
+    },
+    {
+      "path": "src/echo.proto",
+      "module": "src/echo.proto",
+      "disposition": "canonical-review-required",
+      "sha256": "ae209e79c62096dec49abec399f780f4d961b74a7b810c13762c1301c6fa139c"
+    },
+    {
+      "path": "src/execution/admission/arrival_loop.h",
+      "module": "src/execution",
+      "disposition": "canonical-review-required",
+      "sha256": "9ab8b4fcb4be173bf46556ff4f513735d3e500365de19e02a8af783dd755a3dd"
+    },
+    {
+      "path": "src/execution/admission/bounded_admission.h",
+      "module": "src/execution",
+      "disposition": "canonical-review-required",
+      "sha256": "5a9ad8423b9a510245a61341ea6715084ac0f275820e4bb43160b4538fa3ed45"
+    },
+    {
+      "path": "src/execution/admission/owner8_admission.h",
+      "module": "src/execution",
+      "disposition": "canonical-review-required",
+      "sha256": "4fe9ad84b1ed07d3740855df163cb2611317f35031437e89a083a68e52e177a2"
+    },
+    {
+      "path": "src/execution/admission/owner8_profile.h",
+      "module": "src/execution",
+      "disposition": "canonical-review-required",
+      "sha256": "ac570078bc76e0f14cc1983b67172e3db8303844d1200dd0793c09c587bce206"
+    },
+    {
+      "path": "src/execution/admission/owner8_queued_admission.h",
+      "module": "src/execution",
+      "disposition": "canonical-review-required",
+      "sha256": "60bb692fdaa60a740fb437440dbc12121673b48403027b1936fe4b7a223a6145"
+    },
+    {
+      "path": "src/execution/caller_owned_io/drain.h",
+      "module": "src/execution",
+      "disposition": "canonical-review-required",
+      "sha256": "1ccb6675e95aba41f4d8bc5154649b853e6c509edc35e9622542b43b679a35a9"
+    },
+    {
+      "path": "src/execution/dispatch/native_bthread_notify_batch.cpp",
+      "module": "src/execution",
+      "disposition": "canonical-review-required",
+      "sha256": "670eb9e4acb5b03e8b5a27e70113ff212e45cbaec7aa23a00f36c58b3dbee9d1"
+    },
+    {
+      "path": "src/execution/dispatch/native_bthread_notify_batch.h",
+      "module": "src/execution",
+      "disposition": "canonical-review-required",
+      "sha256": "6e61c75fc413f911d75785cbf32feb7ea672fab711d11add86cb3001a202ae7d"
+    },
+    {
+      "path": "src/execution/dispatch/parent_bthread_dispatcher.cpp",
+      "module": "src/execution",
+      "disposition": "canonical-review-required",
+      "sha256": "54225f966cb93f31630a540f271fe90bd81d57e3bd271728f74489723093e312"
+    },
+    {
+      "path": "src/execution/dispatch/parent_bthread_dispatcher.h",
+      "module": "src/execution",
+      "disposition": "canonical-review-required",
+      "sha256": "9b0ba7ff04f9f6d7c80e6d48e89b0b2a580637eedc15f440d6386ffe66599622"
+    },
+    {
+      "path": "src/lab.cpp",
+      "module": "src/lab.cpp",
+      "disposition": "canonical-review-required",
+      "sha256": "20f5be11302acfb767882e7c4a9f008c550bceb2cd405df239645f8056fad853"
+    },
+    {
+      "path": "src/lab.h",
+      "module": "src/lab.h",
+      "disposition": "canonical-review-required",
+      "sha256": "fa2f833bd17ed584ad5ccd57e3a7c123037b943dc18181f4f1eb68bc62834e90"
+    },
+    {
+      "path": "src/reporting/diagnostics/private_request_marker.h",
+      "module": "src/reporting",
+      "disposition": "canonical-review-required",
+      "sha256": "83bb0bb70b16ec82f7358ac47a8be3dfc7f2f6cc1ae35e4286b2b2b6d373ec2e"
+    },
+    {
+      "path": "src/reporting/json_report.cpp",
+      "module": "src/reporting",
+      "disposition": "canonical-review-required",
+      "sha256": "d351220f81876af0fa9dbda2b2ad09bb16534903b438d43765a242bdf2727fb2"
+    },
+    {
+      "path": "src/reporting/json_report.h",
+      "module": "src/reporting",
+      "disposition": "canonical-review-required",
+      "sha256": "55a3040447aa04d45be10dcbc2ca838d45007b9543e0bc17a2d27a2359e441c6"
+    },
+    {
+      "path": "src/rpcbench/__init__.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "ebb1288b4d6efe21085657e5b76cdde114aba813f8f569b91da3b7943ca2d77f"
+    },
+    {
+      "path": "src/rpcbench/analysis/__init__.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "f6e97c471023d98296a920e85116396f590ba7bb83f66f4bf6793189d9ca0a16"
+    },
+    {
+      "path": "src/rpcbench/analysis/full_sched.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "00f2cf0bf99d849160bec8edee643137416582bfcc546810bf3e4436622bf78e"
+    },
+    {
+      "path": "src/rpcbench/analysis/intervals.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "184ac8fd07c0a22b1be64fe2c23f30f6ed65a16f7fa6e9593c3b657048f7dcfd"
+    },
+    {
+      "path": "src/rpcbench/analysis/perf.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "57f7671aacc47d9770949a77e1af09af6f84bb269a55a2b31a10bebb304f10ef"
+    },
+    {
+      "path": "src/rpcbench/analysis/pod.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "3f7f5e02ff62f4d85637782793edfe19c0568ba170630ef98e5279cff7efe878"
+    },
+    {
+      "path": "src/rpcbench/analysis/selection.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "6ee8085ba49143271bc9c86dbd5ba5687461a3767ec93bd1c7346d5b569745ee"
+    },
+    {
+      "path": "src/rpcbench/analysis/wait_join.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "074cfd0b4226df0b9bed07ca203590116a3d0c4fee159c3f348f32fe7397d164"
+    },
+    {
+      "path": "src/rpcbench/build/__init__.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "70a862f74587ae54afc369f1b764f72eb1bb06272d2b61ed430515e392b73a1a"
+    },
+    {
+      "path": "src/rpcbench/build/source_bundle.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "e36f4bf5f5984b58ee37e7ecbec48b81cdd4e9f48a15f4eeb160c623214859b9"
+    },
+    {
+      "path": "src/rpcbench/observe/__init__.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "c821282e260d76dc5b749b8bc81c80192b311473fd631fb1f59ff82fcc2d589d"
+    },
+    {
+      "path": "src/rpcbench/observe/exact_profile.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "0141a147d28e75ad5a8b5e46e6e697e327b1150da691394af4c0977102a3beba"
+    },
+    {
+      "path": "src/rpcbench/observe/intervals.bpf.c",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "0ffdec65332741d0a8fe5d5749a8548d9a5053917eebe93fd925c23336fd4796"
+    },
+    {
+      "path": "src/rpcbench/observe/observe.bpf.c",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "8641e4355d225a6a7090559ae62dff0f006de581b3aa3065b77f2a5e4168933f"
+    },
+    {
+      "path": "src/rpcbench/observe/owned_sched8.bpf.c",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "637c048f275203c44278d2b10ae51c65a78366ac1eb207fe3b137a3ebe4800e7"
+    },
+    {
+      "path": "src/rpcbench/observe/owned_sched8.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "a829e20ea0a5f0aa70fa93ff1c03065b3577e67a83a6d9efdbddd06a3193b64a"
+    },
+    {
+      "path": "src/rpcbench/observe/pod.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "6073993ac7975817b7d86277d856a30b743c48294f86a8f2ee3974f51d59921c"
+    },
+    {
+      "path": "src/rpcbench/observe/sampled.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "3bee714ab4625114be02a827528a9862c11326d2850c8a60566d072e9c5b7300"
+    },
+    {
+      "path": "src/rpcbench/runners/__init__.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "776a7978e20f03f48ff8a680becbfb1bed0ab80e7a0213be609ef2af9cf1ad12"
+    },
+    {
+      "path": "src/rpcbench/runners/ipc/__init__.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "776a7978e20f03f48ff8a680becbfb1bed0ab80e7a0213be609ef2af9cf1ad12"
+    },
+    {
+      "path": "src/rpcbench/runners/ipc/adaptive.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "de7580338b55ca15a24208c70cb6372c92b17fe0acdddbcbe41fbb6d5c9fbbe7"
+    },
+    {
+      "path": "src/rpcbench/runners/ipc/blocking.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "fc84820003c5980c9fef41ae12cfbb394123c3782717005df1372271c4c54259"
+    },
+    {
+      "path": "src/rpcbench/runners/ipc/concurrency.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "5ca89e8a1afbe7198289dceafc7cb9d56e16772b380ee34ec0cb0f2c37aec06f"
+    },
+    {
+      "path": "src/rpcbench/runners/ipc/linux.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "35f9665cb44139e987ba6570e29257d17e3eb84d5e6a0616296dea82c498f7da"
+    },
+    {
+      "path": "src/rpcbench/runners/ipc/probe.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "0ac4e9972bd375d9cd92ef61a6609eaafd2aa9473a46010970a1c659222262af"
+    },
+    {
+      "path": "src/rpcbench/runners/ipc/resources.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "5d4d303d061cb5ce10d607ebda5e41c4affeb85ac67e09d3e55210fa37712eb3"
+    },
+    {
+      "path": "src/rpcbench/validation/__init__.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "b34e85bd0a725859cac07d1557d1a1aa87ed3b2596d46325d339597ab1917cf6"
+    },
+    {
+      "path": "src/rpcbench/validation/native.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "c8e500fb6278e8c648672e3ba181163842cbe60891a15c69a2f2d19cb4df7751"
+    },
+    {
+      "path": "src/rpcbench/validation/sdk/__init__.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "6e59bf70bb24cfc1b46ca9d165f4fe19d95b18dd4e984a2af1eb122b52c1644d"
+    },
+    {
+      "path": "src/rpcbench/validation/sdk/bounded32.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "da5eac1ca63473dbc613da098981ca10203d2ac17b49118193447a469195f951"
+    },
+    {
+      "path": "src/rpcbench/validation/sdk/bounded_case.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "7dd6561c6345edfb5dbef0f40f772dc1169d016966d78cd0e99a40716bc847da"
+    },
+    {
+      "path": "src/rpcbench/validation/sdk/case.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "7c178147ad85425b283de2e063e9a61fdcbd375aba66ed9565be8360ec0bc88c"
+    },
+    {
+      "path": "src/rpcbench/validation/sdk/finite_analysis.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "2741f25301bb7820dbf701dfb61669715a264ecbb838b0109ab3eaab71350e92"
+    },
+    {
+      "path": "src/rpcbench/validation/sdk/finite_calibration.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "b00ce10bd75c02f12869aa42d275687056ae6fdfa6fb97c6a45cc1a60163faf3"
+    },
+    {
+      "path": "src/rpcbench/validation/sdk/finite_case.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "137333ea351157c93defcc99d75d175be73fab71e274cddcddce52ac13a0812a"
+    },
+    {
+      "path": "src/rpcbench/validation/sdk/geometry.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "3d84e2b0102ae94a6daf851cff40f7916e8bceea86deed2ecfa717b6b9f2345b"
+    },
+    {
+      "path": "src/rpcbench/validation/sdk/owner8.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "49caad55579d27b52b67b655a36d002264077a7425dfcff37457317cf0d4b4a4"
+    },
+    {
+      "path": "src/rpcbench/validation/sdk/owner8_case.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "07c73c4434a21f0a0f38d2d5da15ff28017edecca334f7dbd66d2925ccce88b8"
+    },
+    {
+      "path": "src/rpcbench/validation/sdk/owner8_geometry.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "6c91b299aeef1d0f6fdd2fc31096aa6028cf5ad847e977f84ddf8cc418c5d992"
+    },
+    {
+      "path": "src/rpcbench/validation/sdk/queued8.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "5a6ce46374332886b00dac71b4db0ba323a1b61fea8f918d369101660442f7d9"
+    },
+    {
+      "path": "src/rpcbench/validation/sdk/queued_case.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "bf1482de763e055a4fda007087f33f47ac24ed3bfbab3f12ce85c6b933b638d7"
+    },
+    {
+      "path": "src/rpcbench/validation/sdk/queued_geometry.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "1c25a8277ebe2204128bf0c49c42c401bb2122ab2d38748a132b5dc64a54dd92"
+    },
+    {
+      "path": "src/rpcbench/validation/sdk/queued_refs.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "05f7d2f53adb213f0ecc50c465f9d4af86b8181bee8a0e1ac410bed037729193"
+    },
+    {
+      "path": "src/rpcbench/validation/sdk/strict32.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "9a4c62a488c5ad493d15178242a56e465669c38a5c80cca504f978d87703a21a"
+    },
+    {
+      "path": "src/rpcbench/validation/sdk/strict_case.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "5f10f2636a08723c233043f6b44196686881aba154723fd61aeb45d1bbf00bd8"
+    },
+    {
+      "path": "src/rpcbench/workload/__init__.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "74a7f59f02130cc08e0744d5ac5fa26eb16901a3c724dee2288d2cb48219eae9"
+    },
+    {
+      "path": "src/rpcbench/workload/queued_campaign.py",
+      "module": "src/rpcbench",
+      "disposition": "canonical-review-required",
+      "sha256": "846d6cfa992e272d7d42775c2679731d60ac2a729a08846db00c2760b3440890"
+    },
+    {
+      "path": "src/runtime/diagnostics/bthread_concurrency_probe.cpp",
+      "module": "src/runtime",
+      "disposition": "canonical-review-required",
+      "sha256": "9641123c907b6ed404fef697e4a5c9108026966d9217c2012227cfd896d4fb69"
+    },
+    {
+      "path": "src/runtime/shutdown.cpp",
+      "module": "src/runtime",
+      "disposition": "canonical-review-required",
+      "sha256": "2d734bd3a6c6df4fb84e5dfa3bba96b85ce1d26231c9969181c77b308d3151be"
+    },
+    {
+      "path": "src/runtime/shutdown.h",
+      "module": "src/runtime",
+      "disposition": "canonical-review-required",
+      "sha256": "7de65ccc4c0309e91b071fac1ec7868fa9e84178a17283afcdee60f751777d86"
+    },
+    {
+      "path": "src/transports/brpc/echo_main.cpp",
+      "module": "src/transports",
+      "disposition": "canonical-review-required",
+      "sha256": "436166d5f13d5635514adec1ab65f3b885d6034a3248b14e8ef0a99119469ffa"
+    },
+    {
+      "path": "src/transports/coro/caller_owned_main.cpp",
+      "module": "src/transports",
+      "disposition": "canonical-review-required",
+      "sha256": "48b9897d2e70f8773a135edab110459b1d255b9083bf761a56e651d06e6b3244"
+    },
+    {
+      "path": "src/transports/coro/diagnostics/closed_probe.cpp",
+      "module": "src/transports",
+      "disposition": "canonical-review-required",
+      "sha256": "1e8b45ca7b90e7cfee1cd33267f7a63f3581717fb798c4fdae878c2a9dc8cf11"
+    },
+    {
+      "path": "src/transports/coro/diagnostics/core_native_notify_probe.cpp",
+      "module": "src/transports",
+      "disposition": "canonical-review-required",
+      "sha256": "3374ef83434e19b5c7f93aff57575e7702a3afda76b7ba45e418724b11e079cc"
+    },
+    {
+      "path": "src/transports/coro/diagnostics/core_parent_probe.cpp",
+      "module": "src/transports",
+      "disposition": "canonical-review-required",
+      "sha256": "8a2c72f6caf6ac67f783e585a8d6cb8681336a27d7eb9e62966e7527bae26706"
+    },
+    {
+      "path": "src/transports/coro/diagnostics/echo_server_only.cpp",
+      "module": "src/transports",
+      "disposition": "canonical-review-required",
+      "sha256": "261da19853436e114fe84f7c87d29b7b8205da4788d333f0cbd3d4c3ec9b78c3"
+    },
+    {
+      "path": "src/transports/coro/diagnostics/native_bthread_notify_batch_diagnostic.cpp",
+      "module": "src/transports",
+      "disposition": "canonical-review-required",
+      "sha256": "76ac9898c290bced59a5fbb2949387263333cd9bc308a9a6e86d5972ce02446a"
+    },
+    {
+      "path": "src/transports/coro/diagnostics/native_notify_diagnostics.cpp",
+      "module": "src/transports",
+      "disposition": "canonical-review-required",
+      "sha256": "8be8364fb95745c64fdca2ef09b06429e81114b6ade1faa5d53e8336170cb299"
+    },
+    {
+      "path": "src/transports/coro/diagnostics/native_notify_diagnostics.h",
+      "module": "src/transports",
+      "disposition": "canonical-review-required",
+      "sha256": "63a81325628a887f01c6fcdfbdc351532fa297357f8e5db39d148d42871dcee1"
+    },
+    {
+      "path": "src/transports/coro/diagnostics/notify_echo_server_only.cpp",
+      "module": "src/transports",
+      "disposition": "canonical-review-required",
+      "sha256": "5a7198611c538be094f1bd2fcb4dce751f8f5e9af47186919602395863b0b971"
+    },
+    {
+      "path": "src/transports/coro/diagnostics/shared_owner_probe.cpp",
+      "module": "src/transports",
+      "disposition": "canonical-review-required",
+      "sha256": "a306ee69d08db3a0d86ffdda6485ff16d765808bad90cae1a10217fc0e123dd8"
+    },
+    {
+      "path": "src/transports/coro/echo_main.cpp",
+      "module": "src/transports",
+      "disposition": "canonical-review-required",
+      "sha256": "25e88b98ec66dce65919defa3b36239bd3ba38910d7b89114b71aa9c1588ae45"
+    },
+    {
+      "path": "src/transports/coro/mixed_main.cpp",
+      "module": "src/transports",
+      "disposition": "canonical-review-required",
+      "sha256": "a91aa493e7a2aeb999ff4314bf9b76aeb0e9ef602451f31a7b5438508c456c9d"
+    },
+    {
+      "path": "src/transports/coro/pipeline.cpp",
+      "module": "src/transports",
+      "disposition": "canonical-review-required",
+      "sha256": "f387dea2fb9f9bcf7a0ffa386892593032bfa911f91ff4cf6f566cf4726db086"
+    },
+    {
+      "path": "src/transports/coro/pipeline.h",
+      "module": "src/transports",
+      "disposition": "canonical-review-required",
+      "sha256": "e65433f99539db5a76e37e3c7865146a3b07e8af53771bf0d846d46c60f87bb3"
+    },
+    {
+      "path": "src/transports/coro/pipeline_main.cpp",
+      "module": "src/transports",
+      "disposition": "canonical-review-required",
+      "sha256": "bbd094ae61a705b2a63751559d6a4dec4bfdb3906018067e35cff0269eb867f3"
+    },
+    {
+      "path": "src/transports/ipc/adaptive_main.cpp",
+      "module": "src/transports",
+      "disposition": "canonical-review-required",
+      "sha256": "5090435693a54a16aa301e720038f343f62943390b352467671473e7e0cac57b"
+    },
+    {
+      "path": "src/transports/ipc/blocking_main.cpp",
+      "module": "src/transports",
+      "disposition": "canonical-review-required",
+      "sha256": "e9fed2d45a59540fd5e15220d2541db4550ee3046b2134318df05a894e84317e"
+    },
+    {
+      "path": "src/transports/ipc/boost_probe_main.cpp",
+      "module": "src/transports",
+      "disposition": "canonical-review-required",
+      "sha256": "34b7f4038d77924be2ceedba01d4f1d3c0038b1c5d811ff9451cc07f5e665781"
+    },
+    {
+      "path": "src/transports/ipc/cpp_probe_main.cpp",
+      "module": "src/transports",
+      "disposition": "canonical-review-required",
+      "sha256": "0f4c2a8b7c0bbfb0a6ebcab68a83e42453e73e3a9378544a55989cd15bbf9d97"
+    },
+    {
+      "path": "src/transports/ipc/notification_transport.h",
+      "module": "src/transports",
+      "disposition": "canonical-review-required",
+      "sha256": "f85cd260332d1ea89034d7591533580000b4010832fa584e687e1df80479624f"
+    },
+    {
+      "path": "src/transports/ipc/polling_main.cpp",
+      "module": "src/transports",
+      "disposition": "canonical-review-required",
+      "sha256": "47d8e27322a43127602dbc9ec062af0dcd46bef0fe30af48a887c3c9f30422ab"
+    },
+    {
+      "path": "src/workload/echo.cpp",
+      "module": "src/workload",
+      "disposition": "canonical-review-required",
+      "sha256": "99bc86e857fc6060b91a135b6b0dd34074dfe896d96e054e8ad8305d41e62cd6"
+    },
+    {
+      "path": "src/workload/echo.h",
+      "module": "src/workload",
+      "disposition": "canonical-review-required",
+      "sha256": "71455bf24621aab8a1f5bf790a83c1ac6e2e4d06a07006fb165602064f057378"
+    },
+    {
+      "path": "src/workload/sdk/anchor_probe.cpp",
+      "module": "src/workload",
+      "disposition": "canonical-review-required",
+      "sha256": "51091d8cd1fbe97b779e1b419b5bbffe9644170e48596d73bbe71a0e2355945e"
+    },
+    {
+      "path": "src/workload/sdk/bounded_callers_sdk.cpp",
+      "module": "src/workload",
+      "disposition": "canonical-review-required",
+      "sha256": "41cf09f1fd96f78c85905fadea69ec30e6a34493805a435d9a802d502f822e64"
+    },
+    {
+      "path": "src/workload/sdk/closed_loop_plan.h",
+      "module": "src/workload",
+      "disposition": "canonical-review-required",
+      "sha256": "14f40725eabf048816b6b92aa3b6ac604aab3d274588c77acee2f496978dc22d"
+    },
+    {
+      "path": "src/workload/sdk/closed_loop_sdk.cpp",
+      "module": "src/workload",
+      "disposition": "canonical-review-required",
+      "sha256": "976cc1f992685e1a86afd55b1367c447de0f440a3a877036b4966a01c631f209"
+    },
+    {
+      "path": "src/workload/sdk/fixed_owner_plan.cpp",
+      "module": "src/workload",
+      "disposition": "canonical-review-required",
+      "sha256": "64ef183f73dc7d79e096b66a28be5bc568c1ae2a441083def4a521a51df71962"
+    },
+    {
+      "path": "src/workload/sdk/fixed_owner_plan.h",
+      "module": "src/workload",
+      "disposition": "canonical-review-required",
+      "sha256": "56c6cd83d3c840976da517977d79979204044d639bdfa479059baf12340eae2d"
+    },
+    {
+      "path": "src/workload/sdk/owner8_callers_sdk.cpp",
+      "module": "src/workload",
+      "disposition": "canonical-review-required",
+      "sha256": "50efed0f5386508cf5bcf4c3147905fb8472bbe0a4293f7d97b240927954a197"
+    },
+    {
+      "path": "src/workload/sdk/owner8_queued_callers_sdk.cpp",
+      "module": "src/workload",
+      "disposition": "canonical-review-required",
+      "sha256": "6a2cab7f48f5c3846c26aaa16102f622a510e6309e4a5138be3a5f4e79ee8161"
+    },
+    {
+      "path": "src/workload/sdk/paced_callers_sdk.cpp",
+      "module": "src/workload",
+      "disposition": "canonical-review-required",
+      "sha256": "09d995be2b38e1b0c6a09194d1abd5b0c0a0f7eab178e99f276f914e1414f78f"
+    },
+    {
+      "path": "src/workload/sdk/paced_sdk.cpp",
+      "module": "src/workload",
+      "disposition": "canonical-review-required",
+      "sha256": "7f5dc78a56d66b6f9d02ca3fb4f71e226a5523c923b734ffff8c3f128e38540e"
+    },
+    {
+      "path": "src/workload/sdk/pacer.h",
+      "module": "src/workload",
+      "disposition": "canonical-review-required",
+      "sha256": "627eb465b2029b2cbadf95134f3f5ab7d30bcce9b101c173aaf9829c91f16722"
+    },
+    {
+      "path": "src/workload/sdk/priming_gate.h",
+      "module": "src/workload",
+      "disposition": "canonical-review-required",
+      "sha256": "a19dd7bb39e9b8355586f1e19ceff4bbd1b18f26050c04f596dfd28db95df752"
+    },
+    {
+      "path": "supplemental/bthread-init-order/bthread_concurrency_probe.cpp",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "9641123c907b6ed404fef697e4a5c9108026966d9217c2012227cfd896d4fb69"
+    },
+    {
+      "path": "supplemental/bthread-init-order/private-bthread8-cold-hook.patch",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "25a892c9072f4a23bd301ca9d51eeb7df02d70f2ae6285d7a83b34fb508f4e3e"
+    },
+    {
+      "path": "supplemental/caller-owned-io/caller_io_drain.h",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "470fd9a9a72d288776ddaafc6617c7bab3a7a0eb0c21609e1f4b1b990914563d"
+    },
+    {
+      "path": "supplemental/caller-owned-io/client.cpp",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "9dbcfa2ddca82c9d5e3d9056d2aa18a53a60b67d3a6c128ce2c10fe5a0bb8c41"
+    },
+    {
+      "path": "supplemental/coro-core-component/core_closed_probe.cpp",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "1e8b45ca7b90e7cfee1cd33267f7a63f3581717fb798c4fdae878c2a9dc8cf11"
+    },
+    {
+      "path": "supplemental/coro-core-component/core_shared_owner_probe.cpp",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "a306ee69d08db3a0d86ffdda6485ff16d765808bad90cae1a10217fc0e123dd8"
+    },
+    {
+      "path": "supplemental/coro-core-component/echo_server_only.cpp",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "261da19853436e114fe84f7c87d29b7b8205da4788d333f0cbd3d4c3ec9b78c3"
+    },
+    {
+      "path": "supplemental/coro-core-component/generate_core_variants.py",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "5aaca650f75653b5561dfdef2d3dff2ee6a09771f8598f78bd355fc22195a5c9"
+    },
+    {
+      "path": "supplemental/coro-core-component/manual_cli_config.py",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "0fa958b3ae6e0468d4238d9ee7f5a00ac4183121b8e7c979a3a83b59bf0a5efc"
+    },
+    {
+      "path": "supplemental/coro-core-component/native-notify/component/base-to-notify-adapter.patch",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "47602705c039544ee533e40971ea75981d329ecdd9ee64b9b4434bb00ff08258"
+    },
+    {
+      "path": "supplemental/coro-core-component/native-notify/component/core_native_notify_probe.cpp",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "3374ef83434e19b5c7f93aff57575e7702a3afda76b7ba45e418724b11e079cc"
+    },
+    {
+      "path": "supplemental/coro-core-component/native-notify/component/native_bthread_notify_batch_diagnostic.cpp",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "76ac9898c290bced59a5fbb2949387263333cd9bc308a9a6e86d5972ce02446a"
+    },
+    {
+      "path": "supplemental/coro-core-component/native-notify/component/native_notify_diagnostics.cpp",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "8be8364fb95745c64fdca2ef09b06429e81114b6ade1faa5d53e8336170cb299"
+    },
+    {
+      "path": "supplemental/coro-core-component/native-notify/component/native_notify_diagnostics.h",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "63a81325628a887f01c6fcdfbdc351532fa297357f8e5db39d148d42871dcee1"
+    },
+    {
+      "path": "supplemental/coro-core-component/native-notify/component/notify_echo_server_only.cpp",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "5a7198611c538be094f1bd2fcb4dce751f8f5e9af47186919602395863b0b971"
+    },
+    {
+      "path": "supplemental/coro-core-component/native-notify/native_bthread_notify_batch.cpp",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "670eb9e4acb5b03e8b5a27e70113ff212e45cbaec7aa23a00f36c58b3dbee9d1"
+    },
+    {
+      "path": "supplemental/coro-core-component/native-notify/native_bthread_notify_batch.h",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "6e61c75fc413f911d75785cbf32feb7ea672fab711d11add86cb3001a202ae7d"
+    },
+    {
+      "path": "supplemental/coro-core-component/native-notify/native_bthread_notify_batch_red.cpp",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "f6f21f041b4a82b06445ac6ef6f3613667a26de715bbe98b8a012742ff45d5ab"
+    },
+    {
+      "path": "supplemental/coro-core-component/native-notify/native_bthread_notify_batch_test.cpp",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "3a8acbffdf431d1cd36b2b31171a9da408bd41461321a31388495b74201b5e1e"
+    },
+    {
+      "path": "supplemental/coro-core-component/parent-dispatch/base-to-parent-adapter.patch",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "6aa215e65e5edb6f0957cc6ad88525f760aa614222d217b14c0fdd82a5a9ec48"
+    },
+    {
+      "path": "supplemental/coro-core-component/parent-dispatch/core_parent_probe.cpp",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "8a2c72f6caf6ac67f783e585a8d6cb8681336a27d7eb9e62966e7527bae26706"
+    },
+    {
+      "path": "supplemental/coro-core-component/parent-dispatch/parent_bthread_dispatcher.cpp",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "54225f966cb93f31630a540f271fe90bd81d57e3bd271728f74489723093e312"
+    },
+    {
+      "path": "supplemental/coro-core-component/parent-dispatch/parent_bthread_dispatcher.h",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "9b0ba7ff04f9f6d7c80e6d48e89b0b2a580637eedc15f440d6386ffe66599622"
+    },
+    {
+      "path": "supplemental/coro-core-component/parent-dispatch/parent_bthread_dispatcher_test.cpp",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "077de531fd9df05b6bbc29ab8739f989c2bea1bedf84c9832f431a5b8ccf9522"
+    },
+    {
+      "path": "supplemental/coro-core-component/stage_sources.py",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "0e43bb3491b97bb3bae94fb35b6fcff6353c3fefe8e28cf84f133dc62f078fc3"
+    },
+    {
+      "path": "supplemental/coro-core-component/test_generate_core_variants.py",
+      "module": "core-diagnostics",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "35b13803d61762ad39043b704d34266bb07cf88bc1b2acf9f0f0cf1628d146d1"
+    },
+    {
+      "path": "supplemental/coro-thread-probe.cpp",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "981bc65c7fbd044557dfdaf934b04a4909e324ab787506acce7e1ab15e1779bd"
+    },
+    {
+      "path": "supplemental/ds-latency30/build_sdk_driver.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "657c69f60e38066137cc10d84d51f5e397c016a698d694a6c461e9bed009057a"
+    },
+    {
+      "path": "supplemental/ds-latency30/capture_abi.h",
+      "module": "capture",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "d8a60b80a6cfbe4b2055a0ac8c1848a25ead7057556a73f3489bd4c378ca1a2c"
+    },
+    {
+      "path": "supplemental/ds-latency30/capture_helper.cpp",
+      "module": "capture",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "17d2eb3838ae9072fb14a8efc415fdd1f2603abf70642a6dabb6c565dccecd63"
+    },
+    {
+      "path": "supplemental/ds-latency30/capture_helper.h",
+      "module": "capture",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "7ebb1c47d967af8ae250fea081f1469e9573c1badf98cf76691dc4f71303b35a"
+    },
+    {
+      "path": "supplemental/ds-latency30/capture_observe.h",
+      "module": "capture",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "a9b2208e937dcea650443755759744eecbd355e0f7cb8b668209fe3a8cb0fc3a"
+    },
+    {
+      "path": "supplemental/ds-latency30/legacy_priming_ready.h",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "136b4d3d3fffdd594c8e0a84e35c9f0fb83edf46fc69dca78c216a780a929667"
+    },
+    {
+      "path": "supplemental/ds-latency30/old_completion_planner.h",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "3211b8d6196a4ec3522635d1dda28448dbcd58d4569c3f6c752fcd59cecf67b0"
+    },
+    {
+      "path": "supplemental/ds-latency30/paced_sdk.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "7f5dc78a56d66b6f9d02ca3fb4f71e226a5523c923b734ffff8c3f128e38540e"
+    },
+    {
+      "path": "supplemental/ds-latency30/pacer.h",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "627eb465b2029b2cbadf95134f3f5ab7d30bcce9b101c173aaf9829c91f16722"
+    },
+    {
+      "path": "supplemental/ds-latency30/pacer_test.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "5be5f7aa7afddde85bf2e260c28f6910408b6d13dd8db6b8da53d0b2addef90d"
+    },
+    {
+      "path": "supplemental/ds-latency30/planner_contract_test.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "6848bbb5c51c52dd7abca7f1536ca936d3072829323c706f1f197f0016fa5533"
+    },
+    {
+      "path": "supplemental/ds-latency30/priming_gate.h",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "a19dd7bb39e9b8355586f1e19ceff4bbd1b18f26050c04f596dfd28db95df752"
+    },
+    {
+      "path": "supplemental/ds-latency30/priming_gate_test.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "4cf97eddf710e5843dccf9ecaa38193ff33d6a9bb8806c480d4199ae89ef5fa5"
+    },
+    {
+      "path": "supplemental/ds-latency30/run_fake_clock_tests.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "2532d74ab170f8f457a1cb6208b16b2092c0079c0cb9ab429522c545d236702b"
+    },
+    {
+      "path": "supplemental/ds-latency30/run_priming_tests.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "763ba2358dae3586378b63ea7dfb5bd66fc974e8212c990a5e4f60dcba250a42"
+    },
+    {
+      "path": "supplemental/ds-latency30/selection_test.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "2ab86363b59e6f345385bc2346b4ad20b7f0c879b9e0607711ce2d9e675ba4ee"
+    },
+    {
+      "path": "supplemental/ds-rpc-capture/capture.cpp",
+      "module": "capture",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "c24375fa52d8041697bc02c9c6031b2a6d18f70fe24b35b40174caf10f694876"
+    },
+    {
+      "path": "supplemental/ds-rpc-capture/capture_abi.h",
+      "module": "capture",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "d8a60b80a6cfbe4b2055a0ac8c1848a25ead7057556a73f3489bd4c378ca1a2c"
+    },
+    {
+      "path": "supplemental/ds-rpc-capture/capture_observe.h",
+      "module": "capture",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "a9b2208e937dcea650443755759744eecbd355e0f7cb8b668209fe3a8cb0fc3a"
+    },
+    {
+      "path": "supplemental/ds-rpc-capture/observe-pod/contracts.py",
+      "module": "observability",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "3a43da7f858f37ac70d675ce85b57e76ab1fbdf63aefc3244e4ea75e49fadc73"
+    },
+    {
+      "path": "supplemental/ds-rpc-capture/observe-pod/fixture.cpp",
+      "module": "observability",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "1c945985a0ab0aef5b1f233ef5db23e5d931fb3c2dff350595f32063224c44ad"
+    },
+    {
+      "path": "supplemental/ds-rpc-capture/observe-pod/observe.bpf.c",
+      "module": "observability",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "8641e4355d225a6a7090559ae62dff0f006de581b3aa3065b77f2a5e4168933f"
+    },
+    {
+      "path": "supplemental/ds-rpc-capture/observe-pod/observer.py",
+      "module": "observability",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "4352c2c8cd9dc4595fd507ac957088c8bf38003da80dd685fba161add523616d"
+    },
+    {
+      "path": "supplemental/ds-rpc-capture/observe-pod/selection.py",
+      "module": "observability",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "5100a9d12920e2afe8f9755405f39de985b6409b469dbbcea07166eba054422a"
+    },
+    {
+      "path": "supplemental/ds-rpc-capture/run_tests.py",
+      "module": "capture",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "807d27afcf4dbfb52e72acb6e5e5b411c1063d7a58d8461bd8a8a1dca768cf88"
+    },
+    {
+      "path": "supplemental/finite-sdk-rpc-diagnostic/analyze_closed.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "2741f25301bb7820dbf701dfb61669715a264ecbb838b0109ab3eaab71350e92"
+    },
+    {
+      "path": "supplemental/finite-sdk-rpc-diagnostic/anchor_probe.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "51091d8cd1fbe97b779e1b419b5bbffe9644170e48596d73bbe71a0e2355945e"
+    },
+    {
+      "path": "supplemental/finite-sdk-rpc-diagnostic/build_local.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "5e7b9721449f2d6b812fbc21748bf758b570034fa8dddb23af803673b0c99d1d"
+    },
+    {
+      "path": "supplemental/finite-sdk-rpc-diagnostic/calibration.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "b00ce10bd75c02f12869aa42d275687056ae6fdfa6fb97c6a45cc1a60163faf3"
+    },
+    {
+      "path": "supplemental/finite-sdk-rpc-diagnostic/closed_loop_plan.h",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "14f40725eabf048816b6b92aa3b6ac604aab3d274588c77acee2f496978dc22d"
+    },
+    {
+      "path": "supplemental/finite-sdk-rpc-diagnostic/closed_loop_sdk.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "976cc1f992685e1a86afd55b1367c447de0f440a3a877036b4966a01c631f209"
+    },
+    {
+      "path": "supplemental/finite-sdk-rpc-diagnostic/plan_test.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "cd784cee4b7fed4f8ddb28a3ac7aa5ebb201d55f6c8630362f84a07288156cdd"
+    },
+    {
+      "path": "supplemental/finite-sdk-rpc-diagnostic/test_analyze_closed.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "ade633a7be0c0ba63ece92adf940d7cd1c2c505d78ada620264f560f7efc2d20"
+    },
+    {
+      "path": "supplemental/finite-sdk-rpc-diagnostic/test_calibration.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "1382fc7b8588cdb24e496fa505d86ff65e5bdef19e81af1bb2a285e4b09ce220"
+    },
+    {
+      "path": "supplemental/finite-sdk-rpc-diagnostic/test_validate_case.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "8543fb8bf68f4c32d1ae19a3e449306932416701cc26b268f6bd08bf86f4c9e2"
+    },
+    {
+      "path": "supplemental/finite-sdk-rpc-diagnostic/validate_case.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "ffea49f804dc4b168b9e523f0e3833b2ac4bf7d231399bd3ac4cf26faac06535"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/arrival_loop.h",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "9ab8b4fcb4be173bf46556ff4f513735d3e500365de19e02a8af783dd755a3dd"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/bounded_admission.h",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "5a9ad8423b9a510245a61341ea6715084ac0f275820e4bb43160b4538fa3ed45"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/bounded_admission_test.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "0eb0af076d7cb8ddf7f333aae4321eab4b372382e31b8ae3a53757679412f6ee"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/bounded_callers_sdk.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "41cf09f1fd96f78c85905fadea69ec30e6a34493805a435d9a802d502f822e64"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/build_local.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "22b18f5fb595d45dafb89071b77e63ec773c44500b67ea9718fe3acbfa714e56"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/build_unit.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "9faf88a6936782359cba594d3cee299cbde20c324d91a98c630903aa333a5325"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/capture_helper.patch",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "7a8d510d063c796b07a18d41505e1f09bf32a23d6e02885c610d1ce95f000917"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/closed_loop_plan.h",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "14f40725eabf048816b6b92aa3b6ac604aab3d274588c77acee2f496978dc22d"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/fixed_case_fixture.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "c10f712ab82c584e728318c1a280b5b775a6a63bb00648d4566ee93e1facd6e1"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/fixed_case_pod.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "2741f25301bb7820dbf701dfb61669715a264ecbb838b0109ab3eaab71350e92"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/fixed_owner_plan.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "64ef183f73dc7d79e096b66a28be5bc568c1ae2a441083def4a521a51df71962"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/fixed_owner_plan.h",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "56c6cd83d3c840976da517977d79979204044d639bdfa479059baf12340eae2d"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/frozen/validate_fixed_arrival.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "323275cac5978684cc88d29853c3f2154c96d35ec1f02ef89946c36b30a0ff04"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/full-sched-get/analyze_full_sched.py",
+      "module": "observability",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "77e773eae0876fb126d65a9d8a0ceede9fddb41d11c07ca0e6e4930d42fd71b2"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/full-sched-get/owned_sched8.bpf.c",
+      "module": "observability",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "637c048f275203c44278d2b10ae51c65a78366ac1eb207fe3b137a3ebe4800e7"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/full-sched-get/owned_sched8.py",
+      "module": "observability",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "48bb678d9da83326f68039f754c93b53ff24e09d0a09c19f17ffd39e705052a1"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/build_owner8.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "649280522c3219ca0eeb8859f60af9ad05cfb11e8967f41275ea76c9960ce3f9"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/owner8_admission.h",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "4fe9ad84b1ed07d3740855df163cb2611317f35031437e89a083a68e52e177a2"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/owner8_callers_sdk.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "50efed0f5386508cf5bcf4c3147905fb8472bbe0a4293f7d97b240927954a197"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/owner8_case_fixture.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "cabdb7e759b06401d8b10b452dfa2af83ed2c9e6689a15b2f148e15746a5de30"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/owner8_fixtures.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "41e44991cb657719b9789d875c60409e6b4a93521b355af8ce344d9e0c3f8442"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/owner8_profile.h",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "ac570078bc76e0f14cc1983b67172e3db8303844d1200dd0793c09c587bce206"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/owner8_profile_test.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "52bacdfb55c9542e3be2652acce1f9c3f173cfd96aa532ad8c35d6c1ea1c6cf7"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/queued/build_queued.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "554a64d8b0c09778ee92a76d7df2938ae9bc901f064fb338ba3fed9e3be4cabc"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/queued/campaign.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "9f097c1bcdb774db8c06935e116f1912bd15ad3491c384a4569bfb118bfba862"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/queued/owner8_queued_admission.h",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "60bb692fdaa60a740fb437440dbc12121673b48403027b1936fe4b7a223a6145"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/queued/owner8_queued_admission_test.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "32a9f2882d7c5a3738fe0773808001782afc3c6c9396a092f8c3a56d17ab2357"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/queued/owner8_queued_callers_sdk.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "6a2cab7f48f5c3846c26aaa16102f622a510e6309e4a5138be3a5f4e79ee8161"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/queued/qualification_refs.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "31fc7cbd9cded69c2c8859ed90ba2449e013ef8c27cc100684f1d8132f6b2467"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/queued/queued_case_fixture.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "99782f47ab9fcbda34dca2ea75e672c29912ce815151d0fbfcd170321e13ae81"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/queued/queued_fixtures.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "cd41a61314db4bea61d091c11587e7c17afe24805ff274b98b9d3b312084a4d8"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/queued/test_build_queued.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "d8211555a1ac7aa579fb2c9b264c62e591530d0854ff4cb6e97d4c6d05fe97a8"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/queued/test_owner8_queued_validation.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "08517c7c164089aaeb73a7174e9c34b5128f2f559b69939736c10bdb02f43aca"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/queued/test_queued_refs.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "cdfbcfeffa545bfcb8010d1c3a9fb1137d0797f1604ee9aa510f1313661d4b38"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/queued/validate_owner8_queued_arrival.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "ff5ad60ccfe8f49dec05cc40ad31bb96766c999f2a78460f26533c1b80b0154e"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/queued/validate_owner8_queued_case.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "b874e013fa341ec5f368bfaab64ec24cf182f32f5b44511236bb8328b66744d9"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/queued/validate_owner8_queued_geometry.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "4c67a706b5f43fdf63fca425c3f209071d063bdea3780a286893654b5e9d70e1"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/test_build_owner8.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "f8a6907fb11ec53ea947b7fb5386e0e9b2a1ecbf50c01687901ad2f5fb08597e"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/test_owner8_validation.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "af2daf0419731408155d24a5a59a37c0dd6ec8a6db165b4a0be19b29bc102494"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/validate_owner8_arrival.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "1d0566a79748f95e31319a87f2572024ef1ff66e03eb4d2bbd93ba6162be484d"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/validate_owner8_case.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "0403797d5e508c54e7e714e29912253bffcfbbaf6faa44feb0da0f26cc7b0102"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/owner8/validate_owner8_geometry.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "a1d3a5602605bbd2b829a6bd777e533025b7e729eea8c27d336aef31822a4429"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/paced_callers_sdk.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "09d995be2b38e1b0c6a09194d1abd5b0c0a0f7eab178e99f276f914e1414f78f"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/test_bounded_case_ready.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "6996fe76c94af3ef713547f8000fe90c6d6fe1c7862935b60e61e8a2616fe8fd"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/test_build_bounded_profile.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "0209f066b50e09ccf87a251fd52b94416c05900d828d258653fb2fe9a9cf9795"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/test_build_local.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "46aed24e323fb79946c0409af3dc2a4b227742475a0adb191b7d3fa2f0e7f153"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/test_fixed_case_cli.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "b6e528da5edf18e973847eef30d544ae6a8b73da30c5a56995ad996c344cfd95"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/test_validate_bounded_arrival.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "c13678d1239e8e990885a0de1bb760d682d22e63637c79fb4c50c81d6ee831b7"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/test_validate_fixed_arrival.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "7ff52e9fcfc8225ba7001dd610cde0e89acc6909213a62040535cbb1759fcf15"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/test_validate_fixed_case.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "cf95192576a0c7b305b3be2270c12555f90a2fff76b81b4faddb497479d8912a"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/tests/unit/arrival_loop_test.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "d10a1f0b87ea42dc0d01b2829f3611c6633826b5d28c7fa4ca492c10ec8ad29e"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/tests/unit/end_boundary_test.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "e33dd85b0d7ccd51ed053074e1d04605c70063a755e391ea0969ee9f385344ef"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/tests/unit/mode_snapshot_test.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "8f36398e0377b9e7e311c0b06f66a4d6371648edd76c94362aa10e696ad91166"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/tests/unit/plan_test.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "d1dbf0f64c0a0751c770289a33aacff07564a88384e3fe9db10c686ab430ebd0"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/tests/unit/provider/anchor.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "49abe4bc937b303aa971745d79aa853adc18769f9946097d821235a2969c241e"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/tests/unit/provider/capture.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "928d655464f043c27b132427346b3f88c286ffbf6922627d0b066eefede7acea"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/tests/unit/provider/capture_abi.h",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "d8a60b80a6cfbe4b2055a0ac8c1848a25ead7057556a73f3489bd4c378ca1a2c"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/tests/unit/provider/capture_observe.h",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "a9b2208e937dcea650443755759744eecbd355e0f7cb8b668209fe3a8cb0fc3a"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/tests/unit/provider/core_bridge.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "a3faa02b070984961434d184dec7b2364ffd5719bb75c08076b2e9d673000404"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/tests/unit/provider/fake_sdk.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "149c54e91f759f0dbd87bce35050e6a7a64268c521281b6e0504485e64eb5ec0"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/tests/unit/session_test.cpp",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "a7ed5585b4e70a62d5a98a78a2c7c67f57c3991f955cebcde191e589ce0288e5"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/validate_bounded_arrival.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "b6610cbbe7a6331d7ec9da5e0d1256a23d2a654f57fb44a60d3342f51dfb6250"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/validate_bounded_case.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "49d92a807a00b213fe74fef8835c909df771f80afcdeffe26aaa449d584bbf6a"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/validate_fixed_arrival.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "12fb4e041f9b89739658355ac248829da45484814b5115c51719c1ebaec5036e"
+    },
+    {
+      "path": "supplemental/fixed-owner-sdk-rpc/validate_fixed_case.py",
+      "module": "sdk-workloads",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "a8b0994061ce53f39fec05bc45ae5fbad5616e90aec5bb3201e1205d5acfb76c"
+    },
+    {
+      "path": "supplemental/ipc/CMakeLists.txt",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "63927652f78a786d422df637514cb96b5eefc9e53fe09a17e9cc52eb48c5694b"
+    },
+    {
+      "path": "supplemental/ipc/adaptive-c32-report.js",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "12c6271340c23ae670814705ed3afd910598580963004ae2567e6478810175bb"
+    },
+    {
+      "path": "supplemental/ipc/adaptive-report.js",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "d1e6ea23594f82be8cc9fe1cfad9f7b431607d8e573ea5f85e61a984b255f5d9"
+    },
+    {
+      "path": "supplemental/ipc/adaptive.cpp",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "21a5e449cec756229b733282dd63da4e195d4ec38b12cd2885f57e52e62dfebd"
+    },
+    {
+      "path": "supplemental/ipc/aggregate_adaptive.py",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "22faf282343b67ee2e2705ed9a3cb9184844e325e1fed1f83ced2fc5b9f71e63"
+    },
+    {
+      "path": "supplemental/ipc/aggregate_blocking.py",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "64889a9d474c21d9d730ad21cb72f0c580289e2a0eec923b49802100298a963e"
+    },
+    {
+      "path": "supplemental/ipc/aggregate_matrix.py",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "eaac2cfd5635f3424dfa689d6de1dee2577c3b864161fd833d2d6c3a7ad88a3e"
+    },
+    {
+      "path": "supplemental/ipc/blocking-report.js",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "f20a83a27cf4cce0c98fdb937270c2411fa1971dfc879eabbe5de975a321ef5b"
+    },
+    {
+      "path": "supplemental/ipc/blocking.cpp",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "0442524d104141be218d922ae93d4f9dc7cc1162b4fccb7c2849519a3ed558ba"
+    },
+    {
+      "path": "supplemental/ipc/boost-mq.cpp",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "4c94f94dca6cc651675adc734fdb40752ffb421e10de624603c5fbd23ed94a3e"
+    },
+    {
+      "path": "supplemental/ipc/build-iceoryx2.sh",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "fcd6d3c8cf517cb84d1ac45543c17a297b464663f556dc5a384db89b03c6474c"
+    },
+    {
+      "path": "supplemental/ipc/build-rpc-v2.sh",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "0a1f99f9e157641c1b8afb16df359b06906c8b4c8c1d1459ae8a89ca8fb99f29"
+    },
+    {
+      "path": "supplemental/ipc/build.sh",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "82eb89221cc6a56c7a291848c9505ed9a9d0499adfce7fd6599cfd935aa770e5"
+    },
+    {
+      "path": "supplemental/ipc/build_blocking_report.py",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "f11d0f7e9502786edfc76b1d5dfecdb0d669c8dc5e00b78c1b5e727b7042d14e"
+    },
+    {
+      "path": "supplemental/ipc/build_web_report.py",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "73a9f0d5d7a6f3c4056f04134e6f4c21ae19f7fbd67b0a97150d24b1625e7dde"
+    },
+    {
+      "path": "supplemental/ipc/check_adaptive.py",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "f0ce55e0fa95760db24ad8a1f1f13fcf08b7004c71a18b548c4cc5aa1e5ace97"
+    },
+    {
+      "path": "supplemental/ipc/check_blocking.py",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "245aec75c436966800228053f9a2cbe661a7bd03ca7ebac68280587c51913b54"
+    },
+    {
+      "path": "supplemental/ipc/check_failure.py",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "91bc764d3955027a046deca4c04744064e8718b6f7c782e5a861b351bab0d7fd"
+    },
+    {
+      "path": "supplemental/ipc/concurrent.cpp",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "784c3b85610e08941a6c4a42fdab5b9f5698add3968d3b22d74035505e009f68"
+    },
+    {
+      "path": "supplemental/ipc/cpp-ipc.cpp",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "4bff721de4841258772fff356f879312debaa72e91791ccb0da8f240c56ce862"
+    },
+    {
+      "path": "supplemental/ipc/plot_adaptive.py",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "4c86dc4dabc7cc8b39d4b2c004f9b8cadd71a5d1e5a6038aa771541e56592270"
+    },
+    {
+      "path": "supplemental/ipc/plot_adaptive_c32.py",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "5bed5a8845c10c5f5c85cb1ec184508c7be5ad49152c6b54d3f984b4097d1f84"
+    },
+    {
+      "path": "supplemental/ipc/plot_blocking.py",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "7603b0d06fde8ed4a60fb512961de9c64c5fe085531a2831776760fcba882dc8"
+    },
+    {
+      "path": "supplemental/ipc/plot_matrix.py",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "e66cbede9590583b012ccae48f29db3096e9087c2fae2f26e4e2f923cf08256c"
+    },
+    {
+      "path": "supplemental/ipc/plot_single_poll.py",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "6ae587e04f0f8eeb98df7f8bc41b7770996ee7bba8e0eafca23d8fb37dee74a4"
+    },
+    {
+      "path": "supplemental/ipc/report.css",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "7cb89f580afa2082129e9bba76fff3220c75b87bd3b70d13fe40a96373418884"
+    },
+    {
+      "path": "supplemental/ipc/report.js",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "5b8877b4fd1dc08f0e670e2771a6ce3610657b43139aae9ddaac1c3437605620"
+    },
+    {
+      "path": "supplemental/ipc/run_adaptive.py",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "c46a9ab49fc67ad9b1077edea71536d33ff7baa7404cbe35805c95c86ea4f59b"
+    },
+    {
+      "path": "supplemental/ipc/run_blocking.py",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "0c79ec612a2c5a8e660aed7523c16d7fbfa75d840bb6040cd25d75a2320ae01f"
+    },
+    {
+      "path": "supplemental/ipc/run_concurrency.py",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "c043e553dcaa0b2e01899ad3fd046af37fbdbbcadef1605dff12b809b9ed5caa"
+    },
+    {
+      "path": "supplemental/ipc/run_linux.py",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "01eb88ca9db1baf5b6fe9a09cb11ab2d474df2c578901bc1691f27b8047c46d3"
+    },
+    {
+      "path": "supplemental/ipc/run_probe.py",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "759ec067bbb6f395a4a968c257e7154d44e981c1eaedfde4919025982f114837"
+    },
+    {
+      "path": "supplemental/ipc/single-poll-report.js",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "0c4a18f2f7580ed6845602dca513df75ceda154c3c33015ecd0f4fa4fb8ae6b8"
+    },
+    {
+      "path": "supplemental/ipc/summarize.py",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "9c3de0abcb150b153ab22d634afcbbf26bdc8328f7e02a780b5329f0ec23805e"
+    },
+    {
+      "path": "supplemental/ipc/update_adaptive_c32_report.py",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "fde2300fcc55c43f3b13bc055b311afeef618cd611e10bb6a8f0e9d3f77bdea1"
+    },
+    {
+      "path": "supplemental/ipc/update_adaptive_report.py",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "3ea33669e8fb79f92bfb5962185e9ddf56edd7ca977154663c20548cb1cc1bbe"
+    },
+    {
+      "path": "supplemental/ipc/update_single_poll_report.py",
+      "module": "ipc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "9e171761c6f4ba268b35447614d7908cb2a2256dde26cd4e6334408388e989f7"
+    },
+    {
+      "path": "supplemental/native-buffered-singleflight/apply_overlay.py",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "2b07eb944191de340f88bf854a123f6d7e562018d0d39d1727f225b007899e3d"
+    },
+    {
+      "path": "supplemental/native-buffered-singleflight/build_native.py",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "a2434e2411998fc9242209fdd3075be9954437bb0179dfa06a0e7eb640df0760"
+    },
+    {
+      "path": "supplemental/native-buffered-singleflight/client.cpp",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "46a32ce8babc38f8e28914b23de204a4d736dd1ec47b0286a3ac4b3b5c5a0d22"
+    },
+    {
+      "path": "supplemental/native-buffered-singleflight/run_screen.py",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "8b21c8d039c0afcc6b18f9789a2f46f736f27bd45a7528e598f804a567ec1176"
+    },
+    {
+      "path": "supplemental/native-buffered-singleflight/singleflight_test.cpp",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "63cb77e492e842a2c9069f92de632f3287d13d7ce2bc8f013f7dd56335740d61"
+    },
+    {
+      "path": "supplemental/native-bulk-io/mixed_entry.cpp",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "79a16b6025e605e11c33b93fbc870b35873d631341b62839ae93177f0e45e07b"
+    },
+    {
+      "path": "supplemental/native-bulk-io/run_gate.py",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "e445b4af67b3da19216a86d89b5eca9a9561f59d9c98377318bde5b27b25e277"
+    },
+    {
+      "path": "supplemental/native-bulk-io/run_gate.sh",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "1329907d954ca17247f8891dd040e93a1e1a0cf474415e6951053407e959fdac"
+    },
+    {
+      "path": "supplemental/native-bulk-io/validator_test.py",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "8af8edca86792a8cdd239d615f5c34d065fd1c1090c64debac4e6e06f53c1faf"
+    },
+    {
+      "path": "supplemental/native-idle-coalescing/apply_idle.py",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "1aec797e8842a13b195336126acd0710a90e814adac5eac7f4043914cd03659e"
+    },
+    {
+      "path": "supplemental/native-idle-coalescing/idle_timer_test.cpp",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "dfa9be98bd984708f112366f1e53146f8d2431b006d577e0f18ecaa600639bca"
+    },
+    {
+      "path": "supplemental/native-idle-coalescing/rpc_lifecycle_test.cpp",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "46d15f3c6b42534e622561f991dc2f0cff4e8fddc9f71cf9acabc54dfbd4fa44"
+    },
+    {
+      "path": "supplemental/native-idle-coalescing/server.cpp",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "8b3c5b2fee01f875683cb55c3cb0fd91eb728fd724f3fe0dc235b390e97c7d18"
+    },
+    {
+      "path": "supplemental/native-server-poll/io_context_pool-native-poll.patch",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "0e840a73287e4ba71d64982882a4362db86a2687c388823044bfc0feaba7ddbc"
+    },
+    {
+      "path": "supplemental/native-server-poll/native_poll_pool_test.cpp",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "059f1fff0b40ff903ec82b992c6e07f7261bc76bf67556e82a153a01f9c3f552"
+    },
+    {
+      "path": "supplemental/native-singleflight/apply_overlay.py",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "35d5a9efd372f8faaa707345fa9647d990740c87c852c3738949f1d0d733c9b2"
+    },
+    {
+      "path": "supplemental/native-singleflight/build_native.py",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "e48fe81037bdbd0012af08922fb97adfb682ffad7d2f8577cac729dcff3c90a0"
+    },
+    {
+      "path": "supplemental/native-singleflight/client.cpp",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "46a32ce8babc38f8e28914b23de204a4d736dd1ec47b0286a3ac4b3b5c5a0d22"
+    },
+    {
+      "path": "supplemental/native-singleflight/run_screen.py",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "49d12d5e9d76c55a9667f0067bc4b781559759e8806a81784531b420351ae3ca"
+    },
+    {
+      "path": "supplemental/native-singleflight/singleflight_test.cpp",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "2b2376eb14a58e3c8944e9d814e8bfc58604a58eb2b23d1da1652b25ce24e74a"
+    },
+    {
+      "path": "supplemental/native-write256/coro-write256.patch",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "43673a2d3ced4efc51b564d96173a55bb22adf25cc1cd8357277bb8a54ff241e"
+    },
+    {
+      "path": "supplemental/native-write256/mixed_smoke.py",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "c819a3db665af1fd3852c0bc84410406ead99498537d181acd7d9fcdd05598df"
+    },
+    {
+      "path": "supplemental/native-write256/prepare_overlay.py",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "bc8dee5d47ad28203ffc03fd4431cee9554d69560e1f1de8f8506c1c43b8c4fa"
+    },
+    {
+      "path": "supplemental/native-write256/run_preflight.py",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "29c7923152a1927dfa0a0132f4663995622d6cf26a9860ffd4010baf83070aef"
+    },
+    {
+      "path": "supplemental/perf-usercpu/parse_perf_script.py",
+      "module": "observability",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "e7b732d99ef01dd3ed8006915d912d13f780f650c93359a42b206d2cce893a9b"
+    },
+    {
+      "path": "supplemental/run-coro-thread-probe.sh",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "a641357dfaa54bc119383336dd39e0aacd619e165b092bc1235cff64bfc08ac7"
+    },
+    {
+      "path": "supplemental/run-native-pipeline.py",
+      "module": "native-rpc",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "81b8cbb299820cacf7e6dd8f7b5247575a99f944b847048868760bffc5352d00"
+    },
+    {
+      "path": "supplemental/sampled-api-scheduler/exact_profile.py",
+      "module": "observability",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "cf3aa378f77ed8bfe03e6ecb12d1d914f57a225f88ce7c489f5ac1c9345d797c"
+    },
+    {
+      "path": "supplemental/sampled-api-scheduler/fixture.cpp",
+      "module": "observability",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "2357f9eff9db209ed3bd2a9ce7bd5f5d22eefbf527b9b2c945de4f883065d6b0"
+    },
+    {
+      "path": "supplemental/sampled-api-scheduler/fixture.py",
+      "module": "observability",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "7dce3fb3183ac49fbc75ab4d401d67d647703334c9ab53e825e31aade6b5c93b"
+    },
+    {
+      "path": "supplemental/sampled-api-scheduler/interval_model.py",
+      "module": "observability",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "c930fe850a2ef97ed440fb2c0028a3c68d15353dc6a85b4cdb38f9a4336f6569"
+    },
+    {
+      "path": "supplemental/sampled-api-scheduler/intervals.bpf.c",
+      "module": "observability",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "0ffdec65332741d0a8fe5d5749a8548d9a5053917eebe93fd925c23336fd4796"
+    },
+    {
+      "path": "supplemental/sampled-api-scheduler/sampled_observer.py",
+      "module": "observability",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "112fa48504492726e0c2031c8dc6a547cd01b44297eba4a5942c4eb23a72ec6b"
+    },
+    {
+      "path": "supplemental/sampled-api-scheduler/selection.py",
+      "module": "observability",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "343bd02351f2fbc49337eb74324a64cfda8dd2ec9aad6a627c5380efc122ce58"
+    },
+    {
+      "path": "supplemental/sampled-api-scheduler/wait_join.py",
+      "module": "observability",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "8fe9bc0516e438b0e3a46e72be57fe82159ad6990187b09a7cf466c1d5f4c473"
+    },
+    {
+      "path": "supplemental/server-request-markers/coro_unary.cpp",
+      "module": "observability",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "f415c3419a2679d11a93ad05d5c780e4ea58051ca137ad960ab3a7118374e971"
+    },
+    {
+      "path": "supplemental/server-request-markers/invoke_admitted_seam.inc",
+      "module": "observability",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "24cbad3f6c9cefc213a095d83efeb0f2a0e51d22164812646b47c2effb5fbfaa"
+    },
+    {
+      "path": "supplemental/server-request-markers/private_request_marker.h",
+      "module": "observability",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "83bb0bb70b16ec82f7358ac47a8be3dfc7f2f6cc1ae35e4286b2b2b6d373ec2e"
+    },
+    {
+      "path": "supplemental/server-request-markers/test_private_request_marker.cpp",
+      "module": "observability",
+      "disposition": "migrate-or-document-frozen-identity",
+      "sha256": "6c2ac587787bf2b5c6fa4581b88e4a4544f705af1c97d1513dcd2d1278ff326a"
+    },
+    {
+      "path": "tests/bazel_smoke.sh",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "8d79e131112cf5a43b68dfd81509261730b328ac1d5b4bfe17c61037a594be08"
+    },
+    {
+      "path": "tests/benchmark_tool_test.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "e84bc4893d89a48c6d05b002bb47c5c07ca4fb6fd09d43cdd84975102c0f5009"
+    },
+    {
+      "path": "tests/caller_io_asio_test.cpp",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "61c266df7bf1f2c4673b2695cfee223a6223df37ad5c53f1d9c00e638e8770e1"
+    },
+    {
+      "path": "tests/caller_io_drain_test.cpp",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "58b3aa91fa6ff1145655b28ff1d69b52647722c73ee22dffde6964f3cc442220"
+    },
+    {
+      "path": "tests/caller_io_smoke.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "a2c33be01b108c8b17e75f6c9cf42275677a882066f4e04dbc67c5182320064c"
+    },
+    {
+      "path": "tests/coro_write_chunk_test.cpp",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "8d2ca39478645b3beb91fbdc8fa73147d488ef0d1b149c23fa30318b8d3aad38"
+    },
+    {
+      "path": "tests/histogram.cpp",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "62103233b48263b09950d26a2d3b0c2aa91582136048f234802e2c464cfec2a8"
+    },
+    {
+      "path": "tests/integration/capture/driver.cpp",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "973b4dd8af2efd9f198c6395464877326528a3c9fbb02533abd67ef8a4403493"
+    },
+    {
+      "path": "tests/integration/capture/fixtures/core_bridge.cpp",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "a3faa02b070984961434d184dec7b2364ffd5719bb75c08076b2e9d673000404"
+    },
+    {
+      "path": "tests/integration/capture/fixtures/fake_sdk.cpp",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "149c54e91f759f0dbd87bce35050e6a7a64268c521281b6e0504485e64eb5ec0"
+    },
+    {
+      "path": "tests/integration/capture/fixtures/wrong_abi.cpp",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "a490c4fc9e964b4eef5786c273d4841f79f683b22c20240e55d36ced9a6f092e"
+    },
+    {
+      "path": "tests/integration/capture/run_dso.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "f35f1974178ca37691c30a4d5868dfa1f2ef30d6fa164dc5842010a26d68cea5"
+    },
+    {
+      "path": "tests/integration/execution/caller_io_asio_test.cpp",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "e13dd950dccd449d5f2c522a1c5cd8c782100f70552c8056a128bf5cfefebfae"
+    },
+    {
+      "path": "tests/integration/execution/native_bthread_notify_batch_test.cpp",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "3a8acbffdf431d1cd36b2b31171a9da408bd41461321a31388495b74201b5e1e"
+    },
+    {
+      "path": "tests/integration/execution/parent_bthread_dispatcher_test.cpp",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "077de531fd9df05b6bbc29ab8739f989c2bea1bedf84c9832f431a5b8ccf9522"
+    },
+    {
+      "path": "tests/integration/ipc/wait_lifecycle.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "94b08eb5bde38e48a89ede980a8e5a4c444608effb5281dec53f452ece1e48d3"
+    },
+    {
+      "path": "tests/integration/rpc/caller_io_smoke.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "99af28445f118c2857fed0f8b6facac4b93bb0dd31665d47613bc52c1b36e865"
+    },
+    {
+      "path": "tests/integration/rpc/mixed_smoke.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "071898a195219dd4ca3fe0f9d7ad67e0e0f8802658bf894f4fe5425aefbfe5c1"
+    },
+    {
+      "path": "tests/integration/rpc/pipeline_lifecycle.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "f8cc7602e49b1bc0f6fe4cb35db69a5195124c8ae5ce16a1cb9e2bded3d5c8b4"
+    },
+    {
+      "path": "tests/integration/rpc/pipeline_smoke.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "8303b22324d66425ed2d2f51c783167cf4f0529a1f49ad22135677496f84b911"
+    },
+    {
+      "path": "tests/integration/rpc/smoke.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "747b356a2d6c7f45437f5124aaf00cb6829b76366c7602ea08acf709c654808c"
+    },
+    {
+      "path": "tests/module_catalog_test.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "fa7697e867de5859ee0e29248b2227ee099bd94048856e0c6306c98b63215323"
+    },
+    {
+      "path": "tests/pipeline_counters_test.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "f4c0c38ee3d9b440b31ffd89f0476075ca8d87c043d5a93a473b66cfc12b9fe0"
+    },
+    {
+      "path": "tests/pipeline_lifecycle.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "9afc3026c7ed27248c425fece42e5687470a7cac279581dfa8104074745e9e96"
+    },
+    {
+      "path": "tests/pipeline_smoke.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "80df66ecb62bd9461274e57e0e5518ddd267d382eb5b4b726e29bb8ccf51001f"
+    },
+    {
+      "path": "tests/smoke.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "57bcf5ada6e0e12a784cb299d0d3066047a995ce148849cf6980d1ec582f8813"
+    },
+    {
+      "path": "tests/support/__init__.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "92103f42ed219b5dccb174f74748b9c6a5ae64032f1d95af9276ef081b18ca80"
+    },
+    {
+      "path": "tests/support/expect_drain_red.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "c1d83803448739e9f24c27932a8e760005d8b948a05a26729a885837bbb0593b"
+    },
+    {
+      "path": "tests/support/full_sched_fixtures.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "08d8604e2752ed609dbe394e2e72faa41664f2a09d07eb9f2d34b90cb4a35b87"
+    },
+    {
+      "path": "tests/support/pod_fixtures.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "6d005670c49acbcc2b7e64aad1ca8d381e833690342b7b385bd9733758fb48a0"
+    },
+    {
+      "path": "tests/support/rpc_process.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "79219f65f05db0965507f07fa2f68bbdbff43cea3dac2fce8bc33330259e0e21"
+    },
+    {
+      "path": "tests/support/sched_gate_model.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "0de93ba3bc90344323a6e9628e6812a12c1710fac13aa8751584e16185cee836"
+    },
+    {
+      "path": "tests/unit/benchmark/core_contract_test.cpp",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "fdd86c15e28c456dcbf46a5ce961d6eecdf208fce595929aa219de7c89ccd331"
+    },
+    {
+      "path": "tests/unit/benchmark/histogram_test.cpp",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "4032ae3882ee9edef6e40adefd8e0ebbe2070e6c766a5d364269ba567c9ffe52"
+    },
+    {
+      "path": "tests/unit/capture/header_c.c",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "bdc9995c5f92de220aba5720c82a5d3cc646dd58f576d955332f191afa199f99"
+    },
+    {
+      "path": "tests/unit/execution/caller_io_drain_test.cpp",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "9cb3cacadffa226e07dbd82980b898e9f5d6b4adfab96f3587d993791d28ba3c"
+    },
+    {
+      "path": "tests/unit/observation/full_sched/test_analyze_full_sched.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "4b6fc2b57d0a4eb9866553e75b59a16aa80ad6fc21e214202e14a52168869fe5"
+    },
+    {
+      "path": "tests/unit/observation/full_sched/test_gate_and_links.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "453d87222462a701ac7f8a5a5b2ba7bb4dc901d45e55232c6013749c7b427a01"
+    },
+    {
+      "path": "tests/unit/observation/full_sched/test_synthetic_previous_gap.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "91caa38eec1daecf3011fb4b2ee243dbcb125425748af380e5b9237cc03f8c20"
+    },
+    {
+      "path": "tests/unit/observation/perf/test_parse_perf_script.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "16020750fff5ca462f0d4a5b71204eb622536871ac8d969ba44a58ae7233bd2b"
+    },
+    {
+      "path": "tests/unit/observation/pod/test_contracts.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "8f1adeb825d63e7832b0795c228e364ac830bb79eea29eeace64a7e209fbdc1c"
+    },
+    {
+      "path": "tests/unit/observation/pod/test_observer.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "9cda18195665e7c9a2d736dfe3f5f1d28a97d2585759effe22f16571010518a7"
+    },
+    {
+      "path": "tests/unit/observation/sampled/test_intervals.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "f476511942050cd51d174c81ec386e32cd3821991bb525c458b1271e2dce8fea"
+    },
+    {
+      "path": "tests/unit/observation/sampled/test_profile_inputs.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "bb4b7f7228a40f533cbfac6d55f9fba44d8ec75a4f6e3f63cebf31d0abdaf25e"
+    },
+    {
+      "path": "tests/unit/observation/sampled/test_sampled_observer.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "7b3ef459784bfc459eefeb4f939e498771d515bbe7aadf307dca0d228be72635"
+    },
+    {
+      "path": "tests/unit/observation/sampled/test_selection.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "58004ff549b3df1446e1885e4713328b6b4ea1a1db53b1cd30166d74e26b583c"
+    },
+    {
+      "path": "tests/unit/observation/sampled/test_wait_join.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "58a2b4231c8941ce311ac2fe031e82f7420f09bfdbaabd6022e61fd9cabd4b21"
+    },
+    {
+      "path": "tests/unit/reporting/private_request_marker_test.cpp",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "6c2ac587787bf2b5c6fa4581b88e4a4544f705af1c97d1513dcd2d1278ff326a"
+    },
+    {
+      "path": "tests/unit/sdk/finite/plan_test.cpp",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "cd784cee4b7fed4f8ddb28a3ac7aa5ebb201d55f6c8630362f84a07288156cdd"
+    },
+    {
+      "path": "tests/unit/sdk/fixed/bounded_admission_test.cpp",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "0eb0af076d7cb8ddf7f333aae4321eab4b372382e31b8ae3a53757679412f6ee"
+    },
+    {
+      "path": "tests/unit/sdk/owner8/owner8_profile_test.cpp",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "52bacdfb55c9542e3be2652acce1f9c3f173cfd96aa532ad8c35d6c1ea1c6cf7"
+    },
+    {
+      "path": "tests/unit/sdk/paced/pacer_test.cpp",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "5be5f7aa7afddde85bf2e260c28f6910408b6d13dd8db6b8da53d0b2addef90d"
+    },
+    {
+      "path": "tests/unit/sdk/paced/planner_contract_test.cpp",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "6848bbb5c51c52dd7abca7f1536ca936d3072829323c706f1f197f0016fa5533"
+    },
+    {
+      "path": "tests/unit/sdk/paced/priming_gate_test.cpp",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "4cf97eddf710e5843dccf9ecaa38193ff33d6a9bb8806c480d4199ae89ef5fa5"
+    },
+    {
+      "path": "tests/unit/sdk/queued/owner8_queued_admission_test.cpp",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "32a9f2882d7c5a3738fe0773808001782afc3c6c9396a092f8c3a56d17ab2357"
+    },
+    {
+      "path": "tests/unit/sdk/run_policy_tests.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "3585b21bb633f2d74c2a81d391ed81c7c8be5c97620963fdbfe39422acd6216c"
+    },
+    {
+      "path": "tests/unit/sdk/test_source_bundle.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "06524d48869ed54c37fb3167daca37748dfb3560d297dd9e21b845dc2557ce20"
+    },
+    {
+      "path": "tests/unit/validation/pipeline_counters_test.py",
+      "module": "tests",
+      "disposition": "test-purpose-and-registration-review-required",
+      "sha256": "b6d560aa906e63aa79e117eb0e9ac65639d9652a8a20ee995e4521c53cc62126"
+    },
+    {
+      "path": "tools/branch_audit.py",
+      "module": "tools",
+      "disposition": "orchestration-review-required",
+      "sha256": "4b6b2f0930c99d23bb7a8c7883d86e2449ee81a24097da22cec95433fe59d042"
+    },
+    {
+      "path": "tools/check_modules.py",
+      "module": "tools",
+      "disposition": "orchestration-review-required",
+      "sha256": "c0699e4f24cb5eb9d03186829a4b4425d36ef0f1186efb8dfb71228f3c42e4ed"
+    },
+    {
+      "path": "tools/module_checks/__init__.py",
+      "module": "tools",
+      "disposition": "orchestration-review-required",
+      "sha256": "ae8c9bfd5a1b5ff0d977e99b06d6152447e598273847a21dd1ed6e4a54705d8c"
+    },
+    {
+      "path": "tools/module_checks/evidence.py",
+      "module": "tools",
+      "disposition": "orchestration-review-required",
+      "sha256": "f5801736c9c589c715e75ade1c83794ff8dfbd6978714c235b42e80d1c463254"
+    },
+    {
+      "path": "tools/module_checks/registry.py",
+      "module": "tools",
+      "disposition": "orchestration-review-required",
+      "sha256": "63846705cfbc7dea9406d2eba813df845863e405c34c1c5bbb2a2bab3765715e"
+    },
+    {
+      "path": "tools/module_checks/worker.py",
+      "module": "tools",
+      "disposition": "orchestration-review-required",
+      "sha256": "df8e404df85c01c6042b60a5e08bbddcdc5505a723939c2a3ad2924e5ab33ff1"
+    },
+    {
+      "path": "tools/profile_one.sh",
+      "module": "tools",
+      "disposition": "orchestration-review-required",
+      "sha256": "fc84d500fc2540bd5152856dadce30eed8d074a768acf29d2affadccbdc3cfb2"
+    },
+    {
+      "path": "tools/refactor_inventory.py",
+      "module": "tools",
+      "disposition": "orchestration-review-required",
+      "sha256": "08f92871bbd989e6b910df0b529112f65eaeacb215349ba50a182056929a1d8f"
+    },
+    {
+      "path": "tools/run-host.sh",
+      "module": "tools",
+      "disposition": "orchestration-review-required",
+      "sha256": "53c0cf70d4960a25f9b627b494d972e58ec74213dee7793998a7c22fae494577"
+    },
+    {
+      "path": "tools/run_matrix.py",
+      "module": "tools",
+      "disposition": "orchestration-review-required",
+      "sha256": "5fe04b3708029b4b2cb10717af1c2eaa9ea39313b9fa7180fe6137db5d5297e6"
+    },
+    {
+      "path": "tools/summarize.py",
+      "module": "tools",
+      "disposition": "orchestration-review-required",
+      "sha256": "ec95088c36da2a0b6ac0951b3e7cb354a18e982731798a251acfa77accbc2e1e"
+    },
+    {
+      "path": "tools/summarize_ipc_campaign.py",
+      "module": "tools",
+      "disposition": "orchestration-review-required",
+      "sha256": "40a231989c505f57fc1c8fbe0c8e546d81183b54321badf58fb44667829cd260"
+    },
+    {
+      "path": "yalantinglibs.BUILD.bazel",
+      "module": "build-or-entry",
+      "disposition": "review-required",
+      "sha256": "d9a5096ec6a6e0f3ab96f890b9026a7fde769949180c9a298039de072e172646"
+    }
+  ]
+}

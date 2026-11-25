@@ -1,0 +1,75 @@
+{
+  "viewports": [
+    {
+      "width": 1440,
+      "metrics": {
+        "overflow": false,
+        "navWidth": 236,
+        "navFont": "12px",
+        "captionCentered": true,
+        "chartResize": true
+      },
+      "errors": [],
+      "httpErrors": [
+        [
+          401,
+          "https://yche.me/site-api/admin/pages"
+        ]
+      ]
+    },
+    {
+      "width": 900,
+      "metrics": {
+        "overflow": false,
+        "navWidth": 236,
+        "navFont": "12px",
+        "captionCentered": true,
+        "chartResize": true
+      },
+      "errors": [],
+      "httpErrors": [
+        [
+          401,
+          "https://yche.me/site-api/admin/pages"
+        ]
+      ]
+    },
+    {
+      "width": 390,
+      "metrics": {
+        "overflow": false,
+        "navWidth": 0,
+        "navFont": "12px",
+        "captionCentered": true,
+        "chartResize": true
+      },
+      "errors": [],
+      "httpErrors": [
+        [
+          401,
+          "https://yche.me/site-api/admin/pages"
+        ]
+      ]
+    }
+  ],
+  "portal": {
+    "t": "阻塞 IPC 实测：CPU、吞吐与 P99/P999",
+    "p": "perf/ipc-rpc-blocking-20261111/index.html",
+    "d": "2026-11-11",
+    "u": "2026-11-11",
+    "c": "perf",
+    "g": "rpc",
+    "e": "新增20µs空转后短休眠退让；426轮正式测试，比较CPU、P99/P999和包含发送迟到的时延。",
+    "tg": [
+      "IPC",
+      "阻塞",
+      "iceoryx2",
+      "Boost",
+      "CPU",
+      "P99",
+      "P999",
+      "单线程",
+      "退让"
+    ]
+  }
+}

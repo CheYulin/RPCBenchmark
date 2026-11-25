@@ -1,14 +1,64 @@
-load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_proto_library")
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_proto_library", "cc_test")
 load("@rules_proto//proto:defs.bzl", "proto_library")
+
+TEST_PY_SUPPORT = glob(["src/rpcbench/**/*.py", "tests/support/*.py"])
 
 LAB_COPTS = ["-std=c++20", "-pthread"]
 
 cc_library(
-    name = "lab",
-    srcs = ["src/lab.cpp"],
-    hdrs = ["src/lab.h"],
+    name = "lab_config",
+    srcs = ["src/benchmark/config.cpp"],
+    hdrs = ["src/benchmark/config.h"],
+    includes = ["src"],
     copts = LAB_COPTS,
     linkopts = ["-pthread"],
+    deps = [],
+)
+
+cc_library(
+    name = "lab_measurement",
+    srcs = ["src/benchmark/measurement.cpp"],
+    hdrs = ["src/benchmark/measurement.h", "src/benchmark/time.h"],
+    includes = ["src"],
+    copts = LAB_COPTS,
+    linkopts = ["-pthread"],
+    deps = [],
+)
+
+cc_library(
+    name = "lab_workload",
+    srcs = ["src/workload/echo.cpp"],
+    hdrs = ["src/workload/echo.h"],
+    includes = ["src"],
+    copts = LAB_COPTS,
+    linkopts = ["-pthread"],
+    deps = [":lab_measurement"],
+)
+
+cc_library(
+    name = "lab_runtime",
+    srcs = ["src/runtime/shutdown.cpp"],
+    hdrs = ["src/runtime/shutdown.h"],
+    includes = ["src"],
+    copts = LAB_COPTS,
+    linkopts = ["-pthread"],
+    deps = [],
+)
+
+cc_library(
+    name = "lab_reporting",
+    srcs = ["src/reporting/json_report.cpp"],
+    hdrs = ["src/reporting/json_report.h"],
+    includes = ["src"],
+    copts = LAB_COPTS,
+    linkopts = ["-pthread"],
+    deps = [":lab_config", ":lab_measurement"],
+)
+
+cc_library(
+    name = "lab",
+    hdrs = ["src/lab.h"],
+    deps = [":lab_config", ":lab_measurement", ":lab_workload", ":lab_runtime", ":lab_reporting"],
 )
 
 proto_library(
@@ -24,7 +74,7 @@ cc_proto_library(
 
 cc_binary(
     name = "rpc_brpc",
-    srcs = ["src/brpc.cpp"],
+    srcs = ["src/transports/brpc/echo_main.cpp"],
     copts = LAB_COPTS,
     deps = [
         ":echo_cc_proto",
@@ -35,7 +85,7 @@ cc_binary(
 
 cc_binary(
     name = "rpc_coro",
-    srcs = ["src/coro.cpp"],
+    srcs = ["src/transports/coro/echo_main.cpp"],
     copts = LAB_COPTS,
     deps = [
         ":lab",
@@ -43,19 +93,34 @@ cc_binary(
     ],
 )
 
-cc_binary(
-    name = "rpc_coro_pipeline",
-    srcs = ["src/coro_pipeline.cpp"],
+cc_library(
+    name = "rpc_pipeline",
+    srcs = ["src/transports/coro/pipeline.cpp"],
+    hdrs = ["src/transports/coro/pipeline.h"],
     copts = LAB_COPTS,
     deps = [":lab", "@yalantinglibs"],
+)
+
+cc_binary(
+    name = "rpc_coro_pipeline",
+    srcs = ["src/transports/coro/pipeline_main.cpp"],
+    copts = LAB_COPTS,
+    deps = [":rpc_pipeline"],
+)
+
+cc_binary(
+    name = "rpc_coro_mixed",
+    srcs = ["src/transports/coro/mixed_main.cpp"],
+    copts = LAB_COPTS,
+    deps = [":rpc_pipeline"],
 )
 
 sh_test(
     name = "rpc_coro_pipeline_checks",
     size = "small",
     srcs = ["tests/bazel_smoke.sh"],
-    args = ["$(rootpath tests/pipeline_smoke.py)", "./$(rootpath :rpc_coro_pipeline)"],
-    data = [":rpc_coro_pipeline", "tests/pipeline_smoke.py"],
+    args = ["$(rootpath tests/integration/rpc/pipeline_smoke.py)", "./$(rootpath :rpc_coro_pipeline)"],
+    data = [":rpc_coro_pipeline", "tests/integration/rpc/pipeline_smoke.py"] + TEST_PY_SUPPORT,
     tags = ["requires-network"],
 )
 
@@ -63,8 +128,8 @@ sh_test(
     name = "rpc_coro_pipeline_lifecycle",
     size = "small",
     srcs = ["tests/bazel_smoke.sh"],
-    args = ["$(rootpath tests/pipeline_lifecycle.py)", "./$(rootpath :rpc_coro_pipeline)"],
-    data = [":rpc_coro_pipeline", "tests/pipeline_lifecycle.py", "tests/pipeline_smoke.py"],
+    args = ["$(rootpath tests/integration/rpc/pipeline_lifecycle.py)", "./$(rootpath :rpc_coro_pipeline)"],
+    data = [":rpc_coro_pipeline", "tests/integration/rpc/pipeline_lifecycle.py"] + TEST_PY_SUPPORT,
     tags = ["requires-network"],
 )
 
@@ -72,8 +137,8 @@ sh_test(
     name = "rpc_brpc_smoke",
     size = "small",
     srcs = ["tests/bazel_smoke.sh"],
-    args = ["$(rootpath tests/smoke.py)", "./$(rootpath :rpc_brpc)"],
-    data = [":rpc_brpc", "tests/smoke.py"],
+    args = ["$(rootpath tests/integration/rpc/smoke.py)", "./$(rootpath :rpc_brpc)"],
+    data = [":rpc_brpc", "tests/integration/rpc/smoke.py"] + TEST_PY_SUPPORT,
     tags = ["requires-network"],
 )
 
@@ -81,8 +146,8 @@ sh_test(
     name = "rpc_coro_smoke",
     size = "small",
     srcs = ["tests/bazel_smoke.sh"],
-    args = ["$(rootpath tests/smoke.py)", "./$(rootpath :rpc_coro)"],
-    data = [":rpc_coro", "tests/smoke.py"],
+    args = ["$(rootpath tests/integration/rpc/smoke.py)", "./$(rootpath :rpc_coro)"],
+    data = [":rpc_coro", "tests/integration/rpc/smoke.py"] + TEST_PY_SUPPORT,
     tags = ["requires-network"],
 )
 
@@ -91,11 +156,107 @@ sh_test(
     size = "small",
     srcs = ["tests/bazel_smoke.sh"],
     args = [
-        "$(rootpath tests/smoke.py)",
+        "$(rootpath tests/integration/rpc/smoke.py)",
         "./$(rootpath :rpc_coro)",
         "--handler-workers",
         "4",
     ],
-    data = [":rpc_coro", "tests/smoke.py"],
+    data = [":rpc_coro", "tests/integration/rpc/smoke.py"] + TEST_PY_SUPPORT,
     tags = ["requires-network"],
+)
+
+cc_test(
+    name = "rpc_histogram_test",
+    srcs = ["tests/unit/benchmark/histogram_test.cpp"],
+    copts = LAB_COPTS + ["-UNDEBUG"],
+    deps = [":lab_measurement"],
+)
+
+cc_test(
+    name = "rpc_core_contract_test",
+    srcs = ["tests/unit/benchmark/core_contract_test.cpp"],
+    copts = LAB_COPTS + ["-UNDEBUG"],
+    deps = [":lab"],
+)
+
+
+sh_test(
+    name = "rpc_coro_mixed_smoke",
+    size = "small",
+    srcs = ["tests/bazel_smoke.sh"],
+    args = ["$(rootpath tests/integration/rpc/mixed_smoke.py)", "./$(rootpath :rpc_coro_mixed)"],
+    data = [":rpc_coro_mixed", "tests/integration/rpc/mixed_smoke.py"] + TEST_PY_SUPPORT,
+    tags = ["requires-network"],
+)
+
+cc_library(
+    name = "caller_io_drain",
+    hdrs = ["src/execution/caller_owned_io/drain.h"],
+    includes = ["src"],
+)
+
+cc_binary(
+    name = "rpc_coro_caller_io",
+    srcs = ["src/transports/coro/caller_owned_main.cpp"],
+    copts = LAB_COPTS,
+    deps = [":caller_io_drain", ":lab", "@yalantinglibs"],
+)
+
+cc_test(
+    name = "rpc_caller_io_drain_test",
+    srcs = ["tests/unit/execution/caller_io_drain_test.cpp"],
+    copts = LAB_COPTS,
+    deps = [":caller_io_drain"],
+)
+
+cc_binary(
+    name = "rpc_caller_io_drain_negative",
+    srcs = ["tests/unit/execution/caller_io_drain_test.cpp"],
+    copts = LAB_COPTS,
+    defines = ["RPC_LAB_DRAIN_NEGATIVE=1"],
+    testonly = True,
+)
+
+sh_test(
+    name = "rpc_caller_io_drain_red",
+    size = "small",
+    srcs = ["tests/bazel_smoke.sh"],
+    args = [
+        "$(rootpath tests/support/expect_drain_red.py)",
+        "./$(rootpath :rpc_caller_io_drain_negative)",
+    ],
+    data = [":rpc_caller_io_drain_negative", "tests/support/expect_drain_red.py"],
+)
+
+cc_test(
+    name = "rpc_caller_io_asio",
+    srcs = ["tests/integration/execution/caller_io_asio_test.cpp"],
+    copts = LAB_COPTS,
+    linkopts = ["-pthread"],
+    deps = [":caller_io_drain", "@yalantinglibs"],
+)
+
+sh_test(
+    name = "rpc_caller_io_lifecycle",
+    size = "small",
+    srcs = ["tests/bazel_smoke.sh"],
+    args = [
+        "$(rootpath tests/integration/rpc/caller_io_smoke.py)",
+        "./$(rootpath :rpc_coro_caller_io)",
+        "./$(rootpath :rpc_coro_pipeline)",
+    ],
+    data = [
+        ":rpc_coro_caller_io",
+        ":rpc_coro_pipeline",
+        "tests/integration/rpc/caller_io_smoke.py",
+    ] + TEST_PY_SUPPORT,
+    tags = ["requires-network"],
+)
+
+sh_test(
+    name = "rpc_result_contracts",
+    size = "small",
+    srcs = ["tests/bazel_smoke.sh"],
+    args = ["$(rootpath tests/unit/validation/pipeline_counters_test.py)"],
+    data = ["tests/unit/validation/pipeline_counters_test.py"] + TEST_PY_SUPPORT,
 )

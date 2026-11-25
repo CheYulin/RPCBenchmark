@@ -1,0 +1,407 @@
+{
+  "passed": true,
+  "reason": null,
+  "source_sha256": {
+    "src/capture/abi/capture_abi.h": "d8a60b80a6cfbe4b2055a0ac8c1848a25ead7057556a73f3489bd4c378ca1a2c",
+    "src/capture/abi/capture_observe.h": "a9b2208e937dcea650443755759744eecbd355e0f7cb8b668209fe3a8cb0fc3a",
+    "src/capture/core/capture.cpp": "cd5425a84c636629e718206062ceb00f1f8a73eadddaf1b209232b070ab40a7b",
+    "tests/unit/capture/header_c.c": "bdc9995c5f92de220aba5720c82a5d3cc646dd58f576d955332f191afa199f99",
+    "tests/integration/capture/fixtures/fake_sdk.cpp": "149c54e91f759f0dbd87bce35050e6a7a64268c521281b6e0504485e64eb5ec0",
+    "tests/integration/capture/fixtures/core_bridge.cpp": "a3faa02b070984961434d184dec7b2364ffd5719bb75c08076b2e9d673000404",
+    "tests/integration/capture/fixtures/exports.map": "5ad92f08f11ae33552cca3f147f08bfc14ec9446bbe2ae083ba2e21300316008",
+    "tests/integration/capture/fixtures/wrong_abi.cpp": "a490c4fc9e964b4eef5786c273d4841f79f683b22c20240e55d36ced9a6f092e",
+    "tests/integration/capture/driver.cpp": "973b4dd8af2efd9f198c6395464877326528a3c9fbb02533abd67ef8a4403493",
+    "tests/integration/capture/run_dso.py": "f35f1974178ca37691c30a4d5868dfa1f2ef30d6fa164dc5842010a26d68cea5"
+  },
+  "binary_sha256": {
+    "header_c": "5a4ec2a0e42ed79233b67d84c60e9d49b5b32f4616fb7568d10d99ac44d16469",
+    "libsingle.so": "c6abea593b93c1efe1bcc87546ea1650195a0f01ca6785614780bcd8cfb4574b",
+    "libold-admission.so": "7a38e91a8000da1d5fccea43d3777ff3a423a3e3a55a71aea45f6a7fc9c61831",
+    "liballocation.so": "25203b3b21e17e9160766503a1ef95fec47e10a4132775d88317ef4b5e450148",
+    "libwrong-abi.so": "5acc1944d611a10c334014a061d20bc95cf8168998976216e2fedbaac820fd48",
+    "libsplit.so": "4825bd192a8a619286f802d09917eb5ffd3eccdb511557b3d55554301ead560e",
+    "driver": "03b137bce56d6b6e504dd340bbed2b8aa2dbbdd98b7f535a5522b684483a0975"
+  },
+  "started_utc": "2026-11-25T07:53:02.249726+00:00",
+  "finished_utc": "2026-11-25T07:53:06.848840+00:00",
+  "host": "localhost.localdomain",
+  "platform": "Linux-5.14.0-514.el9.x86_64-x86_64-with-glibc2.34",
+  "results": [
+    {
+      "name": "cxx-version",
+      "command": [
+        "/usr/bin/g++",
+        "--version"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "timed_out": false,
+      "valid": true
+    },
+    {
+      "name": "cxx-major",
+      "command": [
+        "/usr/bin/g++",
+        "-dumpversion"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "timed_out": false,
+      "valid": true
+    },
+    {
+      "name": "cc-version",
+      "command": [
+        "/usr/bin/gcc",
+        "--version"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "timed_out": false,
+      "valid": true
+    },
+    {
+      "name": "cc-major",
+      "command": [
+        "/usr/bin/gcc",
+        "-dumpversion"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "timed_out": false,
+      "valid": true
+    },
+    {
+      "name": "build-c-header",
+      "command": [
+        "/usr/bin/gcc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/src/capture/abi",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/tests/unit/capture/header_c.c",
+        "-o",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/header_c"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "timed_out": false,
+      "valid": true
+    },
+    {
+      "name": "c-header-green",
+      "command": [
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/header_c"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "timed_out": false,
+      "valid": true
+    },
+    {
+      "name": "build-single",
+      "command": [
+        "/usr/bin/g++",
+        "-std=c++17",
+        "-O2",
+        "-pthread",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/src/capture/abi",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-shared",
+        "-Wl,-z,defs",
+        "-Wl,-Bsymbolic",
+        "-Wl,--version-script=/opt/rpc-full-refactor-20261125/capture-uyoDKv/tests/integration/capture/fixtures/exports.map",
+        "-DDS_CAPTURE_TESTING",
+        "-Wl,-soname,libsingle.so",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/src/capture/core/capture.cpp",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/tests/integration/capture/fixtures/fake_sdk.cpp",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/tests/integration/capture/fixtures/core_bridge.cpp",
+        "-o",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/libsingle.so"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "timed_out": false,
+      "valid": true
+    },
+    {
+      "name": "build-old-admission",
+      "command": [
+        "/usr/bin/g++",
+        "-std=c++17",
+        "-O2",
+        "-pthread",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/src/capture/abi",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-shared",
+        "-Wl,-z,defs",
+        "-Wl,-Bsymbolic",
+        "-Wl,--version-script=/opt/rpc-full-refactor-20261125/capture-uyoDKv/tests/integration/capture/fixtures/exports.map",
+        "-DDS_CAPTURE_TESTING",
+        "-DDS_CAPTURE_OLD_ADMISSION",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/src/capture/core/capture.cpp",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/tests/integration/capture/fixtures/fake_sdk.cpp",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/tests/integration/capture/fixtures/core_bridge.cpp",
+        "-o",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/libold-admission.so"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "timed_out": false,
+      "valid": true
+    },
+    {
+      "name": "build-allocation",
+      "command": [
+        "/usr/bin/g++",
+        "-std=c++17",
+        "-O2",
+        "-pthread",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/src/capture/abi",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-shared",
+        "-Wl,-z,defs",
+        "-Wl,-Bsymbolic",
+        "-Wl,--version-script=/opt/rpc-full-refactor-20261125/capture-uyoDKv/tests/integration/capture/fixtures/exports.map",
+        "-DDS_CAPTURE_TESTING",
+        "-DDS_CAPTURE_FAULT_ALLOC",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/src/capture/core/capture.cpp",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/tests/integration/capture/fixtures/fake_sdk.cpp",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/tests/integration/capture/fixtures/core_bridge.cpp",
+        "-o",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/liballocation.so"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "timed_out": false,
+      "valid": true
+    },
+    {
+      "name": "build-wrong-abi",
+      "command": [
+        "/usr/bin/g++",
+        "-std=c++17",
+        "-O2",
+        "-pthread",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/src/capture/abi",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-shared",
+        "-Wl,-z,defs",
+        "-Wl,-Bsymbolic",
+        "-Wl,--version-script=/opt/rpc-full-refactor-20261125/capture-uyoDKv/tests/integration/capture/fixtures/exports.map",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/tests/integration/capture/fixtures/wrong_abi.cpp",
+        "-o",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/libwrong-abi.so"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "timed_out": false,
+      "valid": true
+    },
+    {
+      "name": "build-split",
+      "command": [
+        "/usr/bin/g++",
+        "-std=c++17",
+        "-O2",
+        "-pthread",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/src/capture/abi",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-shared",
+        "-Wl,-z,defs",
+        "-Wl,-Bsymbolic",
+        "-Wl,--version-script=/opt/rpc-full-refactor-20261125/capture-uyoDKv/tests/integration/capture/fixtures/exports.map",
+        "-DDS_CAPTURE_TESTING",
+        "-DDS_CAPTURE_SPLIT_TLS",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/tests/integration/capture/fixtures/fake_sdk.cpp",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/libsingle.so",
+        "-Wl,-rpath,$ORIGIN",
+        "-o",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/libsplit.so"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "timed_out": false,
+      "valid": true
+    },
+    {
+      "name": "build-driver",
+      "command": [
+        "/usr/bin/g++",
+        "-std=c++17",
+        "-O2",
+        "-pthread",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/src/capture/abi",
+        "-DDS_CAPTURE_TESTING",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/tests/integration/capture/driver.cpp",
+        "-rdynamic",
+        "-ldl",
+        "-o",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/driver"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "timed_out": false,
+      "valid": true
+    },
+    {
+      "name": "old-admission-semantic-red",
+      "command": [
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/driver",
+        "--admission",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/libold-admission.so"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "timed_out": false,
+      "valid": true
+    },
+    {
+      "name": "admission-seal-green",
+      "command": [
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/driver",
+        "--admission",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/libsingle.so"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "timed_out": false,
+      "valid": true
+    },
+    {
+      "name": "split-tls-semantic-red",
+      "command": [
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/driver",
+        "--contract",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/libsingle.so",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/libsplit.so"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "timed_out": false,
+      "valid": true
+    },
+    {
+      "name": "allocation-semantic-red",
+      "command": [
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/driver",
+        "--contract",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/liballocation.so",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/liballocation.so"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "timed_out": false,
+      "valid": true
+    },
+    {
+      "name": "wrong-abi-rejected",
+      "command": [
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/driver",
+        "--contract",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/libwrong-abi.so",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/libwrong-abi.so"
+      ],
+      "expected_exit": 3,
+      "actual_exit": 3,
+      "timed_out": false,
+      "valid": true
+    },
+    {
+      "name": "single-tls-contract-green",
+      "command": [
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/driver",
+        "--contract",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/libsingle.so",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/libsingle.so"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "timed_out": false,
+      "valid": true
+    },
+    {
+      "name": "single-tls-suite-green",
+      "command": [
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/driver",
+        "--suite",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/libsingle.so"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "timed_out": false,
+      "valid": true
+    },
+    {
+      "name": "split-defined-symbols",
+      "command": [
+        "nm",
+        "-C",
+        "--defined-only",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/libsplit.so"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "timed_out": false,
+      "valid": true
+    },
+    {
+      "name": "split-shared-provider",
+      "command": [
+        "ldd",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/libsplit.so"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "timed_out": false,
+      "valid": true
+    },
+    {
+      "name": "dynamic-symbols",
+      "command": [
+        "nm",
+        "-D",
+        "--defined-only",
+        "/opt/rpc-full-refactor-20261125/capture-uyoDKv/dso-evidence/libsingle.so"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "timed_out": false,
+      "valid": true
+    }
+  ],
+  "semantic_red_is_new_contract_negative_not_old_SDK_bug": true,
+  "actual_SDK_hook_build_or_RPC30_evidence": false
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "name": "ipc-wait-leaderboard",
+  "host": {"server_cpus": [16,18,20,22], "client_cpus": [24,26,28,30], "monitor_cpu": 15},
+  "acceptance": {"min_repeats": 3, "min_p99_samples": 1000, "min_p999_samples": 10000, "p99_slo_us": 20},
+  "experiments": [
+    {
+      "id": "blocking",
+      "runner": "ipc-blocking",
+      "comparison_set": "ipc-wait",
+      "baseline": "boost/poll",
+      "binary_dir": "build-concurrent",
+      "parameters": {
+        "engines": ["boost-poll","boost-block","iox-poll","iox-block"],
+        "profile": "full",
+        "workers": 1,
+        "payloads": [64,4096],
+        "concurrencies": [1,32,128],
+        "seconds": 3,
+        "repeats": 3
+      }
+    }
+  ]
+}

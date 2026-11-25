@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "name": "native-rpc-leaderboard",
+  "host": {"server_cpus": [16,18,20,22], "client_cpus": [24,26,28,30], "monitor_cpu": 15},
+  "acceptance": {"min_repeats": 3, "min_p99_samples": 1000, "min_p999_samples": 10000, "p99_slo_us": 20},
+  "experiments": [
+    {
+      "id": "native-rpc",
+      "runner": "rpc-matrix",
+      "comparison_set": "native-rpc",
+      "baseline": "brpc/native",
+      "binary_dir": "build",
+      "parameters": {
+        "engines": ["brpc","coro"],
+        "cases": ["64B-c1","64B-c32","64B-c128","4KiB-c1","4KiB-c32","4KiB-c128"],
+        "warmup": 1,
+        "seconds": 3,
+        "repeats": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="710" viewBox="0 0 1140 710" role="img" aria-labelledby="title"><title id="title">开发视图：模块依赖与关键接口</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#52697b"/></marker></defs><style>text{font-family:"Microsoft YaHei",sans-serif;fill:#203344;font-size:14px}.title{font-size:16px;font-weight:700}.path{font-size:12px;fill:#486275}.label{font-size:12px;fill:#354f62}.edge{fill:none;stroke:#52697b;stroke-width:1.7;marker-end:url(#arrow)}.planned{stroke-dasharray:6 4}</style><rect width="1140" height="100%" fill="#fff"/>
+<rect x="30" y="25" width="270" height="105" rx="8" fill="#eef8f2" stroke="#97c9ad"/>
+<text class="title" x="46" y="52">实验配置</text>
+<text x="46" y="77">experiments/*.yaml / *.json</text>
+<text x="46" y="99">schema v1：矩阵、资源、产物</text>
+<rect x="400" y="25" width="300" height="105" rx="8" fill="#eef8f2" stroke="#97c9ad"/>
+<text class="title" x="416" y="52">CLI 与编排</text>
+<text x="416" y="77">bench.py / benchlib</text>
+<text x="416" y="99">load → plan → execute → records</text>
+<rect x="820" y="25" width="280" height="105" rx="8" fill="#eef8f2" stroke="#97c9ad"/>
+<text class="title" x="836" y="52">结果契约与报告</text>
+<text x="836" y="77">src/rpcbench/validation</text>
+<text x="836" y="99">benchlib.report → HTML / summary</text>
+<path class="edge" d="M300 78 H400"/>
+<text class="label" x="317" y="65">I1 · config</text>
+<path class="edge" d="M700 78 H820"/>
+<text class="label" x="721" y="65">I5 · dataset</text>
+<rect x="30" y="190" width="1070" height="365" rx="10" fill="#fcfdff" stroke="#b9c8d5"/>
+<text class="title" x="47" y="216">被测程序 / C++ 功能模块（不依赖 tests）</text>
+<rect x="60" y="285" width="250" height="100" rx="8" fill="#f0f6fc" stroke="#a1bfd9"/>
+<text class="title" x="76" y="312">传输入口与请求循环</text>
+<text x="76" y="337">src/transports/{brpc,coro}</text>
+<text x="76" y="359">parse(argc, argv) → Options</text>
+<rect x="420" y="245" width="250" height="90" rx="8" fill="#f0f6fc" stroke="#a1bfd9"/>
+<text class="title" x="436" y="272">负载</text>
+<text x="436" y="297">src/workload</text>
+<text x="436" y="319">makePayload / handlerWork</text>
+<rect x="420" y="400" width="250" height="90" rx="8" fill="#f0f6fc" stroke="#a1bfd9"/>
+<text class="title" x="436" y="427">执行与退出</text>
+<text x="436" y="452">src/execution · src/runtime</text>
+<text x="436" y="474">caller_io::drain / shutdown</text>
+<rect x="775" y="245" width="270" height="90" rx="8" fill="#f0f6fc" stroke="#a1bfd9"/>
+<text class="title" x="791" y="272">测量统计</text>
+<text x="791" y="297">src/benchmark</text>
+<text x="791" y="319">Phase · Stats.record / merge</text>
+<rect x="775" y="400" width="270" height="90" rx="8" fill="#f0f6fc" stroke="#a1bfd9"/>
+<text class="title" x="791" y="427">结果输出</text>
+<text x="791" y="452">src/reporting</text>
+<text x="791" y="474">ready / finishWarmup / report</text>
+<path class="edge" d="M520 130 V162 H185 V285"/>
+<text class="label" x="195" y="259">I2 · argv / process</text>
+<path class="edge" d="M310 309 H350 V290 H420"/>
+<text class="label" x="332" y="277">I3 · payload</text>
+<path class="edge" d="M310 358 H350 V445 H420"/>
+<text class="label" x="337" y="428">I3 · drain</text>
+<path class="edge" d="M185 385 V520 H725 V290 H775"/>
+<text class="label" x="473" y="541">I4 · Stats / report</text>
+<path class="edge" d="M725 445 H775"/>
+<path class="edge" d="M910 400 V335"/>
+<text class="label" x="930" y="373">Stats + Options</text>
+<path class="edge" d="M1045 445 H1118 V160 H660 V130"/>
+<text class="label" x="1091" y="181">I5</text>
+<rect x="60" y="600" width="490" height="85" rx="8" fill="#f6f2fb" stroke="#b9a4d3"/>
+<text class="title" x="76" y="627">测试：单元 / 集成 / 共享夹具</text>
+<text x="76" y="652">tests/unit · tests/integration · tests/support</text>
+<path class="edge" d="M305 600 V555"/>
+<text class="label" x="321" y="580">I6 · 调用模块 / 启动真实进程</text>
+<rect x="620" y="600" width="480" height="85" rx="8" fill="#fff8e9" stroke="#d6b86b" stroke-dasharray="6 4"/>
+<text class="title" x="636" y="627">目标接口（待统一，非现有公共 API）</text>
+<text x="636" y="652">WorkloadProfile · SourceBundle · OwnedRun · CaseResult</text>
+</svg>

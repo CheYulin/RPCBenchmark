@@ -1,0 +1,35 @@
+{
+  "cases": 4,
+  "errors": 0,
+  "notify_delay_us": 200,
+  "rows": [
+    {
+      "engine": "boost-block",
+      "concurrency": 1,
+      "samples": 3647,
+      "errors": 0,
+      "sha256": "624d75ca9653225d8abad7ae39c863bb4149b7041b00aec4e29790a11a472b4c"
+    },
+    {
+      "engine": "iox-block",
+      "concurrency": 1,
+      "samples": 3165,
+      "errors": 0,
+      "sha256": "83613124184cd8e8b3276d80908c6d0602315103d5c027cc7cf4977946eebbe3"
+    },
+    {
+      "engine": "boost-block",
+      "concurrency": 128,
+      "samples": 31136,
+      "errors": 0,
+      "sha256": "699ebb3d2c26e6d16d6fd72b92f815d26ce5beb8bb740f02c27f25eb1c05314f"
+    },
+    {
+      "engine": "iox-block",
+      "concurrency": 128,
+      "samples": 29414,
+      "errors": 0,
+      "sha256": "5b59e599ed0042762fd978d01f46f17ded4815fad6dacc1a7fb275ee18668bcf"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "engine": "boost-poll",
+    "workers": 2,
+    "threads_per_endpoint": 3,
+    "errors": 0
+  },
+  {
+    "engine": "iox-poll",
+    "workers": 2,
+    "threads_per_endpoint": 3,
+    "errors": 0
+  }
+]

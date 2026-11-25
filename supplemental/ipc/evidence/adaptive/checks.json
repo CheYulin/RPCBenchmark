@@ -1,0 +1,50 @@
+[
+  {
+    "engine": "boost",
+    "test": "idle graceful shutdown and same-namespace reuse",
+    "attempt": 0,
+    "worker_wakeup_s": 0.0003237109922338277,
+    "shutdown_s": 0.01582896799664013,
+    "exit": 0
+  },
+  {
+    "engine": "boost",
+    "test": "idle graceful shutdown and same-namespace reuse",
+    "attempt": 1,
+    "worker_wakeup_s": 0.0002916460216511041,
+    "shutdown_s": 0.015765616000862792,
+    "exit": 0
+  },
+  {
+    "engine": "boost",
+    "test": "idle stopped-peer request timeout",
+    "exit": 2,
+    "result_s": 0.45021910601644777,
+    "exit_s": 0.4689408380072564,
+    "rpc_errors": 128
+  },
+  {
+    "engine": "iox",
+    "test": "idle graceful shutdown and same-namespace reuse",
+    "attempt": 0,
+    "worker_wakeup_s": 0.0003215039905626327,
+    "shutdown_s": 0.8661822430149186,
+    "exit": 0
+  },
+  {
+    "engine": "iox",
+    "test": "idle graceful shutdown and same-namespace reuse",
+    "attempt": 1,
+    "worker_wakeup_s": 0.000328516005538404,
+    "shutdown_s": 0.8665162250108551,
+    "exit": 0
+  },
+  {
+    "engine": "iox",
+    "test": "idle stopped-peer request timeout",
+    "exit": 2,
+    "result_s": 0.4542287119838875,
+    "exit_s": 3.309079574974021,
+    "rpc_errors": 128
+  }
+]

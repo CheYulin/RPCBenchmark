@@ -1,0 +1,41 @@
+{
+  "coverage": "finite closed-loop stock off-mode real SDK/Worker smoke",
+  "cases": [],
+  "setup": [
+    {
+      "label": "worker-build",
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-O2",
+        "-I",
+        "/home/cache/.codex-worker-query-and-get-task7-20260820/output/cpp/include",
+        "/opt/rpc-sdk-stock-st-20261125.t5oXTc/stock-off-smoke/worker_main.cpp",
+        "/home/cache/.codex-worker-query-and-get-task7-20260820/output/cpp/lib/libdatasystem_worker.so",
+        "-Wl,-rpath,/home/cache/.codex-worker-query-and-get-task7-20260820/output/cpp/lib",
+        "-Wl,-rpath-link,/home/cache/.codex-worker-query-and-get-task7-20260820/output/cpp/lib",
+        "-o",
+        "/opt/rpc-sdk-stock-st-20261125.t5oXTc/stock-off-smoke/worker"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "finite-build",
+      "argv": [
+        "/usr/bin/python3",
+        "/opt/rpc-sdk-stock-st-20261125.t5oXTc/supplemental/finite-sdk-rpc-diagnostic/build_local.py",
+        "--sdk-dso",
+        "/home/cache/.codex-worker-query-and-get-task7-20260820/output/cpp/lib/libdatasystem.so",
+        "--sdk-include",
+        "/home/cache/.codex-worker-query-and-get-task7-20260820/output/cpp/include",
+        "--output",
+        "/opt/rpc-sdk-stock-st-20261125.t5oXTc/stock-off-smoke/build"
+      ],
+      "exit": 1
+    }
+  ],
+  "passed": false,
+  "sdk_sha256": "ac0c853a0efcde2db9554a670fabc1403c16d21d82a659029756330b023ddfe6",
+  "worker_sha256": "1e4f4252d574fe3571100ab79ff1e936c52e58522db056aad077bf32072c4aff",
+  "error": "Command '['/usr/bin/python3', '/opt/rpc-sdk-stock-st-20261125.t5oXTc/supplemental/finite-sdk-rpc-diagnostic/build_local.py', '--sdk-dso', '/home/cache/.codex-worker-query-and-get-task7-20260820/output/cpp/lib/libdatasystem.so', '--sdk-include', '/home/cache/.codex-worker-query-and-get-task7-20260820/output/cpp/include', '--output', '/opt/rpc-sdk-stock-st-20261125.t5oXTc/stock-off-smoke/build']' returned non-zero exit status 1."
+}

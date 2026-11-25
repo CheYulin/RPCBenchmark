@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-25",
+  "base_commit": "111ffc6f0d11895fb3b5c3e02ca6933e16e55745",
+  "worktree": "master fast-forwarded with autostash; prior tracked edits restored; no commit/push",
+  "scope": "Functional source decomposition and canonical test layout; not full supplemental migration",
+  "native_host": "tiantiyun-80c128g",
+  "remote_directory": "/opt/rpc-module-refactor-20261125",
+  "native_ctest": {
+    "passed": 11,
+    "failed": 0,
+    "includes": [
+      "histogram",
+      "core contract",
+      "result contract",
+      "coro Echo/pooled",
+      "caller IO drain GREEN/RED",
+      "Asio",
+      "caller lifecycle",
+      "pipeline verify/lifecycle"
+    ]
+  },
+  "brpc": {
+    "build": "manual using preexisting bRPC/Protobuf; canonical sources",
+    "smoke": "passed"
+  },
+  "core_differential": {
+    "old_vs_modular_json": "byte-identical",
+    "old_vs_compatibility_json": "byte-identical",
+    "warmup_stderr": "byte-identical"
+  },
+  "offline_tests": 336,
+  "module_tool_tests": 7,
+  "benchmark_tool_tests_with_yaml": 7,
+  "optimized_python_result_contracts": 3,
+  "source_hashes_match_local": true,
+  "archive_sha256": "ff521633fcaf65bec41d240196374b65abb11c8d3ce036d8251b9c971a54b6ef",
+  "evidence_directory": "results/module-refactor-20261125-native",
+  "offline_evidence": "results/module-refactor-20261125-offline/summary.json",
+  "limitations": [
+    "Bazel definitions/runfiles updated, not built",
+    "macOS compiler unavailable; local CMake configure failed and is not counted as a test pass",
+    "No new SDK/BPF/performance or sanitizer/Memcheck acceptance",
+    "SDK/capture/IPC source relocation remains staged work; historical qualification does not transfer"
+  ]
+}

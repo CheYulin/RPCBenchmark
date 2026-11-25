@@ -1,0 +1,229 @@
+{
+  "scope": "C++ UT with fake clock and no SDK processes",
+  "passed": true,
+  "groups": [
+    {
+      "label": "compiler",
+      "argv": [
+        "c++",
+        "--version"
+      ],
+      "expected_exit": 0,
+      "exit": 0
+    },
+    {
+      "label": "pacing",
+      "argv": [
+        "/usr/bin/python3",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/supplemental/ds-latency30/run_fake_clock_tests.py",
+        "--out",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/pacing"
+      ],
+      "expected_exit": 0,
+      "exit": 0
+    },
+    {
+      "label": "priming",
+      "argv": [
+        "/usr/bin/python3",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/supplemental/ds-latency30/run_priming_tests.py",
+        "--out",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/priming"
+      ],
+      "expected_exit": 0,
+      "exit": 0
+    },
+    {
+      "label": "finite-plan-build",
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-O2",
+        "-pthread",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/src/workload/sdk",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/tests/unit/sdk/finite/plan_test.cpp",
+        "-o",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/finite-plan"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "binary_sha256": "8e4a29219ed98ea89995c35a92c33e313bf76d3c29ea8435909523de507f5c0d"
+    },
+    {
+      "label": "finite-plan",
+      "argv": [
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/finite-plan"
+      ],
+      "expected_exit": 0,
+      "exit": 0
+    },
+    {
+      "label": "bounded32-build",
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-O2",
+        "-pthread",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/src/execution/admission",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/tests/unit/sdk/fixed/bounded_admission_test.cpp",
+        "-o",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/bounded32"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "binary_sha256": "f8d5b36704b807e72b076d4d4cd7dc20997568857bf8564d5380d6c60f36b249"
+    },
+    {
+      "label": "bounded32",
+      "argv": [
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/bounded32"
+      ],
+      "expected_exit": 0,
+      "exit": 0
+    },
+    {
+      "label": "owner8-stage",
+      "argv": [
+        "/usr/bin/python3",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/supplemental/fixed-owner-sdk-rpc/owner8/build_owner8.py",
+        "--stage-only",
+        "--output",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/owner8-sources"
+      ],
+      "expected_exit": 0,
+      "exit": 0
+    },
+    {
+      "label": "owner8-green-build",
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-O2",
+        "-pthread",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/owner8-sources",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/owner8-sources/owner8_profile_test.cpp",
+        "-o",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/owner8-green"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "binary_sha256": "075c8838cd939d9cf457693e79533df10d4757355c83bedf15290635351e7d61"
+    },
+    {
+      "label": "owner8-green",
+      "argv": [
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/owner8-green"
+      ],
+      "expected_exit": 0,
+      "exit": 0
+    },
+    {
+      "label": "owner8-red-build",
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-O2",
+        "-pthread",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/owner8-sources",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/owner8-sources/red-semantic-v1/owner8_profile_test.cpp",
+        "-o",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/owner8-red"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "binary_sha256": "9c91266f70a52b72a7046a56e85f77cca4ae1b921351fe8d0dab5654e7d45d69"
+    },
+    {
+      "label": "owner8-red",
+      "argv": [
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/owner8-red"
+      ],
+      "expected_exit": 1,
+      "exit": 1
+    },
+    {
+      "label": "queued8-stage",
+      "argv": [
+        "/usr/bin/python3",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/supplemental/fixed-owner-sdk-rpc/owner8/queued/build_queued.py",
+        "--stage-only",
+        "--output",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/queued8-sources"
+      ],
+      "expected_exit": 0,
+      "exit": 0
+    },
+    {
+      "label": "queued8-green-build",
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-O2",
+        "-pthread",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/queued8-sources",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/queued8-sources/owner8_queued_admission_test.cpp",
+        "-o",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/queued8-green"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "binary_sha256": "06bb68ca17b9f465234362da45f5fe6f110554fe896a8f7acc6b4c82197c95ae"
+    },
+    {
+      "label": "queued8-green",
+      "argv": [
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/queued8-green"
+      ],
+      "expected_exit": 0,
+      "exit": 0
+    },
+    {
+      "label": "queued8-red-build",
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-O2",
+        "-pthread",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/queued8-sources",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/queued8-sources/red-semantic-v1/owner8_queued_admission_test.cpp",
+        "-o",
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/queued8-red"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "binary_sha256": "fa84c2b843ce709003e205808fcc5e50a0d73163442bacf6231fa2b6d7d0324b"
+    },
+    {
+      "label": "queued8-red",
+      "argv": [
+        "/opt/rpc-sdk-refactor-20261125.thm96Q/pure-contracts/queued8-red"
+      ],
+      "expected_exit": 1,
+      "exit": 1
+    }
+  ]
+}

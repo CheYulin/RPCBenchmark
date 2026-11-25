@@ -18,7 +18,9 @@ CASES = {
     "64B-c8": (64, 8, 4, 0),
     "64B-c32": (64, 32, 4, 0),
     "64B-c128": (64, 128, 4, 0),
+    "4KiB-c1": (4096, 1, 4, 0),
     "4KiB-c32": (4096, 32, 4, 0),
+    "4KiB-c128": (4096, 128, 4, 0),
     "64KiB-c32": (65536, 32, 4, 0),
     "64B-c32-spin25": (64, 32, 4, 25),
     "64B-c32-8workers": (64, 32, 8, 0),
@@ -220,6 +222,7 @@ def run_case(args, groups, case, engine, round_number):
             client = groups.launch("client", client_cpus, client_cmd,
                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=0)
             warmup = wait_for_warmup(client, args.warmup + 20)
+            cpu_started = time.monotonic()
             cpu_begin = groups.cpu()
             host_begin = host_counters(target_cpus)
             telemetry = [sample(server, client)]
@@ -234,6 +237,7 @@ def run_case(args, groups, case, engine, round_number):
                 except subprocess.TimeoutExpired:
                     telemetry.append(sample(server, client))
             cpu_end = groups.cpu()
+            cpu_finished = time.monotonic()
             host_end = host_counters(target_cpus)
             telemetry.append(sample(server, client))
             stdout, stderr = client.communicate(timeout=4)
@@ -256,6 +260,10 @@ def run_case(args, groups, case, engine, round_number):
                 start, end = cpu_begin[role], cpu_end[role]
                 for counter in ("usage_usec", "user_usec", "system_usec"):
                     summary[f"{role}_{counter}"] = end[counter] - start[counter]
+            # Sum these point samples only within the same runner/memory contract.
+            summary.update({key: telemetry[0][key] for key in ("server_rss_kib", "client_rss_kib")})
+            summary["cpu_window_s"] = cpu_finished - cpu_started
+            summary["cpu_window"] = "WARMUP_DONE to process exit; sampled cgroup usage"
             write_json(run / "result.json", summary)
             return summary
     finally:

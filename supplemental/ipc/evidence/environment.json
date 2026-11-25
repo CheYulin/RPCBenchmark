@@ -1,0 +1,30 @@
+{
+  "platform": "Linux-5.14.0-514.el9.x86_64-x86_64-with-glibc2.34",
+  "uname": [
+    "Linux",
+    "localhost.localdomain",
+    "5.14.0-514.el9.x86_64",
+    "#1 SMP PREEMPT_DYNAMIC Mon Sep 30 14:56:52 UTC 2024",
+    "x86_64",
+    "x86_64"
+  ],
+  "lscpu": "CPU CORE SOCKET NODE\n  0    0      0    0\n  1    1      1    1\n  2    2      0    0\n  3    3      1    1\n  4    4      0    0\n  5    5      1    1\n  6    6      0    0\n  7    7      1    1\n  8    8      0    0\n  9    9      1    1\n 10   10      0    0\n 11   11      1    1\n 12   12      0    0\n 13   13      1    1\n 14   14      0    0\n 15   15      1    1\n 16   16      0    0\n 17   17      1    1\n 18   18      0    0\n 19   19      1    1\n 20   20      0    0\n 21   21      1    1\n 22   22      0    0\n 23   23      1    1\n 24   24      0    0\n 25   25      1    1\n 26   26      0    0\n 27   27      1    1\n 28   28      0    0\n 29   29      1    1\n 30   30      0    0\n 31   31      1    1\n 32   32      0    0\n 33   33      1    1\n 34   34      0    0\n 35   35      1    1\n 36   36      0    0\n 37   37      1    1\n 38   38      0    0\n 39   39      1    1\n 40    0      0    0\n 41    1      1    1\n 42    2      0    0\n 43    3      1    1\n 44    4      0    0\n 45    5      1    1\n 46    6      0    0\n 47    7      1    1\n 48    8      0    0\n 49    9      1    1\n 50   10      0    0\n 51   11      1    1\n 52   12      0    0\n 53   13      1    1\n 54   14      0    0\n 55   15      1    1\n 56   16      0    0\n 57   17      1    1\n 58   18      0    0\n 59   19      1    1\n 60   20      0    0\n 61   21      1    1\n 62   22      0    0\n 63   23      1    1\n 64   24      0    0\n 65   25      1    1\n 66   26      0    0\n 67   27      1    1\n 68   28      0    0\n 69   29      1    1\n 70   30      0    0\n 71   31      1    1\n 72   32      0    0\n 73   33      1    1\n 74   34      0    0\n 75   35      1    1\n 76   36      0    0\n 77   37      1    1\n 78   38      0    0\n 79   39      1    1\n",
+  "loadavg": "1.23 0.88 0.57 1/1387 1332291\n",
+  "args": {
+    "rpc_bin": "/opt/rpc-framework-lab-tiantiyun-20261108/bin",
+    "ipc_bin": "/opt/rpc-ipc-validation-20261111/build-gcc11/bin",
+    "output": "/opt/rpc-ipc-validation-20261111/results-c1-gcc11",
+    "seconds": 3,
+    "repeats": 3,
+    "server_cpus": "16,18,20,22",
+    "client_cpus": "24,26,28,30",
+    "cpp_ipc": true
+  },
+  "sha256": {
+    "brpc": "1106192e01fe174c872e1eea75a23922563b5c218f7f1ba9b0372e0924bd42bf",
+    "coro": "7ac3343d1c02290d104c909cce02fe3150f3dd665527353106c4b1ab307809a8",
+    "boost_mq": "1767458f47d058492c11206550311eef8c182410d14a4467f9ac8af5e1d90981",
+    "cpp_ipc": "bb175aa209d2ac2ed3218e0dc1fb9cc38f7e78153aec724fc348a5740c92cde1"
+  },
+  "ld_library_path": "/opt/rpc-framework-lab-tiantiyun-20261108/bin/lib:/opt/rpc-framework-lab-tiantiyun-20261108/sysroot/usr/lib64"
+}

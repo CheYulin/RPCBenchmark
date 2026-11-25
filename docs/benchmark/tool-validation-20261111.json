@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-11",
+  "host": "tiantiyun-80c128g",
+  "remote_evidence": "/opt/rpc-ipc-validation-20261111/results/tool-smoke-v2",
+  "status": "complete",
+  "real_cases": 6,
+  "unit_tests": {
+    "with_optional_yaml": 7,
+    "passed": 7
+  },
+  "browser": {
+    "widths": [
+      1440,
+      900,
+      390
+    ],
+    "js_errors": 0,
+    "rows": 6,
+    "metric_and_log_selectors": "passed",
+    "missing_cpu": "no data, not zero"
+  },
+  "limitations": [
+    "1 second/single repeat functional smoke; not performance ranking",
+    "native-pipeline plan only (36 cases)",
+    "full C32 plan only (72 cases)",
+    "local report regenerated with responsive SVG layout after remote run"
+  ],
+  "evidence_sha256": {
+    "manifest.json": "dbdb026bcbe900c49cd55c0f53b106b06eaf4ea4c5abf8e9b3519c2f4dfa7c54",
+    "dataset.json": "33ca3e239361242d3067ce957831bdd4825feb8c90e9ab739adf83233e82846a",
+    "index.html": "0370b9f7ca1fca1e9e1368cee6dfdab0e0a1ce3e6dd93c161fc305f31b3eaca2"
+  }
+}

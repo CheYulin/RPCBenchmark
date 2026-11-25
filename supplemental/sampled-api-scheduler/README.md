@@ -4,10 +4,10 @@ This optional Linux/BCC tool records all completed off-CPU intervals for a deter
 
 ## Validation
 
-Run the pure tests without BCC or compiler dependencies:
+Run the pure tests from the repository root. The observers are in `rpcbench.observe` and the interval analysis is in `rpcbench.analysis`.
 
 ```sh
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s supplemental/sampled-api-scheduler -p 'test_*.py'
+PYTHONPATH=src:tests/support python3 -B -m unittest discover -s tests/unit/observation/sampled -v
 ```
 
 The manual native fixture requires Linux x86_64, GCC with C++20, BCC, matching kernel headers, permission to load BPF programs, and available CPUs 3 and 37. It uses only its own child process. Configure `BCC_KERNEL_SOURCE` according to the host's BCC setup, then run:

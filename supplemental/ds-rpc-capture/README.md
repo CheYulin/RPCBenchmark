@@ -97,6 +97,12 @@ run an event loop or implement that SDK shutdown path. No caller should dlclose 
 
 ## 4. Standalone TDD recipe and acceptance limits
 
+The maintained core and ABI declarations now live in [src/capture](../../src/capture/README.md).
+The standalone runner builds the canonical core and the fixtures in
+`tests/integration/capture`, plus the C11 header contract in `tests/unit/capture`.
+The old `run_tests.py` command forwards to that runner. The 2026-11-11 source paths
+and digests refer to the frozen revision documented in the refactor report.
+
 After an exclusive BUILD authorization, use existing GNU11 and fresh output; no downloads or installs:
 
 ```sh

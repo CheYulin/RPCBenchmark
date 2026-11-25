@@ -1,0 +1,861 @@
+{
+  "schema_version": 1,
+  "name": "native-rpc-leaderboard",
+  "status": "complete",
+  "case_count": 36,
+  "groups": [
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "brpc",
+        "framework": "brpc",
+        "payload": 4096,
+        "concurrency": 1,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 0.9197066531590486,
+          "min": 0.9194204476650563,
+          "max": 0.9201030371817374
+        },
+        "cpu_us_per_request": {
+          "median": 36.580758966347716,
+          "min": 36.562811519891724,
+          "max": 37.37784344261204
+        },
+        "max_us": {
+          "median": 567.757,
+          "min": 456.722,
+          "max": 976.374
+        },
+        "p50_us": {
+          "median": 38,
+          "min": 38,
+          "max": 38
+        },
+        "p999_us": {
+          "median": 123,
+          "min": 123,
+          "max": 125
+        },
+        "p99_us": {
+          "median": 80,
+          "min": 78,
+          "max": 81
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 25604.843,
+          "min": 25042.723,
+          "max": 25613.666
+        },
+        "rss_mib": {
+          "median": 74.546875,
+          "min": 70.70703125,
+          "max": 75.0078125
+        },
+        "samples": {
+          "median": 76815,
+          "min": 75129,
+          "max": 76841
+        }
+      },
+      "samples": 228785,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-4KiB-c1-brpc/result.json",
+        "native-rpc/raw/r2-4KiB-c1-brpc/result.json",
+        "native-rpc/raw/r3-4KiB-c1-brpc/result.json"
+      ]
+    },
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "coro",
+        "framework": "coro_rpc",
+        "payload": 4096,
+        "concurrency": 1,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 0.9505952913331691,
+          "min": 0.9221786402820414,
+          "max": 0.9550776720594308
+        },
+        "cpu_us_per_request": {
+          "median": 31.616556814615194,
+          "min": 31.58934032804014,
+          "max": 32.14122849678229
+        },
+        "max_us": {
+          "median": 1215.227,
+          "min": 195.215,
+          "max": 28510.152
+        },
+        "p50_us": {
+          "median": 32,
+          "min": 32,
+          "max": 32
+        },
+        "p999_us": {
+          "median": 76,
+          "min": 65,
+          "max": 229
+        },
+        "p99_us": {
+          "median": 49,
+          "min": 48,
+          "max": 49
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 30626.297,
+          "min": 29472.316,
+          "max": 30798.844
+        },
+        "rss_mib": {
+          "median": 15.99609375,
+          "min": 15.9921875,
+          "max": 15.99609375
+        },
+        "samples": {
+          "median": 91879,
+          "min": 88417,
+          "max": 92397
+        }
+      },
+      "samples": 272693,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-4KiB-c1-coro/result.json",
+        "native-rpc/raw/r2-4KiB-c1-coro/result.json",
+        "native-rpc/raw/r3-4KiB-c1-coro/result.json"
+      ]
+    },
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "brpc",
+        "framework": "brpc",
+        "payload": 4096,
+        "concurrency": 128,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.566219731042476,
+          "min": 1.5646576411027775,
+          "max": 1.5678164077473575
+        },
+        "cpu_us_per_request": {
+          "median": 31.694860005035313,
+          "min": 31.195253604506203,
+          "max": 31.88460206921346
+        },
+        "max_us": {
+          "median": 10623.666,
+          "min": 10590.156,
+          "max": 11458.778
+        },
+        "p50_us": {
+          "median": 2272,
+          "min": 2272,
+          "max": 2304
+        },
+        "p999_us": {
+          "median": 8576,
+          "min": 7936,
+          "max": 8832
+        },
+        "p99_us": {
+          "median": 6976,
+          "min": 6848,
+          "max": 7552
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 50295.914,
+          "min": 50051.487,
+          "max": 51053.321
+        },
+        "rss_mib": {
+          "median": 86.92578125,
+          "min": 81.82421875,
+          "max": 88.8046875
+        },
+        "samples": {
+          "median": 150934,
+          "min": 150202,
+          "max": 153211
+        }
+      },
+      "samples": 454347,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-4KiB-c128-brpc/result.json",
+        "native-rpc/raw/r2-4KiB-c128-brpc/result.json",
+        "native-rpc/raw/r3-4KiB-c128-brpc/result.json"
+      ]
+    },
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "coro",
+        "framework": "coro_rpc",
+        "payload": 4096,
+        "concurrency": 128,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 6.060429083748878,
+          "min": 6.058416613889165,
+          "max": 6.074730984927264
+        },
+        "cpu_us_per_request": {
+          "median": 21.751972695574157,
+          "min": 21.549731785977535,
+          "max": 21.76673210528172
+        },
+        "max_us": {
+          "median": 1841.28,
+          "min": 1603.264,
+          "max": 5168.407
+        },
+        "p50_us": {
+          "median": 445,
+          "min": 440,
+          "max": 446
+        },
+        "p999_us": {
+          "median": 797,
+          "min": 756,
+          "max": 1168
+        },
+        "p99_us": {
+          "median": 514,
+          "min": 514,
+          "max": 516
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 284573.592,
+          "min": 283534.671,
+          "max": 286692.676
+        },
+        "rss_mib": {
+          "median": 19.09765625,
+          "min": 18.46484375,
+          "max": 22.4765625
+        },
+        "samples": {
+          "median": 853781,
+          "min": 850670,
+          "max": 860134
+        }
+      },
+      "samples": 2564585,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-4KiB-c128-coro/result.json",
+        "native-rpc/raw/r2-4KiB-c128-coro/result.json",
+        "native-rpc/raw/r3-4KiB-c128-coro/result.json"
+      ]
+    },
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "brpc",
+        "framework": "brpc",
+        "payload": 4096,
+        "concurrency": 32,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.5551220146915476,
+          "min": 1.5499345132206908,
+          "max": 1.5578906579810488
+        },
+        "cpu_us_per_request": {
+          "median": 31.612759170653906,
+          "min": 31.442599736638368,
+          "max": 32.357595607491334
+        },
+        "max_us": {
+          "median": 2819.266,
+          "min": 2450.973,
+          "max": 2840.631
+        },
+        "p50_us": {
+          "median": 573,
+          "min": 565,
+          "max": 576
+        },
+        "p999_us": {
+          "median": 2144,
+          "min": 2000,
+          "max": 2144
+        },
+        "p99_us": {
+          "median": 1936,
+          "min": 1920,
+          "max": 1952
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 50156.301,
+          "min": 48745.814,
+          "max": 50370.531
+        },
+        "rss_mib": {
+          "median": 78.40234375,
+          "min": 75.89453125,
+          "max": 82.765625
+        },
+        "samples": {
+          "median": 150480,
+          "min": 146249,
+          "max": 151123
+        }
+      },
+      "samples": 447852,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-4KiB-c32-brpc/result.json",
+        "native-rpc/raw/r2-4KiB-c32-brpc/result.json",
+        "native-rpc/raw/r3-4KiB-c32-brpc/result.json"
+      ]
+    },
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "coro",
+        "framework": "coro_rpc",
+        "payload": 4096,
+        "concurrency": 32,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 6.149596805967544,
+          "min": 6.147931966935666,
+          "max": 6.162851066806293
+        },
+        "cpu_us_per_request": {
+          "median": 23.161746223416053,
+          "min": 23.131540632380617,
+          "max": 23.216894979982282
+        },
+        "max_us": {
+          "median": 575.533,
+          "min": 485.48,
+          "max": 669.964
+        },
+        "p50_us": {
+          "median": 117,
+          "min": 117,
+          "max": 117
+        },
+        "p999_us": {
+          "median": 309,
+          "min": 265,
+          "max": 340
+        },
+        "p99_us": {
+          "median": 143,
+          "min": 141,
+          "max": 145
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 270520.585,
+          "min": 270503.291,
+          "max": 270830.507
+        },
+        "rss_mib": {
+          "median": 17.2890625,
+          "min": 15.26953125,
+          "max": 17.33984375
+        },
+        "samples": {
+          "median": 811580,
+          "min": 811531,
+          "max": 812517
+        }
+      },
+      "samples": 2435628,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-4KiB-c32-coro/result.json",
+        "native-rpc/raw/r2-4KiB-c32-coro/result.json",
+        "native-rpc/raw/r3-4KiB-c32-coro/result.json"
+      ]
+    },
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "brpc",
+        "framework": "brpc",
+        "payload": 64,
+        "concurrency": 1,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 0.907553325815564,
+          "min": 0.9059691216014903,
+          "max": 0.9102532155193154
+        },
+        "cpu_us_per_request": {
+          "median": 32.91327309974067,
+          "min": 32.59794555242729,
+          "max": 32.972366230677764
+        },
+        "max_us": {
+          "median": 615.049,
+          "min": 520.033,
+          "max": 620.037
+        },
+        "p50_us": {
+          "median": 34,
+          "min": 34,
+          "max": 34
+        },
+        "p999_us": {
+          "median": 111,
+          "min": 89,
+          "max": 111
+        },
+        "p99_us": {
+          "median": 74,
+          "min": 72,
+          "max": 75
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 28149.528,
+          "min": 28033.229,
+          "max": 28296.073
+        },
+        "rss_mib": {
+          "median": 74.5546875,
+          "min": 73.80078125,
+          "max": 75.0234375
+        },
+        "samples": {
+          "median": 84449,
+          "min": 84100,
+          "max": 84889
+        }
+      },
+      "samples": 253438,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-64B-c1-brpc/result.json",
+        "native-rpc/raw/r2-64B-c1-brpc/result.json",
+        "native-rpc/raw/r3-64B-c1-brpc/result.json"
+      ]
+    },
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "coro",
+        "framework": "coro_rpc",
+        "payload": 64,
+        "concurrency": 1,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 0.9555950686008434,
+          "min": 0.9469356633950322,
+          "max": 0.9564650742788662
+        },
+        "cpu_us_per_request": {
+          "median": 29.178036555718958,
+          "min": 29.153215580162353,
+          "max": 29.28073764266256
+        },
+        "max_us": {
+          "median": 269.584,
+          "min": 165.569,
+          "max": 284.936
+        },
+        "p50_us": {
+          "median": 30,
+          "min": 30,
+          "max": 30
+        },
+        "p999_us": {
+          "median": 65,
+          "min": 49,
+          "max": 71
+        },
+        "p99_us": {
+          "median": 45,
+          "min": 43,
+          "max": 46
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 33318.913,
+          "min": 32915.367,
+          "max": 33384.114
+        },
+        "rss_mib": {
+          "median": 13.9921875,
+          "min": 11.98828125,
+          "max": 16.0234375
+        },
+        "samples": {
+          "median": 99957,
+          "min": 98747,
+          "max": 100153
+        }
+      },
+      "samples": 298857,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-64B-c1-coro/result.json",
+        "native-rpc/raw/r2-64B-c1-coro/result.json",
+        "native-rpc/raw/r3-64B-c1-coro/result.json"
+      ]
+    },
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "brpc",
+        "framework": "brpc",
+        "payload": 64,
+        "concurrency": 128,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.5334795135206702,
+          "min": 1.5319711370451359,
+          "max": 1.5373114004441522
+        },
+        "cpu_us_per_request": {
+          "median": 26.902032697923612,
+          "min": 26.853589339446913,
+          "max": 27.129802310417652
+        },
+        "max_us": {
+          "median": 8412.717,
+          "min": 7044.68,
+          "max": 9700.46
+        },
+        "p50_us": {
+          "median": 1968,
+          "min": 1952,
+          "max": 1968
+        },
+        "p999_us": {
+          "median": 6848,
+          "min": 6848,
+          "max": 7424
+        },
+        "p99_us": {
+          "median": 6400,
+          "min": 6272,
+          "max": 6528
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 57970.249,
+          "min": 57752.022,
+          "max": 58142.996
+        },
+        "rss_mib": {
+          "median": 84.16015625,
+          "min": 78.35546875,
+          "max": 86.00390625
+        },
+        "samples": {
+          "median": 173956,
+          "min": 173302,
+          "max": 174475
+        }
+      },
+      "samples": 521733,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-64B-c128-brpc/result.json",
+        "native-rpc/raw/r2-64B-c128-brpc/result.json",
+        "native-rpc/raw/r3-64B-c128-brpc/result.json"
+      ]
+    },
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "coro",
+        "framework": "coro_rpc",
+        "payload": 64,
+        "concurrency": 128,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 5.98295613417858,
+          "min": 5.840777010164647,
+          "max": 5.985028713652471
+        },
+        "cpu_us_per_request": {
+          "median": 18.929498189835158,
+          "min": 18.896852337761615,
+          "max": 19.07150463385744
+        },
+        "max_us": {
+          "median": 1684.432,
+          "min": 1665.662,
+          "max": 61872.65
+        },
+        "p50_us": {
+          "median": 392,
+          "min": 391,
+          "max": 394
+        },
+        "p999_us": {
+          "median": 949,
+          "min": 754,
+          "max": 2912
+        },
+        "p99_us": {
+          "median": 460,
+          "min": 446,
+          "max": 478
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 322326.14,
+          "min": 312063.822,
+          "max": 322652.957
+        },
+        "rss_mib": {
+          "median": 20.54296875,
+          "min": 18.4765625,
+          "max": 22.48828125
+        },
+        "samples": {
+          "median": 967039,
+          "min": 936261,
+          "max": 968020
+        }
+      },
+      "samples": 2871320,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-64B-c128-coro/result.json",
+        "native-rpc/raw/r2-64B-c128-coro/result.json",
+        "native-rpc/raw/r3-64B-c128-coro/result.json"
+      ]
+    },
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "brpc",
+        "framework": "brpc",
+        "payload": 64,
+        "concurrency": 32,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.5379087667539681,
+          "min": 1.5368835460362236,
+          "max": 1.5394633608820794
+        },
+        "cpu_us_per_request": {
+          "median": 26.647751885241256,
+          "min": 26.047668158202615,
+          "max": 26.730515033898016
+        },
+        "max_us": {
+          "median": 2043.925,
+          "min": 1953.811,
+          "max": 2892.64
+        },
+        "p50_us": {
+          "median": 486,
+          "min": 478,
+          "max": 487
+        },
+        "p999_us": {
+          "median": 1744,
+          "min": 1744,
+          "max": 1744
+        },
+        "p99_us": {
+          "median": 1664,
+          "min": 1632,
+          "max": 1680
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 58786.094,
+          "min": 58652.242,
+          "max": 60113.211
+        },
+        "rss_mib": {
+          "median": 78.31640625,
+          "min": 76.30078125,
+          "max": 80.1484375
+        },
+        "samples": {
+          "median": 176370,
+          "min": 175969,
+          "max": 180351
+        }
+      },
+      "samples": 532690,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-64B-c32-brpc/result.json",
+        "native-rpc/raw/r2-64B-c32-brpc/result.json",
+        "native-rpc/raw/r3-64B-c32-brpc/result.json"
+      ]
+    },
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "coro",
+        "framework": "coro_rpc",
+        "payload": 64,
+        "concurrency": 32,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 6.099830480997783,
+          "min": 6.090643473253885,
+          "max": 6.101521440396842
+        },
+        "cpu_us_per_request": {
+          "median": 20.48273771738066,
+          "min": 20.38274164687581,
+          "max": 20.50259597637403
+        },
+        "max_us": {
+          "median": 486.626,
+          "min": 417.532,
+          "max": 1862.64
+        },
+        "p50_us": {
+          "median": 104,
+          "min": 104,
+          "max": 105
+        },
+        "p999_us": {
+          "median": 174,
+          "min": 173,
+          "max": 186
+        },
+        "p99_us": {
+          "median": 127,
+          "min": 125,
+          "max": 130
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 303218.526,
+          "min": 302975.6,
+          "max": 305128.511
+        },
+        "rss_mib": {
+          "median": 18.64453125,
+          "min": 15.26171875,
+          "max": 18.7421875
+        },
+        "samples": {
+          "median": 909677,
+          "min": 908947,
+          "max": 915406
+        }
+      },
+      "samples": 2734030,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-64B-c32-coro/result.json",
+        "native-rpc/raw/r2-64B-c32-coro/result.json",
+        "native-rpc/raw/r3-64B-c32-coro/result.json"
+      ]
+    }
+  ],
+  "aggregation": "Median of per-run quantiles, not pooled quantiles. Grouped by experiment and complete measurement dimensions."
+}

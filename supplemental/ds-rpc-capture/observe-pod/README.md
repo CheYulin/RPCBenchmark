@@ -20,11 +20,10 @@ Pass every original slot, RPC and End row, including unselected diagnostics. Com
 
 ## Verification and limits
 
-Run the47 pure/fake tests without BCC or a service:
+Run the 47 pure/fake tests from the repository root. The live observer is in `rpcbench.observe.pod` and the wire and ledger checks are in `rpcbench.analysis.pod`.
 
 ```sh
-cd supplemental/ds-rpc-capture/observe-pod
-python3 -B -m unittest discover -v
+PYTHONPATH=src:tests/support python3 -B -m unittest discover -s tests/unit/observation/pod -v
 ```
 
 The native fixture verified positive-PID coverage of32 listed threads, rejection of one unlisted thread and a separate own process, all scalar/signed values, poisoned source padding, zero destination reserved bytes, exact76-byte framing, expected NULL-read failure, and cleanup after target exit. It left no own processes, registrations or perf FDs. An initial CPU-binding command error stopped before compilation/BPF; only that argument was corrected before the successful attempt. Missing support files in an early old-version test invocation were setup errors; the complete old source closure produced seven assertion failures with the same eight regression fixtures, and the fixed source passed all eight.

@@ -2,6 +2,8 @@
 
 两个二进制各自启动真实 RPC Server 和 Client，用同一个二进制 Echo 负载观测 Linux TCP 回环上的开销。运行时不依赖 YuanRong DataSystem 或 Mooncake 的服务进程。
 
+本机共享内存 IPC 的候选调研、独立 Echo 探针与对比边界见 [IPC 验证](supplemental/ipc/README.md)。
+
 ## 源码锁定
 
 | 组件 | 来源与版本 | 实验边界 |
@@ -69,7 +71,7 @@ Bazel 直接构建 bRPC 发布包内的 `@brpc//:brpc`，使用其 Bzlmod 依赖
 - `--handler-us` 给 Server 的 handler 增加指定微秒的忙等，默认 0。这个参数按单调时钟计时，目标是构造处理线程占用。被操作系统抢占的时间也会计入忙等目标。
 - `rpc_coro server --handler-workers N` 让同一个 Echo 路由经 `coro_io::post` 切换到独立 Asio handler 池，模拟 Mooncake Store metadata handler 的调度结构。默认 0 走框架内联 handler。比较这两个模式时，外部 CPU 预算应单独固定或注明。
 
-计数采用闭环负载。预热使用同一组连接，预热 RPC 不计入测量。Client 在约定时点开始测量，每个 lane 到测量截止时停止发起新请求，并等待已发请求返回。JSON 中 `drained` 是截止后完成的请求数，`elapsed_s` 至少为指定的测量时长，包含最后请求的排空时间。`rps = success / elapsed_s`。每个成功样本的耗时从发起到 RPC 返回且数据校验完成。全量成功样本写入逐 lane 的直方图，再合并生成 P50、P95、P99 和 P99.9；`histogram` 条目为 `[微秒上界, 次数]`。1,024 µs 以内桶宽 1 µs，之后按 2 的幂分桶，长尾量化上界在输出时不超过实测最大值向上取整。均值与最大值直接从成功样本计算。
+计数采用闭环负载。预热使用同一组连接，预热 RPC 不计入测量。Client 在约定时点开始测量，每个 lane 到测量截止时停止发起新请求，并等待已发请求返回。JSON 中 `drained` 是截止后完成的请求数，`elapsed_s` 至少为指定的测量时长，包含最后请求的排空时间。`rps = success / elapsed_s`。每个成功样本的耗时从发起到 RPC 返回且数据校验完成。全量成功样本写入逐 lane 的直方图，再合并生成 P50、P95、P99 和 P99.9；`histogram` 条目为 `[微秒上界, 次数]`。当前 `us1_then_log64_v2` 口径在 1,024 µs 以内桶宽 1 µs，之后每个 2 倍区间分为 64 桶，相对桶宽不超过约 1.6%。长尾量化上界在输出时不超过实测最大值向上取整。均值与最大值直接从成功样本计算。早期未带 `histogram_schema` 的历史结果使用较粗的 2 的幂分桶；与新版分位数分开解释。
 
 该负载用于对比框架调度、编解码、拷贝和 TCP 路径的合计成本。一次 Echo 的延迟无法直接拆成这些阶段。应用层重试、队列、连接池、缓存/对象接口、跨机网络、TLS、共享内存和 RDMA 均属于另外的实验条件。
 
@@ -90,3 +92,25 @@ and saves per-thread Linux counters, process RSS, and host CPU counters.
 For a different CPU layout, run `python3 tools/run_matrix.py --help` and
 substitute the appropriate CPU sets. The profiling command in
 `tools/profile_one.sh` runs separately from the comparison matrix.
+
+## 配置驱动的统一入口
+
+通过 `python3 bench.py plan experiments/ipc-c32.json` 预览实验，
+`python3 bench.py run experiments/ipc-c32.json` 在 Linux 上运行并生成独立 HTML 报告。
+支持 JSON / YAML，保留原始证据、P99/P999 和统计口径。
+详见 [Benchmark 工具](docs/benchmark/README.md) 和
+[分支覆盖审计](docs/benchmark/BRANCH_AUDIT.md)。
+
+## Supplemental 模块与开发验证
+
+模块边界及测试分层见 [模块说明](supplemental/MODULES.md)。
+通过 `python3 tools/check_modules.py list` 查看模块，使用 `check` 核对目录归属，
+使用 `test --repo /path/to/latest-master --out results/module-check-new` 隔离运行已登记的离线测试。
+
+## 源码功能模块与开发视图
+
+从 [开发视图](docs/DEVELOPMENT.md) 查看 `src` 功能模块、构建依赖、`tests/unit` / `tests/integration` 的职责及 supplemental 迁移路线。实验领域目录索引不能替代源码架构。
+
+重构方案：[在线设计文档](https://yche.me/design/rpcbenchmark-refactoring-20261125.html) · [仓库文档](docs/REFACTORING.md)。
+
+全仓重构的模块归属、UT/ST 目的、运行证据及性能曲线见 [验证报告](docs/benchmark/full-refactor-20261125/REPORT.md)。

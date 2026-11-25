@@ -1,0 +1,37 @@
+{
+  "status": "published",
+  "date": "2026-11-11",
+  "host": "tiantiyun-80c128g",
+  "cases": 66,
+  "success": 30183109,
+  "errors": 0,
+  "screen_cases": 28,
+  "screen_success": 84000,
+  "archive_sha256": "fee8d970009991eed2474c806f78069fb7968981898aa7ef610b374e7b281d5c",
+  "source_sha256": {
+    "supplemental/ipc/adaptive.cpp": "ae4e945178934311d75e15073049d0751f7916722aacb7e1fd50772fe75f1c1e",
+    "supplemental/ipc/CMakeLists.txt": "096c7a3c89fcb5e52578845b5ecac2a79d33f2bda27a2c7cb31aa96ec3c55ecb",
+    "supplemental/ipc/run_adaptive.py": "d39fb7bcbd0555d7ec73f4ce3e33a460ff0e22533152e1b4644361143f4ae627",
+    "supplemental/ipc/run_blocking.py": "7aae384f9d201b21696e671747c44ee758fbba41294bbc00572e7f7b00b550d9",
+    "supplemental/ipc/aggregate_adaptive.py": "22faf282343b67ee2e2705ed9a3cb9184844e325e1fed1f83ced2fc5b9f71e63",
+    "supplemental/ipc/check_adaptive.py": "80575f4b1b42c194d87d6ffcccd24def98938ce26568ad11648172e9517d685f",
+    "supplemental/ipc/adaptive-report.js": "d1e6ea23594f82be8cc9fe1cfad9f7b431607d8e573ea5f85e61a984b255f5d9",
+    "supplemental/ipc/update_adaptive_report.py": "3ea33669e8fb79f92bfb5962185e9ddf56edd7ca977154663c20548cb1cc1bbe",
+    "supplemental/ipc/plot_adaptive.py": "4c86dc4dabc7cc8b39d4b2c004f9b8cadd71a5d1e5a6038aa771541e56592270"
+  },
+  "binary_sha256": {
+    "boost": "bf9d6187cfc34d314ec336860ec925d6585f525d441de24580760013437ff637",
+    "iox": "16c5446303be896d7ae64c6fadabda281f59d8905d9a1b4307f316bd7fe90852"
+  },
+  "url": "https://yche.me/perf/ipc-rpc-blocking-20261111/index.html#adaptive",
+  "verification": [
+    "Four campaign summaries reaggregated locally with semantic equality and matching all raw hashes",
+    "Old blocking binaries unchanged; separate adaptive targets",
+    "No remaining owned cgroups or shared-memory objects",
+    "Exit, same namespace reuse and stopped-peer timeout checks pass"
+  ],
+  "scope": "66 formal runs + 28 one-run screening cases; same adaptive binaries. 24 paced (10s), 36 other loads (2s), 6 server-only followup (10s C128 paced). 1s warmup, 64B, one worker per endpoint. CPU window before destruction; scheduled completion additionally includes pacing lateness. Server-only follows main batch; no guarantee under CPU contention or arbitrary arrivals.",
+  "source_history": "adaptive-source-v1 preserves initial harness; adaptive-source-role-v1 captures optional per-role env extension used only for final 6 runs. C++ unchanged.",
+  "site_commit": "1939aed514e2200dbbbc3ecc8cfd785fb087e9e8",
+  "browser_verification": "browser-verification.json"
+}

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -12,31 +11,23 @@ import subprocess
 import sys
 
 MODULE = Path(__file__).resolve().parent
+ROOT = MODULE.parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from rpcbench.build.source_bundle import SourceBundle, file_sha256 as file_digest
 HELPERS = MODULE.parent / "ds-latency30"
-LOCAL_SOURCES = (
-    "closed_loop_sdk.cpp",
-    "closed_loop_plan.h",
-    "plan_test.cpp",
-    "anchor_probe.cpp",
-)
+WORKLOAD = ROOT / "src/workload/sdk"
+LOCAL_SOURCES = {
+    "closed_loop_sdk.cpp": WORKLOAD / "closed_loop_sdk.cpp",
+    "closed_loop_plan.h": WORKLOAD / "closed_loop_plan.h",
+    "plan_test.cpp": ROOT / "tests/unit/sdk/finite/plan_test.cpp",
+    "anchor_probe.cpp": WORKLOAD / "anchor_probe.cpp",
+}
 HELPER_HASHES = {
     "capture_helper.h": "7ebb1c47d967af8ae250fea081f1469e9573c1badf98cf76691dc4f71303b35a",
     "capture_helper.cpp": "17d2eb3838ae9072fb14a8efc415fdd1f2603abf70642a6dabb6c565dccecd63",
     "capture_abi.h": "d8a60b80a6cfbe4b2055a0ac8c1848a25ead7057556a73f3489bd4c378ca1a2c",
 }
 SDK_HEADERS = ("datasystem/kv_client.h", "datasystem/utils/status.h")
-
-
-def digest(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
-
-
-def file_digest(path: Path) -> str:
-    result = hashlib.sha256()
-    with path.open("rb") as stream:
-        for block in iter(lambda: stream.read(1024 * 1024), b""):
-            result.update(block)
-    return result.hexdigest()
 
 
 def require(value: bool, message: str) -> None:
@@ -84,17 +75,8 @@ def build(args: argparse.Namespace) -> int:
         path = sdk_include / name
         require(path.is_file(), "required SDK public header is missing: " + name)
         headers[name] = file_digest(path)
-    sources = {}
-    for name in LOCAL_SOURCES:
-        path = MODULE / name
-        require(path.is_file(), "experiment source is missing: " + name)
-        sources[name] = path.read_bytes()
-    for name, expected in HELPER_HASHES.items():
-        path = HELPERS / name
-        require(path.is_file(), "capture helper is missing: " + name)
-        data = path.read_bytes()
-        require(digest(data) == expected, "capture helper source mismatch: " + name)
-        sources[name] = data
+    paths = {**LOCAL_SOURCES, **{name: HELPERS / name for name in HELPER_HASHES}}
+    bundle = SourceBundle.read(paths, pinned=HELPER_HASHES)
     compiler_name = os.path.expanduser(args.compiler)
     compiler = shutil.which(compiler_name)
     require(compiler is not None, "C++ compiler executable is unavailable")
@@ -107,9 +89,8 @@ def build(args: argparse.Namespace) -> int:
 
     # All explicit inputs have been validated before creating any output.
     output.mkdir()
-    for name, data in sources.items():
-        (output / name).write_bytes(data)
-    source_hashes = {name: digest(data) for name, data in sources.items()}
+    bundle.stage(output)
+    source_hashes = bundle.hashes()
     report = {
         "success": False,
         "scope": "isolated_driver_build_only_no_runtime_or_performance_qualification",
@@ -119,6 +100,7 @@ def build(args: argparse.Namespace) -> int:
         "sdk_public_header_sha256": headers,
         "source_sha256": source_hashes,
         "builder_sha256": file_digest(MODULE / "build_local.py"),
+        "source_bundle_sha256": file_digest(ROOT / "src/rpcbench/build/source_bundle.py"),
         "commands": [],
         "binary_sha256": {},
         "runtime_executed": False,
@@ -170,8 +152,7 @@ def build(args: argparse.Namespace) -> int:
             require(file_digest(sdk) == sdk_hash, "SDK DSO changed while building")
             require(all(file_digest(sdk_include / name) == expected for name, expected in headers.items()),
                     "SDK public headers changed while building")
-            require(all(file_digest(output / name) == expected for name, expected in source_hashes.items()),
-                    "copied sources changed while building")
+            bundle.verify(output)
         except (OSError, ValueError) as error:
             row["error_type"] = type(error).__name__
             save()

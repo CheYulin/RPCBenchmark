@@ -71,11 +71,13 @@ def native(args, output):
         raise RuntimeError('run the unit stage first')
     entry = args.entry.resolve() if args.entry else ROOT / 'src/coro_pipeline.cpp'
     entry_relative = entry.relative_to(ROOT)
-    sources = ['src/lab.cpp', 'src/lab.h', 'src/coro_pipeline.cpp', 'tests/pipeline_smoke.py',
-               'tests/pipeline_lifecycle.py', 'tests/coro_write_chunk_test.cpp',
-               'supplemental/native-write256/prepare_overlay.py',
-               'supplemental/native-write256/run_preflight.py',
-               'supplemental/native-write256/coro-write256.patch', str(entry_relative)]
+    # Include the implementation and test modules reached through compatibility entries.
+    sources = [p.relative_to(ROOT).as_posix() for prefix in ('src', 'tests/support', 'tests/integration/rpc')
+               for p in (ROOT / prefix).rglob('*') if p.is_file() and '__pycache__' not in p.parts]
+    sources += ['tests/pipeline_smoke.py', 'tests/pipeline_lifecycle.py', 'tests/coro_write_chunk_test.cpp',
+                'supplemental/native-write256/prepare_overlay.py',
+                'supplemental/native-write256/run_preflight.py',
+                'supplemental/native-write256/coro-write256.patch', str(entry_relative)]
     source_hashes = {name: sha(ROOT / name) for name in sorted(set(sources))}
     records, binaries = [], {}
     for arm, enabled in [('64k', False), ('256k', True)]:

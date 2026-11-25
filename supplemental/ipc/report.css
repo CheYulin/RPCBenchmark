@@ -1,0 +1,25 @@
+.ipc-report { max-width: 1440px; margin: 0 auto; }
+.ipc-report .eyebrow { color: #587d43; letter-spacing: .1em; font-size: 12px; }
+.ipc-report h1 { margin-bottom: 12px; }
+.ipc-report .lead { color: #53606c; max-width: 980px; }
+.ipc-report .facts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin: 24px 0; }
+.ipc-report .fact { border-top: 3px solid #6a934c; padding: 15px 18px; background: #f5f8f3; }
+.ipc-report .fact strong { display: block; font-size: 27px; font-weight: 600; color: #294332; }
+.ipc-report .fact span { font-size: 12px; color: #53606c; }
+.ipc-report .note { border-left: 3px solid #b7a310; padding: 12px 17px; background: #faf9f1; }
+.ipc-report .plots { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.ipc-report figure { margin: 12px 0 25px; min-width: 0; }
+.ipc-report .plot { height: 390px; width: 100%; min-width: 0; }
+.ipc-report figcaption { text-align: center; color: #63707b; font-size: 12px; margin-top: 7px; }
+.ipc-report .table-scroll { overflow-x: auto; max-width: 100%; }
+.ipc-report table { width: 100%; min-width: 900px; border-collapse: collapse; }
+.ipc-report th, .ipc-report td { padding: 9px 11px; }
+.ipc-report .results-table { min-width: 1670px; font-variant-numeric: tabular-nums; font-size: 12px; }
+.ipc-report .results-table th { white-space: nowrap; }
+.ipc-report .results-table td:not(:first-child) { text-align: right; }
+.ipc-report .controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 13px 17px; background: #f4f6f7; }
+.ipc-report select { padding: 6px 10px; font: inherit; border: 1px solid #ccd3d8; border-radius: 4px; background: white; }
+.ipc-report .small { font-size: 12px; color: #63707b; }
+.ipc-report a { overflow-wrap: anywhere; }
+@media (max-width: 1100px) { .ipc-report .plots { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 600px) { .ipc-report .facts { grid-template-columns: 1fr; gap: 8px; } .ipc-report .plot { height: 365px; } .ipc-report .fact strong { font-size: 23px; } }

@@ -1,0 +1,2712 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "version": "leaderboard-v1",
+    "min_repeats": 3,
+    "min_p99_samples": 1000,
+    "min_p999_samples": 10000,
+    "tie_fraction": 0.01,
+    "p99_slo_us": 20
+  },
+  "policy_sha256": "28c98039b10e37d60e6f85f6458c641c371f0ba7280b6ea03f484a093a67bcae",
+  "generated_utc": "2026-11-25T08:29:51.322256+00:00",
+  "run_id": "7076fc06638c45928825fe8a2075bf9e",
+  "batch_id": "7076fc06638c45928825fe8a2075bf9e",
+  "cohorts": [
+    {
+      "cohort_id": "08cfc68d2841113a83a954096b5f4fdfd599a1bcbd849809c38285fc523f89eb",
+      "key": {
+        "batch_id": "7076fc06638c45928825fe8a2075bf9e",
+        "comparison_set": "native-rpc",
+        "environment_sha256": "2451825c885f4d8f26201a4feecde032fe4537a87c9af913f4c0ef66b678c980",
+        "runner_sha256": "aaa258fd8eda3839cf3007b2fc7e1da92dd5ddfc9d00260954ec1588212642a9",
+        "input_sha256": "db6539f536a7f40c9c76a5e124e60ec16271bce4f6e9388934c9014a98561058",
+        "common": {
+          "runner": "rpc-matrix",
+          "workload": "rpc-matrix-echo-input-v1",
+          "validation_version": "runner-matrix-v2",
+          "histogram_schema": "us1_then_log64_v2",
+          "cpu_window": "warmup_marker_to_process_exit",
+          "memory_window": "post-warmup-point-v1",
+          "latency_window": "send-to-verified-reply-v1",
+          "profile": "full",
+          "payload": 64,
+          "concurrency": 32,
+          "workers": 4,
+          "handler_us": 0,
+          "pacing_requests_s": null,
+          "warmup_s": 1,
+          "measurement_s": 3,
+          "timeout_ms": 1000,
+          "monitor_cpu": 15,
+          "server_cpus": [
+            16,
+            18,
+            20,
+            22
+          ],
+          "client_cpus": [
+            24,
+            26,
+            28,
+            30
+          ]
+        }
+      },
+      "input_id": "rpc-matrix-echo-input-v1/full/p64/c32",
+      "candidates": [
+        {
+          "id": "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+          "label": "brpc/native",
+          "build": {
+            "binary_sha256": "92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+            "revision": "stage1-source-tar-sha256:655029dbaa72f7e877cda9f89eb44737f30e842b6628c6e9d4de29b1ffc95f2a",
+            "dependencies": {
+              "apache-brpc-1.15.0-src.tar.gz": "0bc8c2aee810c96e6c77886f828fbfdf32ae353ce997eb46f2772c0088010c35",
+              "ylt-45c6463.tar.gz": "baa6b5c9ffcc0af8252742bba8f0fb9c6d37387c13b2ff5b26d29c6aaff6ee37",
+              "libbrpc.so": "338c4945191d28d8bb3af556e0a3eb52395f72ab3a03a03e0adc7007be40aa4d",
+              "libprotobuf.so.25": "abe5e92d576f7045ce11657251adff0440ad7fb1d3ddbc07616e0f922cb7f1ed",
+              "libgflags.so.2.2": "2eca6f7fdd79578c4112e472dad33342c94ab6e42f99e953e821b2c4362602cc",
+              "libleveldb.so.1": "c546207e7de686131a2645d797690d4aea4d1baf5132123a5d3da97a7136a0ed",
+              "libprotoc.so.25": "250cf205ba1c934aa2141746ae17adeaac985892c25e99c350d8428352067038",
+              "libz.so.1": "ae0b0485bffccd7b374451b52938f67e109c237a4a98679792d5dc1a31270289",
+              "libcrypto.so.3": "776d95d60781f766b1806a64615fbd16af8658fbb63c569efbc5ace42adba6b3",
+              "libssl.so.3": "b267c473b7e4f36979813529f30f6607209e1d8b1aee622779adec36297f77d9",
+              "libstdc++.so.6": "b44435e3ee2bd7f5318bff689d2da78f47071ae7226ee8bb483f4e70680aa386",
+              "libm.so.6": "115dfcb485b3ccbf1f4f55f074349e9ecf70b308d75e6de156397be1d8c1acd8",
+              "libgcc_s.so.1": "2e94b37b721710ff4aa19a3fc0b080378d05f42efa19d2c643c0a2f611268c7c",
+              "libc.so.6": "b96dd981eb1d4f1523a0d60af1f9cfcd293b15ed4f56f8109cb8ef9a32271fb4",
+              "libsnappy.so.1": "679878afcc17cbc1f4ff57776bafa967d2c95825be912481fc6d8d39f9577c70"
+            },
+            "compiler": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+            "flags": [
+              "-I/opt/rpc-full-refactor-20261125/native-stage1/build-cmake",
+              "-I/opt/rpc-full-refactor-20261125/native-stage1/src",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_brpc_upstream-src/src",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_brpc_upstream-build",
+              "-isystem",
+              "/opt/rpc-framework-lab-tiantiyun-20261108/sysroot/usr/include",
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++20"
+            ],
+            "provenance": "declared-hash-verified"
+          },
+          "runs": [
+            {
+              "result_id": "54fcdeb091bdb1a595c7856d60839d0967c2d9b0007a391642c201fe812e8d10",
+              "repeat": 1,
+              "raw_file": "native-rpc/raw/r1-64B-c32-brpc/result.json",
+              "raw_sha256": "54f71fa0cf7ac48517f2ba557eacec230f511eff4291bfd7be0b7c7297c7a3cd",
+              "samples": 176370,
+              "started_utc": "2026-11-25T08:27:33Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "e178f8db2b05b9162bc1fdbc102a3e122a5fd14b91cf691987849983a5c57763",
+              "repeat": 2,
+              "raw_file": "native-rpc/raw/r2-64B-c32-brpc/result.json",
+              "raw_sha256": "a8f00a1303b0e042e8cf155b2d6dc88c9e938ea8f990ff3b4ce0cf4c29277328",
+              "samples": 175969,
+              "started_utc": "2026-11-25T08:28:19Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "8871ef5f7a8c187419309526bb5f3e7e4aae376ffe59c14c6efeb72caeece899",
+              "repeat": 3,
+              "raw_file": "native-rpc/raw/r3-64B-c32-brpc/result.json",
+              "raw_sha256": "b7f0997261a7e178e484a1d5af18f1b4d1b0253a207b6cb018c24dfdf0f8573a",
+              "samples": 180351,
+              "started_utc": "2026-11-25T08:29:13Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            }
+          ],
+          "metrics": {
+            "p99_us": {
+              "stats": {
+                "min": 1632,
+                "max": 1680,
+                "median": 1664,
+                "runs": [
+                  1680,
+                  1632,
+                  1664
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "p999_us": {
+              "stats": {
+                "min": 1744,
+                "max": 1744,
+                "median": 1744,
+                "runs": [
+                  1744,
+                  1744,
+                  1744
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "rps": {
+              "stats": {
+                "min": 58652.242,
+                "max": 60113.211,
+                "median": 58786.094,
+                "runs": [
+                  58786.094,
+                  58652.242,
+                  60113.211
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "cores": {
+              "stats": {
+                "min": 1.5368835460362236,
+                "max": 1.5394633608820794,
+                "median": 1.5379087667539681,
+                "runs": [
+                  1.5368835460362236,
+                  1.5394633608820794,
+                  1.5379087667539681
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "cpu_us_per_request": {
+              "stats": {
+                "min": 26.047668158202615,
+                "max": 26.730515033898016,
+                "median": 26.647751885241256,
+                "runs": [
+                  26.647751885241256,
+                  26.730515033898016,
+                  26.047668158202615
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "pss_mib": {
+              "stats": null,
+              "reasons": [
+                "metric_unavailable"
+              ],
+              "rank": null
+            },
+            "rss_mib": {
+              "stats": {
+                "min": 76.30078125,
+                "max": 80.1484375,
+                "median": 78.31640625,
+                "runs": [
+                  78.31640625,
+                  76.30078125,
+                  80.1484375
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "cores_at_p99_slo": {
+              "stats": null,
+              "reasons": [
+                "p99_slo_exceeded"
+              ],
+              "rank": null
+            }
+          }
+        },
+        {
+          "id": "coro/native@6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc",
+          "label": "coro/native",
+          "build": {
+            "binary_sha256": "6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc",
+            "revision": "stage1-source-tar-sha256:655029dbaa72f7e877cda9f89eb44737f30e842b6628c6e9d4de29b1ffc95f2a",
+            "dependencies": {
+              "apache-brpc-1.15.0-src.tar.gz": "0bc8c2aee810c96e6c77886f828fbfdf32ae353ce997eb46f2772c0088010c35",
+              "ylt-45c6463.tar.gz": "baa6b5c9ffcc0af8252742bba8f0fb9c6d37387c13b2ff5b26d29c6aaff6ee37",
+              "libstdc++.so.6": "b44435e3ee2bd7f5318bff689d2da78f47071ae7226ee8bb483f4e70680aa386",
+              "libm.so.6": "115dfcb485b3ccbf1f4f55f074349e9ecf70b308d75e6de156397be1d8c1acd8",
+              "libgcc_s.so.1": "2e94b37b721710ff4aa19a3fc0b080378d05f42efa19d2c643c0a2f611268c7c",
+              "libc.so.6": "b96dd981eb1d4f1523a0d60af1f9cfcd293b15ed4f56f8109cb8ef9a32271fb4"
+            },
+            "compiler": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+            "flags": [
+              "-I/opt/rpc-full-refactor-20261125/native-stage1/src",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_ylt_upstream-src/include",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_ylt_upstream-src/include/ylt/thirdparty",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_ylt_upstream-src/include/ylt/standalone",
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++20"
+            ],
+            "provenance": "declared-hash-verified"
+          },
+          "runs": [
+            {
+              "result_id": "0f714951a161b9f5636b6a74dea32bb772f451c9ab72a48698a9814e263d1039",
+              "repeat": 1,
+              "raw_file": "native-rpc/raw/r1-64B-c32-coro/result.json",
+              "raw_sha256": "d1bb8af3c80b88a95b29413887f7ea9aae157e2ad66a707bd2e8686423520bac",
+              "samples": 915406,
+              "started_utc": "2026-11-25T08:27:28Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "159120ffeb56147513580a11db16cdab7ef8f63ed2ee2db30b8166198b354e35",
+              "repeat": 2,
+              "raw_file": "native-rpc/raw/r2-64B-c32-coro/result.json",
+              "raw_sha256": "055a24bb4089385b49eaf90b5f4f09035dc39367b5beac7733d208f7ea5a3931",
+              "samples": 908947,
+              "started_utc": "2026-11-25T08:28:23Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "846d716fa83a1a37819f81a1f926c7661d52859dab19b1494b2d1c53b7e8ccab",
+              "repeat": 3,
+              "raw_file": "native-rpc/raw/r3-64B-c32-coro/result.json",
+              "raw_sha256": "2784c648ce9796606bc61c359513cd3239603407011968deb2a5d889354125a2",
+              "samples": 909677,
+              "started_utc": "2026-11-25T08:29:09Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            }
+          ],
+          "metrics": {
+            "p99_us": {
+              "stats": {
+                "min": 125,
+                "max": 130,
+                "median": 127,
+                "runs": [
+                  125,
+                  127,
+                  130
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "p999_us": {
+              "stats": {
+                "min": 173,
+                "max": 186,
+                "median": 174,
+                "runs": [
+                  173,
+                  174,
+                  186
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "rps": {
+              "stats": {
+                "min": 302975.6,
+                "max": 305128.511,
+                "median": 303218.526,
+                "runs": [
+                  305128.511,
+                  302975.6,
+                  303218.526
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "cores": {
+              "stats": {
+                "min": 6.090643473253885,
+                "max": 6.101521440396842,
+                "median": 6.099830480997783,
+                "runs": [
+                  6.101521440396842,
+                  6.090643473253885,
+                  6.099830480997783
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "cpu_us_per_request": {
+              "stats": {
+                "min": 20.38274164687581,
+                "max": 20.50259597637403,
+                "median": 20.48273771738066,
+                "runs": [
+                  20.38274164687581,
+                  20.48273771738066,
+                  20.50259597637403
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "pss_mib": {
+              "stats": null,
+              "reasons": [
+                "metric_unavailable"
+              ],
+              "rank": null
+            },
+            "rss_mib": {
+              "stats": {
+                "min": 15.26171875,
+                "max": 18.7421875,
+                "median": 18.64453125,
+                "runs": [
+                  18.7421875,
+                  15.26171875,
+                  18.64453125
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "cores_at_p99_slo": {
+              "stats": null,
+              "reasons": [
+                "p99_slo_exceeded"
+              ],
+              "rank": null
+            }
+          }
+        }
+      ],
+      "baseline": "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+      "baseline_reason": null,
+      "pareto": [
+        "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+        "coro/native@6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc"
+      ],
+      "pareto_metrics": [
+        "p99_us",
+        "p999_us",
+        "rps",
+        "cores",
+        "cpu_us_per_request",
+        "rss_mib"
+      ],
+      "paired_order": true
+    },
+    {
+      "cohort_id": "0acddf64b850146bf31506bd70c924032ef0fd8f1c7cbad6af77b059a566ca7d",
+      "key": {
+        "batch_id": "7076fc06638c45928825fe8a2075bf9e",
+        "comparison_set": "native-rpc",
+        "environment_sha256": "2451825c885f4d8f26201a4feecde032fe4537a87c9af913f4c0ef66b678c980",
+        "runner_sha256": "aaa258fd8eda3839cf3007b2fc7e1da92dd5ddfc9d00260954ec1588212642a9",
+        "input_sha256": "2219288492eeb01c983b69f5320bdb4dd8e2a328d442ab5ad2b9afb5130d844f",
+        "common": {
+          "runner": "rpc-matrix",
+          "workload": "rpc-matrix-echo-input-v1",
+          "validation_version": "runner-matrix-v2",
+          "histogram_schema": "us1_then_log64_v2",
+          "cpu_window": "warmup_marker_to_process_exit",
+          "memory_window": "post-warmup-point-v1",
+          "latency_window": "send-to-verified-reply-v1",
+          "profile": "full",
+          "payload": 64,
+          "concurrency": 1,
+          "workers": 4,
+          "handler_us": 0,
+          "pacing_requests_s": null,
+          "warmup_s": 1,
+          "measurement_s": 3,
+          "timeout_ms": 1000,
+          "monitor_cpu": 15,
+          "server_cpus": [
+            16,
+            18,
+            20,
+            22
+          ],
+          "client_cpus": [
+            24,
+            26,
+            28,
+            30
+          ]
+        }
+      },
+      "input_id": "rpc-matrix-echo-input-v1/full/p64/c1",
+      "candidates": [
+        {
+          "id": "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+          "label": "brpc/native",
+          "build": {
+            "binary_sha256": "92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+            "revision": "stage1-source-tar-sha256:655029dbaa72f7e877cda9f89eb44737f30e842b6628c6e9d4de29b1ffc95f2a",
+            "dependencies": {
+              "apache-brpc-1.15.0-src.tar.gz": "0bc8c2aee810c96e6c77886f828fbfdf32ae353ce997eb46f2772c0088010c35",
+              "ylt-45c6463.tar.gz": "baa6b5c9ffcc0af8252742bba8f0fb9c6d37387c13b2ff5b26d29c6aaff6ee37",
+              "libbrpc.so": "338c4945191d28d8bb3af556e0a3eb52395f72ab3a03a03e0adc7007be40aa4d",
+              "libprotobuf.so.25": "abe5e92d576f7045ce11657251adff0440ad7fb1d3ddbc07616e0f922cb7f1ed",
+              "libgflags.so.2.2": "2eca6f7fdd79578c4112e472dad33342c94ab6e42f99e953e821b2c4362602cc",
+              "libleveldb.so.1": "c546207e7de686131a2645d797690d4aea4d1baf5132123a5d3da97a7136a0ed",
+              "libprotoc.so.25": "250cf205ba1c934aa2141746ae17adeaac985892c25e99c350d8428352067038",
+              "libz.so.1": "ae0b0485bffccd7b374451b52938f67e109c237a4a98679792d5dc1a31270289",
+              "libcrypto.so.3": "776d95d60781f766b1806a64615fbd16af8658fbb63c569efbc5ace42adba6b3",
+              "libssl.so.3": "b267c473b7e4f36979813529f30f6607209e1d8b1aee622779adec36297f77d9",
+              "libstdc++.so.6": "b44435e3ee2bd7f5318bff689d2da78f47071ae7226ee8bb483f4e70680aa386",
+              "libm.so.6": "115dfcb485b3ccbf1f4f55f074349e9ecf70b308d75e6de156397be1d8c1acd8",
+              "libgcc_s.so.1": "2e94b37b721710ff4aa19a3fc0b080378d05f42efa19d2c643c0a2f611268c7c",
+              "libc.so.6": "b96dd981eb1d4f1523a0d60af1f9cfcd293b15ed4f56f8109cb8ef9a32271fb4",
+              "libsnappy.so.1": "679878afcc17cbc1f4ff57776bafa967d2c95825be912481fc6d8d39f9577c70"
+            },
+            "compiler": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+            "flags": [
+              "-I/opt/rpc-full-refactor-20261125/native-stage1/build-cmake",
+              "-I/opt/rpc-full-refactor-20261125/native-stage1/src",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_brpc_upstream-src/src",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_brpc_upstream-build",
+              "-isystem",
+              "/opt/rpc-framework-lab-tiantiyun-20261108/sysroot/usr/include",
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++20"
+            ],
+            "provenance": "declared-hash-verified"
+          },
+          "runs": [
+            {
+              "result_id": "1bdb7c443dd09a8ac2136d3b17cba0723b8e40c00832dad92eda8e19f12e239e",
+              "repeat": 1,
+              "raw_file": "native-rpc/raw/r1-64B-c1-brpc/result.json",
+              "raw_sha256": "2255606acbfc9f5affc2740e598073ea65ebb83e8bff4bbbf3fff28b2915f135",
+              "samples": 84100,
+              "started_utc": "2026-11-25T08:27:20Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "55c5430febfdfef46bd9f2768bd1d1204c62706f6a31a4a7c6c0445193d41b68",
+              "repeat": 2,
+              "raw_file": "native-rpc/raw/r2-64B-c1-brpc/result.json",
+              "raw_sha256": "7a94cb6d188b3e65fe01ce013ae0cd6ebd8f56fb103905338f7f29a4543f343d",
+              "samples": 84889,
+              "started_utc": "2026-11-25T08:28:15Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "a7f6e07c46c434e5fb0c84781b7bb9e37eaad06ec0e4264ecbac514f8431c9f4",
+              "repeat": 3,
+              "raw_file": "native-rpc/raw/r3-64B-c1-brpc/result.json",
+              "raw_sha256": "dd9101070a82ce09d3bc46cf81602d9269ad0b844fdd849efcb6f5d6e3e4390e",
+              "samples": 84449,
+              "started_utc": "2026-11-25T08:29:01Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            }
+          ],
+          "metrics": {
+            "p99_us": {
+              "stats": {
+                "min": 72,
+                "max": 75,
+                "median": 74,
+                "runs": [
+                  75,
+                  72,
+                  74
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "p999_us": {
+              "stats": {
+                "min": 89,
+                "max": 111,
+                "median": 111,
+                "runs": [
+                  111,
+                  111,
+                  89
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "rps": {
+              "stats": {
+                "min": 28033.229,
+                "max": 28296.073,
+                "median": 28149.528,
+                "runs": [
+                  28033.229,
+                  28296.073,
+                  28149.528
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "cores": {
+              "stats": {
+                "min": 0.9059691216014903,
+                "max": 0.9102532155193154,
+                "median": 0.907553325815564,
+                "runs": [
+                  0.907553325815564,
+                  0.9059691216014903,
+                  0.9102532155193154
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "cpu_us_per_request": {
+              "stats": {
+                "min": 32.59794555242729,
+                "max": 32.972366230677764,
+                "median": 32.91327309974067,
+                "runs": [
+                  32.972366230677764,
+                  32.59794555242729,
+                  32.91327309974067
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "pss_mib": {
+              "stats": null,
+              "reasons": [
+                "metric_unavailable"
+              ],
+              "rank": null
+            },
+            "rss_mib": {
+              "stats": {
+                "min": 73.80078125,
+                "max": 75.0234375,
+                "median": 74.5546875,
+                "runs": [
+                  74.5546875,
+                  73.80078125,
+                  75.0234375
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "cores_at_p99_slo": {
+              "stats": null,
+              "reasons": [
+                "p99_slo_exceeded"
+              ],
+              "rank": null
+            }
+          }
+        },
+        {
+          "id": "coro/native@6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc",
+          "label": "coro/native",
+          "build": {
+            "binary_sha256": "6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc",
+            "revision": "stage1-source-tar-sha256:655029dbaa72f7e877cda9f89eb44737f30e842b6628c6e9d4de29b1ffc95f2a",
+            "dependencies": {
+              "apache-brpc-1.15.0-src.tar.gz": "0bc8c2aee810c96e6c77886f828fbfdf32ae353ce997eb46f2772c0088010c35",
+              "ylt-45c6463.tar.gz": "baa6b5c9ffcc0af8252742bba8f0fb9c6d37387c13b2ff5b26d29c6aaff6ee37",
+              "libstdc++.so.6": "b44435e3ee2bd7f5318bff689d2da78f47071ae7226ee8bb483f4e70680aa386",
+              "libm.so.6": "115dfcb485b3ccbf1f4f55f074349e9ecf70b308d75e6de156397be1d8c1acd8",
+              "libgcc_s.so.1": "2e94b37b721710ff4aa19a3fc0b080378d05f42efa19d2c643c0a2f611268c7c",
+              "libc.so.6": "b96dd981eb1d4f1523a0d60af1f9cfcd293b15ed4f56f8109cb8ef9a32271fb4"
+            },
+            "compiler": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+            "flags": [
+              "-I/opt/rpc-full-refactor-20261125/native-stage1/src",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_ylt_upstream-src/include",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_ylt_upstream-src/include/ylt/thirdparty",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_ylt_upstream-src/include/ylt/standalone",
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++20"
+            ],
+            "provenance": "declared-hash-verified"
+          },
+          "runs": [
+            {
+              "result_id": "7e4e8f26cb5bc168854ff3738b6da39242fe4d6370b0cc913fa073e5219ed31a",
+              "repeat": 1,
+              "raw_file": "native-rpc/raw/r1-64B-c1-coro/result.json",
+              "raw_sha256": "6668df3acb4e34293bdc1c4b3eef96485a04151a7f97cd67860f58a02bb88f4c",
+              "samples": 99957,
+              "started_utc": "2026-11-25T08:27:24Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "9e5a73486ca3be3f2be1bae8296a169bebbe1b426b21fa45f737bc95eaf7a80e",
+              "repeat": 2,
+              "raw_file": "native-rpc/raw/r2-64B-c1-coro/result.json",
+              "raw_sha256": "5e3c035e0848da297038dfc01c49d1ec44010ef4240352ec163eadebbab1a7d5",
+              "samples": 98747,
+              "started_utc": "2026-11-25T08:28:10Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "c8423aa4d02fbf38524702f9b2a5cb81257190ee2fd7a0eff1a68cf33f42d438",
+              "repeat": 3,
+              "raw_file": "native-rpc/raw/r3-64B-c1-coro/result.json",
+              "raw_sha256": "d3811954be79a419f4ab32975ca27e9f57439ab52cbef25d226b7af5c8407216",
+              "samples": 100153,
+              "started_utc": "2026-11-25T08:29:05Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            }
+          ],
+          "metrics": {
+            "p99_us": {
+              "stats": {
+                "min": 43,
+                "max": 46,
+                "median": 45,
+                "runs": [
+                  46,
+                  43,
+                  45
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "p999_us": {
+              "stats": {
+                "min": 49,
+                "max": 71,
+                "median": 65,
+                "runs": [
+                  65,
+                  49,
+                  71
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "rps": {
+              "stats": {
+                "min": 32915.367,
+                "max": 33384.114,
+                "median": 33318.913,
+                "runs": [
+                  33318.913,
+                  32915.367,
+                  33384.114
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "cores": {
+              "stats": {
+                "min": 0.9469356633950322,
+                "max": 0.9564650742788662,
+                "median": 0.9555950686008434,
+                "runs": [
+                  0.9555950686008434,
+                  0.9469356633950322,
+                  0.9564650742788662
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "cpu_us_per_request": {
+              "stats": {
+                "min": 29.153215580162353,
+                "max": 29.28073764266256,
+                "median": 29.178036555718958,
+                "runs": [
+                  29.178036555718958,
+                  29.28073764266256,
+                  29.153215580162353
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "pss_mib": {
+              "stats": null,
+              "reasons": [
+                "metric_unavailable"
+              ],
+              "rank": null
+            },
+            "rss_mib": {
+              "stats": {
+                "min": 11.98828125,
+                "max": 16.0234375,
+                "median": 13.9921875,
+                "runs": [
+                  16.0234375,
+                  13.9921875,
+                  11.98828125
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "cores_at_p99_slo": {
+              "stats": null,
+              "reasons": [
+                "p99_slo_exceeded"
+              ],
+              "rank": null
+            }
+          }
+        }
+      ],
+      "baseline": "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+      "baseline_reason": null,
+      "pareto": [
+        "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+        "coro/native@6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc"
+      ],
+      "pareto_metrics": [
+        "p99_us",
+        "p999_us",
+        "rps",
+        "cores",
+        "cpu_us_per_request",
+        "rss_mib"
+      ],
+      "paired_order": true
+    },
+    {
+      "cohort_id": "4575b87abe1223345c9ed9eb4444e0ecba98bc437055e0274c55eb679e2a4e5a",
+      "key": {
+        "batch_id": "7076fc06638c45928825fe8a2075bf9e",
+        "comparison_set": "native-rpc",
+        "environment_sha256": "2451825c885f4d8f26201a4feecde032fe4537a87c9af913f4c0ef66b678c980",
+        "runner_sha256": "aaa258fd8eda3839cf3007b2fc7e1da92dd5ddfc9d00260954ec1588212642a9",
+        "input_sha256": "30293e6646d219dee877735d7e97eca93c9a39fa17203f8e6f7565d5f0793348",
+        "common": {
+          "runner": "rpc-matrix",
+          "workload": "rpc-matrix-echo-input-v1",
+          "validation_version": "runner-matrix-v2",
+          "histogram_schema": "us1_then_log64_v2",
+          "cpu_window": "warmup_marker_to_process_exit",
+          "memory_window": "post-warmup-point-v1",
+          "latency_window": "send-to-verified-reply-v1",
+          "profile": "full",
+          "payload": 4096,
+          "concurrency": 128,
+          "workers": 4,
+          "handler_us": 0,
+          "pacing_requests_s": null,
+          "warmup_s": 1,
+          "measurement_s": 3,
+          "timeout_ms": 1000,
+          "monitor_cpu": 15,
+          "server_cpus": [
+            16,
+            18,
+            20,
+            22
+          ],
+          "client_cpus": [
+            24,
+            26,
+            28,
+            30
+          ]
+        }
+      },
+      "input_id": "rpc-matrix-echo-input-v1/full/p4096/c128",
+      "candidates": [
+        {
+          "id": "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+          "label": "brpc/native",
+          "build": {
+            "binary_sha256": "92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+            "revision": "stage1-source-tar-sha256:655029dbaa72f7e877cda9f89eb44737f30e842b6628c6e9d4de29b1ffc95f2a",
+            "dependencies": {
+              "apache-brpc-1.15.0-src.tar.gz": "0bc8c2aee810c96e6c77886f828fbfdf32ae353ce997eb46f2772c0088010c35",
+              "ylt-45c6463.tar.gz": "baa6b5c9ffcc0af8252742bba8f0fb9c6d37387c13b2ff5b26d29c6aaff6ee37",
+              "libbrpc.so": "338c4945191d28d8bb3af556e0a3eb52395f72ab3a03a03e0adc7007be40aa4d",
+              "libprotobuf.so.25": "abe5e92d576f7045ce11657251adff0440ad7fb1d3ddbc07616e0f922cb7f1ed",
+              "libgflags.so.2.2": "2eca6f7fdd79578c4112e472dad33342c94ab6e42f99e953e821b2c4362602cc",
+              "libleveldb.so.1": "c546207e7de686131a2645d797690d4aea4d1baf5132123a5d3da97a7136a0ed",
+              "libprotoc.so.25": "250cf205ba1c934aa2141746ae17adeaac985892c25e99c350d8428352067038",
+              "libz.so.1": "ae0b0485bffccd7b374451b52938f67e109c237a4a98679792d5dc1a31270289",
+              "libcrypto.so.3": "776d95d60781f766b1806a64615fbd16af8658fbb63c569efbc5ace42adba6b3",
+              "libssl.so.3": "b267c473b7e4f36979813529f30f6607209e1d8b1aee622779adec36297f77d9",
+              "libstdc++.so.6": "b44435e3ee2bd7f5318bff689d2da78f47071ae7226ee8bb483f4e70680aa386",
+              "libm.so.6": "115dfcb485b3ccbf1f4f55f074349e9ecf70b308d75e6de156397be1d8c1acd8",
+              "libgcc_s.so.1": "2e94b37b721710ff4aa19a3fc0b080378d05f42efa19d2c643c0a2f611268c7c",
+              "libc.so.6": "b96dd981eb1d4f1523a0d60af1f9cfcd293b15ed4f56f8109cb8ef9a32271fb4",
+              "libsnappy.so.1": "679878afcc17cbc1f4ff57776bafa967d2c95825be912481fc6d8d39f9577c70"
+            },
+            "compiler": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+            "flags": [
+              "-I/opt/rpc-full-refactor-20261125/native-stage1/build-cmake",
+              "-I/opt/rpc-full-refactor-20261125/native-stage1/src",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_brpc_upstream-src/src",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_brpc_upstream-build",
+              "-isystem",
+              "/opt/rpc-framework-lab-tiantiyun-20261108/sysroot/usr/include",
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++20"
+            ],
+            "provenance": "declared-hash-verified"
+          },
+          "runs": [
+            {
+              "result_id": "265d5b5be3e481b7a43a1a65a487a079f17f386608b390953778724377ea4b01",
+              "repeat": 1,
+              "raw_file": "native-rpc/raw/r1-4KiB-c128-brpc/result.json",
+              "raw_sha256": "f871a9539b6e5ef94f338cbe5253f852ef45ccb841dd3b7b73e2063f3a1a7fca",
+              "samples": 153211,
+              "started_utc": "2026-11-25T08:28:06Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "56f3b5ad529973f70e3a2b691303173de5c54d8cd4b4db4119a70b706bf60305",
+              "repeat": 2,
+              "raw_file": "native-rpc/raw/r2-4KiB-c128-brpc/result.json",
+              "raw_sha256": "a831a729d6c52abff63ab936bf245eeb4149cd35827b7a3fc0deced43908e0ad",
+              "samples": 150202,
+              "started_utc": "2026-11-25T08:28:52Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "096e5cab7f6abf935718ea265dc1216e9f44ba73eceea518dc092faf1985e05c",
+              "repeat": 3,
+              "raw_file": "native-rpc/raw/r3-4KiB-c128-brpc/result.json",
+              "raw_sha256": "b7460b3e7081020b461b55b08bb055a8778d545d4642ed8a5f15633329060d37",
+              "samples": 150934,
+              "started_utc": "2026-11-25T08:29:47Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            }
+          ],
+          "metrics": {
+            "p99_us": {
+              "stats": {
+                "min": 6848,
+                "max": 7552,
+                "median": 6976,
+                "runs": [
+                  6976,
+                  7552,
+                  6848
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "p999_us": {
+              "stats": {
+                "min": 7936,
+                "max": 8832,
+                "median": 8576,
+                "runs": [
+                  8576,
+                  8832,
+                  7936
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "rps": {
+              "stats": {
+                "min": 50051.487,
+                "max": 51053.321,
+                "median": 50295.914,
+                "runs": [
+                  51053.321,
+                  50051.487,
+                  50295.914
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "cores": {
+              "stats": {
+                "min": 1.5646576411027775,
+                "max": 1.5678164077473575,
+                "median": 1.566219731042476,
+                "runs": [
+                  1.5646576411027775,
+                  1.5678164077473575,
+                  1.566219731042476
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "cpu_us_per_request": {
+              "stats": {
+                "min": 31.195253604506203,
+                "max": 31.88460206921346,
+                "median": 31.694860005035313,
+                "runs": [
+                  31.195253604506203,
+                  31.88460206921346,
+                  31.694860005035313
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "pss_mib": {
+              "stats": null,
+              "reasons": [
+                "metric_unavailable"
+              ],
+              "rank": null
+            },
+            "rss_mib": {
+              "stats": {
+                "min": 81.82421875,
+                "max": 88.8046875,
+                "median": 86.92578125,
+                "runs": [
+                  81.82421875,
+                  86.92578125,
+                  88.8046875
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "cores_at_p99_slo": {
+              "stats": null,
+              "reasons": [
+                "p99_slo_exceeded"
+              ],
+              "rank": null
+            }
+          }
+        },
+        {
+          "id": "coro/native@6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc",
+          "label": "coro/native",
+          "build": {
+            "binary_sha256": "6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc",
+            "revision": "stage1-source-tar-sha256:655029dbaa72f7e877cda9f89eb44737f30e842b6628c6e9d4de29b1ffc95f2a",
+            "dependencies": {
+              "apache-brpc-1.15.0-src.tar.gz": "0bc8c2aee810c96e6c77886f828fbfdf32ae353ce997eb46f2772c0088010c35",
+              "ylt-45c6463.tar.gz": "baa6b5c9ffcc0af8252742bba8f0fb9c6d37387c13b2ff5b26d29c6aaff6ee37",
+              "libstdc++.so.6": "b44435e3ee2bd7f5318bff689d2da78f47071ae7226ee8bb483f4e70680aa386",
+              "libm.so.6": "115dfcb485b3ccbf1f4f55f074349e9ecf70b308d75e6de156397be1d8c1acd8",
+              "libgcc_s.so.1": "2e94b37b721710ff4aa19a3fc0b080378d05f42efa19d2c643c0a2f611268c7c",
+              "libc.so.6": "b96dd981eb1d4f1523a0d60af1f9cfcd293b15ed4f56f8109cb8ef9a32271fb4"
+            },
+            "compiler": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+            "flags": [
+              "-I/opt/rpc-full-refactor-20261125/native-stage1/src",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_ylt_upstream-src/include",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_ylt_upstream-src/include/ylt/thirdparty",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_ylt_upstream-src/include/ylt/standalone",
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++20"
+            ],
+            "provenance": "declared-hash-verified"
+          },
+          "runs": [
+            {
+              "result_id": "39cdc44e3d96702e3a90441bbd16fedaef42837bf23db3f764d7a22f46a5631f",
+              "repeat": 1,
+              "raw_file": "native-rpc/raw/r1-4KiB-c128-coro/result.json",
+              "raw_sha256": "11ff55d1b107aea119530572b043d032cf4aab6f8db2ee604303490eebf25908",
+              "samples": 860134,
+              "started_utc": "2026-11-25T08:28:02Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "e4eb33de860bb4789d23a78308632a88dabc0b547763ee80e8fc10c91a8d78cd",
+              "repeat": 2,
+              "raw_file": "native-rpc/raw/r2-4KiB-c128-coro/result.json",
+              "raw_sha256": "2c94e4a5d10035f90a0bb39e5c616a35615f42f718a9fad05f51bdfdcba8312d",
+              "samples": 850670,
+              "started_utc": "2026-11-25T08:28:56Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "58a3944011a2282a798187909602a0ff1ea6052005fb86b7a709839db1cbf857",
+              "repeat": 3,
+              "raw_file": "native-rpc/raw/r3-4KiB-c128-coro/result.json",
+              "raw_sha256": "6a7bd5d24c8f68a898642877c785b7f6c7782b80fd5f698305b987f5c5394bef",
+              "samples": 853781,
+              "started_utc": "2026-11-25T08:29:42Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            }
+          ],
+          "metrics": {
+            "p99_us": {
+              "stats": {
+                "min": 514,
+                "max": 516,
+                "median": 514,
+                "runs": [
+                  514,
+                  514,
+                  516
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "p999_us": {
+              "stats": {
+                "min": 756,
+                "max": 1168,
+                "median": 797,
+                "runs": [
+                  756,
+                  797,
+                  1168
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "rps": {
+              "stats": {
+                "min": 283534.671,
+                "max": 286692.676,
+                "median": 284573.592,
+                "runs": [
+                  286692.676,
+                  283534.671,
+                  284573.592
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "cores": {
+              "stats": {
+                "min": 6.058416613889165,
+                "max": 6.074730984927264,
+                "median": 6.060429083748878,
+                "runs": [
+                  6.060429083748878,
+                  6.058416613889165,
+                  6.074730984927264
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "cpu_us_per_request": {
+              "stats": {
+                "min": 21.549731785977535,
+                "max": 21.76673210528172,
+                "median": 21.751972695574157,
+                "runs": [
+                  21.549731785977535,
+                  21.76673210528172,
+                  21.751972695574157
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "pss_mib": {
+              "stats": null,
+              "reasons": [
+                "metric_unavailable"
+              ],
+              "rank": null
+            },
+            "rss_mib": {
+              "stats": {
+                "min": 18.46484375,
+                "max": 22.4765625,
+                "median": 19.09765625,
+                "runs": [
+                  22.4765625,
+                  19.09765625,
+                  18.46484375
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "cores_at_p99_slo": {
+              "stats": null,
+              "reasons": [
+                "p99_slo_exceeded"
+              ],
+              "rank": null
+            }
+          }
+        }
+      ],
+      "baseline": "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+      "baseline_reason": null,
+      "pareto": [
+        "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+        "coro/native@6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc"
+      ],
+      "pareto_metrics": [
+        "p99_us",
+        "p999_us",
+        "rps",
+        "cores",
+        "cpu_us_per_request",
+        "rss_mib"
+      ],
+      "paired_order": true
+    },
+    {
+      "cohort_id": "56965387030cd7617f7dd132dadadf1b6d597d898dc8e0c59fac9df5f87c2752",
+      "key": {
+        "batch_id": "7076fc06638c45928825fe8a2075bf9e",
+        "comparison_set": "native-rpc",
+        "environment_sha256": "2451825c885f4d8f26201a4feecde032fe4537a87c9af913f4c0ef66b678c980",
+        "runner_sha256": "aaa258fd8eda3839cf3007b2fc7e1da92dd5ddfc9d00260954ec1588212642a9",
+        "input_sha256": "e0337633d122be523f049b8d464c4b82fb553d2745831a28fdc7a32a66685467",
+        "common": {
+          "runner": "rpc-matrix",
+          "workload": "rpc-matrix-echo-input-v1",
+          "validation_version": "runner-matrix-v2",
+          "histogram_schema": "us1_then_log64_v2",
+          "cpu_window": "warmup_marker_to_process_exit",
+          "memory_window": "post-warmup-point-v1",
+          "latency_window": "send-to-verified-reply-v1",
+          "profile": "full",
+          "payload": 4096,
+          "concurrency": 32,
+          "workers": 4,
+          "handler_us": 0,
+          "pacing_requests_s": null,
+          "warmup_s": 1,
+          "measurement_s": 3,
+          "timeout_ms": 1000,
+          "monitor_cpu": 15,
+          "server_cpus": [
+            16,
+            18,
+            20,
+            22
+          ],
+          "client_cpus": [
+            24,
+            26,
+            28,
+            30
+          ]
+        }
+      },
+      "input_id": "rpc-matrix-echo-input-v1/full/p4096/c32",
+      "candidates": [
+        {
+          "id": "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+          "label": "brpc/native",
+          "build": {
+            "binary_sha256": "92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+            "revision": "stage1-source-tar-sha256:655029dbaa72f7e877cda9f89eb44737f30e842b6628c6e9d4de29b1ffc95f2a",
+            "dependencies": {
+              "apache-brpc-1.15.0-src.tar.gz": "0bc8c2aee810c96e6c77886f828fbfdf32ae353ce997eb46f2772c0088010c35",
+              "ylt-45c6463.tar.gz": "baa6b5c9ffcc0af8252742bba8f0fb9c6d37387c13b2ff5b26d29c6aaff6ee37",
+              "libbrpc.so": "338c4945191d28d8bb3af556e0a3eb52395f72ab3a03a03e0adc7007be40aa4d",
+              "libprotobuf.so.25": "abe5e92d576f7045ce11657251adff0440ad7fb1d3ddbc07616e0f922cb7f1ed",
+              "libgflags.so.2.2": "2eca6f7fdd79578c4112e472dad33342c94ab6e42f99e953e821b2c4362602cc",
+              "libleveldb.so.1": "c546207e7de686131a2645d797690d4aea4d1baf5132123a5d3da97a7136a0ed",
+              "libprotoc.so.25": "250cf205ba1c934aa2141746ae17adeaac985892c25e99c350d8428352067038",
+              "libz.so.1": "ae0b0485bffccd7b374451b52938f67e109c237a4a98679792d5dc1a31270289",
+              "libcrypto.so.3": "776d95d60781f766b1806a64615fbd16af8658fbb63c569efbc5ace42adba6b3",
+              "libssl.so.3": "b267c473b7e4f36979813529f30f6607209e1d8b1aee622779adec36297f77d9",
+              "libstdc++.so.6": "b44435e3ee2bd7f5318bff689d2da78f47071ae7226ee8bb483f4e70680aa386",
+              "libm.so.6": "115dfcb485b3ccbf1f4f55f074349e9ecf70b308d75e6de156397be1d8c1acd8",
+              "libgcc_s.so.1": "2e94b37b721710ff4aa19a3fc0b080378d05f42efa19d2c643c0a2f611268c7c",
+              "libc.so.6": "b96dd981eb1d4f1523a0d60af1f9cfcd293b15ed4f56f8109cb8ef9a32271fb4",
+              "libsnappy.so.1": "679878afcc17cbc1f4ff57776bafa967d2c95825be912481fc6d8d39f9577c70"
+            },
+            "compiler": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+            "flags": [
+              "-I/opt/rpc-full-refactor-20261125/native-stage1/build-cmake",
+              "-I/opt/rpc-full-refactor-20261125/native-stage1/src",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_brpc_upstream-src/src",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_brpc_upstream-build",
+              "-isystem",
+              "/opt/rpc-framework-lab-tiantiyun-20261108/sysroot/usr/include",
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++20"
+            ],
+            "provenance": "declared-hash-verified"
+          },
+          "runs": [
+            {
+              "result_id": "7639f1d8291220bf3dea004573134bdc1b928b99f225d52b3909b06dada8c835",
+              "repeat": 1,
+              "raw_file": "native-rpc/raw/r1-4KiB-c32-brpc/result.json",
+              "raw_sha256": "5045b0dc7657224dee9da95bba70ec9f07d5b2efc7a834814aa1f7efb456b27e",
+              "samples": 150480,
+              "started_utc": "2026-11-25T08:27:54Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "27f37b0ba3978a9e7072ff71c4afc3192f5b92013380e711fed99c730cd878d7",
+              "repeat": 2,
+              "raw_file": "native-rpc/raw/r2-4KiB-c32-brpc/result.json",
+              "raw_sha256": "6ef2f9e1b7118fe3c3b7ca8ec38214e90b2131088331a47e3ae28d8f60c96142",
+              "samples": 151123,
+              "started_utc": "2026-11-25T08:28:48Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "f25b426808eee8f93532246ee10cf8804e0c32bf4f886053f182fc5b9a1ee02d",
+              "repeat": 3,
+              "raw_file": "native-rpc/raw/r3-4KiB-c32-brpc/result.json",
+              "raw_sha256": "1db56406ae800e510c79be498670e5e5126496c18f91ab5a17b128004ea9dc95",
+              "samples": 146249,
+              "started_utc": "2026-11-25T08:29:34Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            }
+          ],
+          "metrics": {
+            "p99_us": {
+              "stats": {
+                "min": 1920,
+                "max": 1952,
+                "median": 1936,
+                "runs": [
+                  1952,
+                  1920,
+                  1936
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "p999_us": {
+              "stats": {
+                "min": 2000,
+                "max": 2144,
+                "median": 2144,
+                "runs": [
+                  2144,
+                  2000,
+                  2144
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "rps": {
+              "stats": {
+                "min": 48745.814,
+                "max": 50370.531,
+                "median": 50156.301,
+                "runs": [
+                  50156.301,
+                  50370.531,
+                  48745.814
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "cores": {
+              "stats": {
+                "min": 1.5499345132206908,
+                "max": 1.5578906579810488,
+                "median": 1.5551220146915476,
+                "runs": [
+                  1.5578906579810488,
+                  1.5551220146915476,
+                  1.5499345132206908
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "cpu_us_per_request": {
+              "stats": {
+                "min": 31.442599736638368,
+                "max": 32.357595607491334,
+                "median": 31.612759170653906,
+                "runs": [
+                  31.612759170653906,
+                  31.442599736638368,
+                  32.357595607491334
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "pss_mib": {
+              "stats": null,
+              "reasons": [
+                "metric_unavailable"
+              ],
+              "rank": null
+            },
+            "rss_mib": {
+              "stats": {
+                "min": 75.89453125,
+                "max": 82.765625,
+                "median": 78.40234375,
+                "runs": [
+                  78.40234375,
+                  75.89453125,
+                  82.765625
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "cores_at_p99_slo": {
+              "stats": null,
+              "reasons": [
+                "p99_slo_exceeded"
+              ],
+              "rank": null
+            }
+          }
+        },
+        {
+          "id": "coro/native@6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc",
+          "label": "coro/native",
+          "build": {
+            "binary_sha256": "6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc",
+            "revision": "stage1-source-tar-sha256:655029dbaa72f7e877cda9f89eb44737f30e842b6628c6e9d4de29b1ffc95f2a",
+            "dependencies": {
+              "apache-brpc-1.15.0-src.tar.gz": "0bc8c2aee810c96e6c77886f828fbfdf32ae353ce997eb46f2772c0088010c35",
+              "ylt-45c6463.tar.gz": "baa6b5c9ffcc0af8252742bba8f0fb9c6d37387c13b2ff5b26d29c6aaff6ee37",
+              "libstdc++.so.6": "b44435e3ee2bd7f5318bff689d2da78f47071ae7226ee8bb483f4e70680aa386",
+              "libm.so.6": "115dfcb485b3ccbf1f4f55f074349e9ecf70b308d75e6de156397be1d8c1acd8",
+              "libgcc_s.so.1": "2e94b37b721710ff4aa19a3fc0b080378d05f42efa19d2c643c0a2f611268c7c",
+              "libc.so.6": "b96dd981eb1d4f1523a0d60af1f9cfcd293b15ed4f56f8109cb8ef9a32271fb4"
+            },
+            "compiler": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+            "flags": [
+              "-I/opt/rpc-full-refactor-20261125/native-stage1/src",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_ylt_upstream-src/include",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_ylt_upstream-src/include/ylt/thirdparty",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_ylt_upstream-src/include/ylt/standalone",
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++20"
+            ],
+            "provenance": "declared-hash-verified"
+          },
+          "runs": [
+            {
+              "result_id": "2b70084db6e73d08707db817a08ab82750ff31078efbf6baad3dfa50bf42d281",
+              "repeat": 1,
+              "raw_file": "native-rpc/raw/r1-4KiB-c32-coro/result.json",
+              "raw_sha256": "3c74e6a6da43794ed368aa799e8c6b5a3fdc234c7ad2db561911fa350a1d271a",
+              "samples": 811580,
+              "started_utc": "2026-11-25T08:27:58Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "bcca3b6f74a7c2b8e66bb2bafa968be85e2c788c74c256f0e3330bc312f3cec4",
+              "repeat": 2,
+              "raw_file": "native-rpc/raw/r2-4KiB-c32-coro/result.json",
+              "raw_sha256": "1b87a2fff6b6d6bebb05c5cc1d77b5e8873aff35aa4babd807170ad9932ee0a9",
+              "samples": 811531,
+              "started_utc": "2026-11-25T08:28:44Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "f82835898545a03b3278d8c60f3ec99450967959eaac370ec3720fe474e46004",
+              "repeat": 3,
+              "raw_file": "native-rpc/raw/r3-4KiB-c32-coro/result.json",
+              "raw_sha256": "9776843fc769e99e09317506389ddb56749fc31d5ce06b17c5bf242f1a5600ec",
+              "samples": 812517,
+              "started_utc": "2026-11-25T08:29:38Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            }
+          ],
+          "metrics": {
+            "p99_us": {
+              "stats": {
+                "min": 141,
+                "max": 145,
+                "median": 143,
+                "runs": [
+                  143,
+                  141,
+                  145
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "p999_us": {
+              "stats": {
+                "min": 265,
+                "max": 340,
+                "median": 309,
+                "runs": [
+                  309,
+                  340,
+                  265
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "rps": {
+              "stats": {
+                "min": 270503.291,
+                "max": 270830.507,
+                "median": 270520.585,
+                "runs": [
+                  270520.585,
+                  270503.291,
+                  270830.507
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "cores": {
+              "stats": {
+                "min": 6.147931966935666,
+                "max": 6.162851066806293,
+                "median": 6.149596805967544,
+                "runs": [
+                  6.149596805967544,
+                  6.162851066806293,
+                  6.147931966935666
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "cpu_us_per_request": {
+              "stats": {
+                "min": 23.131540632380617,
+                "max": 23.216894979982282,
+                "median": 23.161746223416053,
+                "runs": [
+                  23.161746223416053,
+                  23.216894979982282,
+                  23.131540632380617
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "pss_mib": {
+              "stats": null,
+              "reasons": [
+                "metric_unavailable"
+              ],
+              "rank": null
+            },
+            "rss_mib": {
+              "stats": {
+                "min": 15.26953125,
+                "max": 17.33984375,
+                "median": 17.2890625,
+                "runs": [
+                  15.26953125,
+                  17.33984375,
+                  17.2890625
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "cores_at_p99_slo": {
+              "stats": null,
+              "reasons": [
+                "p99_slo_exceeded"
+              ],
+              "rank": null
+            }
+          }
+        }
+      ],
+      "baseline": "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+      "baseline_reason": null,
+      "pareto": [
+        "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+        "coro/native@6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc"
+      ],
+      "pareto_metrics": [
+        "p99_us",
+        "p999_us",
+        "rps",
+        "cores",
+        "cpu_us_per_request",
+        "rss_mib"
+      ],
+      "paired_order": true
+    },
+    {
+      "cohort_id": "9e951343afec7b37fac23148ca7c6e251b2cc90e597e8fbec585f1cc0c758dbf",
+      "key": {
+        "batch_id": "7076fc06638c45928825fe8a2075bf9e",
+        "comparison_set": "native-rpc",
+        "environment_sha256": "2451825c885f4d8f26201a4feecde032fe4537a87c9af913f4c0ef66b678c980",
+        "runner_sha256": "aaa258fd8eda3839cf3007b2fc7e1da92dd5ddfc9d00260954ec1588212642a9",
+        "input_sha256": "12437bc3deb2ac5df8765d9288d012c97314640f196e8672e8712c557bed78cd",
+        "common": {
+          "runner": "rpc-matrix",
+          "workload": "rpc-matrix-echo-input-v1",
+          "validation_version": "runner-matrix-v2",
+          "histogram_schema": "us1_then_log64_v2",
+          "cpu_window": "warmup_marker_to_process_exit",
+          "memory_window": "post-warmup-point-v1",
+          "latency_window": "send-to-verified-reply-v1",
+          "profile": "full",
+          "payload": 64,
+          "concurrency": 128,
+          "workers": 4,
+          "handler_us": 0,
+          "pacing_requests_s": null,
+          "warmup_s": 1,
+          "measurement_s": 3,
+          "timeout_ms": 1000,
+          "monitor_cpu": 15,
+          "server_cpus": [
+            16,
+            18,
+            20,
+            22
+          ],
+          "client_cpus": [
+            24,
+            26,
+            28,
+            30
+          ]
+        }
+      },
+      "input_id": "rpc-matrix-echo-input-v1/full/p64/c128",
+      "candidates": [
+        {
+          "id": "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+          "label": "brpc/native",
+          "build": {
+            "binary_sha256": "92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+            "revision": "stage1-source-tar-sha256:655029dbaa72f7e877cda9f89eb44737f30e842b6628c6e9d4de29b1ffc95f2a",
+            "dependencies": {
+              "apache-brpc-1.15.0-src.tar.gz": "0bc8c2aee810c96e6c77886f828fbfdf32ae353ce997eb46f2772c0088010c35",
+              "ylt-45c6463.tar.gz": "baa6b5c9ffcc0af8252742bba8f0fb9c6d37387c13b2ff5b26d29c6aaff6ee37",
+              "libbrpc.so": "338c4945191d28d8bb3af556e0a3eb52395f72ab3a03a03e0adc7007be40aa4d",
+              "libprotobuf.so.25": "abe5e92d576f7045ce11657251adff0440ad7fb1d3ddbc07616e0f922cb7f1ed",
+              "libgflags.so.2.2": "2eca6f7fdd79578c4112e472dad33342c94ab6e42f99e953e821b2c4362602cc",
+              "libleveldb.so.1": "c546207e7de686131a2645d797690d4aea4d1baf5132123a5d3da97a7136a0ed",
+              "libprotoc.so.25": "250cf205ba1c934aa2141746ae17adeaac985892c25e99c350d8428352067038",
+              "libz.so.1": "ae0b0485bffccd7b374451b52938f67e109c237a4a98679792d5dc1a31270289",
+              "libcrypto.so.3": "776d95d60781f766b1806a64615fbd16af8658fbb63c569efbc5ace42adba6b3",
+              "libssl.so.3": "b267c473b7e4f36979813529f30f6607209e1d8b1aee622779adec36297f77d9",
+              "libstdc++.so.6": "b44435e3ee2bd7f5318bff689d2da78f47071ae7226ee8bb483f4e70680aa386",
+              "libm.so.6": "115dfcb485b3ccbf1f4f55f074349e9ecf70b308d75e6de156397be1d8c1acd8",
+              "libgcc_s.so.1": "2e94b37b721710ff4aa19a3fc0b080378d05f42efa19d2c643c0a2f611268c7c",
+              "libc.so.6": "b96dd981eb1d4f1523a0d60af1f9cfcd293b15ed4f56f8109cb8ef9a32271fb4",
+              "libsnappy.so.1": "679878afcc17cbc1f4ff57776bafa967d2c95825be912481fc6d8d39f9577c70"
+            },
+            "compiler": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+            "flags": [
+              "-I/opt/rpc-full-refactor-20261125/native-stage1/build-cmake",
+              "-I/opt/rpc-full-refactor-20261125/native-stage1/src",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_brpc_upstream-src/src",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_brpc_upstream-build",
+              "-isystem",
+              "/opt/rpc-framework-lab-tiantiyun-20261108/sysroot/usr/include",
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++20"
+            ],
+            "provenance": "declared-hash-verified"
+          },
+          "runs": [
+            {
+              "result_id": "3f79e082485131458de5d4b862c19ca4128b59e5af70eea46172160deefccd2e",
+              "repeat": 1,
+              "raw_file": "native-rpc/raw/r1-64B-c128-brpc/result.json",
+              "raw_sha256": "ae783dcdf6ea972ef4857d57db10d67249a7219bd475f2a1a1f5093ade5646ac",
+              "samples": 174475,
+              "started_utc": "2026-11-25T08:27:37Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "d92b164244762461cde788bdb43a342ea9789e08e8fa2887db056148c5a02055",
+              "repeat": 2,
+              "raw_file": "native-rpc/raw/r2-64B-c128-brpc/result.json",
+              "raw_sha256": "ab0803efdb68fb91da3ac8cc739f6250d35f3d7314ad5ea7ea72e3783e33849d",
+              "samples": 173302,
+              "started_utc": "2026-11-25T08:28:31Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "0da520d81f33c547389990cd3b0f057ae9ddc031a7e770679d22e948f4dba8cb",
+              "repeat": 3,
+              "raw_file": "native-rpc/raw/r3-64B-c128-brpc/result.json",
+              "raw_sha256": "72450fd4313636438c0246e664653126bcd769208d9f1bcd22e5e30cd9ef0ecb",
+              "samples": 173956,
+              "started_utc": "2026-11-25T08:29:17Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            }
+          ],
+          "metrics": {
+            "p99_us": {
+              "stats": {
+                "min": 6272,
+                "max": 6528,
+                "median": 6400,
+                "runs": [
+                  6400,
+                  6272,
+                  6528
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "p999_us": {
+              "stats": {
+                "min": 6848,
+                "max": 7424,
+                "median": 6848,
+                "runs": [
+                  6848,
+                  6848,
+                  7424
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "rps": {
+              "stats": {
+                "min": 57752.022,
+                "max": 58142.996,
+                "median": 57970.249,
+                "runs": [
+                  58142.996,
+                  57752.022,
+                  57970.249
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "cores": {
+              "stats": {
+                "min": 1.5319711370451359,
+                "max": 1.5373114004441522,
+                "median": 1.5334795135206702,
+                "runs": [
+                  1.5334795135206702,
+                  1.5373114004441522,
+                  1.5319711370451359
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "cpu_us_per_request": {
+              "stats": {
+                "min": 26.853589339446913,
+                "max": 27.129802310417652,
+                "median": 26.902032697923612,
+                "runs": [
+                  26.853589339446913,
+                  27.129802310417652,
+                  26.902032697923612
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "pss_mib": {
+              "stats": null,
+              "reasons": [
+                "metric_unavailable"
+              ],
+              "rank": null
+            },
+            "rss_mib": {
+              "stats": {
+                "min": 78.35546875,
+                "max": 86.00390625,
+                "median": 84.16015625,
+                "runs": [
+                  78.35546875,
+                  84.16015625,
+                  86.00390625
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "cores_at_p99_slo": {
+              "stats": null,
+              "reasons": [
+                "p99_slo_exceeded"
+              ],
+              "rank": null
+            }
+          }
+        },
+        {
+          "id": "coro/native@6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc",
+          "label": "coro/native",
+          "build": {
+            "binary_sha256": "6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc",
+            "revision": "stage1-source-tar-sha256:655029dbaa72f7e877cda9f89eb44737f30e842b6628c6e9d4de29b1ffc95f2a",
+            "dependencies": {
+              "apache-brpc-1.15.0-src.tar.gz": "0bc8c2aee810c96e6c77886f828fbfdf32ae353ce997eb46f2772c0088010c35",
+              "ylt-45c6463.tar.gz": "baa6b5c9ffcc0af8252742bba8f0fb9c6d37387c13b2ff5b26d29c6aaff6ee37",
+              "libstdc++.so.6": "b44435e3ee2bd7f5318bff689d2da78f47071ae7226ee8bb483f4e70680aa386",
+              "libm.so.6": "115dfcb485b3ccbf1f4f55f074349e9ecf70b308d75e6de156397be1d8c1acd8",
+              "libgcc_s.so.1": "2e94b37b721710ff4aa19a3fc0b080378d05f42efa19d2c643c0a2f611268c7c",
+              "libc.so.6": "b96dd981eb1d4f1523a0d60af1f9cfcd293b15ed4f56f8109cb8ef9a32271fb4"
+            },
+            "compiler": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+            "flags": [
+              "-I/opt/rpc-full-refactor-20261125/native-stage1/src",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_ylt_upstream-src/include",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_ylt_upstream-src/include/ylt/thirdparty",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_ylt_upstream-src/include/ylt/standalone",
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++20"
+            ],
+            "provenance": "declared-hash-verified"
+          },
+          "runs": [
+            {
+              "result_id": "747fb7723f8f9128f7ef90eed2cf723e98a02bd468136ad445573f6d368b13c3",
+              "repeat": 1,
+              "raw_file": "native-rpc/raw/r1-64B-c128-coro/result.json",
+              "raw_sha256": "ae0fc66259f6b6a1be7fd1125cda60a16e6883a8711a3e3b143dd80f3db65653",
+              "samples": 968020,
+              "started_utc": "2026-11-25T08:27:41Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "af49b5554480a5cd7f4ab69bcd6c771a3f409242b0029972ddc8ab90f6d3d37e",
+              "repeat": 2,
+              "raw_file": "native-rpc/raw/r2-64B-c128-coro/result.json",
+              "raw_sha256": "4d67b523e9d316de5fe3a08ae81aa30c9bb3bc5fa556252a6059befae2f314a5",
+              "samples": 936261,
+              "started_utc": "2026-11-25T08:28:27Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "81741b6a4600cc49786f9d3c0c21117fe00e2f27e2d26f0cf7eebce0068fd434",
+              "repeat": 3,
+              "raw_file": "native-rpc/raw/r3-64B-c128-coro/result.json",
+              "raw_sha256": "1e98653e4089ec8e968b0d6681102baee2cfa97fe761f245508ecd634bfa2605",
+              "samples": 967039,
+              "started_utc": "2026-11-25T08:29:21Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            }
+          ],
+          "metrics": {
+            "p99_us": {
+              "stats": {
+                "min": 446,
+                "max": 478,
+                "median": 460,
+                "runs": [
+                  478,
+                  460,
+                  446
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "p999_us": {
+              "stats": {
+                "min": 754,
+                "max": 2912,
+                "median": 949,
+                "runs": [
+                  949,
+                  2912,
+                  754
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "rps": {
+              "stats": {
+                "min": 312063.822,
+                "max": 322652.957,
+                "median": 322326.14,
+                "runs": [
+                  322652.957,
+                  312063.822,
+                  322326.14
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "cores": {
+              "stats": {
+                "min": 5.840777010164647,
+                "max": 5.985028713652471,
+                "median": 5.98295613417858,
+                "runs": [
+                  5.98295613417858,
+                  5.840777010164647,
+                  5.985028713652471
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "cpu_us_per_request": {
+              "stats": {
+                "min": 18.896852337761615,
+                "max": 19.07150463385744,
+                "median": 18.929498189835158,
+                "runs": [
+                  18.896852337761615,
+                  19.07150463385744,
+                  18.929498189835158
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "pss_mib": {
+              "stats": null,
+              "reasons": [
+                "metric_unavailable"
+              ],
+              "rank": null
+            },
+            "rss_mib": {
+              "stats": {
+                "min": 18.4765625,
+                "max": 22.48828125,
+                "median": 20.54296875,
+                "runs": [
+                  22.48828125,
+                  18.4765625,
+                  20.54296875
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "cores_at_p99_slo": {
+              "stats": null,
+              "reasons": [
+                "p99_slo_exceeded"
+              ],
+              "rank": null
+            }
+          }
+        }
+      ],
+      "baseline": "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+      "baseline_reason": null,
+      "pareto": [
+        "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+        "coro/native@6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc"
+      ],
+      "pareto_metrics": [
+        "p99_us",
+        "p999_us",
+        "rps",
+        "cores",
+        "cpu_us_per_request",
+        "rss_mib"
+      ],
+      "paired_order": true
+    },
+    {
+      "cohort_id": "c8de82a6bea50d87227ed76369c1db5bc783bd1d6a8f9a9640c3b99cdeee18d6",
+      "key": {
+        "batch_id": "7076fc06638c45928825fe8a2075bf9e",
+        "comparison_set": "native-rpc",
+        "environment_sha256": "2451825c885f4d8f26201a4feecde032fe4537a87c9af913f4c0ef66b678c980",
+        "runner_sha256": "aaa258fd8eda3839cf3007b2fc7e1da92dd5ddfc9d00260954ec1588212642a9",
+        "input_sha256": "d1b0bec2424e7425d1814f8a7999bc512e3ded47e5ae84869dd3d35bf94a9c65",
+        "common": {
+          "runner": "rpc-matrix",
+          "workload": "rpc-matrix-echo-input-v1",
+          "validation_version": "runner-matrix-v2",
+          "histogram_schema": "us1_then_log64_v2",
+          "cpu_window": "warmup_marker_to_process_exit",
+          "memory_window": "post-warmup-point-v1",
+          "latency_window": "send-to-verified-reply-v1",
+          "profile": "full",
+          "payload": 4096,
+          "concurrency": 1,
+          "workers": 4,
+          "handler_us": 0,
+          "pacing_requests_s": null,
+          "warmup_s": 1,
+          "measurement_s": 3,
+          "timeout_ms": 1000,
+          "monitor_cpu": 15,
+          "server_cpus": [
+            16,
+            18,
+            20,
+            22
+          ],
+          "client_cpus": [
+            24,
+            26,
+            28,
+            30
+          ]
+        }
+      },
+      "input_id": "rpc-matrix-echo-input-v1/full/p4096/c1",
+      "candidates": [
+        {
+          "id": "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+          "label": "brpc/native",
+          "build": {
+            "binary_sha256": "92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+            "revision": "stage1-source-tar-sha256:655029dbaa72f7e877cda9f89eb44737f30e842b6628c6e9d4de29b1ffc95f2a",
+            "dependencies": {
+              "apache-brpc-1.15.0-src.tar.gz": "0bc8c2aee810c96e6c77886f828fbfdf32ae353ce997eb46f2772c0088010c35",
+              "ylt-45c6463.tar.gz": "baa6b5c9ffcc0af8252742bba8f0fb9c6d37387c13b2ff5b26d29c6aaff6ee37",
+              "libbrpc.so": "338c4945191d28d8bb3af556e0a3eb52395f72ab3a03a03e0adc7007be40aa4d",
+              "libprotobuf.so.25": "abe5e92d576f7045ce11657251adff0440ad7fb1d3ddbc07616e0f922cb7f1ed",
+              "libgflags.so.2.2": "2eca6f7fdd79578c4112e472dad33342c94ab6e42f99e953e821b2c4362602cc",
+              "libleveldb.so.1": "c546207e7de686131a2645d797690d4aea4d1baf5132123a5d3da97a7136a0ed",
+              "libprotoc.so.25": "250cf205ba1c934aa2141746ae17adeaac985892c25e99c350d8428352067038",
+              "libz.so.1": "ae0b0485bffccd7b374451b52938f67e109c237a4a98679792d5dc1a31270289",
+              "libcrypto.so.3": "776d95d60781f766b1806a64615fbd16af8658fbb63c569efbc5ace42adba6b3",
+              "libssl.so.3": "b267c473b7e4f36979813529f30f6607209e1d8b1aee622779adec36297f77d9",
+              "libstdc++.so.6": "b44435e3ee2bd7f5318bff689d2da78f47071ae7226ee8bb483f4e70680aa386",
+              "libm.so.6": "115dfcb485b3ccbf1f4f55f074349e9ecf70b308d75e6de156397be1d8c1acd8",
+              "libgcc_s.so.1": "2e94b37b721710ff4aa19a3fc0b080378d05f42efa19d2c643c0a2f611268c7c",
+              "libc.so.6": "b96dd981eb1d4f1523a0d60af1f9cfcd293b15ed4f56f8109cb8ef9a32271fb4",
+              "libsnappy.so.1": "679878afcc17cbc1f4ff57776bafa967d2c95825be912481fc6d8d39f9577c70"
+            },
+            "compiler": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+            "flags": [
+              "-I/opt/rpc-full-refactor-20261125/native-stage1/build-cmake",
+              "-I/opt/rpc-full-refactor-20261125/native-stage1/src",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_brpc_upstream-src/src",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_brpc_upstream-build",
+              "-isystem",
+              "/opt/rpc-framework-lab-tiantiyun-20261108/sysroot/usr/include",
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++20"
+            ],
+            "provenance": "declared-hash-verified"
+          },
+          "runs": [
+            {
+              "result_id": "8b6ed76c8c70f3827e983124bebb7be337f0c24189ac3a7973866a5be5690f1b",
+              "repeat": 1,
+              "raw_file": "native-rpc/raw/r1-4KiB-c1-brpc/result.json",
+              "raw_sha256": "b6120e5f5eb378c8447e436a0cdab895efe1cccfe9ff48c616e90500c84832c7",
+              "samples": 76815,
+              "started_utc": "2026-11-25T08:27:49Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "624d6a5d6a50328059b7b2d372510c36d4a3c2e54da19cceb57783eef80d963b",
+              "repeat": 2,
+              "raw_file": "native-rpc/raw/r2-4KiB-c1-brpc/result.json",
+              "raw_sha256": "dea9e6a9aeb0cf943039c9c7e1b807a097e5463745eae5d361dbf2b2644da4f3",
+              "samples": 76841,
+              "started_utc": "2026-11-25T08:28:35Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "e451182ec04559dce0acf8482c13b9f8416d17b076da4f10772f3dcecf297a3f",
+              "repeat": 3,
+              "raw_file": "native-rpc/raw/r3-4KiB-c1-brpc/result.json",
+              "raw_sha256": "02f26a4deb43dfe896031e916fe95a5c0bff16d8c3758c712f8071b4770500c9",
+              "samples": 75129,
+              "started_utc": "2026-11-25T08:29:30Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            }
+          ],
+          "metrics": {
+            "p99_us": {
+              "stats": {
+                "min": 78,
+                "max": 81,
+                "median": 80,
+                "runs": [
+                  80,
+                  78,
+                  81
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "p999_us": {
+              "stats": {
+                "min": 123,
+                "max": 125,
+                "median": 123,
+                "runs": [
+                  123,
+                  123,
+                  125
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": true
+            },
+            "rps": {
+              "stats": {
+                "min": 25042.723,
+                "max": 25613.666,
+                "median": 25604.843,
+                "runs": [
+                  25604.843,
+                  25613.666,
+                  25042.723
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "cores": {
+              "stats": {
+                "min": 0.9194204476650563,
+                "max": 0.9201030371817374,
+                "median": 0.9197066531590486,
+                "runs": [
+                  0.9201030371817374,
+                  0.9197066531590486,
+                  0.9194204476650563
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "cpu_us_per_request": {
+              "stats": {
+                "min": 36.562811519891724,
+                "max": 37.37784344261204,
+                "median": 36.580758966347716,
+                "runs": [
+                  36.580758966347716,
+                  36.562811519891724,
+                  37.37784344261204
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "pss_mib": {
+              "stats": null,
+              "reasons": [
+                "metric_unavailable"
+              ],
+              "rank": null
+            },
+            "rss_mib": {
+              "stats": {
+                "min": 70.70703125,
+                "max": 75.0078125,
+                "median": 74.546875,
+                "runs": [
+                  70.70703125,
+                  74.546875,
+                  75.0078125
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "cores_at_p99_slo": {
+              "stats": null,
+              "reasons": [
+                "p99_slo_exceeded"
+              ],
+              "rank": null
+            }
+          }
+        },
+        {
+          "id": "coro/native@6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc",
+          "label": "coro/native",
+          "build": {
+            "binary_sha256": "6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc",
+            "revision": "stage1-source-tar-sha256:655029dbaa72f7e877cda9f89eb44737f30e842b6628c6e9d4de29b1ffc95f2a",
+            "dependencies": {
+              "apache-brpc-1.15.0-src.tar.gz": "0bc8c2aee810c96e6c77886f828fbfdf32ae353ce997eb46f2772c0088010c35",
+              "ylt-45c6463.tar.gz": "baa6b5c9ffcc0af8252742bba8f0fb9c6d37387c13b2ff5b26d29c6aaff6ee37",
+              "libstdc++.so.6": "b44435e3ee2bd7f5318bff689d2da78f47071ae7226ee8bb483f4e70680aa386",
+              "libm.so.6": "115dfcb485b3ccbf1f4f55f074349e9ecf70b308d75e6de156397be1d8c1acd8",
+              "libgcc_s.so.1": "2e94b37b721710ff4aa19a3fc0b080378d05f42efa19d2c643c0a2f611268c7c",
+              "libc.so.6": "b96dd981eb1d4f1523a0d60af1f9cfcd293b15ed4f56f8109cb8ef9a32271fb4"
+            },
+            "compiler": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+            "flags": [
+              "-I/opt/rpc-full-refactor-20261125/native-stage1/src",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_ylt_upstream-src/include",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_ylt_upstream-src/include/ylt/thirdparty",
+              "-isystem",
+              "/opt/rpc-full-refactor-20261125/native-stage1/build-cmake/_deps/lab_ylt_upstream-src/include/ylt/standalone",
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++20"
+            ],
+            "provenance": "declared-hash-verified"
+          },
+          "runs": [
+            {
+              "result_id": "5b259e26b68c7250fef161068a1f6d22d4783092e4a246049306d3221ef782af",
+              "repeat": 1,
+              "raw_file": "native-rpc/raw/r1-4KiB-c1-coro/result.json",
+              "raw_sha256": "ab267ddf035d17032922a08c65be7ddf11e0e90357287199237006beca36011c",
+              "samples": 91879,
+              "started_utc": "2026-11-25T08:27:45Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "2ac42b8f89017ead827f67e4e9c772dd040ae413b9df9e5738ece0513290d6fe",
+              "repeat": 2,
+              "raw_file": "native-rpc/raw/r2-4KiB-c1-coro/result.json",
+              "raw_sha256": "2ed7a9099a50f71fa252c9b86fc4cb5e2cf0e905eabdd0ecdd18e829b3a9d9b3",
+              "samples": 92397,
+              "started_utc": "2026-11-25T08:28:40Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            },
+            {
+              "result_id": "ffae7a6af931c7b4397532d3b4540083727faae37883d7f24c68f08e1a54ba9c",
+              "repeat": 3,
+              "raw_file": "native-rpc/raw/r3-4KiB-c1-coro/result.json",
+              "raw_sha256": "e5ba7407a15645a7e0e700a4f81c923340f1c727d48b0bf76436ec23dae7fb92",
+              "samples": 88417,
+              "started_utc": "2026-11-25T08:29:26Z",
+              "finished_utc": "2026-11-25T08:29:51.302701+00:00",
+              "time_scope": "case-start/job-finish",
+              "checkout_sha": null,
+              "experiment": "native-rpc"
+            }
+          ],
+          "metrics": {
+            "p99_us": {
+              "stats": {
+                "min": 48,
+                "max": 49,
+                "median": 49,
+                "runs": [
+                  49,
+                  48,
+                  49
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "p999_us": {
+              "stats": {
+                "min": 65,
+                "max": 229,
+                "median": 76,
+                "runs": [
+                  76,
+                  65,
+                  229
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "rps": {
+              "stats": {
+                "min": 29472.316,
+                "max": 30798.844,
+                "median": 30626.297,
+                "runs": [
+                  30626.297,
+                  30798.844,
+                  29472.316
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "cores": {
+              "stats": {
+                "min": 0.9221786402820414,
+                "max": 0.9550776720594308,
+                "median": 0.9505952913331691,
+                "runs": [
+                  0.9505952913331691,
+                  0.9550776720594308,
+                  0.9221786402820414
+                ]
+              },
+              "reasons": [],
+              "rank": 2,
+              "overlaps_best_range": false
+            },
+            "cpu_us_per_request": {
+              "stats": {
+                "min": 31.58934032804014,
+                "max": 32.14122849678229,
+                "median": 31.616556814615194,
+                "runs": [
+                  31.58934032804014,
+                  31.616556814615194,
+                  32.14122849678229
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "pss_mib": {
+              "stats": null,
+              "reasons": [
+                "metric_unavailable"
+              ],
+              "rank": null
+            },
+            "rss_mib": {
+              "stats": {
+                "min": 15.9921875,
+                "max": 15.99609375,
+                "median": 15.99609375,
+                "runs": [
+                  15.99609375,
+                  15.9921875,
+                  15.99609375
+                ]
+              },
+              "reasons": [],
+              "rank": 1,
+              "overlaps_best_range": true
+            },
+            "cores_at_p99_slo": {
+              "stats": null,
+              "reasons": [
+                "p99_slo_exceeded"
+              ],
+              "rank": null
+            }
+          }
+        }
+      ],
+      "baseline": "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+      "baseline_reason": null,
+      "pareto": [
+        "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+        "coro/native@6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc"
+      ],
+      "pareto_metrics": [
+        "p99_us",
+        "p999_us",
+        "rps",
+        "cores",
+        "cpu_us_per_request",
+        "rss_mib"
+      ],
+      "paired_order": true
+    }
+  ],
+  "exclusions": [],
+  "matrices": [
+    {
+      "comparison_set": "native-rpc",
+      "cohorts": [
+        "08cfc68d2841113a83a954096b5f4fdfd599a1bcbd849809c38285fc523f89eb",
+        "0acddf64b850146bf31506bd70c924032ef0fd8f1c7cbad6af77b059a566ca7d",
+        "4575b87abe1223345c9ed9eb4444e0ecba98bc437055e0274c55eb679e2a4e5a",
+        "56965387030cd7617f7dd132dadadf1b6d597d898dc8e0c59fac9df5f87c2752",
+        "9e951343afec7b37fac23148ca7c6e251b2cc90e597e8fbec585f1cc0c758dbf",
+        "c8de82a6bea50d87227ed76369c1db5bc783bd1d6a8f9a9640c3b99cdeee18d6"
+      ],
+      "weighting": "equal; exp(mean(log(direction-adjusted metric/base))); higher is better",
+      "metrics": {
+        "p99_us": [
+          {
+            "candidate_id": "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+            "valid_cases": 6,
+            "planned_cases": 6,
+            "wins": 0,
+            "ties": 6,
+            "losses": 0,
+            "overlapping": 0,
+            "geometric_mean_factor": 1.0
+          },
+          {
+            "candidate_id": "coro/native@6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc",
+            "valid_cases": 6,
+            "planned_cases": 6,
+            "wins": 6,
+            "ties": 0,
+            "losses": 0,
+            "overlapping": 0,
+            "geometric_mean_factor": 6.693443278441073
+          }
+        ],
+        "p999_us": [
+          {
+            "candidate_id": "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+            "valid_cases": 6,
+            "planned_cases": 6,
+            "wins": 0,
+            "ties": 6,
+            "losses": 0,
+            "overlapping": 0,
+            "geometric_mean_factor": 1.0
+          },
+          {
+            "candidate_id": "coro/native@6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc",
+            "valid_cases": 6,
+            "planned_cases": 6,
+            "wins": 5,
+            "ties": 0,
+            "losses": 0,
+            "overlapping": 1,
+            "geometric_mean_factor": 4.9619011820630226
+          }
+        ],
+        "rps": [
+          {
+            "candidate_id": "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+            "valid_cases": 6,
+            "planned_cases": 6,
+            "wins": 0,
+            "ties": 6,
+            "losses": 0,
+            "overlapping": 0,
+            "geometric_mean_factor": 1.0
+          },
+          {
+            "candidate_id": "coro/native@6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc",
+            "valid_cases": 6,
+            "planned_cases": 6,
+            "wins": 6,
+            "ties": 0,
+            "losses": 0,
+            "overlapping": 0,
+            "geometric_mean_factor": 3.2773038861813775
+          }
+        ],
+        "cores": [
+          {
+            "candidate_id": "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+            "valid_cases": 6,
+            "planned_cases": 6,
+            "wins": 0,
+            "ties": 6,
+            "losses": 0,
+            "overlapping": 0,
+            "geometric_mean_factor": 1.0
+          },
+          {
+            "candidate_id": "coro/native@6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc",
+            "valid_cases": 6,
+            "planned_cases": 6,
+            "wins": 0,
+            "ties": 0,
+            "losses": 6,
+            "overlapping": 0,
+            "geometric_mean_factor": 0.3964140196897184
+          }
+        ],
+        "cpu_us_per_request": [
+          {
+            "candidate_id": "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+            "valid_cases": 6,
+            "planned_cases": 6,
+            "wins": 0,
+            "ties": 6,
+            "losses": 0,
+            "overlapping": 0,
+            "geometric_mean_factor": 1.0
+          },
+          {
+            "candidate_id": "coro/native@6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc",
+            "valid_cases": 6,
+            "planned_cases": 6,
+            "wins": 6,
+            "ties": 0,
+            "losses": 0,
+            "overlapping": 0,
+            "geometric_mean_factor": 1.2987498234491366
+          }
+        ],
+        "pss_mib": [
+          {
+            "candidate_id": "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+            "valid_cases": 0,
+            "planned_cases": 6,
+            "wins": 0,
+            "ties": 0,
+            "losses": 0,
+            "overlapping": 0,
+            "geometric_mean_factor": null
+          },
+          {
+            "candidate_id": "coro/native@6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc",
+            "valid_cases": 0,
+            "planned_cases": 6,
+            "wins": 0,
+            "ties": 0,
+            "losses": 0,
+            "overlapping": 0,
+            "geometric_mean_factor": null
+          }
+        ],
+        "rss_mib": [
+          {
+            "candidate_id": "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+            "valid_cases": 6,
+            "planned_cases": 6,
+            "wins": 0,
+            "ties": 6,
+            "losses": 0,
+            "overlapping": 0,
+            "geometric_mean_factor": 1.0
+          },
+          {
+            "candidate_id": "coro/native@6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc",
+            "valid_cases": 6,
+            "planned_cases": 6,
+            "wins": 6,
+            "ties": 0,
+            "losses": 0,
+            "overlapping": 0,
+            "geometric_mean_factor": 4.545474895118706
+          }
+        ],
+        "cores_at_p99_slo": [
+          {
+            "candidate_id": "brpc/native@92e78422a3e3196d2551cd3bc4abfc12a5200677159efebe69eeb1bd51e05181",
+            "valid_cases": 0,
+            "planned_cases": 6,
+            "wins": 0,
+            "ties": 0,
+            "losses": 0,
+            "overlapping": 0,
+            "geometric_mean_factor": null
+          },
+          {
+            "candidate_id": "coro/native@6198008c33b63679c6811138dd5f0853735d42f765d7d2ca8aabb5e163cccdfc",
+            "valid_cases": 0,
+            "planned_cases": 6,
+            "wins": 0,
+            "ties": 0,
+            "losses": 0,
+            "overlapping": 0,
+            "geometric_mean_factor": null
+          }
+        ]
+      }
+    }
+  ]
+}

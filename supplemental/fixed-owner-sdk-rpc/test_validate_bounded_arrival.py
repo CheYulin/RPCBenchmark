@@ -81,7 +81,7 @@ def rpc_result(backend="brpc", primary=100_000, extra=0, smoke=True):
 
 class BoundedArrivals(unittest.TestCase):
     def test_legacy_source_and_old_default_untouched(self):
-        self.assertEqual(hashlib.sha256((HERE/"validate_fixed_arrival.py").read_bytes()).hexdigest(),
+        self.assertEqual(hashlib.sha256((HERE/"frozen/validate_fixed_arrival.py").read_bytes()).hexdigest(),
                          "323275cac5978684cc88d29853c3f2154c96d35ec1f02ef89946c36b30a0ff04")
         metric, ledger = fixture(smoke=False)
         delay_rows(ledger, {(1, 0)}, 2_000_000)

@@ -1,0 +1,1798 @@
+{
+  "schema": "ipc-adaptive-v1",
+  "cases": 66,
+  "success": 30183109,
+  "errors": 0,
+  "rows": [
+    {
+      "variant": "poll",
+      "family": "boost",
+      "profile": "paced",
+      "payload": 64,
+      "concurrency": 1,
+      "metrics": {
+        "rps": {
+          "median": 1000.0,
+          "min": 1000.0,
+          "max": 1000.0
+        },
+        "p50_us": {
+          "median": 5,
+          "min": 5,
+          "max": 5
+        },
+        "p99_us": {
+          "median": 7,
+          "min": 7,
+          "max": 7
+        },
+        "p999_us": {
+          "median": 9,
+          "min": 9,
+          "max": 21
+        },
+        "max_us": {
+          "median": 17.875,
+          "min": 14.713,
+          "max": 22.911
+        },
+        "cores": {
+          "median": 1.9938309032439032,
+          "min": 1.993810995640283,
+          "max": 1.9940592700511615
+        },
+        "late_p99_us": {
+          "median": 1,
+          "min": 1,
+          "max": 5
+        },
+        "late_p999_us": {
+          "median": 2,
+          "min": 1,
+          "max": 16
+        },
+        "scheduled_p99_us": {
+          "median": 8,
+          "min": 7,
+          "max": 12
+        },
+        "scheduled_p999_us": {
+          "median": 11,
+          "min": 11,
+          "max": 21
+        },
+        "pss_mib": {
+          "median": 3.0478515625,
+          "min": 3.0458984375,
+          "max": 3.0498046875
+        }
+      },
+      "runs": 3,
+      "samples": 30000,
+      "min_samples": 10000,
+      "tail_warning": false,
+      "backoff_log": "BACKOFF policy=poll spin_us=0 sleep_ns=1000 timer_slack_ns=50000"
+    },
+    {
+      "variant": "poll",
+      "family": "boost",
+      "profile": "paced",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 1000.0,
+          "min": 1000.0,
+          "max": 1000.0
+        },
+        "p50_us": {
+          "median": 5,
+          "min": 5,
+          "max": 5
+        },
+        "p99_us": {
+          "median": 9,
+          "min": 8,
+          "max": 9
+        },
+        "p999_us": {
+          "median": 12,
+          "min": 11,
+          "max": 12
+        },
+        "max_us": {
+          "median": 25.019,
+          "min": 23.378,
+          "max": 27.285
+        },
+        "cores": {
+          "median": 1.9938347030225092,
+          "min": 1.9937008101930893,
+          "max": 1.9939870119176737
+        },
+        "late_p99_us": {
+          "median": 5,
+          "min": 5,
+          "max": 5
+        },
+        "late_p999_us": {
+          "median": 6,
+          "min": 5,
+          "max": 8
+        },
+        "scheduled_p99_us": {
+          "median": 12,
+          "min": 12,
+          "max": 12
+        },
+        "scheduled_p999_us": {
+          "median": 16,
+          "min": 15,
+          "max": 17
+        },
+        "pss_mib": {
+          "median": 276.5009765625,
+          "min": 276.4970703125,
+          "max": 276.501953125
+        }
+      },
+      "runs": 3,
+      "samples": 30000,
+      "min_samples": 10000,
+      "tail_warning": false,
+      "backoff_log": "BACKOFF policy=poll spin_us=0 sleep_ns=1000 timer_slack_ns=50000"
+    },
+    {
+      "variant": "poll",
+      "family": "iox",
+      "profile": "paced",
+      "payload": 64,
+      "concurrency": 1,
+      "metrics": {
+        "rps": {
+          "median": 1000.0,
+          "min": 999.8,
+          "max": 1000.0
+        },
+        "p50_us": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "p99_us": {
+          "median": 4,
+          "min": 4,
+          "max": 4
+        },
+        "p999_us": {
+          "median": 8,
+          "min": 7,
+          "max": 9
+        },
+        "max_us": {
+          "median": 31.692,
+          "min": 28.459,
+          "max": 3614.818
+        },
+        "cores": {
+          "median": 1.993850286539481,
+          "min": 1.9935632683942743,
+          "max": 1.9938509552542807
+        },
+        "late_p99_us": {
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "late_p999_us": {
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "scheduled_p99_us": {
+          "median": 4,
+          "min": 4,
+          "max": 4
+        },
+        "scheduled_p999_us": {
+          "median": 12,
+          "min": 11,
+          "max": 14
+        },
+        "pss_mib": {
+          "median": 9.9208984375,
+          "min": 9.9189453125,
+          "max": 9.9248046875
+        }
+      },
+      "runs": 3,
+      "samples": 29998,
+      "min_samples": 9998,
+      "tail_warning": true,
+      "backoff_log": "BACKOFF policy=poll spin_us=0 sleep_ns=1000 timer_slack_ns=50000"
+    },
+    {
+      "variant": "poll",
+      "family": "iox",
+      "profile": "paced",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 1000.0,
+          "min": 1000.0,
+          "max": 1000.0
+        },
+        "p50_us": {
+          "median": 12,
+          "min": 12,
+          "max": 12
+        },
+        "p99_us": {
+          "median": 31,
+          "min": 30,
+          "max": 31
+        },
+        "p999_us": {
+          "median": 37,
+          "min": 35,
+          "max": 38
+        },
+        "max_us": {
+          "median": 543.708,
+          "min": 242.716,
+          "max": 703.743
+        },
+        "cores": {
+          "median": 1.9937198227430855,
+          "min": 1.9935981045557971,
+          "max": 1.9938104553451088
+        },
+        "late_p99_us": {
+          "median": 5,
+          "min": 5,
+          "max": 5
+        },
+        "late_p999_us": {
+          "median": 10,
+          "min": 6,
+          "max": 12
+        },
+        "scheduled_p99_us": {
+          "median": 33,
+          "min": 32,
+          "max": 33
+        },
+        "scheduled_p999_us": {
+          "median": 40,
+          "min": 38,
+          "max": 43
+        },
+        "pss_mib": {
+          "median": 323.5234375,
+          "min": 323.513671875,
+          "max": 323.5283203125
+        }
+      },
+      "runs": 3,
+      "samples": 30000,
+      "min_samples": 10000,
+      "tail_warning": false,
+      "backoff_log": "BACKOFF policy=poll spin_us=0 sleep_ns=1000 timer_slack_ns=50000"
+    },
+    {
+      "variant": "spin20-sleep1",
+      "family": "boost",
+      "profile": "paced",
+      "payload": 64,
+      "concurrency": 1,
+      "metrics": {
+        "rps": {
+          "median": 1000.0,
+          "min": 1000.0,
+          "max": 1000.0
+        },
+        "p50_us": {
+          "median": 4,
+          "min": 3,
+          "max": 4
+        },
+        "p99_us": {
+          "median": 9,
+          "min": 8,
+          "max": 10
+        },
+        "p999_us": {
+          "median": 14,
+          "min": 12,
+          "max": 30
+        },
+        "max_us": {
+          "median": 23.025,
+          "min": 22.859,
+          "max": 89.607
+        },
+        "cores": {
+          "median": 0.9148893243475905,
+          "min": 0.9147549734698155,
+          "max": 0.9184603702746482
+        },
+        "late_p99_us": {
+          "median": 4,
+          "min": 4,
+          "max": 6
+        },
+        "late_p999_us": {
+          "median": 10,
+          "min": 8,
+          "max": 19
+        },
+        "scheduled_p99_us": {
+          "median": 12,
+          "min": 11,
+          "max": 14
+        },
+        "scheduled_p999_us": {
+          "median": 19,
+          "min": 16,
+          "max": 54
+        },
+        "pss_mib": {
+          "median": 3.0478515625,
+          "min": 3.0458984375,
+          "max": 3.0517578125
+        }
+      },
+      "runs": 3,
+      "samples": 30000,
+      "min_samples": 10000,
+      "tail_warning": false,
+      "backoff_log": "BACKOFF policy=sleep spin_us=20 sleep_ns=1000 timer_slack_ns=1"
+    },
+    {
+      "variant": "spin20-sleep1",
+      "family": "boost",
+      "profile": "paced",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 1000.0,
+          "min": 1000.0,
+          "max": 1000.0
+        },
+        "p50_us": {
+          "median": 5,
+          "min": 5,
+          "max": 7
+        },
+        "p99_us": {
+          "median": 12,
+          "min": 12,
+          "max": 13
+        },
+        "p999_us": {
+          "median": 22,
+          "min": 15,
+          "max": 26
+        },
+        "max_us": {
+          "median": 1837.299,
+          "min": 1191.572,
+          "max": 1848.831
+        },
+        "cores": {
+          "median": 1.4789111835408795,
+          "min": 1.475841349494865,
+          "max": 1.4817301207545548
+        },
+        "late_p99_us": {
+          "median": 8,
+          "min": 7,
+          "max": 9
+        },
+        "late_p999_us": {
+          "median": 17,
+          "min": 8,
+          "max": 22
+        },
+        "scheduled_p99_us": {
+          "median": 18,
+          "min": 16,
+          "max": 23
+        },
+        "scheduled_p999_us": {
+          "median": 64,
+          "min": 21,
+          "max": 71
+        },
+        "pss_mib": {
+          "median": 276.5,
+          "min": 276.4970703125,
+          "max": 276.50390625
+        }
+      },
+      "runs": 3,
+      "samples": 30000,
+      "min_samples": 10000,
+      "tail_warning": false,
+      "backoff_log": "BACKOFF policy=sleep spin_us=20 sleep_ns=1000 timer_slack_ns=1"
+    },
+    {
+      "variant": "spin20-sleep1",
+      "family": "iox",
+      "profile": "paced",
+      "payload": 64,
+      "concurrency": 1,
+      "metrics": {
+        "rps": {
+          "median": 1000.0,
+          "min": 1000.0,
+          "max": 1000.0
+        },
+        "p50_us": {
+          "median": 6,
+          "min": 5,
+          "max": 6
+        },
+        "p99_us": {
+          "median": 12,
+          "min": 11,
+          "max": 13
+        },
+        "p999_us": {
+          "median": 23,
+          "min": 23,
+          "max": 23
+        },
+        "max_us": {
+          "median": 34.85,
+          "min": 34.509,
+          "max": 35.001
+        },
+        "cores": {
+          "median": 0.931209991880455,
+          "min": 0.9308693684648964,
+          "max": 0.9317369423753704
+        },
+        "late_p99_us": {
+          "median": 5,
+          "min": 5,
+          "max": 5
+        },
+        "late_p999_us": {
+          "median": 11,
+          "min": 9,
+          "max": 16
+        },
+        "scheduled_p99_us": {
+          "median": 16,
+          "min": 15,
+          "max": 16
+        },
+        "scheduled_p999_us": {
+          "median": 27,
+          "min": 27,
+          "max": 28
+        },
+        "pss_mib": {
+          "median": 9.921875,
+          "min": 9.9169921875,
+          "max": 9.9248046875
+        }
+      },
+      "runs": 3,
+      "samples": 30000,
+      "min_samples": 10000,
+      "tail_warning": false,
+      "backoff_log": "BACKOFF policy=sleep spin_us=20 sleep_ns=1000 timer_slack_ns=1"
+    },
+    {
+      "variant": "spin20-sleep1",
+      "family": "iox",
+      "profile": "paced",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 1000.0,
+          "min": 1000.0,
+          "max": 1000.0
+        },
+        "p50_us": {
+          "median": 16,
+          "min": 16,
+          "max": 16
+        },
+        "p99_us": {
+          "median": 35,
+          "min": 34,
+          "max": 35
+        },
+        "p999_us": {
+          "median": 42,
+          "min": 42,
+          "max": 43
+        },
+        "max_us": {
+          "median": 1155.772,
+          "min": 980.331,
+          "max": 1254.533
+        },
+        "cores": {
+          "median": 1.6274484043975046,
+          "min": 1.6267750866030715,
+          "max": 1.6292682573816828
+        },
+        "late_p99_us": {
+          "median": 8,
+          "min": 7,
+          "max": 8
+        },
+        "late_p999_us": {
+          "median": 15,
+          "min": 8,
+          "max": 18
+        },
+        "scheduled_p99_us": {
+          "median": 38,
+          "min": 37,
+          "max": 38
+        },
+        "scheduled_p999_us": {
+          "median": 47,
+          "min": 47,
+          "max": 54
+        },
+        "pss_mib": {
+          "median": 323.517578125,
+          "min": 323.5068359375,
+          "max": 323.521484375
+        }
+      },
+      "runs": 3,
+      "samples": 30000,
+      "min_samples": 10000,
+      "tail_warning": false,
+      "backoff_log": "BACKOFF policy=sleep spin_us=20 sleep_ns=1000 timer_slack_ns=1"
+    },
+    {
+      "variant": "poll",
+      "family": "boost",
+      "profile": "burst",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 177854.0,
+          "min": 175953.0,
+          "max": 185721.5
+        },
+        "p50_us": {
+          "median": 33,
+          "min": 32,
+          "max": 34
+        },
+        "p99_us": {
+          "median": 91,
+          "min": 65,
+          "max": 93
+        },
+        "p999_us": {
+          "median": 131,
+          "min": 109,
+          "max": 133
+        },
+        "max_us": {
+          "median": 2055.575,
+          "min": 1871.253,
+          "max": 2072.366
+        },
+        "cores": {
+          "median": 1.9808596799660434,
+          "min": 1.9803240289727997,
+          "max": 1.9815005221289024
+        },
+        "late_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "late_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "pss_mib": {
+          "median": 276.5009765625,
+          "min": 276.5,
+          "max": 276.501953125
+        }
+      },
+      "runs": 3,
+      "samples": 1079057,
+      "min_samples": 351906,
+      "tail_warning": false,
+      "backoff_log": "BACKOFF policy=poll spin_us=0 sleep_ns=1000 timer_slack_ns=50000"
+    },
+    {
+      "variant": "poll",
+      "family": "boost",
+      "profile": "full",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 1789802.738,
+          "min": 1722393.11,
+          "max": 1887436.389
+        },
+        "p50_us": {
+          "median": 35,
+          "min": 32,
+          "max": 38
+        },
+        "p99_us": {
+          "median": 43,
+          "min": 41,
+          "max": 45
+        },
+        "p999_us": {
+          "median": 57,
+          "min": 51,
+          "max": 94
+        },
+        "max_us": {
+          "median": 2023.708,
+          "min": 1986.888,
+          "max": 2138.771
+        },
+        "cores": {
+          "median": 1.9813483855911789,
+          "min": 1.9813333030751403,
+          "max": 1.9820644246342223
+        },
+        "late_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "late_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "pss_mib": {
+          "median": 276.5009765625,
+          "min": 276.494140625,
+          "max": 276.5029296875
+        }
+      },
+      "runs": 3,
+      "samples": 10799353,
+      "min_samples": 3444833,
+      "tail_warning": false,
+      "backoff_log": "BACKOFF policy=poll spin_us=0 sleep_ns=1000 timer_slack_ns=50000"
+    },
+    {
+      "variant": "poll",
+      "family": "boost",
+      "profile": "idle",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "p50_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "max_us": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "cores": {
+          "median": 1.9812120711227301,
+          "min": 1.9810092317214547,
+          "max": 1.9818435514652604
+        },
+        "late_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "late_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "pss_mib": {
+          "median": 276.462890625,
+          "min": 276.462890625,
+          "max": 276.46875
+        }
+      },
+      "runs": 3,
+      "samples": 0,
+      "min_samples": 0,
+      "tail_warning": false,
+      "backoff_log": "BACKOFF policy=poll spin_us=0 sleep_ns=1000 timer_slack_ns=50000"
+    },
+    {
+      "variant": "poll",
+      "family": "iox",
+      "profile": "burst",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 46653.0,
+          "min": 45958.0,
+          "max": 46661.5
+        },
+        "p50_us": {
+          "median": 131,
+          "min": 131,
+          "max": 132
+        },
+        "p99_us": {
+          "median": 224,
+          "min": 198,
+          "max": 390
+        },
+        "p999_us": {
+          "median": 1200,
+          "min": 972,
+          "max": 1504
+        },
+        "max_us": {
+          "median": 3616.735,
+          "min": 2313.02,
+          "max": 3834.117
+        },
+        "cores": {
+          "median": 1.981825983645877,
+          "min": 1.9800593452706416,
+          "max": 1.9818715539714395
+        },
+        "late_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "late_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "pss_mib": {
+          "median": 323.5419921875,
+          "min": 323.5400390625,
+          "max": 323.54296875
+        }
+      },
+      "runs": 3,
+      "samples": 278545,
+      "min_samples": 91916,
+      "tail_warning": false,
+      "backoff_log": "BACKOFF policy=poll spin_us=0 sleep_ns=1000 timer_slack_ns=50000"
+    },
+    {
+      "variant": "poll",
+      "family": "iox",
+      "profile": "full",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 480951.595,
+          "min": 467616.867,
+          "max": 483845.959
+        },
+        "p50_us": {
+          "median": 131,
+          "min": 130,
+          "max": 135
+        },
+        "p99_us": {
+          "median": 154,
+          "min": 153,
+          "max": 159
+        },
+        "p999_us": {
+          "median": 225,
+          "min": 223,
+          "max": 407
+        },
+        "max_us": {
+          "median": 3019.581,
+          "min": 2431.4,
+          "max": 3592.432
+        },
+        "cores": {
+          "median": 1.9802043142614034,
+          "min": 1.9799966369777597,
+          "max": 1.9810131515184564
+        },
+        "late_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "late_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "pss_mib": {
+          "median": 323.5498046875,
+          "min": 323.5419921875,
+          "max": 325.5185546875
+        }
+      },
+      "runs": 3,
+      "samples": 2864878,
+      "min_samples": 935246,
+      "tail_warning": false,
+      "backoff_log": "BACKOFF policy=poll spin_us=0 sleep_ns=1000 timer_slack_ns=50000"
+    },
+    {
+      "variant": "poll",
+      "family": "iox",
+      "profile": "idle",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "p50_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "max_us": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "cores": {
+          "median": 1.9811927272094332,
+          "min": 1.9804042988190391,
+          "max": 1.981548589626906
+        },
+        "late_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "late_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "pss_mib": {
+          "median": 323.4921875,
+          "min": 323.4912109375,
+          "max": 323.4921875
+        }
+      },
+      "runs": 3,
+      "samples": 0,
+      "min_samples": 0,
+      "tail_warning": false,
+      "backoff_log": "BACKOFF policy=poll spin_us=0 sleep_ns=1000 timer_slack_ns=50000"
+    },
+    {
+      "variant": "spin20-sleep1",
+      "family": "boost",
+      "profile": "burst",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 189538.5,
+          "min": 187330.5,
+          "max": 191271.5
+        },
+        "p50_us": {
+          "median": 31,
+          "min": 31,
+          "max": 31
+        },
+        "p99_us": {
+          "median": 72,
+          "min": 70,
+          "max": 73
+        },
+        "p999_us": {
+          "median": 111,
+          "min": 108,
+          "max": 112
+        },
+        "max_us": {
+          "median": 262.791,
+          "min": 260.648,
+          "max": 264.308
+        },
+        "cores": {
+          "median": 1.5191746792405818,
+          "min": 1.512119549491812,
+          "max": 1.5192181241890998
+        },
+        "late_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "late_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "pss_mib": {
+          "median": 276.505859375,
+          "min": 276.501953125,
+          "max": 276.5078125
+        }
+      },
+      "runs": 3,
+      "samples": 1136281,
+      "min_samples": 374661,
+      "tail_warning": false,
+      "backoff_log": "BACKOFF policy=sleep spin_us=20 sleep_ns=1000 timer_slack_ns=1"
+    },
+    {
+      "variant": "spin20-sleep1",
+      "family": "boost",
+      "profile": "full",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 1774509.606,
+          "min": 1714297.022,
+          "max": 1802754.309
+        },
+        "p50_us": {
+          "median": 35,
+          "min": 34,
+          "max": 38
+        },
+        "p99_us": {
+          "median": 44,
+          "min": 43,
+          "max": 45
+        },
+        "p999_us": {
+          "median": 78,
+          "min": 63,
+          "max": 86
+        },
+        "max_us": {
+          "median": 1927.965,
+          "min": 1773.421,
+          "max": 2046.826
+        },
+        "cores": {
+          "median": 1.9737997319734049,
+          "min": 1.9733408380434814,
+          "max": 1.9739299434874955
+        },
+        "late_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "late_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "pss_mib": {
+          "median": 276.5,
+          "min": 276.4990234375,
+          "max": 276.5087890625
+        }
+      },
+      "runs": 3,
+      "samples": 10583239,
+      "min_samples": 3428638,
+      "tail_warning": false,
+      "backoff_log": "BACKOFF policy=sleep spin_us=20 sleep_ns=1000 timer_slack_ns=1"
+    },
+    {
+      "variant": "spin20-sleep1",
+      "family": "boost",
+      "profile": "idle",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "p50_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "max_us": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "cores": {
+          "median": 1.4388217698632868,
+          "min": 1.4387077778012456,
+          "max": 1.4389029963716056
+        },
+        "late_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "late_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "pss_mib": {
+          "median": 276.462890625,
+          "min": 276.4609375,
+          "max": 276.4658203125
+        }
+      },
+      "runs": 3,
+      "samples": 0,
+      "min_samples": 0,
+      "tail_warning": false,
+      "backoff_log": "BACKOFF policy=sleep spin_us=20 sleep_ns=1000 timer_slack_ns=1"
+    },
+    {
+      "variant": "spin20-sleep1",
+      "family": "iox",
+      "profile": "burst",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 46468.0,
+          "min": 44951.5,
+          "max": 47073.0
+        },
+        "p50_us": {
+          "median": 131,
+          "min": 131,
+          "max": 135
+        },
+        "p99_us": {
+          "median": 393,
+          "min": 231,
+          "max": 402
+        },
+        "p999_us": {
+          "median": 941,
+          "min": 928,
+          "max": 948
+        },
+        "max_us": {
+          "median": 1876.537,
+          "min": 1875.347,
+          "max": 1894.733
+        },
+        "cores": {
+          "median": 1.653399771932727,
+          "min": 1.65332924099194,
+          "max": 1.6534662796296538
+        },
+        "late_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "late_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "pss_mib": {
+          "median": 323.5390625,
+          "min": 323.5380859375,
+          "max": 323.5400390625
+        }
+      },
+      "runs": 3,
+      "samples": 276985,
+      "min_samples": 89903,
+      "tail_warning": false,
+      "backoff_log": "BACKOFF policy=sleep spin_us=20 sleep_ns=1000 timer_slack_ns=1"
+    },
+    {
+      "variant": "spin20-sleep1",
+      "family": "iox",
+      "profile": "full",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 478642.752,
+          "min": 468862.503,
+          "max": 484835.035
+        },
+        "p50_us": {
+          "median": 131,
+          "min": 130,
+          "max": 134
+        },
+        "p99_us": {
+          "median": 155,
+          "min": 152,
+          "max": 158
+        },
+        "p999_us": {
+          "median": 235,
+          "min": 229,
+          "max": 381
+        },
+        "max_us": {
+          "median": 3597.383,
+          "min": 2922.55,
+          "max": 3705.878
+        },
+        "cores": {
+          "median": 1.9639356915812012,
+          "min": 1.963496102516221,
+          "max": 1.9640296916615407
+        },
+        "late_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "late_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "pss_mib": {
+          "median": 323.5478515625,
+          "min": 323.5439453125,
+          "max": 323.5478515625
+        }
+      },
+      "runs": 3,
+      "samples": 2864773,
+      "min_samples": 937754,
+      "tail_warning": false,
+      "backoff_log": "BACKOFF policy=sleep spin_us=20 sleep_ns=1000 timer_slack_ns=1"
+    },
+    {
+      "variant": "spin20-sleep1",
+      "family": "iox",
+      "profile": "idle",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "p50_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "max_us": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "cores": {
+          "median": 1.5819762376648825,
+          "min": 1.5814988006388844,
+          "max": 1.5864481266426567
+        },
+        "late_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "late_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scheduled_p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "pss_mib": {
+          "median": 323.4951171875,
+          "min": 323.484375,
+          "max": 323.49609375
+        }
+      },
+      "runs": 3,
+      "samples": 0,
+      "min_samples": 0,
+      "tail_warning": false,
+      "backoff_log": "BACKOFF policy=sleep spin_us=20 sleep_ns=1000 timer_slack_ns=1"
+    },
+    {
+      "variant": "server-spin20-sleep1",
+      "family": "boost",
+      "profile": "paced",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 1000.0,
+          "min": 1000.0,
+          "max": 1000.0
+        },
+        "p50_us": {
+          "median": 5,
+          "min": 5,
+          "max": 5
+        },
+        "p99_us": {
+          "median": 13,
+          "min": 12,
+          "max": 13
+        },
+        "p999_us": {
+          "median": 21,
+          "min": 21,
+          "max": 25
+        },
+        "max_us": {
+          "median": 1369.946,
+          "min": 1323.924,
+          "max": 2869.546
+        },
+        "cores": {
+          "median": 1.7210616005909167,
+          "min": 1.7208246952340591,
+          "max": 1.721461788406474
+        },
+        "late_p99_us": {
+          "median": 5,
+          "min": 5,
+          "max": 5
+        },
+        "late_p999_us": {
+          "median": 8,
+          "min": 7,
+          "max": 14
+        },
+        "scheduled_p99_us": {
+          "median": 15,
+          "min": 15,
+          "max": 15
+        },
+        "scheduled_p999_us": {
+          "median": 26,
+          "min": 25,
+          "max": 125
+        },
+        "pss_mib": {
+          "median": 276.4970703125,
+          "min": 276.4951171875,
+          "max": 276.5009765625
+        }
+      },
+      "runs": 3,
+      "samples": 30000,
+      "min_samples": 10000,
+      "tail_warning": false,
+      "backoff_log": "BACKOFF policy=poll spin_us=20 sleep_ns=1000 timer_slack_ns=1"
+    },
+    {
+      "variant": "server-spin20-sleep1",
+      "family": "iox",
+      "profile": "paced",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 1000.0,
+          "min": 1000.0,
+          "max": 1000.0
+        },
+        "p50_us": {
+          "median": 16,
+          "min": 16,
+          "max": 18
+        },
+        "p99_us": {
+          "median": 35,
+          "min": 35,
+          "max": 36
+        },
+        "p999_us": {
+          "median": 47,
+          "min": 45,
+          "max": 56
+        },
+        "max_us": {
+          "median": 1570.822,
+          "min": 1200.382,
+          "max": 1638.666
+        },
+        "cores": {
+          "median": 1.8592585198598024,
+          "min": 1.8589597778187148,
+          "max": 1.860524044808954
+        },
+        "late_p99_us": {
+          "median": 5,
+          "min": 5,
+          "max": 5
+        },
+        "late_p999_us": {
+          "median": 12,
+          "min": 11,
+          "max": 13
+        },
+        "scheduled_p99_us": {
+          "median": 38,
+          "min": 37,
+          "max": 39
+        },
+        "scheduled_p999_us": {
+          "median": 50,
+          "min": 50,
+          "max": 65
+        },
+        "pss_mib": {
+          "median": 323.51953125,
+          "min": 323.51171875,
+          "max": 323.521484375
+        }
+      },
+      "runs": 3,
+      "samples": 30000,
+      "min_samples": 10000,
+      "tail_warning": false,
+      "backoff_log": "BACKOFF policy=poll spin_us=20 sleep_ns=1000 timer_slack_ns=1"
+    }
+  ],
+  "environments": {
+    "adaptive-paced-v1": {
+      "args": {
+        "output": "adaptive-paced-v1",
+        "ipc_bin": "/opt/rpc-ipc-validation-20261111/build-concurrent",
+        "variants": "poll,spin20-sleep1",
+        "profiles": "paced",
+        "concurrencies": "1,128",
+        "payloads": "64",
+        "seconds": 10,
+        "repeats": 3,
+        "rate": 1000,
+        "server_cpus": "16,18,20,22",
+        "client_cpus": "24,26,28,30"
+      },
+      "platform": "Linux-5.14.0-514.el9.x86_64-x86_64-with-glibc2.34",
+      "loadavg": "1.55 1.52 1.22 1/1415 1444194\n",
+      "variants": {
+        "poll": [
+          "poll",
+          0,
+          1000,
+          0
+        ],
+        "yield": [
+          "yield",
+          0,
+          1000,
+          0
+        ],
+        "sleep1-default": [
+          "sleep",
+          0,
+          1000,
+          0
+        ],
+        "sleep1-tight": [
+          "sleep",
+          0,
+          1000,
+          1
+        ],
+        "spin20-sleep1": [
+          "sleep",
+          20,
+          1000,
+          1
+        ],
+        "park-tight": [
+          "park",
+          0,
+          1000,
+          1
+        ],
+        "hybrid20": [
+          "hybrid",
+          20,
+          1000,
+          1
+        ]
+      },
+      "binaries": {
+        "boost": "bf9d6187cfc34d314ec336860ec925d6585f525d441de24580760013437ff637",
+        "iox": "16c5446303be896d7ae64c6fadabda281f59d8905d9a1b4307f316bd7fe90852"
+      }
+    },
+    "adaptive-load-v1": {
+      "args": {
+        "output": "adaptive-load-v1",
+        "ipc_bin": "/opt/rpc-ipc-validation-20261111/build-concurrent",
+        "variants": "poll,spin20-sleep1",
+        "profiles": "idle,full,burst",
+        "concurrencies": "128",
+        "payloads": "64",
+        "seconds": 2,
+        "repeats": 3,
+        "rate": 1000,
+        "server_cpus": "16,18,20,22",
+        "client_cpus": "24,26,28,30"
+      },
+      "platform": "Linux-5.14.0-514.el9.x86_64-x86_64-with-glibc2.34",
+      "loadavg": "2.00 1.92 1.50 1/1381 1445516\n",
+      "variants": {
+        "poll": [
+          "poll",
+          0,
+          1000,
+          0
+        ],
+        "yield": [
+          "yield",
+          0,
+          1000,
+          0
+        ],
+        "sleep1-default": [
+          "sleep",
+          0,
+          1000,
+          0
+        ],
+        "sleep1-tight": [
+          "sleep",
+          0,
+          1000,
+          1
+        ],
+        "spin20-sleep1": [
+          "sleep",
+          20,
+          1000,
+          1
+        ],
+        "park-tight": [
+          "park",
+          0,
+          1000,
+          1
+        ],
+        "hybrid20": [
+          "hybrid",
+          20,
+          1000,
+          1
+        ]
+      },
+      "binaries": {
+        "boost": "bf9d6187cfc34d314ec336860ec925d6585f525d441de24580760013437ff637",
+        "iox": "16c5446303be896d7ae64c6fadabda281f59d8905d9a1b4307f316bd7fe90852"
+      }
+    },
+    "adaptive-server-v1": {
+      "args": {
+        "output": "adaptive-server-v1",
+        "ipc_bin": "/opt/rpc-ipc-validation-20261111/build-concurrent",
+        "variants": "server-spin20-sleep1",
+        "profiles": "paced",
+        "concurrencies": "128",
+        "payloads": "64",
+        "seconds": 10,
+        "repeats": 3,
+        "rate": 1000,
+        "server_cpus": "16,18,20,22",
+        "client_cpus": "24,26,28,30"
+      },
+      "platform": "Linux-5.14.0-514.el9.x86_64-x86_64-with-glibc2.34",
+      "loadavg": "1.26 1.85 1.66 1/1377 1447350\n",
+      "variants": {
+        "poll": [
+          "poll",
+          0,
+          1000,
+          0
+        ],
+        "yield": [
+          "yield",
+          0,
+          1000,
+          0
+        ],
+        "sleep1-default": [
+          "sleep",
+          0,
+          1000,
+          0
+        ],
+        "sleep1-tight": [
+          "sleep",
+          0,
+          1000,
+          1
+        ],
+        "spin20-sleep1": [
+          "sleep",
+          20,
+          1000,
+          1
+        ],
+        "park-tight": [
+          "park",
+          0,
+          1000,
+          1
+        ],
+        "hybrid20": [
+          "hybrid",
+          20,
+          1000,
+          1
+        ],
+        "server-spin20-sleep1": [
+          "sleep",
+          20,
+          1000,
+          1
+        ]
+      },
+      "binaries": {
+        "boost": "bf9d6187cfc34d314ec336860ec925d6585f525d441de24580760013437ff637",
+        "iox": "16c5446303be896d7ae64c6fadabda281f59d8905d9a1b4307f316bd7fe90852"
+      }
+    }
+  },
+  "raw_sha256": {
+    "adaptive-paced-v1/poll/paced-0-64-c1-boost-poll.json": "4a14090e62bba756653dbf86dbf9d0a4ee6776c13f8a6b8dfff8b0729d4da00e",
+    "adaptive-paced-v1/poll/paced-0-64-c1-iox-poll.json": "567494032e138564aa79c7aeeea70b2a54309a64d97c420e6d7f37c58cd777ca",
+    "adaptive-paced-v1/poll/paced-0-64-c128-boost-poll.json": "94f1fe5c0560b88e87f3209ffbdc10c3221c8401eaaf54d0517573f90d276390",
+    "adaptive-paced-v1/poll/paced-0-64-c128-iox-poll.json": "51b6a2a52602917babee412ce745f0e590fa5aa973e6d57e99f54049566f913c",
+    "adaptive-paced-v1/poll/paced-1-64-c1-iox-poll.json": "830f14243284893f8e02fe6b2cc39e90fac356fc8ba57aafd2c208fbcd084d8b",
+    "adaptive-paced-v1/poll/paced-1-64-c1-boost-poll.json": "3055b22bceb1b0f0abb65f3c97d4982ac43d9b68a8935c2d2055da91ee5e72f2",
+    "adaptive-paced-v1/poll/paced-1-64-c128-iox-poll.json": "37927a85af39c8cbbcf00ba6fc318ccc6c64d3a11a37982c873ec808f365a3bb",
+    "adaptive-paced-v1/poll/paced-1-64-c128-boost-poll.json": "0659d516d78c519b82f6aaf79fc407a11924dcd7a47e50f95dbc05da667d1889",
+    "adaptive-paced-v1/poll/paced-2-64-c1-boost-poll.json": "04931e9a340b04d167eec013f0d131a38cdb3f00ff517bfe23b0cb58123c043e",
+    "adaptive-paced-v1/poll/paced-2-64-c1-iox-poll.json": "e22d6822fb97c56ffcbcdefb15fa1ca8c558a73bf6f244f01b96ccb2393be206",
+    "adaptive-paced-v1/poll/paced-2-64-c128-boost-poll.json": "e3bd2b2f921912c7dce9165c5af97dec38620b05cf3994b9f2dd75bda7dbd361",
+    "adaptive-paced-v1/poll/paced-2-64-c128-iox-poll.json": "010cb98b5fa94e37f71e157966530e6885f9cedc3f2f62fd0a6b3e25b0ef3607",
+    "adaptive-paced-v1/spin20-sleep1/paced-0-64-c1-boost-poll.json": "26d5c5d8112b3c74c50851f2d82a261e3eb82f6042252d8175ed46af3facc224",
+    "adaptive-paced-v1/spin20-sleep1/paced-0-64-c1-iox-poll.json": "1008f95a564144694cd621b7602e493da8d632b1c44a2bab77f314bbaaa23fbe",
+    "adaptive-paced-v1/spin20-sleep1/paced-0-64-c128-boost-poll.json": "a50d1ca4afaf5ef6e1c78e0ce9d53794be77c9e305ba8f68c6bf2483b0159d8d",
+    "adaptive-paced-v1/spin20-sleep1/paced-0-64-c128-iox-poll.json": "df8a729c46c82a330ee95f50071052605d86795858c068589d55f66adb1f5094",
+    "adaptive-paced-v1/spin20-sleep1/paced-1-64-c1-iox-poll.json": "3e69899675e23ed0b8effbfd324714b25e5883e524343650fef85af8caf40677",
+    "adaptive-paced-v1/spin20-sleep1/paced-1-64-c1-boost-poll.json": "ff614ac6418c01181d4473fa29ffc4155934030a6c27b8235c3858f6507f1d79",
+    "adaptive-paced-v1/spin20-sleep1/paced-1-64-c128-iox-poll.json": "42045d0d7f00d104b5f1e1b4aced9b82de5a146df852fadf293040a80ba8c0b6",
+    "adaptive-paced-v1/spin20-sleep1/paced-1-64-c128-boost-poll.json": "faed02c7ad9a1b990f63e785fc0deb8db075532814aebbd2e8eea3ff79446c2c",
+    "adaptive-paced-v1/spin20-sleep1/paced-2-64-c1-boost-poll.json": "ac1f40a5461ef74417e66874f4ec438d1707349f213566c57e42da85eebe4e0f",
+    "adaptive-paced-v1/spin20-sleep1/paced-2-64-c1-iox-poll.json": "23aea676ce0cfc5a6bb65858ad53837b5592190c49ca2ef49ec6bd94d5146a56",
+    "adaptive-paced-v1/spin20-sleep1/paced-2-64-c128-boost-poll.json": "e5024386f2aa54f3a8eb7e6eafe3ecda8d179f84b26a9e1ca6940b35d43113de",
+    "adaptive-paced-v1/spin20-sleep1/paced-2-64-c128-iox-poll.json": "34fd8c923ca7280165a4e0fe35a0a0b6d5e18bb1cc9bfe1b631c62176b195e09",
+    "adaptive-load-v1/poll/idle-0-64-c128-boost-poll.json": "70bc9908515e9a6a4232fee5ff2a35f03e2fe7cb0a5110d463d19e2b729eafe4",
+    "adaptive-load-v1/poll/idle-0-64-c128-iox-poll.json": "a4e7fc2d7e91f0959b587b9891b9bffd15bfd8dca4bba1703c4cd4d43d797237",
+    "adaptive-load-v1/poll/full-0-64-c128-boost-poll.json": "811a7f5256f715a1e9d5a80ddbc4a612bd12ec60ef77481d15576d3470c906d7",
+    "adaptive-load-v1/poll/full-0-64-c128-iox-poll.json": "ba9700b7048844d5aa8f806e2445afb53a0b5ea76d72db3313f8778222f0c1f8",
+    "adaptive-load-v1/poll/burst-0-64-c128-boost-poll.json": "934ac545a2dd10b4173f0884ad35804f8505e9aa875a501ac1ad3becd3f94879",
+    "adaptive-load-v1/poll/burst-0-64-c128-iox-poll.json": "2a6bedde51fc7b83030b0ed6080051f5fcaabcea9047779d0489ea6fd3edfa99",
+    "adaptive-load-v1/poll/idle-1-64-c128-iox-poll.json": "1cbabc2a2bcfa848c9ca7c427d4e98be0120de4400a3462b02cf3e69accd2538",
+    "adaptive-load-v1/poll/idle-1-64-c128-boost-poll.json": "44a9931c3be99d7f4902bc16f6e44577b9925968e31f8c246263bd0c3f7e3fe7",
+    "adaptive-load-v1/poll/full-1-64-c128-iox-poll.json": "be18e3a62c014c4c846d9c8822fd51f3db8a7bfd530a6ce242cdc2e1099808a4",
+    "adaptive-load-v1/poll/full-1-64-c128-boost-poll.json": "1986d5e826a8246330dd480d84e38e9c055be05d5f66222863cede616bca1bd1",
+    "adaptive-load-v1/poll/burst-1-64-c128-iox-poll.json": "21e1d723b52f3d50ad8207ff3872ef0065b61daf0886b96082b04efc30f9b833",
+    "adaptive-load-v1/poll/burst-1-64-c128-boost-poll.json": "4e77db8df71228ee31507ff70353b45a721bcbf3b3f87726fc597dd328b4a251",
+    "adaptive-load-v1/poll/idle-2-64-c128-boost-poll.json": "ed4fcef7964a661ff14f2460c0ca1f07f4326d8557e636f137e00bd0cb466a3f",
+    "adaptive-load-v1/poll/idle-2-64-c128-iox-poll.json": "001fef76fb2451767a8a01c90c5e1b4b6e59c6140bf717f97bb8e395f181089d",
+    "adaptive-load-v1/poll/full-2-64-c128-boost-poll.json": "28c76f5e4ce02b070b349adc4f77c614267ab53f40ce75015dcd098a35abf827",
+    "adaptive-load-v1/poll/full-2-64-c128-iox-poll.json": "4c353c6e9a7cf4faabe1c29b4f1570e95ef52a5560845bfd22ef2302ab9fe86b",
+    "adaptive-load-v1/poll/burst-2-64-c128-boost-poll.json": "addc241c67b530812c85392ab7ecf0147e81cc7c29da6eb42661b4faa2ecd46a",
+    "adaptive-load-v1/poll/burst-2-64-c128-iox-poll.json": "10f4fb1c08f034f7e424c26133c01cab77c1201f6cf6075a46ee9cc4a32a7456",
+    "adaptive-load-v1/spin20-sleep1/idle-0-64-c128-boost-poll.json": "3cea74b9a196cc93430251e0db0e5afb5bed6aecd4e98a0c3382273a3e012400",
+    "adaptive-load-v1/spin20-sleep1/idle-0-64-c128-iox-poll.json": "a176a1f0dce721f79e8e6c54a3364ee372ab78e5ed4198b61728a7a1206015b5",
+    "adaptive-load-v1/spin20-sleep1/full-0-64-c128-boost-poll.json": "ccb262a6cdaf999985ec975fcb4122a043e1a2abb5590f28ac5c52426235ef01",
+    "adaptive-load-v1/spin20-sleep1/full-0-64-c128-iox-poll.json": "b04dfe76e46802d5409dc397442258af773de894072ab7021fb3fff13fb04c69",
+    "adaptive-load-v1/spin20-sleep1/burst-0-64-c128-boost-poll.json": "3a4144c401c915c47dec999cfc075a76e823e6b9b4a40965c4ec1e593505c67c",
+    "adaptive-load-v1/spin20-sleep1/burst-0-64-c128-iox-poll.json": "46913a10cdee808857482290a60a9ba0c681f235c2cc74a131af7acaf998f46c",
+    "adaptive-load-v1/spin20-sleep1/idle-1-64-c128-iox-poll.json": "d19a4a8f02b0ed43db02ecd060a3daaddba21f53e30b31d0e4349dd91200da24",
+    "adaptive-load-v1/spin20-sleep1/idle-1-64-c128-boost-poll.json": "236bff0e7e8f6ec31d20b3ca6fa51c4eea2022ca5156debec0ae278226d0b667",
+    "adaptive-load-v1/spin20-sleep1/full-1-64-c128-iox-poll.json": "de3ef658c09e835598a60a43ff2be62ab3625f6c17b10b889f0640697fc6c488",
+    "adaptive-load-v1/spin20-sleep1/full-1-64-c128-boost-poll.json": "211c0bf8972fce13609491cf1b35498de5f8e4c5ce19135e3a616c3009b3781d",
+    "adaptive-load-v1/spin20-sleep1/burst-1-64-c128-iox-poll.json": "c6707848bd297e0f6d9023cfc6be4a642f6635254fa36863cd7c43c5a6acf6c8",
+    "adaptive-load-v1/spin20-sleep1/burst-1-64-c128-boost-poll.json": "b007c4b0d8907178659b8f20ff6aac8f9e349b1351b636508aed2fd55b0c83b0",
+    "adaptive-load-v1/spin20-sleep1/idle-2-64-c128-boost-poll.json": "814ee8a861d36489403f3a36189afce54329eab25f7eb08d31563184b0852012",
+    "adaptive-load-v1/spin20-sleep1/idle-2-64-c128-iox-poll.json": "385372c5b43135f8832cb2a50829a5ebfb82aed1945263c81dd756fd6bebf442",
+    "adaptive-load-v1/spin20-sleep1/full-2-64-c128-boost-poll.json": "74d74ede5d515d6fe6d38624996aeb7e0a10a7ae095a54564f66fcbf94079c44",
+    "adaptive-load-v1/spin20-sleep1/full-2-64-c128-iox-poll.json": "e9dbb2b7fc5169f1933742b775d991d6bdfcb9a36a7a68f5bf8c4a4e66473348",
+    "adaptive-load-v1/spin20-sleep1/burst-2-64-c128-boost-poll.json": "a5185db0113868942858183bcfc8c262c3d79b22dcd1f441bdf810abf9415cdd",
+    "adaptive-load-v1/spin20-sleep1/burst-2-64-c128-iox-poll.json": "c435c4a066401c96410ffc2072e7ad8eea563970eff3614fe8b2d2b502178557",
+    "adaptive-server-v1/server-spin20-sleep1/paced-0-64-c128-boost-poll.json": "f9a6bade0083fc875b9debe686afeb6ca990931725253a444ab00dce7b9712af",
+    "adaptive-server-v1/server-spin20-sleep1/paced-0-64-c128-iox-poll.json": "5f9400fb44688fd7f5b2c4c68dff5c041b63f2bf693b121056f56f9dec2740a9",
+    "adaptive-server-v1/server-spin20-sleep1/paced-1-64-c128-iox-poll.json": "b9b7b9eb047602a3e7a29023c7cceed097fc1088b74e0dcf150655ddb974e10c",
+    "adaptive-server-v1/server-spin20-sleep1/paced-1-64-c128-boost-poll.json": "d7851a9bb875f1d5155d50680c70ad360d8dc10764b97ecf5e977f83ff202a88",
+    "adaptive-server-v1/server-spin20-sleep1/paced-2-64-c128-boost-poll.json": "e7d61b9d5e3bffebaf391e706679125d1a158d090e2a7ffa1c2ea4cefb2d6abe",
+    "adaptive-server-v1/server-spin20-sleep1/paced-2-64-c128-iox-poll.json": "21e1649a33376d072fb0d74c83ea7848174b8ebb8103c26c53506fe62bc9e149"
+  },
+  "scope": "RTT from actual send; additional scheduled completion includes pacing lateness. Closed loop, 1 outstanding/lane. Default scheduling, no competing co-located workload guarantee. Server-only follow-up: paced C128 only; same binaries, sequential extension."
+}

@@ -1,0 +1,4782 @@
+{
+  "schema": "ipc-blocking-v1",
+  "cases": 120,
+  "errors": 0,
+  "success": 73366899,
+  "date": "2026-11-11",
+  "rows": [
+    {
+      "workers": 1,
+      "profile": "burst",
+      "engine": "boost-poll",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 185457.333,
+          "min": 180531.0,
+          "max": 189608.0
+        },
+        "mean_us": {
+          "median": 33.263,
+          "min": 32.737,
+          "max": 33.819
+        },
+        "p50_us": {
+          "median": 32,
+          "min": 32,
+          "max": 32
+        },
+        "p99_us": {
+          "median": 62,
+          "min": 45,
+          "max": 89
+        },
+        "p999_us": {
+          "median": 113,
+          "min": 66,
+          "max": 122
+        },
+        "max_us": {
+          "median": 3069.19,
+          "min": 3018.991,
+          "max": 3183.354
+        },
+        "teardown_window_s": {
+          "median": 0.01684775500325486,
+          "min": 0.015827501978492364,
+          "max": 0.017676403978839517
+        },
+        "server_cores": {
+          "median": 0.9981811160434504,
+          "min": 0.9980353640052587,
+          "max": 0.9982679956992534
+        },
+        "server_pss_kib": {
+          "median": 132527,
+          "min": 132526,
+          "max": 132529
+        },
+        "server_rss_kib": {
+          "median": 135040,
+          "min": 135040,
+          "max": 135040
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "client_cores": {
+          "median": 0.9884137969207333,
+          "min": 0.9883320715065411,
+          "max": 0.9885330473019105
+        },
+        "client_pss_kib": {
+          "median": 141568,
+          "min": 141568,
+          "max": 141572
+        },
+        "client_rss_kib": {
+          "median": 144144,
+          "min": 144144,
+          "max": 144148
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "cores": {
+          "median": 1.9865131875499915,
+          "min": 1.986449160925992,
+          "max": 1.9868010430011638
+        },
+        "pss_mib": {
+          "median": 267.6728515625,
+          "min": 267.669921875,
+          "max": 267.6748046875
+        },
+        "cpu_us_per_request": {
+          "median": 10.83137541069644,
+          "min": 10.595846870033613,
+          "max": 11.127374245974375
+        }
+      },
+      "samples": 1666789,
+      "min_samples": 541593,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "burst",
+      "engine": "iox-poll",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 46568.333,
+          "min": 45805.667,
+          "max": 47327.333
+        },
+        "mean_us": {
+          "median": 137.961,
+          "min": 134.618,
+          "max": 140.314
+        },
+        "p50_us": {
+          "median": 132,
+          "min": 131,
+          "max": 134
+        },
+        "p99_us": {
+          "median": 286,
+          "min": 168,
+          "max": 337
+        },
+        "p999_us": {
+          "median": 881,
+          "min": 780,
+          "max": 891
+        },
+        "max_us": {
+          "median": 4269.446,
+          "min": 4189.498,
+          "max": 4757.751
+        },
+        "teardown_window_s": {
+          "median": 2.944909929006826,
+          "min": 2.9348009739769623,
+          "max": 2.9504218749934807
+        },
+        "server_cores": {
+          "median": 0.9978338559174321,
+          "min": 0.9969549293507908,
+          "max": 0.9980814754985557
+        },
+        "server_pss_kib": {
+          "median": 150621,
+          "min": 150620,
+          "max": 150639
+        },
+        "server_rss_kib": {
+          "median": 164480,
+          "min": 164480,
+          "max": 164480
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 392,
+          "min": 392,
+          "max": 392
+        },
+        "client_cores": {
+          "median": 0.9883929866894685,
+          "min": 0.9883828382324247,
+          "max": 0.9884814720973282
+        },
+        "client_pss_kib": {
+          "median": 171641,
+          "min": 171631,
+          "max": 171648
+        },
+        "client_rss_kib": {
+          "median": 185648,
+          "min": 185048,
+          "max": 185708
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 393,
+          "min": 393,
+          "max": 393
+        },
+        "cores": {
+          "median": 1.9863153280147603,
+          "min": 1.9853377675832156,
+          "max": 1.9864744621880241
+        },
+        "pss_mib": {
+          "median": 314.71484375,
+          "min": 314.708984375,
+          "max": 314.716796875
+        },
+        "cpu_us_per_request": {
+          "median": 43.11475609319638,
+          "min": 42.44318998182868,
+          "max": 43.82894401711579
+        }
+      },
+      "samples": 419104,
+      "min_samples": 137417,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "boost-poll",
+      "payload": 64,
+      "concurrency": 1,
+      "metrics": {
+        "rps": {
+          "median": 207544.129,
+          "min": 195400.896,
+          "max": 218566.915
+        },
+        "mean_us": {
+          "median": 4.762,
+          "min": 4.519,
+          "max": 5.061
+        },
+        "p50_us": {
+          "median": 6,
+          "min": 5,
+          "max": 6
+        },
+        "p99_us": {
+          "median": 9,
+          "min": 8,
+          "max": 9
+        },
+        "p999_us": {
+          "median": 14,
+          "min": 10,
+          "max": 21
+        },
+        "max_us": {
+          "median": 136.117,
+          "min": 99.694,
+          "max": 279.612
+        },
+        "teardown_window_s": {
+          "median": 0.000681281992001459,
+          "min": 0.0006475629925262183,
+          "max": 0.0007273280061781406
+        },
+        "server_cores": {
+          "median": 0.99789904503075,
+          "min": 0.997645458715039,
+          "max": 0.998082940893891
+        },
+        "server_pss_kib": {
+          "median": 1444,
+          "min": 1441,
+          "max": 1450
+        },
+        "server_rss_kib": {
+          "median": 3840,
+          "min": 3840,
+          "max": 3840
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "client_cores": {
+          "median": 0.9834535279565467,
+          "min": 0.9833410215441276,
+          "max": 0.9834931083039714
+        },
+        "client_pss_kib": {
+          "median": 1552,
+          "min": 1547,
+          "max": 1554
+        },
+        "client_rss_kib": {
+          "median": 4480,
+          "min": 4480,
+          "max": 4480
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "cores": {
+          "median": 1.9813921533347214,
+          "min": 1.9810989866715858,
+          "max": 1.9814239624380188
+        },
+        "pss_mib": {
+          "median": 2.92578125,
+          "min": 2.91796875,
+          "max": 2.93359375
+        },
+        "cpu_us_per_request": {
+          "median": 9.694366750263196,
+          "min": 9.203310655313931,
+          "max": 10.296765889719373
+        }
+      },
+      "samples": 1243026,
+      "min_samples": 390803,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "boost-poll",
+      "payload": 64,
+      "concurrency": 8,
+      "metrics": {
+        "rps": {
+          "median": 1557419.701,
+          "min": 1544398.635,
+          "max": 1579336.052
+        },
+        "mean_us": {
+          "median": 2.301,
+          "min": 2.281,
+          "max": 2.309
+        },
+        "p50_us": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "p99_us": {
+          "median": 5,
+          "min": 4,
+          "max": 5
+        },
+        "p999_us": {
+          "median": 7,
+          "min": 6,
+          "max": 7
+        },
+        "max_us": {
+          "median": 135.518,
+          "min": 58.77,
+          "max": 167.845
+        },
+        "teardown_window_s": {
+          "median": 0.0020928540034219623,
+          "min": 0.002062676998320967,
+          "max": 0.0021883680019527674
+        },
+        "server_cores": {
+          "median": 0.9977995984970859,
+          "min": 0.9976835156871184,
+          "max": 0.9980710439576118
+        },
+        "server_pss_kib": {
+          "median": 8669,
+          "min": 8666,
+          "max": 8671
+        },
+        "server_rss_kib": {
+          "median": 11520,
+          "min": 11520,
+          "max": 11520
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "client_cores": {
+          "median": 0.9832838694363781,
+          "min": 0.983271476114144,
+          "max": 0.9836137175838949
+        },
+        "client_pss_kib": {
+          "median": 9273,
+          "min": 9272,
+          "max": 9276
+        },
+        "client_rss_kib": {
+          "median": 12160,
+          "min": 12160,
+          "max": 12160
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "cores": {
+          "median": 1.9810710746112299,
+          "min": 1.9809673851234966,
+          "max": 1.9816847615415067
+        },
+        "pss_mib": {
+          "median": 17.521484375,
+          "min": 17.517578125,
+          "max": 17.5263671875
+        },
+        "cpu_us_per_request": {
+          "median": 1.2917979735716763,
+          "min": 1.2741697072348375,
+          "max": 1.3025288137788138
+        }
+      },
+      "samples": 9362315,
+      "min_samples": 3088800,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "boost-poll",
+      "payload": 64,
+      "concurrency": 32,
+      "metrics": {
+        "rps": {
+          "median": 1624563.082,
+          "min": 1612538.893,
+          "max": 1631517.604
+        },
+        "mean_us": {
+          "median": 9.856,
+          "min": 9.762,
+          "max": 9.91
+        },
+        "p50_us": {
+          "median": 10,
+          "min": 10,
+          "max": 10
+        },
+        "p99_us": {
+          "median": 14,
+          "min": 14,
+          "max": 14
+        },
+        "p999_us": {
+          "median": 25,
+          "min": 19,
+          "max": 30
+        },
+        "max_us": {
+          "median": 527.988,
+          "min": 450.414,
+          "max": 905.593
+        },
+        "teardown_window_s": {
+          "median": 0.006846022995887324,
+          "min": 0.006636075995629653,
+          "max": 0.007452646997990087
+        },
+        "server_cores": {
+          "median": 0.9981395868553669,
+          "min": 0.9981196191494693,
+          "max": 0.9985916160780747
+        },
+        "server_pss_kib": {
+          "median": 33440,
+          "min": 33439,
+          "max": 33443
+        },
+        "server_rss_kib": {
+          "median": 35840,
+          "min": 35840,
+          "max": 35840
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "client_cores": {
+          "median": 0.9836148717018361,
+          "min": 0.983398802240185,
+          "max": 0.9836593967179778
+        },
+        "client_pss_kib": {
+          "median": 35731,
+          "min": 35731,
+          "max": 35732
+        },
+        "client_rss_kib": {
+          "median": 38400,
+          "min": 38400,
+          "max": 38400
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "cores": {
+          "median": 1.981754458557203,
+          "min": 1.9815184213896542,
+          "max": 1.9822510127960522
+        },
+        "pss_mib": {
+          "median": 67.55078125,
+          "min": 67.548828125,
+          "max": 67.552734375
+        },
+        "cpu_us_per_request": {
+          "median": 1.2392893130424132,
+          "min": 1.2344400610105353,
+          "max": 1.2483653909062185
+        }
+      },
+      "samples": 9737264,
+      "min_samples": 3225083,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "boost-poll",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 1774378.575,
+          "min": 1759267.543,
+          "max": 1923726.266
+        },
+        "mean_us": {
+          "median": 36.232,
+          "min": 32.385,
+          "max": 36.519
+        },
+        "p50_us": {
+          "median": 36,
+          "min": 32,
+          "max": 37
+        },
+        "p99_us": {
+          "median": 45,
+          "min": 43,
+          "max": 47
+        },
+        "p999_us": {
+          "median": 96,
+          "min": 91,
+          "max": 97
+        },
+        "max_us": {
+          "median": 2311.748,
+          "min": 1944.999,
+          "max": 2879.497
+        },
+        "teardown_window_s": {
+          "median": 0.0172926870000083,
+          "min": 0.015131501015275717,
+          "max": 0.017815124010667205
+        },
+        "server_cores": {
+          "median": 0.9974954189959626,
+          "min": 0.9966337736675801,
+          "max": 0.9977231821847147
+        },
+        "server_pss_kib": {
+          "median": 132527,
+          "min": 132526,
+          "max": 132527
+        },
+        "server_rss_kib": {
+          "median": 135040,
+          "min": 135040,
+          "max": 135040
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "client_cores": {
+          "median": 0.9830037046488721,
+          "min": 0.9829451639641756,
+          "max": 0.9830458764013332
+        },
+        "client_pss_kib": {
+          "median": 141571,
+          "min": 141571,
+          "max": 141573
+        },
+        "client_rss_kib": {
+          "median": 144148,
+          "min": 144144,
+          "max": 144536
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "cores": {
+          "median": 1.9805412953972958,
+          "min": 1.9796374783164523,
+          "max": 1.9806683461488903
+        },
+        "pss_mib": {
+          "median": 267.673828125,
+          "min": 267.6728515625,
+          "max": 267.67578125
+        },
+        "cpu_us_per_request": {
+          "median": 1.1340331187820565,
+          "min": 1.0468398713960083,
+          "max": 1.144326747167928
+        }
+      },
+      "samples": 10914809,
+      "min_samples": 3518537,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "boost-poll",
+      "payload": 4096,
+      "concurrency": 1,
+      "metrics": {
+        "rps": {
+          "median": 157231.246,
+          "min": 156448.172,
+          "max": 158231.224
+        },
+        "mean_us": {
+          "median": 6.3,
+          "min": 6.26,
+          "max": 6.331
+        },
+        "p50_us": {
+          "median": 7,
+          "min": 7,
+          "max": 7
+        },
+        "p99_us": {
+          "median": 10,
+          "min": 10,
+          "max": 10
+        },
+        "p999_us": {
+          "median": 19,
+          "min": 18,
+          "max": 21
+        },
+        "max_us": {
+          "median": 64.736,
+          "min": 58.597,
+          "max": 152.638
+        },
+        "teardown_window_s": {
+          "median": 0.0006725300045218319,
+          "min": 0.0006325400026980788,
+          "max": 0.0006843640003353357
+        },
+        "server_cores": {
+          "median": 0.9961049192811543,
+          "min": 0.9938621162554334,
+          "max": 0.9964100068684579
+        },
+        "server_pss_kib": {
+          "median": 1447,
+          "min": 1447,
+          "max": 1451
+        },
+        "server_rss_kib": {
+          "median": 3840,
+          "min": 3840,
+          "max": 3840
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "client_cores": {
+          "median": 0.9831860344240596,
+          "min": 0.9826072871680124,
+          "max": 0.9834638422276917
+        },
+        "client_pss_kib": {
+          "median": 1564,
+          "min": 1560,
+          "max": 1564
+        },
+        "client_rss_kib": {
+          "median": 4480,
+          "min": 4480,
+          "max": 4480
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "cores": {
+          "median": 1.979290953705214,
+          "min": 1.9764694034234458,
+          "max": 1.9798738490961494
+        },
+        "pss_mib": {
+          "median": 2.9404296875,
+          "min": 2.9365234375,
+          "max": 2.9443359375
+        },
+        "cpu_us_per_request": {
+          "median": 12.781433745782493,
+          "min": 12.684854153566135,
+          "max": 12.849480819566823
+        }
+      },
+      "samples": 943823,
+      "min_samples": 312897,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "boost-poll",
+      "payload": 4096,
+      "concurrency": 8,
+      "metrics": {
+        "rps": {
+          "median": 774280.677,
+          "min": 772400.534,
+          "max": 788457.319
+        },
+        "mean_us": {
+          "median": 5.12,
+          "min": 5.016,
+          "max": 5.154
+        },
+        "p50_us": {
+          "median": 5,
+          "min": 5,
+          "max": 6
+        },
+        "p99_us": {
+          "median": 8,
+          "min": 8,
+          "max": 8
+        },
+        "p999_us": {
+          "median": 15,
+          "min": 12,
+          "max": 16
+        },
+        "max_us": {
+          "median": 176.931,
+          "min": 138.06,
+          "max": 182.493
+        },
+        "teardown_window_s": {
+          "median": 0.0022448730014730245,
+          "min": 0.0020310469844844192,
+          "max": 0.0023944640124682337
+        },
+        "server_cores": {
+          "median": 0.9962871140795405,
+          "min": 0.9952917658142283,
+          "max": 0.9964855935457947
+        },
+        "server_pss_kib": {
+          "median": 8699,
+          "min": 8698,
+          "max": 8703
+        },
+        "server_rss_kib": {
+          "median": 11520,
+          "min": 11520,
+          "max": 11520
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "client_cores": {
+          "median": 0.9833736901152077,
+          "min": 0.9833637305213203,
+          "max": 0.983473128483755
+        },
+        "client_pss_kib": {
+          "median": 9343,
+          "min": 9339,
+          "max": 9344
+        },
+        "client_rss_kib": {
+          "median": 12160,
+          "min": 12160,
+          "max": 12160
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "cores": {
+          "median": 1.979650844600861,
+          "min": 1.978665455929436,
+          "max": 1.9799587220295498
+        },
+        "pss_mib": {
+          "median": 17.619140625,
+          "min": 17.615234375,
+          "max": 17.623046875
+        },
+        "cpu_us_per_request": {
+          "median": 2.596445095943664,
+          "min": 2.5484785165972803,
+          "max": 2.603081428505771
+        }
+      },
+      "samples": 4670283,
+      "min_samples": 1544803,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "boost-poll",
+      "payload": 4096,
+      "concurrency": 32,
+      "metrics": {
+        "rps": {
+          "median": 941428.937,
+          "min": 929624.109,
+          "max": 943111.038
+        },
+        "mean_us": {
+          "median": 17.177,
+          "min": 17.142,
+          "max": 17.381
+        },
+        "p50_us": {
+          "median": 18,
+          "min": 18,
+          "max": 18
+        },
+        "p99_us": {
+          "median": 21,
+          "min": 20,
+          "max": 21
+        },
+        "p999_us": {
+          "median": 40,
+          "min": 25,
+          "max": 41
+        },
+        "max_us": {
+          "median": 599.383,
+          "min": 524.21,
+          "max": 609.664
+        },
+        "teardown_window_s": {
+          "median": 0.00649557399447076,
+          "min": 0.006211445026565343,
+          "max": 0.006911673001013696
+        },
+        "server_cores": {
+          "median": 0.9978993284112609,
+          "min": 0.997831047854606,
+          "max": 0.9982351815724256
+        },
+        "server_pss_kib": {
+          "median": 33562,
+          "min": 33562,
+          "max": 33566
+        },
+        "server_rss_kib": {
+          "median": 35840,
+          "min": 35840,
+          "max": 35840
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "client_cores": {
+          "median": 0.9837281103751622,
+          "min": 0.9833819251580366,
+          "max": 0.9838507269443183
+        },
+        "client_pss_kib": {
+          "median": 35985,
+          "min": 35984,
+          "max": 35989
+        },
+        "client_rss_kib": {
+          "median": 38400,
+          "min": 38400,
+          "max": 38400
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "cores": {
+          "median": 1.981627438786423,
+          "min": 1.9812129730126424,
+          "max": 1.982085908516744
+        },
+        "pss_mib": {
+          "median": 67.9169921875,
+          "min": 67.916015625,
+          "max": 67.9248046875
+        },
+        "cpu_us_per_request": {
+          "median": 2.138521643392688,
+          "min": 2.135031395992425,
+          "max": 2.165168755674313
+        }
+      },
+      "samples": 5628345,
+      "min_samples": 1859256,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "boost-poll",
+      "payload": 4096,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 902529.587,
+          "min": 880745.108,
+          "max": 944278.627
+        },
+        "mean_us": {
+          "median": 68.038,
+          "min": 65.125,
+          "max": 69.736
+        },
+        "p50_us": {
+          "median": 67,
+          "min": 64,
+          "max": 68
+        },
+        "p99_us": {
+          "median": 81,
+          "min": 77,
+          "max": 82
+        },
+        "p999_us": {
+          "median": 157,
+          "min": 94,
+          "max": 158
+        },
+        "max_us": {
+          "median": 2390.028,
+          "min": 2107.914,
+          "max": 2454.135
+        },
+        "teardown_window_s": {
+          "median": 0.0169170209846925,
+          "min": 0.016229731001658365,
+          "max": 0.017870104988105595
+        },
+        "server_cores": {
+          "median": 0.9970670702681559,
+          "min": 0.9966774085820288,
+          "max": 0.9976103631268189
+        },
+        "server_pss_kib": {
+          "median": 133039,
+          "min": 133034,
+          "max": 133043
+        },
+        "server_rss_kib": {
+          "median": 135680,
+          "min": 135680,
+          "max": 135680
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "client_cores": {
+          "median": 0.9827251590520591,
+          "min": 0.9827201938080585,
+          "max": 0.9828031266226479
+        },
+        "client_pss_kib": {
+          "median": 142592,
+          "min": 142591,
+          "max": 142592
+        },
+        "client_rss_kib": {
+          "median": 145296,
+          "min": 145292,
+          "max": 145296
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "cores": {
+          "median": 1.9798701968908037,
+          "min": 1.979402567634088,
+          "max": 1.9803305569348775
+        },
+        "pss_mib": {
+          "median": 269.169921875,
+          "min": 269.166015625,
+          "max": 269.1748046875
+        },
+        "cpu_us_per_request": {
+          "median": 2.2309303583022912,
+          "min": 2.131536029906225,
+          "max": 2.2853988153560914
+        }
+      },
+      "samples": 5455180,
+      "min_samples": 1761542,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "boost-poll",
+      "payload": 65536,
+      "concurrency": 1,
+      "metrics": {
+        "rps": {
+          "median": 33777.492,
+          "min": 33380.807,
+          "max": 33932.928
+        },
+        "mean_us": {
+          "median": 29.517,
+          "min": 29.382,
+          "max": 29.868
+        },
+        "p50_us": {
+          "median": 30,
+          "min": 30,
+          "max": 30
+        },
+        "p99_us": {
+          "median": 36,
+          "min": 34,
+          "max": 48
+        },
+        "p999_us": {
+          "median": 64,
+          "min": 45,
+          "max": 68
+        },
+        "max_us": {
+          "median": 190.553,
+          "min": 117.136,
+          "max": 194.099
+        },
+        "teardown_window_s": {
+          "median": 0.0006633120065089315,
+          "min": 0.0006273240142036229,
+          "max": 0.0007218130049295723
+        },
+        "server_cores": {
+          "median": 0.7890437564195791,
+          "min": 0.7836212910131196,
+          "max": 0.7932133532492754
+        },
+        "server_pss_kib": {
+          "median": 1510,
+          "min": 1506,
+          "max": 1510
+        },
+        "server_rss_kib": {
+          "median": 3840,
+          "min": 3840,
+          "max": 3840
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "client_cores": {
+          "median": 0.7749019324300999,
+          "min": 0.7733969515032211,
+          "max": 0.7774224559410571
+        },
+        "client_pss_kib": {
+          "median": 1707,
+          "min": 1706,
+          "max": 1708
+        },
+        "client_rss_kib": {
+          "median": 4480,
+          "min": 4480,
+          "max": 4480
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "cores": {
+          "median": 1.563945688849679,
+          "min": 1.5570182425163406,
+          "max": 1.5706358091903325
+        },
+        "pss_mib": {
+          "median": 3.1416015625,
+          "min": 3.13671875,
+          "max": 3.142578125
+        },
+        "cpu_us_per_request": {
+          "median": 47.01339629344544,
+          "min": 46.590383991984204,
+          "max": 47.77019861597915
+        }
+      },
+      "samples": 202184,
+      "min_samples": 66762,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "boost-poll",
+      "payload": 65536,
+      "concurrency": 8,
+      "metrics": {
+        "rps": {
+          "median": 67304.705,
+          "min": 65566.299,
+          "max": 68355.379
+        },
+        "mean_us": {
+          "median": 64.241,
+          "min": 64.221,
+          "max": 65.901
+        },
+        "p50_us": {
+          "median": 64,
+          "min": 64,
+          "max": 65
+        },
+        "p99_us": {
+          "median": 77,
+          "min": 75,
+          "max": 78
+        },
+        "p999_us": {
+          "median": 124,
+          "min": 87,
+          "max": 136
+        },
+        "max_us": {
+          "median": 525.997,
+          "min": 481.519,
+          "max": 646.854
+        },
+        "teardown_window_s": {
+          "median": 0.002366608998272568,
+          "min": 0.0022933940053917468,
+          "max": 0.0024025080201681703
+        },
+        "server_cores": {
+          "median": 0.9358487388072341,
+          "min": 0.9178410541470288,
+          "max": 0.9373275916814671
+        },
+        "server_pss_kib": {
+          "median": 9178,
+          "min": 9174,
+          "max": 9178
+        },
+        "server_rss_kib": {
+          "median": 12160,
+          "min": 12160,
+          "max": 12160
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "client_cores": {
+          "median": 0.9830147440444599,
+          "min": 0.9827384430927556,
+          "max": 0.9830890051143275
+        },
+        "client_pss_kib": {
+          "median": 10363,
+          "min": 10362,
+          "max": 10363
+        },
+        "client_rss_kib": {
+          "median": 13440,
+          "min": 13440,
+          "max": 13440
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "cores": {
+          "median": 1.9185871818999898,
+          "min": 1.9008557981914884,
+          "max": 1.9204165967957945
+        },
+        "pss_mib": {
+          "median": 19.08203125,
+          "min": 19.0791015625,
+          "max": 19.0830078125
+        },
+        "cpu_us_per_request": {
+          "median": 28.974838982861982,
+          "min": 28.24032827894933,
+          "max": 29.714805353261905
+        }
+      },
+      "samples": 402461,
+      "min_samples": 131135,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "boost-poll",
+      "payload": 65536,
+      "concurrency": 32,
+      "metrics": {
+        "rps": {
+          "median": 60789.191,
+          "min": 60021.661,
+          "max": 63151.652
+        },
+        "mean_us": {
+          "median": 274.751,
+          "min": 264.376,
+          "max": 278.012
+        },
+        "p50_us": {
+          "median": 275,
+          "min": 265,
+          "max": 280
+        },
+        "p99_us": {
+          "median": 323,
+          "min": 309,
+          "max": 323
+        },
+        "p999_us": {
+          "median": 632,
+          "min": 370,
+          "max": 648
+        },
+        "max_us": {
+          "median": 1510.691,
+          "min": 1134.958,
+          "max": 1625.553
+        },
+        "teardown_window_s": {
+          "median": 0.008100574981654063,
+          "min": 0.007271969981957227,
+          "max": 0.008162390993675217
+        },
+        "server_cores": {
+          "median": 0.9834590866101234,
+          "min": 0.9830742434733629,
+          "max": 0.9841346737644379
+        },
+        "server_pss_kib": {
+          "median": 35487,
+          "min": 35487,
+          "max": 35491
+        },
+        "server_rss_kib": {
+          "median": 39680,
+          "min": 39680,
+          "max": 39680
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "client_cores": {
+          "median": 0.9827253213098665,
+          "min": 0.9826485293790151,
+          "max": 0.982914290021126
+        },
+        "client_pss_kib": {
+          "median": 39888,
+          "min": 39888,
+          "max": 39891
+        },
+        "client_rss_kib": {
+          "median": 44160,
+          "min": 44160,
+          "max": 44160
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "cores": {
+          "median": 1.96618440791999,
+          "min": 1.965722772852378,
+          "max": 1.967048963785564
+        },
+        "pss_mib": {
+          "median": 73.611328125,
+          "min": 73.6083984375,
+          "max": 73.6123046875
+        },
+        "cpu_us_per_request": {
+          "median": 32.860055599420974,
+          "min": 31.64550809081985,
+          "max": 33.27096661335466
+        }
+      },
+      "samples": 367948,
+      "min_samples": 120048,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "boost-poll",
+      "payload": 65536,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 32862.108,
+          "min": 32837.386,
+          "max": 33185.164
+        },
+        "mean_us": {
+          "median": 2005.264,
+          "min": 1983.366,
+          "max": 2008.844
+        },
+        "p50_us": {
+          "median": 2016,
+          "min": 2000,
+          "max": 2032
+        },
+        "p99_us": {
+          "median": 2368,
+          "min": 2336,
+          "max": 2368
+        },
+        "p999_us": {
+          "median": 6976,
+          "min": 5312,
+          "max": 7168
+        },
+        "max_us": {
+          "median": 8793.58,
+          "min": 6164.183,
+          "max": 10597.54
+        },
+        "teardown_window_s": {
+          "median": 0.0181944020150695,
+          "min": 0.01802078098990023,
+          "max": 0.019611333002103493
+        },
+        "server_cores": {
+          "median": 0.9930318315683022,
+          "min": 0.9926878346559297,
+          "max": 0.993107373187885
+        },
+        "server_pss_kib": {
+          "median": 140718,
+          "min": 140718,
+          "max": 140723
+        },
+        "server_rss_kib": {
+          "median": 151040,
+          "min": 151040,
+          "max": 151040
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "client_cores": {
+          "median": 0.9816123379281553,
+          "min": 0.9815357501914671,
+          "max": 0.9819043909850169
+        },
+        "client_pss_kib": {
+          "median": 158012,
+          "min": 158012,
+          "max": 158013
+        },
+        "client_rss_kib": {
+          "median": 168392,
+          "min": 168392,
+          "max": 168392
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "cores": {
+          "median": 1.9746441694964576,
+          "min": 1.974223584847397,
+          "max": 1.9750117641729021
+        },
+        "pss_mib": {
+          "median": 291.7294921875,
+          "min": 291.728515625,
+          "max": 291.7333984375
+        },
+        "cpu_us_per_request": {
+          "median": 61.09961207880125,
+          "min": 60.518350558953806,
+          "max": 61.1342736291157
+        }
+      },
+      "samples": 197833,
+      "min_samples": 65724,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "boost-poll",
+      "payload": 1048576,
+      "concurrency": 1,
+      "metrics": {
+        "rps": {
+          "median": 2449.919,
+          "min": 2329.355,
+          "max": 2488.834
+        },
+        "mean_us": {
+          "median": 407.946,
+          "min": 401.557,
+          "max": 429.056
+        },
+        "p50_us": {
+          "median": 405,
+          "min": 400,
+          "max": 427
+        },
+        "p99_us": {
+          "median": 459,
+          "min": 440,
+          "max": 462
+        },
+        "p999_us": {
+          "median": 699,
+          "min": 691,
+          "max": 716
+        },
+        "max_us": {
+          "median": 1140.653,
+          "min": 865.993,
+          "max": 4264.961
+        },
+        "teardown_window_s": {
+          "median": 0.0009199100022669882,
+          "min": 0.0008954079821705818,
+          "max": 0.0009545570064801723
+        },
+        "server_cores": {
+          "median": 0.7691616208421803,
+          "min": 0.7671464549504793,
+          "max": 0.772045234005744
+        },
+        "server_pss_kib": {
+          "median": 2467,
+          "min": 2466,
+          "max": 2470
+        },
+        "server_rss_kib": {
+          "median": 5760,
+          "min": 5760,
+          "max": 5760
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "client_cores": {
+          "median": 0.7650558827849507,
+          "min": 0.7648557320521876,
+          "max": 0.7687884154583571
+        },
+        "client_pss_kib": {
+          "median": 3601,
+          "min": 3600,
+          "max": 3603
+        },
+        "client_rss_kib": {
+          "median": 7380,
+          "min": 7380,
+          "max": 7384
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "cores": {
+          "median": 1.5342175036271313,
+          "min": 1.532002187002667,
+          "max": 1.540833649464101
+        },
+        "pss_mib": {
+          "median": 5.927734375,
+          "min": 5.923828125,
+          "max": 5.9287109375
+        },
+        "cpu_us_per_request": {
+          "median": 634.9367346938775,
+          "min": 625.8967456809963,
+          "max": 671.6355441081777
+        }
+      },
+      "samples": 14537,
+      "min_samples": 4659,
+      "tail_warning": true,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "boost-poll",
+      "payload": 1048576,
+      "concurrency": 8,
+      "metrics": {
+        "rps": {
+          "median": 2200.873,
+          "min": 2175.414,
+          "max": 2213.989
+        },
+        "mean_us": {
+          "median": 2076.59,
+          "min": 2058.345,
+          "max": 2106.63
+        },
+        "p50_us": {
+          "median": 2112,
+          "min": 2080,
+          "max": 2144
+        },
+        "p99_us": {
+          "median": 2368,
+          "min": 2368,
+          "max": 2432
+        },
+        "p999_us": {
+          "median": 5696,
+          "min": 4000,
+          "max": 5952
+        },
+        "max_us": {
+          "median": 7161.864,
+          "min": 6457.013,
+          "max": 8568.564
+        },
+        "teardown_window_s": {
+          "median": 0.004363017011201009,
+          "min": 0.004246118012815714,
+          "max": 0.004392103990539908
+        },
+        "server_cores": {
+          "median": 0.9470295067665303,
+          "min": 0.9461007599184175,
+          "max": 0.9473637093969401
+        },
+        "server_pss_kib": {
+          "median": 16859,
+          "min": 16857,
+          "max": 16859
+        },
+        "server_rss_kib": {
+          "median": 27520,
+          "min": 27520,
+          "max": 27520
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "client_cores": {
+          "median": 0.9815867229044184,
+          "min": 0.9813297408301342,
+          "max": 0.9818655676609229
+        },
+        "client_pss_kib": {
+          "median": 25684,
+          "min": 25680,
+          "max": 25685
+        },
+        "client_rss_kib": {
+          "median": 36480,
+          "min": 36480,
+          "max": 36480
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "cores": {
+          "median": 1.9283592475966647,
+          "min": 1.9276874828228359,
+          "max": 1.9292292770578632
+        },
+        "pss_mib": {
+          "median": 41.5439453125,
+          "min": 41.5419921875,
+          "max": 41.546875
+        },
+        "cpu_us_per_request": {
+          "median": 889.5006811989101,
+          "min": 884.5390342960288,
+          "max": 900.6927849264706
+        }
+      },
+      "samples": 13188,
+      "min_samples": 4352,
+      "tail_warning": true,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "boost-poll",
+      "payload": 1048576,
+      "concurrency": 32,
+      "metrics": {
+        "rps": {
+          "median": 1692.367,
+          "min": 1676.528,
+          "max": 1702.077
+        },
+        "mean_us": {
+          "median": 9871.013,
+          "min": 9856.982,
+          "max": 10000.116
+        },
+        "p50_us": {
+          "median": 9856,
+          "min": 9856,
+          "max": 9984
+        },
+        "p99_us": {
+          "median": 16896,
+          "min": 16640,
+          "max": 17664
+        },
+        "p999_us": {
+          "median": 27648,
+          "min": 20992,
+          "max": 30208
+        },
+        "max_us": {
+          "median": 28150.363,
+          "min": 21322.844,
+          "max": 32581.555
+        },
+        "teardown_window_s": {
+          "median": 0.012740880018100142,
+          "min": 0.012292002007598057,
+          "max": 0.014014710992341861
+        },
+        "server_cores": {
+          "median": 0.9826369409480195,
+          "min": 0.9823680193962989,
+          "max": 0.984691413800618
+        },
+        "server_pss_kib": {
+          "median": 66208,
+          "min": 66205,
+          "max": 66210
+        },
+        "server_rss_kib": {
+          "median": 101120,
+          "min": 101120,
+          "max": 101120
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "client_cores": {
+          "median": 0.980260174031255,
+          "min": 0.9801698164584611,
+          "max": 0.9804540028294001
+        },
+        "client_pss_kib": {
+          "median": 101392,
+          "min": 101390,
+          "max": 101392
+        },
+        "client_rss_kib": {
+          "median": 136320,
+          "min": 136320,
+          "max": 136320
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "cores": {
+          "median": 1.9628971149792744,
+          "min": 1.962822022225699,
+          "max": 1.964861230259079
+        },
+        "pss_mib": {
+          "median": 163.671875,
+          "min": 163.6689453125,
+          "max": 163.671875
+        },
+        "cpu_us_per_request": {
+          "median": 1178.3882837798058,
+          "min": 1171.826776277158,
+          "max": 1190.8410241143197
+        }
+      },
+      "samples": 10162,
+      "min_samples": 3359,
+      "tail_warning": true,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "boost-poll",
+      "payload": 1048576,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 1646.564,
+          "min": 1606.382,
+          "max": 1650.741
+        },
+        "mean_us": {
+          "median": 40488.339,
+          "min": 40438.333,
+          "max": 41420.052
+        },
+        "p50_us": {
+          "median": 39424,
+          "min": 38912,
+          "max": 39424
+        },
+        "p99_us": {
+          "median": 70656,
+          "min": 69632,
+          "max": 86016
+        },
+        "p999_us": {
+          "median": 78848,
+          "min": 74752,
+          "max": 91136
+        },
+        "max_us": {
+          "median": 80007.309,
+          "min": 75909.874,
+          "max": 91241.685
+        },
+        "teardown_window_s": {
+          "median": 0.029885099007515237,
+          "min": 0.02948799100704491,
+          "max": 0.031097191997105256
+        },
+        "server_cores": {
+          "median": 0.9819007841375818,
+          "min": 0.9761943579359386,
+          "max": 0.9846147402853601
+        },
+        "server_pss_kib": {
+          "median": 263598,
+          "min": 263595,
+          "max": 263599
+        },
+        "server_rss_kib": {
+          "median": 396800,
+          "min": 396800,
+          "max": 396800
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "client_cores": {
+          "median": 0.9746984045028738,
+          "min": 0.9741679922705813,
+          "max": 0.9763443554119378
+        },
+        "client_pss_kib": {
+          "median": 404217,
+          "min": 404215,
+          "max": 404221
+        },
+        "client_rss_kib": {
+          "median": 537608,
+          "min": 537608,
+          "max": 537608
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "cores": {
+          "median": 1.9560687764081632,
+          "min": 1.9525387133478764,
+          "max": 1.9593131447882337
+        },
+        "pss_mib": {
+          "median": 652.1640625,
+          "min": 652.1611328125,
+          "max": 652.1640625
+        },
+        "cpu_us_per_request": {
+          "median": 1209.736699729486,
+          "min": 1204.6719545046394,
+          "max": 1235.88147688489
+        }
+      },
+      "samples": 9891,
+      "min_samples": 3223,
+      "tail_warning": true,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "iox-poll",
+      "payload": 64,
+      "concurrency": 1,
+      "metrics": {
+        "rps": {
+          "median": 349668.845,
+          "min": 348449.319,
+          "max": 349810.256
+        },
+        "mean_us": {
+          "median": 2.802,
+          "min": 2.796,
+          "max": 2.813
+        },
+        "p50_us": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "p99_us": {
+          "median": 4,
+          "min": 4,
+          "max": 4
+        },
+        "p999_us": {
+          "median": 6,
+          "min": 6,
+          "max": 6
+        },
+        "max_us": {
+          "median": 76.764,
+          "min": 71.69,
+          "max": 128.341
+        },
+        "teardown_window_s": {
+          "median": 0.007244618987897411,
+          "min": 0.006937041005585343,
+          "max": 0.007708156015723944
+        },
+        "server_cores": {
+          "median": 0.9981455428957161,
+          "min": 0.997888226509968,
+          "max": 0.9986856705602715
+        },
+        "server_pss_kib": {
+          "median": 5943,
+          "min": 5943,
+          "max": 5943
+        },
+        "server_rss_kib": {
+          "median": 10436,
+          "min": 10436,
+          "max": 10436
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 11,
+          "min": 11,
+          "max": 11
+        },
+        "client_cores": {
+          "median": 0.9835676527692042,
+          "min": 0.9833657846704635,
+          "max": 0.9837132838470257
+        },
+        "client_pss_kib": {
+          "median": 4095,
+          "min": 4094,
+          "max": 4096
+        },
+        "client_rss_kib": {
+          "median": 8792,
+          "min": 8792,
+          "max": 8792
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 12,
+          "min": 12,
+          "max": 12
+        },
+        "cores": {
+          "median": 1.9815113275661798,
+          "min": 1.9814558792791723,
+          "max": 1.9823989544072973
+        },
+        "pss_mib": {
+          "median": 9.802734375,
+          "min": 9.8017578125,
+          "max": 9.8037109375
+        },
+        "cpu_us_per_request": {
+          "median": 5.753884387806754,
+          "min": 5.75181276719824,
+          "max": 5.776828493081494
+        }
+      },
+      "samples": 2095858,
+      "min_samples": 696899,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "iox-poll",
+      "payload": 64,
+      "concurrency": 8,
+      "metrics": {
+        "rps": {
+          "median": 548810.684,
+          "min": 536937.59,
+          "max": 550126.69
+        },
+        "mean_us": {
+          "median": 8.145,
+          "min": 8.13,
+          "max": 8.326
+        },
+        "p50_us": {
+          "median": 9,
+          "min": 9,
+          "max": 9
+        },
+        "p99_us": {
+          "median": 11,
+          "min": 11,
+          "max": 11
+        },
+        "p999_us": {
+          "median": 24,
+          "min": 24,
+          "max": 25
+        },
+        "max_us": {
+          "median": 292.288,
+          "min": 242.78,
+          "max": 329.507
+        },
+        "teardown_window_s": {
+          "median": 0.032753170002251863,
+          "min": 0.03272176400059834,
+          "max": 0.03543946400168352
+        },
+        "server_cores": {
+          "median": 0.9979305041137013,
+          "min": 0.9975709605179977,
+          "max": 0.9979550147424747
+        },
+        "server_pss_kib": {
+          "median": 12063,
+          "min": 12050,
+          "max": 12069
+        },
+        "server_rss_kib": {
+          "median": 16000,
+          "min": 16000,
+          "max": 16000
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 32,
+          "min": 32,
+          "max": 32
+        },
+        "client_cores": {
+          "median": 0.9833818590687888,
+          "min": 0.9831457350093552,
+          "max": 0.9837915789723654
+        },
+        "client_pss_kib": {
+          "median": 13414,
+          "min": 13411,
+          "max": 13424
+        },
+        "client_rss_kib": {
+          "median": 17920,
+          "min": 17920,
+          "max": 17920
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 33,
+          "min": 33,
+          "max": 33
+        },
+        "cores": {
+          "median": 1.98131236318249,
+          "min": 1.980716695527353,
+          "max": 1.9817465937148402
+        },
+        "pss_mib": {
+          "median": 24.8798828125,
+          "min": 24.876953125,
+          "max": 24.8828125
+        },
+        "cpu_us_per_request": {
+          "median": 3.6662323949115496,
+          "min": 3.658188018403023,
+          "max": 3.7461329370123395
+        }
+      },
+      "samples": 3271754,
+      "min_samples": 1073877,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "iox-poll",
+      "payload": 64,
+      "concurrency": 32,
+      "metrics": {
+        "rps": {
+          "median": 522694.445,
+          "min": 517402.172,
+          "max": 524399.633
+        },
+        "mean_us": {
+          "median": 31.529,
+          "min": 31.357,
+          "max": 31.782
+        },
+        "p50_us": {
+          "median": 32,
+          "min": 32,
+          "max": 32
+        },
+        "p99_us": {
+          "median": 39,
+          "min": 37,
+          "max": 39
+        },
+        "p999_us": {
+          "median": 86,
+          "min": 86,
+          "max": 90
+        },
+        "max_us": {
+          "median": 1078.762,
+          "min": 1038.683,
+          "max": 1419.935
+        },
+        "teardown_window_s": {
+          "median": 0.22690174201852642,
+          "min": 0.22515201798523776,
+          "max": 0.2404420789971482
+        },
+        "server_cores": {
+          "median": 0.9980406561458127,
+          "min": 0.9978614594038769,
+          "max": 0.9980591045180499
+        },
+        "server_pss_kib": {
+          "median": 39845,
+          "min": 39808,
+          "max": 41885
+        },
+        "server_rss_kib": {
+          "median": 46080,
+          "min": 45440,
+          "max": 48168
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 104,
+          "min": 104,
+          "max": 104
+        },
+        "client_cores": {
+          "median": 0.983400840361183,
+          "min": 0.9833804227427096,
+          "max": 0.9834575344106836
+        },
+        "client_pss_kib": {
+          "median": 45150,
+          "min": 45145,
+          "max": 45181
+        },
+        "client_rss_kib": {
+          "median": 51200,
+          "min": 50560,
+          "max": 51200
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 105,
+          "min": 105,
+          "max": 105
+        },
+        "cores": {
+          "median": 1.9814210788885223,
+          "min": 1.98126229976506,
+          "max": 1.9815166389287335
+        },
+        "pss_mib": {
+          "median": 82.998046875,
+          "min": 82.9970703125,
+          "max": 84.9951171875
+        },
+        "cpu_us_per_request": {
+          "median": 3.8510810278230028,
+          "min": 3.8383392082959493,
+          "max": 3.8903941469844425
+        }
+      },
+      "samples": 3129012,
+      "min_samples": 1034817,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "iox-poll",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 483099.782,
+          "min": 475092.911,
+          "max": 490353.8
+        },
+        "mean_us": {
+          "median": 131.867,
+          "min": 129.687,
+          "max": 134.645
+        },
+        "p50_us": {
+          "median": 130,
+          "min": 129,
+          "max": 133
+        },
+        "p99_us": {
+          "median": 151,
+          "min": 150,
+          "max": 153
+        },
+        "p999_us": {
+          "median": 229,
+          "min": 173,
+          "max": 399
+        },
+        "max_us": {
+          "median": 3588.27,
+          "min": 3405.584,
+          "max": 5116.12
+        },
+        "teardown_window_s": {
+          "median": 2.947536024992587,
+          "min": 2.9394691750057973,
+          "max": 2.9478905430005398
+        },
+        "server_cores": {
+          "median": 0.9975080570695806,
+          "min": 0.9975031383903226,
+          "max": 0.9975498859919548
+        },
+        "server_pss_kib": {
+          "median": 150634,
+          "min": 150622,
+          "max": 150642
+        },
+        "server_rss_kib": {
+          "median": 164480,
+          "min": 164480,
+          "max": 164480
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 392,
+          "min": 392,
+          "max": 392
+        },
+        "client_cores": {
+          "median": 0.9833632660782139,
+          "min": 0.983206832774317,
+          "max": 0.9834001899103416
+        },
+        "client_pss_kib": {
+          "median": 171638,
+          "min": 171629,
+          "max": 171650
+        },
+        "client_rss_kib": {
+          "median": 185440,
+          "min": 185420,
+          "max": 185628
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 393,
+          "min": 393,
+          "max": 393
+        },
+        "cores": {
+          "median": 1.9808664044685367,
+          "min": 1.9807148898438973,
+          "max": 1.9809500759022964
+        },
+        "pss_mib": {
+          "median": 314.71875,
+          "min": 314.7177734375,
+          "max": 314.71875
+        },
+        "cpu_us_per_request": {
+          "median": 4.169489806373358,
+          "min": 4.103998425672148,
+          "max": 4.239801099739536
+        }
+      },
+      "samples": 2897202,
+      "min_samples": 950225,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "iox-poll",
+      "payload": 4096,
+      "concurrency": 1,
+      "metrics": {
+        "rps": {
+          "median": 261171.739,
+          "min": 255064.036,
+          "max": 261541.243
+        },
+        "mean_us": {
+          "median": 3.769,
+          "min": 3.765,
+          "max": 3.86
+        },
+        "p50_us": {
+          "median": 4,
+          "min": 4,
+          "max": 4
+        },
+        "p99_us": {
+          "median": 5,
+          "min": 5,
+          "max": 5
+        },
+        "p999_us": {
+          "median": 8,
+          "min": 8,
+          "max": 9
+        },
+        "max_us": {
+          "median": 70.344,
+          "min": 68.1,
+          "max": 77.457
+        },
+        "teardown_window_s": {
+          "median": 0.007527267996920273,
+          "min": 0.0072396909818053246,
+          "max": 0.007561756006907672
+        },
+        "server_cores": {
+          "median": 0.9980037531689997,
+          "min": 0.9979669982005671,
+          "max": 0.9981039834264995
+        },
+        "server_pss_kib": {
+          "median": 5954,
+          "min": 5950,
+          "max": 5955
+        },
+        "server_rss_kib": {
+          "median": 10436,
+          "min": 10436,
+          "max": 10436
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 11,
+          "min": 11,
+          "max": 11
+        },
+        "client_cores": {
+          "median": 0.9835656337506683,
+          "min": 0.9834937860049575,
+          "max": 0.983645272896988
+        },
+        "client_pss_kib": {
+          "median": 4110,
+          "min": 4109,
+          "max": 4118
+        },
+        "client_rss_kib": {
+          "median": 8800,
+          "min": 8320,
+          "max": 8804
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 12,
+          "min": 12,
+          "max": 12
+        },
+        "cores": {
+          "median": 1.981597769431457,
+          "min": 1.9815326319512354,
+          "max": 1.9816490260659878
+        },
+        "pss_mib": {
+          "median": 9.8271484375,
+          "min": 9.82421875,
+          "max": 9.8369140625
+        },
+        "cpu_us_per_request": {
+          "median": 7.704072412050296,
+          "min": 7.693434885094717,
+          "max": 7.889929802069672
+        }
+      },
+      "samples": 1555556,
+      "min_samples": 510129,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "iox-poll",
+      "payload": 4096,
+      "concurrency": 8,
+      "metrics": {
+        "rps": {
+          "median": 448976.959,
+          "min": 443654.117,
+          "max": 449748.955
+        },
+        "mean_us": {
+          "median": 9.864,
+          "min": 9.861,
+          "max": 10.002
+        },
+        "p50_us": {
+          "median": 10,
+          "min": 10,
+          "max": 10
+        },
+        "p99_us": {
+          "median": 13,
+          "min": 12,
+          "max": 13
+        },
+        "p999_us": {
+          "median": 28,
+          "min": 20,
+          "max": 30
+        },
+        "max_us": {
+          "median": 291.214,
+          "min": 287.493,
+          "max": 323.782
+        },
+        "teardown_window_s": {
+          "median": 0.03301465400727466,
+          "min": 0.03236141198431142,
+          "max": 0.033743681997293606
+        },
+        "server_cores": {
+          "median": 0.998128072333415,
+          "min": 0.9979168157260143,
+          "max": 0.998139501786641
+        },
+        "server_pss_kib": {
+          "median": 12130,
+          "min": 12130,
+          "max": 12133
+        },
+        "server_rss_kib": {
+          "median": 16000,
+          "min": 16000,
+          "max": 16000
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 32,
+          "min": 32,
+          "max": 32
+        },
+        "client_cores": {
+          "median": 0.9832786160470159,
+          "min": 0.9829952949564471,
+          "max": 0.9837819861489498
+        },
+        "client_pss_kib": {
+          "median": 13473,
+          "min": 13469,
+          "max": 13480
+        },
+        "client_rss_kib": {
+          "median": 17920,
+          "min": 17920,
+          "max": 17920
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 33,
+          "min": 33,
+          "max": 33
+        },
+        "cores": {
+          "median": 1.981418117833657,
+          "min": 1.9809121106824614,
+          "max": 1.9819100584823648
+        },
+        "pss_mib": {
+          "median": 25.0029296875,
+          "min": 25.001953125,
+          "max": 25.009765625
+        },
+        "cpu_us_per_request": {
+          "median": 4.481960677316792,
+          "min": 4.475021623172036,
+          "max": 4.5357451172645415
+        }
+      },
+      "samples": 2684763,
+      "min_samples": 887310,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "iox-poll",
+      "payload": 4096,
+      "concurrency": 32,
+      "metrics": {
+        "rps": {
+          "median": 446713.112,
+          "min": 436457.918,
+          "max": 448530.388
+        },
+        "mean_us": {
+          "median": 36.933,
+          "min": 36.728,
+          "max": 37.764
+        },
+        "p50_us": {
+          "median": 37,
+          "min": 37,
+          "max": 38
+        },
+        "p99_us": {
+          "median": 43,
+          "min": 43,
+          "max": 45
+        },
+        "p999_us": {
+          "median": 62,
+          "min": 60,
+          "max": 98
+        },
+        "max_us": {
+          "median": 1195.441,
+          "min": 633.836,
+          "max": 1200.866
+        },
+        "teardown_window_s": {
+          "median": 0.2273469310021028,
+          "min": 0.22535496499040164,
+          "max": 0.2279930990189314
+        },
+        "server_cores": {
+          "median": 0.9978724546520965,
+          "min": 0.99760526063535,
+          "max": 0.9981734126998165
+        },
+        "server_pss_kib": {
+          "median": 40050,
+          "min": 40025,
+          "max": 40050
+        },
+        "server_rss_kib": {
+          "median": 46720,
+          "min": 46080,
+          "max": 46720
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 104,
+          "min": 104,
+          "max": 104
+        },
+        "client_cores": {
+          "median": 0.9833334240689728,
+          "min": 0.9832742742960395,
+          "max": 0.9835641131921768
+        },
+        "client_pss_kib": {
+          "median": 45346,
+          "min": 45345,
+          "max": 45374
+        },
+        "client_rss_kib": {
+          "median": 51200,
+          "min": 51200,
+          "max": 51200
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 105,
+          "min": 105,
+          "max": 105
+        },
+        "cores": {
+          "median": 1.9814365678442734,
+          "min": 1.9808795349313895,
+          "max": 1.9815068367687894
+        },
+        "pss_mib": {
+          "median": 83.39453125,
+          "min": 83.3935546875,
+          "max": 83.3974609375
+        },
+        "cpu_us_per_request": {
+          "median": 4.506100584371177,
+          "min": 4.4867274196694815,
+          "max": 4.612574705559571
+        }
+      },
+      "samples": 2663441,
+      "min_samples": 872927,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "iox-poll",
+      "payload": 4096,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 320251.3,
+          "min": 302544.101,
+          "max": 320988.296
+        },
+        "mean_us": {
+          "median": 198.558,
+          "min": 197.497,
+          "max": 210.509
+        },
+        "p50_us": {
+          "median": 196,
+          "min": 194,
+          "max": 209
+        },
+        "p99_us": {
+          "median": 229,
+          "min": 222,
+          "max": 240
+        },
+        "p999_us": {
+          "median": 537,
+          "min": 335,
+          "max": 547
+        },
+        "max_us": {
+          "median": 2893.711,
+          "min": 2721.079,
+          "max": 3533.474
+        },
+        "teardown_window_s": {
+          "median": 2.955456494993996,
+          "min": 2.9516686979914084,
+          "max": 2.9557449129933957
+        },
+        "server_cores": {
+          "median": 0.9968805724981454,
+          "min": 0.9967596402565859,
+          "max": 0.9970890176844618
+        },
+        "server_pss_kib": {
+          "median": 151408,
+          "min": 151407,
+          "max": 151416
+        },
+        "server_rss_kib": {
+          "median": 165120,
+          "min": 165120,
+          "max": 165120
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 392,
+          "min": 392,
+          "max": 392
+        },
+        "client_cores": {
+          "median": 0.982775375288651,
+          "min": 0.9826231460463258,
+          "max": 0.9828332077657358
+        },
+        "client_pss_kib": {
+          "median": 172842,
+          "min": 172826,
+          "max": 172843
+        },
+        "client_rss_kib": {
+          "median": 187436,
+          "min": 187252,
+          "max": 187500
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 393,
+          "min": 393,
+          "max": 393
+        },
+        "cores": {
+          "median": 1.9797137802638811,
+          "min": 1.9793827863029116,
+          "max": 1.9798643929731128
+        },
+        "pss_mib": {
+          "median": 316.6494140625,
+          "min": 316.642578125,
+          "max": 316.6513671875
+        },
+        "cpu_us_per_request": {
+          "median": 6.279849563725437,
+          "min": 6.271922254967321,
+          "max": 6.6540377874838255
+        }
+      },
+      "samples": 1887654,
+      "min_samples": 605121,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "iox-poll",
+      "payload": 65536,
+      "concurrency": 1,
+      "metrics": {
+        "rps": {
+          "median": 55052.163,
+          "min": 52339.038,
+          "max": 55803.405
+        },
+        "mean_us": {
+          "median": 18.095,
+          "min": 17.85,
+          "max": 19.034
+        },
+        "p50_us": {
+          "median": 18,
+          "min": 18,
+          "max": 19
+        },
+        "p99_us": {
+          "median": 21,
+          "min": 21,
+          "max": 22
+        },
+        "p999_us": {
+          "median": 34,
+          "min": 34,
+          "max": 36
+        },
+        "max_us": {
+          "median": 117.963,
+          "min": 115.508,
+          "max": 264.777
+        },
+        "teardown_window_s": {
+          "median": 0.007307706982828677,
+          "min": 0.007285942003363743,
+          "max": 0.008253923995653167
+        },
+        "server_cores": {
+          "median": 0.9976943628185037,
+          "min": 0.9976361787278478,
+          "max": 0.9979289293238234
+        },
+        "server_pss_kib": {
+          "median": 6039,
+          "min": 6008,
+          "max": 6043
+        },
+        "server_rss_kib": {
+          "median": 10436,
+          "min": 10432,
+          "max": 10436
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 11,
+          "min": 11,
+          "max": 11
+        },
+        "client_cores": {
+          "median": 0.9832759821806731,
+          "min": 0.9830813677186296,
+          "max": 0.9835227340759215
+        },
+        "client_pss_kib": {
+          "median": 4287,
+          "min": 4255,
+          "max": 4287
+        },
+        "client_rss_kib": {
+          "median": 8884,
+          "min": 8320,
+          "max": 8884
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 12,
+          "min": 12,
+          "max": 12
+        },
+        "cores": {
+          "median": 1.9811589128037694,
+          "min": 1.9807757305371332,
+          "max": 1.9812049115044965
+        },
+        "pss_mib": {
+          "median": 10.083984375,
+          "min": 10.0224609375,
+          "max": 10.087890625
+        },
+        "cpu_us_per_request": {
+          "median": 36.541446800781074,
+          "min": 36.0485274221151,
+          "max": 38.43265602460856
+        }
+      },
+      "samples": 326391,
+      "min_samples": 104679,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "iox-poll",
+      "payload": 65536,
+      "concurrency": 8,
+      "metrics": {
+        "rps": {
+          "median": 94583.1,
+          "min": 93858.845,
+          "max": 99635.084
+        },
+        "mean_us": {
+          "median": 47.164,
+          "min": 45.256,
+          "max": 47.536
+        },
+        "p50_us": {
+          "median": 48,
+          "min": 46,
+          "max": 48
+        },
+        "p99_us": {
+          "median": 62,
+          "min": 58,
+          "max": 62
+        },
+        "p999_us": {
+          "median": 105,
+          "min": 102,
+          "max": 107
+        },
+        "max_us": {
+          "median": 492.102,
+          "min": 476.339,
+          "max": 531.189
+        },
+        "teardown_window_s": {
+          "median": 0.032811562006827444,
+          "min": 0.03279554101754911,
+          "max": 0.03473875200143084
+        },
+        "server_cores": {
+          "median": 0.997484725547006,
+          "min": 0.9974629567509818,
+          "max": 0.9980421001623186
+        },
+        "server_pss_kib": {
+          "median": 12598,
+          "min": 12598,
+          "max": 12639
+        },
+        "server_rss_kib": {
+          "median": 17280,
+          "min": 17280,
+          "max": 17280
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 32,
+          "min": 32,
+          "max": 32
+        },
+        "client_cores": {
+          "median": 0.9829470910623546,
+          "min": 0.9828435988999624,
+          "max": 0.9829920608716145
+        },
+        "client_pss_kib": {
+          "median": 14514,
+          "min": 14509,
+          "max": 14541
+        },
+        "client_rss_kib": {
+          "median": 19200,
+          "min": 19200,
+          "max": 19200
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 33,
+          "min": 33,
+          "max": 33
+        },
+        "cores": {
+          "median": 1.9804100478133364,
+          "min": 1.9803283244469685,
+          "max": 1.981034161033933
+        },
+        "pss_mib": {
+          "median": 26.4765625,
+          "min": 26.4716796875,
+          "max": 26.54296875
+        },
+        "cpu_us_per_request": {
+          "median": 21.271695001268714,
+          "min": 20.18497330282227,
+          "max": 21.427588962284254
+        }
+      },
+      "samples": 576160,
+      "min_samples": 187720,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "iox-poll",
+      "payload": 65536,
+      "concurrency": 32,
+      "metrics": {
+        "rps": {
+          "median": 77947.969,
+          "min": 76533.998,
+          "max": 78772.159
+        },
+        "mean_us": {
+          "median": 214.968,
+          "min": 212.454,
+          "max": 218.96
+        },
+        "p50_us": {
+          "median": 215,
+          "min": 213,
+          "max": 220
+        },
+        "p99_us": {
+          "median": 254,
+          "min": 246,
+          "max": 256
+        },
+        "p999_us": {
+          "median": 497,
+          "min": 495,
+          "max": 506
+        },
+        "max_us": {
+          "median": 1962.833,
+          "min": 1882.419,
+          "max": 1989.038
+        },
+        "teardown_window_s": {
+          "median": 0.23005516600096598,
+          "min": 0.22667008699500002,
+          "max": 0.2301698199880775
+        },
+        "server_cores": {
+          "median": 0.9969403971696624,
+          "min": 0.9969178470078275,
+          "max": 0.9974725039956205
+        },
+        "server_pss_kib": {
+          "median": 41970,
+          "min": 41970,
+          "max": 41973
+        },
+        "server_rss_kib": {
+          "median": 50560,
+          "min": 50560,
+          "max": 50560
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 104,
+          "min": 104,
+          "max": 104
+        },
+        "client_cores": {
+          "median": 0.982519415761296,
+          "min": 0.9824785066405596,
+          "max": 0.9828489821156342
+        },
+        "client_pss_kib": {
+          "median": 49282,
+          "min": 49281,
+          "max": 49283
+        },
+        "client_rss_kib": {
+          "median": 56960,
+          "min": 56960,
+          "max": 56960
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 105,
+          "min": 105,
+          "max": 105
+        },
+        "cores": {
+          "median": 1.9794598129309584,
+          "min": 1.9793963536483872,
+          "max": 1.9803214861112546
+        },
+        "pss_mib": {
+          "median": 89.1142578125,
+          "min": 89.1123046875,
+          "max": 89.1162109375
+        },
+        "cpu_us_per_request": {
+          "median": 25.800769724182167,
+          "min": 25.54262901680027,
+          "max": 26.27491099134411
+        }
+      },
+      "samples": 466532,
+      "min_samples": 153075,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "iox-poll",
+      "payload": 65536,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 59093.318,
+          "min": 57749.203,
+          "max": 59315.011
+        },
+        "mean_us": {
+          "median": 1110.766,
+          "min": 1097.532,
+          "max": 1141.998
+        },
+        "p50_us": {
+          "median": 1120,
+          "min": 1104,
+          "max": 1152
+        },
+        "p99_us": {
+          "median": 1312,
+          "min": 1216,
+          "max": 1312
+        },
+        "p999_us": {
+          "median": 3072,
+          "min": 3040,
+          "max": 3168
+        },
+        "max_us": {
+          "median": 4686.44,
+          "min": 4589.122,
+          "max": 7846.869
+        },
+        "teardown_window_s": {
+          "median": 2.943683499004692,
+          "min": 2.9353853040083777,
+          "max": 2.9551708739891183
+        },
+        "server_cores": {
+          "median": 0.9965025464649115,
+          "min": 0.9964455163669818,
+          "max": 0.9968136630722522
+        },
+        "server_pss_kib": {
+          "median": 159086,
+          "min": 159084,
+          "max": 159110
+        },
+        "server_rss_kib": {
+          "median": 180480,
+          "min": 180480,
+          "max": 180480
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 392,
+          "min": 392,
+          "max": 392
+        },
+        "client_cores": {
+          "median": 0.982447754333882,
+          "min": 0.9821218602649723,
+          "max": 0.9826074974142439
+        },
+        "client_pss_kib": {
+          "median": 188348,
+          "min": 188325,
+          "max": 188353
+        },
+        "client_rss_kib": {
+          "median": 210512,
+          "min": 210156,
+          "max": 210612
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 393,
+          "min": 393,
+          "max": 393
+        },
+        "cores": {
+          "median": 1.9790530137812257,
+          "min": 1.978624406729884,
+          "max": 1.979261417406134
+        },
+        "pss_mib": {
+          "median": 339.2919921875,
+          "min": 339.2890625,
+          "max": 339.2958984375
+        },
+        "cpu_us_per_request": {
+          "median": 34.05358744015294,
+          "min": 33.93169790332367,
+          "max": 34.813184340133816
+        }
+      },
+      "samples": 352413,
+      "min_samples": 115531,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "iox-poll",
+      "payload": 1048576,
+      "concurrency": 1,
+      "metrics": {
+        "rps": {
+          "median": 3838.916,
+          "min": 3504.559,
+          "max": 3894.06
+        },
+        "mean_us": {
+          "median": 260.35,
+          "min": 256.663,
+          "max": 285.186
+        },
+        "p50_us": {
+          "median": 259,
+          "min": 256,
+          "max": 284
+        },
+        "p99_us": {
+          "median": 284,
+          "min": 274,
+          "max": 307
+        },
+        "p999_us": {
+          "median": 460,
+          "min": 293,
+          "max": 477
+        },
+        "max_us": {
+          "median": 635.272,
+          "min": 564.401,
+          "max": 676.868
+        },
+        "teardown_window_s": {
+          "median": 0.007707387994742021,
+          "min": 0.007610316009959206,
+          "max": 0.0080386959889438
+        },
+        "server_cores": {
+          "median": 0.9973882499276109,
+          "min": 0.9973451730793106,
+          "max": 0.9976609125118642
+        },
+        "server_pss_kib": {
+          "median": 6974,
+          "min": 6969,
+          "max": 6974
+        },
+        "server_rss_kib": {
+          "median": 12360,
+          "min": 12356,
+          "max": 12360
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 11,
+          "min": 11,
+          "max": 11
+        },
+        "client_cores": {
+          "median": 0.9829468965576822,
+          "min": 0.982762971625455,
+          "max": 0.9832401900013084
+        },
+        "client_pss_kib": {
+          "median": 6150,
+          "min": 6148,
+          "max": 6150
+        },
+        "client_rss_kib": {
+          "median": 12160,
+          "min": 12160,
+          "max": 12160
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 12,
+          "min": 12,
+          "max": 12
+        },
+        "cores": {
+          "median": 1.9804238841373192,
+          "min": 1.9802920696369928,
+          "max": 1.9806284399289191
+        },
+        "pss_mib": {
+          "median": 12.81640625,
+          "min": 12.8095703125,
+          "max": 12.81640625
+        },
+        "cpu_us_per_request": {
+          "median": 523.9744725188851,
+          "min": 516.4587238413146,
+          "max": 573.7499286733238
+        }
+      },
+      "samples": 22477,
+      "min_samples": 7010,
+      "tail_warning": true,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "iox-poll",
+      "payload": 1048576,
+      "concurrency": 8,
+      "metrics": {
+        "rps": {
+          "median": 4811.895,
+          "min": 4622.929,
+          "max": 5007.949
+        },
+        "mean_us": {
+          "median": 958.986,
+          "min": 925.303,
+          "max": 992.845
+        },
+        "p50_us": {
+          "median": 983,
+          "min": 946,
+          "max": 1008
+        },
+        "p99_us": {
+          "median": 1104,
+          "min": 1088,
+          "max": 1168
+        },
+        "p999_us": {
+          "median": 1792,
+          "min": 1248,
+          "max": 1936
+        },
+        "max_us": {
+          "median": 4235.211,
+          "min": 3123.311,
+          "max": 4579.203
+        },
+        "teardown_window_s": {
+          "median": 0.03452036599628627,
+          "min": 0.03377682901918888,
+          "max": 0.035412693017860875
+        },
+        "server_cores": {
+          "median": 0.9965299060166837,
+          "min": 0.9962860469039897,
+          "max": 0.9965519604500662
+        },
+        "server_pss_kib": {
+          "median": 20285,
+          "min": 20280,
+          "max": 20290
+        },
+        "server_rss_kib": {
+          "median": 32640,
+          "min": 32640,
+          "max": 32640
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 32,
+          "min": 32,
+          "max": 32
+        },
+        "client_cores": {
+          "median": 0.98199447236601,
+          "min": 0.9819021469183746,
+          "max": 0.9822576773970328
+        },
+        "client_pss_kib": {
+          "median": 29825,
+          "min": 29820,
+          "max": 29826
+        },
+        "client_rss_kib": {
+          "median": 42236,
+          "min": 41852,
+          "max": 42240
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 33,
+          "min": 33,
+          "max": 33
+        },
+        "cores": {
+          "median": 1.978546432816076,
+          "min": 1.9781881938223642,
+          "max": 1.9787875834137163
+        },
+        "pss_mib": {
+          "median": 48.9365234375,
+          "min": 48.92578125,
+          "max": 48.9404296875
+        },
+        "cpu_us_per_request": {
+          "median": 417.6083116883117,
+          "min": 401.2009784345048,
+          "max": 434.7829801038062
+        }
+      },
+      "samples": 28889,
+      "min_samples": 9248,
+      "tail_warning": true,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "iox-poll",
+      "payload": 1048576,
+      "concurrency": 32,
+      "metrics": {
+        "rps": {
+          "median": 2524.407,
+          "min": 2512.652,
+          "max": 2549.762
+        },
+        "mean_us": {
+          "median": 6669.853,
+          "min": 6625.383,
+          "max": 6731.989
+        },
+        "p50_us": {
+          "median": 6784,
+          "min": 6656,
+          "max": 6784
+        },
+        "p99_us": {
+          "median": 7808,
+          "min": 7808,
+          "max": 8000
+        },
+        "p999_us": {
+          "median": 17152,
+          "min": 11904,
+          "max": 17920
+        },
+        "max_us": {
+          "median": 18104.434,
+          "min": 13178.557,
+          "max": 18875.787
+        },
+        "teardown_window_s": {
+          "median": 0.23288902698550373,
+          "min": 0.23112580299493857,
+          "max": 0.23533202498219907
+        },
+        "server_cores": {
+          "median": 0.9970062753593418,
+          "min": 0.9968835133023418,
+          "max": 0.9974997846172975
+        },
+        "server_pss_kib": {
+          "median": 72685,
+          "min": 72684,
+          "max": 72690
+        },
+        "server_rss_kib": {
+          "median": 112000,
+          "min": 110720,
+          "max": 112000
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 104,
+          "min": 104,
+          "max": 104
+        },
+        "client_cores": {
+          "median": 0.9828134198419538,
+          "min": 0.9823362120302913,
+          "max": 0.9828747053878863
+        },
+        "client_pss_kib": {
+          "median": 110880,
+          "min": 110880,
+          "max": 110887
+        },
+        "client_rss_kib": {
+          "median": 149544,
+          "min": 149544,
+          "max": 149548
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 105,
+          "min": 105,
+          "max": 105
+        },
+        "cores": {
+          "median": 1.9798196952012956,
+          "min": 1.9792197253326331,
+          "max": 1.980374490005184
+        },
+        "pss_mib": {
+          "median": 179.2626953125,
+          "min": 179.26171875,
+          "max": 179.2744140625
+        },
+        "cpu_us_per_request": {
+          "median": 796.5998813291139,
+          "min": 789.177207754063,
+          "max": 800.5507361719061
+        }
+      },
+      "samples": 15189,
+      "min_samples": 5026,
+      "tail_warning": true,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "full",
+      "engine": "iox-poll",
+      "payload": 1048576,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 2391.831,
+          "min": 2387.129,
+          "max": 2399.304
+        },
+        "mean_us": {
+          "median": 27284.5,
+          "min": 26896.018,
+          "max": 27352.806
+        },
+        "p50_us": {
+          "median": 26624,
+          "min": 26624,
+          "max": 26624
+        },
+        "p99_us": {
+          "median": 68608,
+          "min": 43008,
+          "max": 69632
+        },
+        "p999_us": {
+          "median": 76800,
+          "min": 61952,
+          "max": 77824
+        },
+        "max_us": {
+          "median": 77269.338,
+          "min": 67514.542,
+          "max": 78263.432
+        },
+        "teardown_window_s": {
+          "median": 2.958683328994084,
+          "min": 2.9509657390008215,
+          "max": 2.962555224978132
+        },
+        "server_cores": {
+          "median": 0.9970437487805445,
+          "min": 0.9967825253552403,
+          "max": 0.9972250388188129
+        },
+        "server_pss_kib": {
+          "median": 281968,
+          "min": 281962,
+          "max": 281977
+        },
+        "server_rss_kib": {
+          "median": 426240,
+          "min": 426240,
+          "max": 426240
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 392,
+          "min": 392,
+          "max": 392
+        },
+        "client_cores": {
+          "median": 0.982704898765008,
+          "min": 0.9824679181353544,
+          "max": 0.9827332120053689
+        },
+        "client_pss_kib": {
+          "median": 434556,
+          "min": 434554,
+          "max": 434566
+        },
+        "client_rss_kib": {
+          "median": 579460,
+          "min": 579272,
+          "max": 579732
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 393,
+          "min": 393,
+          "max": 393
+        },
+        "cores": {
+          "median": 1.979515737360609,
+          "min": 1.979511666915899,
+          "max": 1.9799299375838209
+        },
+        "pss_mib": {
+          "median": 699.734375,
+          "min": 699.73046875,
+          "max": 699.7373046875
+        },
+        "cpu_us_per_request": {
+          "median": 841.6021996264785,
+          "min": 838.1962848297213,
+          "max": 843.1268221574344
+        }
+      },
+      "samples": 14466,
+      "min_samples": 4802,
+      "tail_warning": true,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "idle",
+      "engine": "boost-poll",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "mean_us": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "p50_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "max_us": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "teardown_window_s": {
+          "median": 0.01746680701035075,
+          "min": 0.016528951993677765,
+          "max": 0.018397325999103487
+        },
+        "server_cores": {
+          "median": 0.9982771806402984,
+          "min": 0.997892454742587,
+          "max": 0.9983378493098942
+        },
+        "server_pss_kib": {
+          "median": 132530,
+          "min": 132521,
+          "max": 132530
+        },
+        "server_rss_kib": {
+          "median": 135040,
+          "min": 135040,
+          "max": 135040
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "client_cores": {
+          "median": 0.9885231686794099,
+          "min": 0.9882880245347787,
+          "max": 0.9885755020748586
+        },
+        "client_pss_kib": {
+          "median": 141532,
+          "min": 141532,
+          "max": 141535
+        },
+        "client_rss_kib": {
+          "median": 144144,
+          "min": 144144,
+          "max": 144536
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "cores": {
+          "median": 1.986852682715157,
+          "min": 1.9861804792773659,
+          "max": 1.9868610179893043
+        },
+        "pss_mib": {
+          "median": 267.638671875,
+          "min": 267.6328125,
+          "max": 267.638671875
+        },
+        "cpu_us_per_request": null
+      },
+      "samples": 0,
+      "min_samples": 0,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "idle",
+      "engine": "iox-poll",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "mean_us": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "p50_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "p99_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "p999_us": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "max_us": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "teardown_window_s": {
+          "median": 2.9440563340031076,
+          "min": 2.9372800120036118,
+          "max": 2.962776133004809
+        },
+        "server_cores": {
+          "median": 0.9981768238762577,
+          "min": 0.9981570880672079,
+          "max": 0.9983067255268917
+        },
+        "server_pss_kib": {
+          "median": 147820,
+          "min": 147810,
+          "max": 147824
+        },
+        "server_rss_kib": {
+          "median": 157440,
+          "min": 156160,
+          "max": 157440
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 392,
+          "min": 392,
+          "max": 392
+        },
+        "client_cores": {
+          "median": 0.9884402877186086,
+          "min": 0.988407591885977,
+          "max": 0.9884966018693655
+        },
+        "client_pss_kib": {
+          "median": 174404,
+          "min": 174399,
+          "max": 174409
+        },
+        "client_rss_kib": {
+          "median": 184956,
+          "min": 184888,
+          "max": 185124
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 393,
+          "min": 393,
+          "max": 393
+        },
+        "cores": {
+          "median": 1.9865973757858166,
+          "min": 1.9865844157622348,
+          "max": 1.9868033273962573
+        },
+        "pss_mib": {
+          "median": 314.6669921875,
+          "min": 314.6669921875,
+          "max": 314.67578125
+        },
+        "cpu_us_per_request": null
+      },
+      "samples": 0,
+      "min_samples": 0,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "paced",
+      "engine": "boost-poll",
+      "payload": 64,
+      "concurrency": 1,
+      "metrics": {
+        "rps": {
+          "median": 1000.0,
+          "min": 1000.0,
+          "max": 1000.0
+        },
+        "mean_us": {
+          "median": 4.7,
+          "min": 4.643,
+          "max": 4.814
+        },
+        "p50_us": {
+          "median": 5,
+          "min": 5,
+          "max": 5
+        },
+        "p99_us": {
+          "median": 8,
+          "min": 8,
+          "max": 8
+        },
+        "p999_us": {
+          "median": 10,
+          "min": 9,
+          "max": 16
+        },
+        "max_us": {
+          "median": 22.203,
+          "min": 19.156,
+          "max": 22.769
+        },
+        "teardown_window_s": {
+          "median": 0.0006483390170615166,
+          "min": 0.000622506981017068,
+          "max": 0.000733516993932426
+        },
+        "server_cores": {
+          "median": 0.9984284955798756,
+          "min": 0.9984133455961287,
+          "max": 0.9984417082753787
+        },
+        "server_pss_kib": {
+          "median": 1444,
+          "min": 1443,
+          "max": 1447
+        },
+        "server_rss_kib": {
+          "median": 3840,
+          "min": 3840,
+          "max": 3840
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "client_cores": {
+          "median": 0.9955242663609428,
+          "min": 0.9954616890961103,
+          "max": 0.9955320373978391
+        },
+        "client_pss_kib": {
+          "median": 1552,
+          "min": 1552,
+          "max": 1556
+        },
+        "client_rss_kib": {
+          "median": 4480,
+          "min": 4480,
+          "max": 4480
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "cores": {
+          "median": 1.9939376119570715,
+          "min": 1.993903397371489,
+          "max": 1.9939605329777146
+        },
+        "pss_mib": {
+          "median": 2.92578125,
+          "min": 2.9248046875,
+          "max": 2.9326171875
+        },
+        "cpu_us_per_request": {
+          "median": 2000.0944,
+          "min": 2000.0462,
+          "max": 2000.1162
+        }
+      },
+      "samples": 30000,
+      "min_samples": 10000,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "paced",
+      "engine": "boost-poll",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 1000.0,
+          "min": 1000.0,
+          "max": 1000.0
+        },
+        "mean_us": {
+          "median": 5.522,
+          "min": 4.769,
+          "max": 7.723
+        },
+        "p50_us": {
+          "median": 5,
+          "min": 5,
+          "max": 8
+        },
+        "p99_us": {
+          "median": 11,
+          "min": 8,
+          "max": 11
+        },
+        "p999_us": {
+          "median": 17,
+          "min": 12,
+          "max": 21
+        },
+        "max_us": {
+          "median": 73.673,
+          "min": 23.666,
+          "max": 2874.114
+        },
+        "teardown_window_s": {
+          "median": 0.01680514300824143,
+          "min": 0.016343283001333475,
+          "max": 0.016875511995749548
+        },
+        "server_cores": {
+          "median": 0.9983983751107842,
+          "min": 0.9982842425826721,
+          "max": 0.9984472204796081
+        },
+        "server_pss_kib": {
+          "median": 132531,
+          "min": 132530,
+          "max": 132533
+        },
+        "server_rss_kib": {
+          "median": 135040,
+          "min": 135040,
+          "max": 135040
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "client_cores": {
+          "median": 0.9955210978249176,
+          "min": 0.9954764757453995,
+          "max": 0.9956053565144993
+        },
+        "client_pss_kib": {
+          "median": 141568,
+          "min": 141568,
+          "max": 141573
+        },
+        "client_rss_kib": {
+          "median": 144144,
+          "min": 144144,
+          "max": 144148
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "cores": {
+          "median": 1.9939194729357017,
+          "min": 1.9937607183280717,
+          "max": 1.9940525769941073
+        },
+        "pss_mib": {
+          "median": 267.6767578125,
+          "min": 267.673828125,
+          "max": 267.6796875
+        },
+        "cpu_us_per_request": {
+          "median": 2000.6572,
+          "min": 2000.5301,
+          "max": 2000.8139
+        }
+      },
+      "samples": 30000,
+      "min_samples": 10000,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "paced",
+      "engine": "iox-poll",
+      "payload": 64,
+      "concurrency": 1,
+      "metrics": {
+        "rps": {
+          "median": 1000.0,
+          "min": 1000.0,
+          "max": 1000.0
+        },
+        "mean_us": {
+          "median": 3.055,
+          "min": 2.964,
+          "max": 3.078
+        },
+        "p50_us": {
+          "median": 3,
+          "min": 3,
+          "max": 4
+        },
+        "p99_us": {
+          "median": 4,
+          "min": 4,
+          "max": 4
+        },
+        "p999_us": {
+          "median": 16,
+          "min": 9,
+          "max": 18
+        },
+        "max_us": {
+          "median": 30.04,
+          "min": 28.8,
+          "max": 30.203
+        },
+        "teardown_window_s": {
+          "median": 0.007779514999128878,
+          "min": 0.007524893997469917,
+          "max": 0.008047637005802244
+        },
+        "server_cores": {
+          "median": 0.998311168764835,
+          "min": 0.9980819366329656,
+          "max": 0.9983679671218935
+        },
+        "server_pss_kib": {
+          "median": 5944,
+          "min": 5939,
+          "max": 5944
+        },
+        "server_rss_kib": {
+          "median": 10436,
+          "min": 9948,
+          "max": 10436
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 11,
+          "min": 11,
+          "max": 11
+        },
+        "client_cores": {
+          "median": 0.9954289163542768,
+          "min": 0.995293825616167,
+          "max": 0.9954722348777244
+        },
+        "client_pss_kib": {
+          "median": 4091,
+          "min": 4091,
+          "max": 4096
+        },
+        "client_rss_kib": {
+          "median": 8788,
+          "min": 8788,
+          "max": 8792
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 12,
+          "min": 12,
+          "max": 12
+        },
+        "cores": {
+          "median": 1.9937400851191118,
+          "min": 1.9933757622491324,
+          "max": 1.993840201999618
+        },
+        "pss_mib": {
+          "median": 9.7998046875,
+          "min": 9.794921875,
+          "max": 9.8046875
+        },
+        "cpu_us_per_request": {
+          "median": 1999.9294,
+          "min": 1999.588,
+          "max": 2000.0149
+        }
+      },
+      "samples": 30000,
+      "min_samples": 10000,
+      "tail_warning": false,
+      "runs": 3
+    },
+    {
+      "workers": 1,
+      "profile": "paced",
+      "engine": "iox-poll",
+      "payload": 64,
+      "concurrency": 128,
+      "metrics": {
+        "rps": {
+          "median": 1000.0,
+          "min": 1000.0,
+          "max": 1000.0
+        },
+        "mean_us": {
+          "median": 12.54,
+          "min": 12.403,
+          "max": 12.756
+        },
+        "p50_us": {
+          "median": 12,
+          "min": 12,
+          "max": 13
+        },
+        "p99_us": {
+          "median": 30,
+          "min": 30,
+          "max": 31
+        },
+        "p999_us": {
+          "median": 38,
+          "min": 37,
+          "max": 43
+        },
+        "max_us": {
+          "median": 1153.267,
+          "min": 788.257,
+          "max": 3402.13
+        },
+        "teardown_window_s": {
+          "median": 2.9607794510084204,
+          "min": 2.949861859000521,
+          "max": 2.9636494150036015
+        },
+        "server_cores": {
+          "median": 0.9980646676210055,
+          "min": 0.9978664822482132,
+          "max": 0.9981853136801636
+        },
+        "server_pss_kib": {
+          "median": 149553,
+          "min": 149530,
+          "max": 149574
+        },
+        "server_rss_kib": {
+          "median": 161920,
+          "min": 161920,
+          "max": 162560
+        },
+        "server_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "server_fds": {
+          "median": 392,
+          "min": 392,
+          "max": 392
+        },
+        "client_cores": {
+          "median": 0.9953354619940811,
+          "min": 0.9952300658342531,
+          "max": 0.9954933190673745
+        },
+        "client_pss_kib": {
+          "median": 172662,
+          "min": 172634,
+          "max": 172693
+        },
+        "client_rss_kib": {
+          "median": 185420,
+          "min": 183516,
+          "max": 185852
+        },
+        "client_threads": {
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "client_fds": {
+          "median": 393,
+          "min": 393,
+          "max": 393
+        },
+        "cores": {
+          "median": 1.9934001296150865,
+          "min": 1.9933598013155875,
+          "max": 1.9934153795144167
+        },
+        "pss_mib": {
+          "median": 314.68359375,
+          "min": 314.61328125,
+          "max": 314.693359375
+        },
+        "cpu_us_per_request": {
+          "median": 2000.1887,
+          "min": 2000.1104,
+          "max": 2000.1959
+        }
+      },
+      "samples": 30000,
+      "min_samples": 10000,
+      "tail_warning": false,
+      "runs": 3
+    }
+  ],
+  "environments": {
+    "full": {
+      "platform": "Linux-5.14.0-514.el9.x86_64-x86_64-with-glibc2.34",
+      "uname": [
+        "Linux",
+        "localhost.localdomain",
+        "5.14.0-514.el9.x86_64",
+        "#1 SMP PREEMPT_DYNAMIC Mon Sep 30 14:56:52 UTC 2024",
+        "x86_64",
+        "x86_64"
+      ],
+      "lscpu": "CPU CORE SOCKET NODE\n  0    0      0    0\n  1    1      1    1\n  2    2      0    0\n  3    3      1    1\n  4    4      0    0\n  5    5      1    1\n  6    6      0    0\n  7    7      1    1\n  8    8      0    0\n  9    9      1    1\n 10   10      0    0\n 11   11      1    1\n 12   12      0    0\n 13   13      1    1\n 14   14      0    0\n 15   15      1    1\n 16   16      0    0\n 17   17      1    1\n 18   18      0    0\n 19   19      1    1\n 20   20      0    0\n 21   21      1    1\n 22   22      0    0\n 23   23      1    1\n 24   24      0    0\n 25   25      1    1\n 26   26      0    0\n 27   27      1    1\n 28   28      0    0\n 29   29      1    1\n 30   30      0    0\n 31   31      1    1\n 32   32      0    0\n 33   33      1    1\n 34   34      0    0\n 35   35      1    1\n 36   36      0    0\n 37   37      1    1\n 38   38      0    0\n 39   39      1    1\n 40    0      0    0\n 41    1      1    1\n 42    2      0    0\n 43    3      1    1\n 44    4      0    0\n 45    5      1    1\n 46    6      0    0\n 47    7      1    1\n 48    8      0    0\n 49    9      1    1\n 50   10      0    0\n 51   11      1    1\n 52   12      0    0\n 53   13      1    1\n 54   14      0    0\n 55   15      1    1\n 56   16      0    0\n 57   17      1    1\n 58   18      0    0\n 59   19      1    1\n 60   20      0    0\n 61   21      1    1\n 62   22      0    0\n 63   23      1    1\n 64   24      0    0\n 65   25      1    1\n 66   26      0    0\n 67   27      1    1\n 68   28      0    0\n 69   29      1    1\n 70   30      0    0\n 71   31      1    1\n 72   32      0    0\n 73   33      1    1\n 74   34      0    0\n 75   35      1    1\n 76   36      0    0\n 77   37      1    1\n 78   38      0    0\n 79   39      1    1\n",
+      "loadavg": "0.18 0.36 0.46 1/1372 1434827\n",
+      "args": {
+        "rpc_bin": ".",
+        "ipc_bin": "/opt/rpc-ipc-validation-20261111/build-concurrent",
+        "output": "single-poll-v1/blocking-full",
+        "seconds": 2,
+        "repeats": 3,
+        "server_cpus": "16,18,20,22",
+        "client_cpus": "24,26,28,30",
+        "workers": 1,
+        "engines": "boost-poll,iox-poll",
+        "profile": "full",
+        "rate": 1000,
+        "payloads": "64,4096,65536,1048576",
+        "concurrencies": "1,8,32,128",
+        "smoke": false
+      },
+      "sha256": {
+        "boost-poll": "bc2ffe5ab5d75d2a27691443cc4e97a01c4caa6e0f53391aa7083823e277bddc",
+        "iox-poll": "b459447911cbbf4e87f5034e3328a16d2da82d40870344b51630d07b66580eee"
+      },
+      "ld_library_path": ""
+    },
+    "idle": {
+      "platform": "Linux-5.14.0-514.el9.x86_64-x86_64-with-glibc2.34",
+      "uname": [
+        "Linux",
+        "localhost.localdomain",
+        "5.14.0-514.el9.x86_64",
+        "#1 SMP PREEMPT_DYNAMIC Mon Sep 30 14:56:52 UTC 2024",
+        "x86_64",
+        "x86_64"
+      ],
+      "lscpu": "CPU CORE SOCKET NODE\n  0    0      0    0\n  1    1      1    1\n  2    2      0    0\n  3    3      1    1\n  4    4      0    0\n  5    5      1    1\n  6    6      0    0\n  7    7      1    1\n  8    8      0    0\n  9    9      1    1\n 10   10      0    0\n 11   11      1    1\n 12   12      0    0\n 13   13      1    1\n 14   14      0    0\n 15   15      1    1\n 16   16      0    0\n 17   17      1    1\n 18   18      0    0\n 19   19      1    1\n 20   20      0    0\n 21   21      1    1\n 22   22      0    0\n 23   23      1    1\n 24   24      0    0\n 25   25      1    1\n 26   26      0    0\n 27   27      1    1\n 28   28      0    0\n 29   29      1    1\n 30   30      0    0\n 31   31      1    1\n 32   32      0    0\n 33   33      1    1\n 34   34      0    0\n 35   35      1    1\n 36   36      0    0\n 37   37      1    1\n 38   38      0    0\n 39   39      1    1\n 40    0      0    0\n 41    1      1    1\n 42    2      0    0\n 43    3      1    1\n 44    4      0    0\n 45    5      1    1\n 46    6      0    0\n 47    7      1    1\n 48    8      0    0\n 49    9      1    1\n 50   10      0    0\n 51   11      1    1\n 52   12      0    0\n 53   13      1    1\n 54   14      0    0\n 55   15      1    1\n 56   16      0    0\n 57   17      1    1\n 58   18      0    0\n 59   19      1    1\n 60   20      0    0\n 61   21      1    1\n 62   22      0    0\n 63   23      1    1\n 64   24      0    0\n 65   25      1    1\n 66   26      0    0\n 67   27      1    1\n 68   28      0    0\n 69   29      1    1\n 70   30      0    0\n 71   31      1    1\n 72   32      0    0\n 73   33      1    1\n 74   34      0    0\n 75   35      1    1\n 76   36      0    0\n 77   37      1    1\n 78   38      0    0\n 79   39      1    1\n",
+      "loadavg": "2.07 1.79 1.16 1/1386 1437264\n",
+      "args": {
+        "rpc_bin": ".",
+        "ipc_bin": "/opt/rpc-ipc-validation-20261111/build-concurrent",
+        "output": "single-poll-v1/blocking-idle",
+        "seconds": 3,
+        "repeats": 3,
+        "server_cpus": "16,18,20,22",
+        "client_cpus": "24,26,28,30",
+        "workers": 1,
+        "engines": "boost-poll,iox-poll",
+        "profile": "idle",
+        "rate": 1000,
+        "payloads": "64",
+        "concurrencies": "128",
+        "smoke": false
+      },
+      "sha256": {
+        "boost-poll": "bc2ffe5ab5d75d2a27691443cc4e97a01c4caa6e0f53391aa7083823e277bddc",
+        "iox-poll": "b459447911cbbf4e87f5034e3328a16d2da82d40870344b51630d07b66580eee"
+      },
+      "ld_library_path": ""
+    },
+    "paced": {
+      "platform": "Linux-5.14.0-514.el9.x86_64-x86_64-with-glibc2.34",
+      "uname": [
+        "Linux",
+        "localhost.localdomain",
+        "5.14.0-514.el9.x86_64",
+        "#1 SMP PREEMPT_DYNAMIC Mon Sep 30 14:56:52 UTC 2024",
+        "x86_64",
+        "x86_64"
+      ],
+      "lscpu": "CPU CORE SOCKET NODE\n  0    0      0    0\n  1    1      1    1\n  2    2      0    0\n  3    3      1    1\n  4    4      0    0\n  5    5      1    1\n  6    6      0    0\n  7    7      1    1\n  8    8      0    0\n  9    9      1    1\n 10   10      0    0\n 11   11      1    1\n 12   12      0    0\n 13   13      1    1\n 14   14      0    0\n 15   15      1    1\n 16   16      0    0\n 17   17      1    1\n 18   18      0    0\n 19   19      1    1\n 20   20      0    0\n 21   21      1    1\n 22   22      0    0\n 23   23      1    1\n 24   24      0    0\n 25   25      1    1\n 26   26      0    0\n 27   27      1    1\n 28   28      0    0\n 29   29      1    1\n 30   30      0    0\n 31   31      1    1\n 32   32      0    0\n 33   33      1    1\n 34   34      0    0\n 35   35      1    1\n 36   36      0    0\n 37   37      1    1\n 38   38      0    0\n 39   39      1    1\n 40    0      0    0\n 41    1      1    1\n 42    2      0    0\n 43    3      1    1\n 44    4      0    0\n 45    5      1    1\n 46    6      0    0\n 47    7      1    1\n 48    8      0    0\n 49    9      1    1\n 50   10      0    0\n 51   11      1    1\n 52   12      0    0\n 53   13      1    1\n 54   14      0    0\n 55   15      1    1\n 56   16      0    0\n 57   17      1    1\n 58   18      0    0\n 59   19      1    1\n 60   20      0    0\n 61   21      1    1\n 62   22      0    0\n 63   23      1    1\n 64   24      0    0\n 65   25      1    1\n 66   26      0    0\n 67   27      1    1\n 68   28      0    0\n 69   29      1    1\n 70   30      0    0\n 71   31      1    1\n 72   32      0    0\n 73   33      1    1\n 74   34      0    0\n 75   35      1    1\n 76   36      0    0\n 77   37      1    1\n 78   38      0    0\n 79   39      1    1\n",
+      "loadavg": "2.15 1.86 1.23 1/1390 1437544\n",
+      "args": {
+        "rpc_bin": ".",
+        "ipc_bin": "/opt/rpc-ipc-validation-20261111/build-concurrent",
+        "output": "single-poll-v1/blocking-paced",
+        "seconds": 10,
+        "repeats": 3,
+        "server_cpus": "16,18,20,22",
+        "client_cpus": "24,26,28,30",
+        "workers": 1,
+        "engines": "boost-poll,iox-poll",
+        "profile": "paced",
+        "rate": 1000,
+        "payloads": "64",
+        "concurrencies": "1,128",
+        "smoke": false
+      },
+      "sha256": {
+        "boost-poll": "bc2ffe5ab5d75d2a27691443cc4e97a01c4caa6e0f53391aa7083823e277bddc",
+        "iox-poll": "b459447911cbbf4e87f5034e3328a16d2da82d40870344b51630d07b66580eee"
+      },
+      "ld_library_path": ""
+    },
+    "burst": {
+      "platform": "Linux-5.14.0-514.el9.x86_64-x86_64-with-glibc2.34",
+      "uname": [
+        "Linux",
+        "localhost.localdomain",
+        "5.14.0-514.el9.x86_64",
+        "#1 SMP PREEMPT_DYNAMIC Mon Sep 30 14:56:52 UTC 2024",
+        "x86_64",
+        "x86_64"
+      ],
+      "lscpu": "CPU CORE SOCKET NODE\n  0    0      0    0\n  1    1      1    1\n  2    2      0    0\n  3    3      1    1\n  4    4      0    0\n  5    5      1    1\n  6    6      0    0\n  7    7      1    1\n  8    8      0    0\n  9    9      1    1\n 10   10      0    0\n 11   11      1    1\n 12   12      0    0\n 13   13      1    1\n 14   14      0    0\n 15   15      1    1\n 16   16      0    0\n 17   17      1    1\n 18   18      0    0\n 19   19      1    1\n 20   20      0    0\n 21   21      1    1\n 22   22      0    0\n 23   23      1    1\n 24   24      0    0\n 25   25      1    1\n 26   26      0    0\n 27   27      1    1\n 28   28      0    0\n 29   29      1    1\n 30   30      0    0\n 31   31      1    1\n 32   32      0    0\n 33   33      1    1\n 34   34      0    0\n 35   35      1    1\n 36   36      0    0\n 37   37      1    1\n 38   38      0    0\n 39   39      1    1\n 40    0      0    0\n 41    1      1    1\n 42    2      0    0\n 43    3      1    1\n 44    4      0    0\n 45    5      1    1\n 46    6      0    0\n 47    7      1    1\n 48    8      0    0\n 49    9      1    1\n 50   10      0    0\n 51   11      1    1\n 52   12      0    0\n 53   13      1    1\n 54   14      0    0\n 55   15      1    1\n 56   16      0    0\n 57   17      1    1\n 58   18      0    0\n 59   19      1    1\n 60   20      0    0\n 61   21      1    1\n 62   22      0    0\n 63   23      1    1\n 64   24      0    0\n 65   25      1    1\n 66   26      0    0\n 67   27      1    1\n 68   28      0    0\n 69   29      1    1\n 70   30      0    0\n 71   31      1    1\n 72   32      0    0\n 73   33      1    1\n 74   34      0    0\n 75   35      1    1\n 76   36      0    0\n 77   37      1    1\n 78   38      0    0\n 79   39      1    1\n",
+      "loadavg": "2.35 2.16 1.47 1/1396 1438677\n",
+      "args": {
+        "rpc_bin": ".",
+        "ipc_bin": "/opt/rpc-ipc-validation-20261111/build-concurrent",
+        "output": "single-poll-v1/blocking-burst",
+        "seconds": 3,
+        "repeats": 3,
+        "server_cpus": "16,18,20,22",
+        "client_cpus": "24,26,28,30",
+        "workers": 1,
+        "engines": "boost-poll,iox-poll",
+        "profile": "burst",
+        "rate": 1000,
+        "payloads": "64",
+        "concurrencies": "128",
+        "smoke": false
+      },
+      "sha256": {
+        "boost-poll": "bc2ffe5ab5d75d2a27691443cc4e97a01c4caa6e0f53391aa7083823e277bddc",
+        "iox-poll": "b459447911cbbf4e87f5034e3328a16d2da82d40870344b51630d07b66580eee"
+      },
+      "ld_library_path": ""
+    }
+  },
+  "raw_sha256": {
+    "blocking-full/full-0-64-c1-boost-poll.json": "d6b51190b97111e66bfe04546ed659cb9bb31401418ceb1a8ea3f65025d10dcc",
+    "blocking-full/full-0-64-c1-iox-poll.json": "a4ba2e1fdfd2218a50c3a339955d61dfb7b5e850878fb093527f21afd3e02e6e",
+    "blocking-full/full-0-64-c8-iox-poll.json": "b1eb79df47adc29bbe3b031620bb96abc9c627d3eaa9f7c7330ca9276865939f",
+    "blocking-full/full-0-64-c8-boost-poll.json": "b1584ad43ada281dfee6d610b6274c3820f227dd8958d8efbce39c53ad32a81e",
+    "blocking-full/full-0-64-c32-boost-poll.json": "99887c03216daf98c120a5457f22361b803979dad69e8dd15ccecd9ab95dc067",
+    "blocking-full/full-0-64-c32-iox-poll.json": "1bc02c031250a8a61a508b49156bc8b53441d474b488374d713f4f8f6716c6ff",
+    "blocking-full/full-0-64-c128-iox-poll.json": "a083011d395c5d3d807e1ec43e0f6db962cd43a11c2c3a3b75be51f88fa65eb3",
+    "blocking-full/full-0-64-c128-boost-poll.json": "9ca20c8fe1844c7d95adb16bfb0a9e4035bcb4f738861445cca8256aea9150ac",
+    "blocking-full/full-0-4096-c1-boost-poll.json": "c9e0467ffeaa643fb4974d2d4f5ac96965c428514ccb96252483181336458203",
+    "blocking-full/full-0-4096-c1-iox-poll.json": "ff62dab2065e86e6b9789f79e21b88c070f5d8f3cb93f28abbebdf1f9e98a739",
+    "blocking-full/full-0-4096-c8-iox-poll.json": "2439e4faa125e5cf903eae607830e75dfe506206b7baa431de09ead25a804616",
+    "blocking-full/full-0-4096-c8-boost-poll.json": "ed562c122356bc64e9713e25e91682febb667d66f65b4ef28e29c5520f86c6c4",
+    "blocking-full/full-0-4096-c32-boost-poll.json": "ea0c319394989c49a1afac480de7542b28c61394463154bfdd9d8dab93f0cfaa",
+    "blocking-full/full-0-4096-c32-iox-poll.json": "243b2425421162eaf5f6a037470fa41792398a10fb918bc6a7e8c25c44c8f2c8",
+    "blocking-full/full-0-4096-c128-iox-poll.json": "48c107517af6311c75a422c07d12a4c18c699e77c098d36cac390094e70982aa",
+    "blocking-full/full-0-4096-c128-boost-poll.json": "f9c79730725f121534dfbea12f26b697b2f67f94b776b99a5e5a722cf25fb30f",
+    "blocking-full/full-0-65536-c1-boost-poll.json": "e760cbbad3d9d92c0524a6fa68da4993fa47fcfe05e816e7e8c61b772d9d26db",
+    "blocking-full/full-0-65536-c1-iox-poll.json": "cefba9d8fe57f85dee27e266069e0d40bf634e76c48fa22ec88f1a8feddb2d35",
+    "blocking-full/full-0-65536-c8-iox-poll.json": "66efcebf7a150f9f9999670c9e82e828511c11983778336ba4e5c0ef67cce703",
+    "blocking-full/full-0-65536-c8-boost-poll.json": "bcaf2bc0a5c447a6aeec039020c15bc7f716aecaa4c5d56582d3f8421585861e",
+    "blocking-full/full-0-65536-c32-boost-poll.json": "c2db93f88556c54a79051a5975eb5073ec0367539fb4c46187d7410c752af0d5",
+    "blocking-full/full-0-65536-c32-iox-poll.json": "e4794f6fd712906fa8d5956ffe9c50c5ea430df8a15aa6b08c0ecc0587339bc0",
+    "blocking-full/full-0-65536-c128-iox-poll.json": "8759e7127d2c2254480dff21483c28a5e6b9f9634c1fe0b283a8012ea0af4e8e",
+    "blocking-full/full-0-65536-c128-boost-poll.json": "42d0804f978fc3b5f1f3d4ccc97fcbdf743d8e82140868275e24fbb235bfe074",
+    "blocking-full/full-0-1048576-c1-boost-poll.json": "a31afcf3050a225ed7ecd4179ccb94d8e6802afb1f3950a8fd1bfb6921ca5af0",
+    "blocking-full/full-0-1048576-c1-iox-poll.json": "4c19f1226e0dd341ebfb552f918f3165e4c0e9c2859219f4fa947cabbb4de7e6",
+    "blocking-full/full-0-1048576-c8-iox-poll.json": "8cffc715898a7b8f1d91e1499da759729d8399b92d95a2d5ec32b80a3515b657",
+    "blocking-full/full-0-1048576-c8-boost-poll.json": "5fcf3457f86b04b6106783f8aa5c669385a7c91b053dda16a8fb3382c0ac3751",
+    "blocking-full/full-0-1048576-c32-boost-poll.json": "d1ab1515baf0fab2feb1737e1bbcd4bab0f9dca219472c2f26e79911057cbc32",
+    "blocking-full/full-0-1048576-c32-iox-poll.json": "4b9146980f6be93efa47b442dea0b1670dcc474ad29a63afaf5ba048e47332ef",
+    "blocking-full/full-0-1048576-c128-iox-poll.json": "80b8b7eba3662ce2bda62b2af352bc907bce2489b6f8df99022fafe773cb3468",
+    "blocking-full/full-0-1048576-c128-boost-poll.json": "1a1f58d6c5a90509d4b426620e781e5e5219a1e84017cd9b82c7c2c5229f9206",
+    "blocking-full/full-1-64-c1-iox-poll.json": "a12baa9c360a02b68cb729cefddd4581265ba71768f3e16b09d1ba6cd7c23afd",
+    "blocking-full/full-1-64-c1-boost-poll.json": "95b7900505a8dd8495d9d8defb3e95cf94cb38858babfc672fcb71b5b1f21ba6",
+    "blocking-full/full-1-64-c8-boost-poll.json": "e68e0d4bcd1b5ef4a7d50e1e7d10e513beda8107114f3777f4378a9e03d74192",
+    "blocking-full/full-1-64-c8-iox-poll.json": "326c9e9f54e8970afd7cebedbc42bad0b386380174d09709e0d45514ee0df2af",
+    "blocking-full/full-1-64-c32-iox-poll.json": "4af23e91c40a215501b799ff36a822ffc23b672076796cbb236a0b0f5d448e90",
+    "blocking-full/full-1-64-c32-boost-poll.json": "8959c4880f5becb70a7d036d29e59f5cba6c49a66d5c99b17caa1d5de1d8f0dc",
+    "blocking-full/full-1-64-c128-boost-poll.json": "efa2a30c3a416d619425070f07270c7a17d1be1582ae95baaaeff08f07eb9549",
+    "blocking-full/full-1-64-c128-iox-poll.json": "9877a6a72ec88644570f0d6021143756ac4893728e9430e7d32657df285dbe39",
+    "blocking-full/full-1-4096-c1-iox-poll.json": "72bbb42bda47cae785987b07a8cdda49b58d261bf2f6ac4436ce1b0122ee7f5e",
+    "blocking-full/full-1-4096-c1-boost-poll.json": "c8123243429370e94de8c6e47209522cb62f1b707b7ff9c465a47403af581aeb",
+    "blocking-full/full-1-4096-c8-boost-poll.json": "6c6ef4f993b22c61cc3894492ab26faa261c36998fae0adfad75add277007ea9",
+    "blocking-full/full-1-4096-c8-iox-poll.json": "764712cc0f1f0b9b124780dcfcbe3582fae5ec1ffed8f146dc35c3a625921d27",
+    "blocking-full/full-1-4096-c32-iox-poll.json": "6c60d58ec17c757ea8cfd9cdb7b576c8fd4e3ae7661c8698d9574b3394176c6a",
+    "blocking-full/full-1-4096-c32-boost-poll.json": "dcae2d67967ad46d60fbacd4aeb23ee584f6c96f2da00b7555b57e84ec022d3f",
+    "blocking-full/full-1-4096-c128-boost-poll.json": "0eb1ea175f06f93fb85a144817b752d23e82b3a6134a290e2b3c6f9051340c06",
+    "blocking-full/full-1-4096-c128-iox-poll.json": "6f4aa31cd72ca08502a1630ebc68db779c8c25ae5b0d8968c9ad7d83b1752e03",
+    "blocking-full/full-1-65536-c1-iox-poll.json": "772eb9ed1970a6dbf8fba1e54cd7c25afdc56ef6353764be4ddd22f2c5f858a6",
+    "blocking-full/full-1-65536-c1-boost-poll.json": "422828657b6e969e3e84d037ba3dc23c3cc4c306d2b122b8e7d145b489a3d514",
+    "blocking-full/full-1-65536-c8-boost-poll.json": "860397735ecdcb2c1597813afbb4bb115fc803356a33d8725702a960458c190b",
+    "blocking-full/full-1-65536-c8-iox-poll.json": "f68ed8ffee3f61cfaed7a2b05067ceacf0ca43925455f63d3d90277246bd292d",
+    "blocking-full/full-1-65536-c32-iox-poll.json": "2e0c949ee8ca51eb3a05b2489ea255d3b4bc5aa34050cfd85cb680daf55d5c26",
+    "blocking-full/full-1-65536-c32-boost-poll.json": "60af3784493521a8c020f6e70630ae717253ecfdb57e2bce02f3757c9f326894",
+    "blocking-full/full-1-65536-c128-boost-poll.json": "2004952f8dc3f6670f17ec0226d1da25dd672e91ba00c3de672d8d02b5c0fbc8",
+    "blocking-full/full-1-65536-c128-iox-poll.json": "23826750ff3c60e09321682aa63d36336b03bb924c6c82dc05af45c7d3766614",
+    "blocking-full/full-1-1048576-c1-iox-poll.json": "cdd9777c7e76b3855f15ef8bea4e30c476bc19fe09619fffe2341b2e41e7233e",
+    "blocking-full/full-1-1048576-c1-boost-poll.json": "6f0a185d649d924db165cb831f80148ba5c5936016edf2ebcedc25caf52f0bcc",
+    "blocking-full/full-1-1048576-c8-boost-poll.json": "e6ccaf0ee9705e1307f2cac3ae8b159977c743d72aa8f42830c3cd6c795c8723",
+    "blocking-full/full-1-1048576-c8-iox-poll.json": "5da1ddc646acdd53d2b344078b28f7dd72287c0daf158400129c35ca0e578dfb",
+    "blocking-full/full-1-1048576-c32-iox-poll.json": "481db9f5528be7d0a87bc3f24c5067366b6614193397aaf2eed5d1a9c6703e88",
+    "blocking-full/full-1-1048576-c32-boost-poll.json": "fde9c5c6bda9ab7450ab621b82af0e93ee830d105fab104d803bb06f35b79cbb",
+    "blocking-full/full-1-1048576-c128-boost-poll.json": "74d507faaab294cf7c9a91c04ee51bf94f8d26a4afc933e4486ce5be87a061fe",
+    "blocking-full/full-1-1048576-c128-iox-poll.json": "77f102deb87fd067d2928c269caf63f3ebacd2ba87392e1af153a1fb7f0aa297",
+    "blocking-full/full-2-64-c1-boost-poll.json": "e1134987dfe490e79a2c693e893dbd0014ddcfa9b9ab2b9282a2582b6296c570",
+    "blocking-full/full-2-64-c1-iox-poll.json": "24836408118836d95cb8e003da42b22217ba736fc5b1938365459fbdebe673df",
+    "blocking-full/full-2-64-c8-iox-poll.json": "301cd5ea6e667f0a74fd6859b0606321d3042cea8c00ccf81a15d61914ecca7f",
+    "blocking-full/full-2-64-c8-boost-poll.json": "882119d44bc4fd48186608736108059bb424df488c0ff917a3bf33378f91601c",
+    "blocking-full/full-2-64-c32-boost-poll.json": "1785a04fadaac39e76a12f4afbb248b99e1a368bfa610c19ccee9cdb66677cf7",
+    "blocking-full/full-2-64-c32-iox-poll.json": "d962965bfdcf4b833f0730521d50feaa1f61fab13aa938eaca3400c41064bfc5",
+    "blocking-full/full-2-64-c128-iox-poll.json": "592d817efb3f7acc5f0038e63d89a63bed0296bc03b2ef530401d932a8ea7d6a",
+    "blocking-full/full-2-64-c128-boost-poll.json": "ea17ef16db1956baa7e04ec7e81113d5cbcb48876da2ef9c5526e27216af1025",
+    "blocking-full/full-2-4096-c1-boost-poll.json": "dcbca78c5318040a12c6c5351442c500f09a9d9a402e4e7c6e57ecbcbf3c02f0",
+    "blocking-full/full-2-4096-c1-iox-poll.json": "f59e192c7bb0ec966731168f3d2faee99362220814d4403c60ca7b24d4a1aae9",
+    "blocking-full/full-2-4096-c8-iox-poll.json": "1329181788eec667d9d66c6010ab035774ba15f9176b65e6a854705541a5558c",
+    "blocking-full/full-2-4096-c8-boost-poll.json": "99f5d02c9fe6aeb83039c9ff5b354c20cdf3a6157d7e96be8c54af997b23fde2",
+    "blocking-full/full-2-4096-c32-boost-poll.json": "5108867fa379a0459f3e7ce3e4e4ba3146030d24ebd5a0142f0938c5b5ba9747",
+    "blocking-full/full-2-4096-c32-iox-poll.json": "c88e6da626b83ab2bc4510fd1bcc3747b5d707b814afe450e65daca4c858ee51",
+    "blocking-full/full-2-4096-c128-iox-poll.json": "566c18423eefe4e10a117364f93b8420b0b48eab6ada7e32faf8d3f072b91d28",
+    "blocking-full/full-2-4096-c128-boost-poll.json": "1a777b9ac9af9ad3e46d9257c65a889f4e7c1b4c22547420ed7005c0d938c66b",
+    "blocking-full/full-2-65536-c1-boost-poll.json": "3e839cb57262ba8e99e16d5b4e67c5dcb28a51910d0bee2dd2557340c52babdc",
+    "blocking-full/full-2-65536-c1-iox-poll.json": "12f968edecdf12e0b160732f630e857c2d51762186242a576155b9d314616b65",
+    "blocking-full/full-2-65536-c8-iox-poll.json": "d0585524a1635bf5e193b0f629b59c9ed762a07131ed7bb9f843d6f3cee43eec",
+    "blocking-full/full-2-65536-c8-boost-poll.json": "184323ac16cd61d6f92d17e7dccd05eb320ef4159cf05c1df44db3bcb04acf52",
+    "blocking-full/full-2-65536-c32-boost-poll.json": "eb7879dabea09069b93ceb9e2b6a8cd448be1f709dc090eeee30ef5cb790c804",
+    "blocking-full/full-2-65536-c32-iox-poll.json": "80891e1075c776f39ec0781b0f00bc360dcf453baec376f2e509fed4267bd3af",
+    "blocking-full/full-2-65536-c128-iox-poll.json": "3faf174458db9f2abfcf973c863ce9ba6dffa3f58011df0ed669a1f02ab40ed1",
+    "blocking-full/full-2-65536-c128-boost-poll.json": "2d52e3baed2e56a46089e21f2c0737e41835197bae7c15f905c20552d1bbbe0b",
+    "blocking-full/full-2-1048576-c1-boost-poll.json": "1836cdc8f2ecb2a0b3b614bbf7282ef64c85d274f07bbcbe042928c2190e746e",
+    "blocking-full/full-2-1048576-c1-iox-poll.json": "be7ad062bdd12e44291b691a86a1a48b9385dfce6b4045e8c641e9b8a8cce7bc",
+    "blocking-full/full-2-1048576-c8-iox-poll.json": "02a9c67b59b6968c823da33ee6b81d5baf84aab6c6b95046f58defcb5f2e2157",
+    "blocking-full/full-2-1048576-c8-boost-poll.json": "8aa365919aab5762b9bb4fd51cfa662a6719ad5fc68e3708de061c7cc90329df",
+    "blocking-full/full-2-1048576-c32-boost-poll.json": "1b3ebd6d2d5ca02824785fe816d3ccd1c66f49f48904ca7cf120a26724e55dd5",
+    "blocking-full/full-2-1048576-c32-iox-poll.json": "f25fe49f5ba8d8fcc525ee7cd09f469543c6a72e3579b4568eefbf2857ec1760",
+    "blocking-full/full-2-1048576-c128-iox-poll.json": "6462550815baa07d9110d3dd891f2f7038e368f0daa9c9dbc1346ec73f04d501",
+    "blocking-full/full-2-1048576-c128-boost-poll.json": "fb9622ffdbf493b0b7f06f2fa1ed8b6c2d16bc31839781dc6df669b4ebef752a",
+    "blocking-idle/idle-0-64-c128-boost-poll.json": "83f599c9345c3baef881cf8bab8d0bd3df3710b789ed315ec409e7601bd573da",
+    "blocking-idle/idle-0-64-c128-iox-poll.json": "8f7b608c9c862c289e7f96ce29394d0de422b2036fc3cccda33ae76198c4bbed",
+    "blocking-idle/idle-1-64-c128-iox-poll.json": "569cd47a2ae452e612d649e1d054c1fd95705ef607534f54cc6df81b78fad78d",
+    "blocking-idle/idle-1-64-c128-boost-poll.json": "b38ae5adc6549660dae721f92e94574c32bee9424ebde3c3fadfe6731f1f4f0b",
+    "blocking-idle/idle-2-64-c128-boost-poll.json": "47599acc43a9e392576a7ac16531a42a8d4140ffb9ca9e55c41d78dac01d3495",
+    "blocking-idle/idle-2-64-c128-iox-poll.json": "362e65871765067b4a08fbe28bd8b0763babcbdb9b5a2484de9904696baabfe1",
+    "blocking-paced/paced-0-64-c1-boost-poll.json": "2e0face99c873f294922665499a4cc99163ddcd79db0eae59e8a880ac479ce28",
+    "blocking-paced/paced-0-64-c1-iox-poll.json": "67ce55704e09d1f11ac676591f8ee911183635b77d575d60c79b8d8c8059c044",
+    "blocking-paced/paced-0-64-c128-iox-poll.json": "939b4e1ac0576a4c1895cfab542867025046757d32dcdb00c82a7a9d4802cbc3",
+    "blocking-paced/paced-0-64-c128-boost-poll.json": "0bf62e346357d8458b7cdba951be702227dc400e34f20d026f07971b35956a49",
+    "blocking-paced/paced-1-64-c1-iox-poll.json": "b7fc4df2da91337b6aff8a8d64e0d934dc4193e04a5dcbe07f29f026b0ca7185",
+    "blocking-paced/paced-1-64-c1-boost-poll.json": "fd7a49427a103ff3129541beb6e197ec15544acc730454a70d103a0024ee9008",
+    "blocking-paced/paced-1-64-c128-boost-poll.json": "632debaaab4b153f5b12cb9a64bcae0d74cc541d3b6c7a8178c18fa0e2aaf9f3",
+    "blocking-paced/paced-1-64-c128-iox-poll.json": "b2b6e117ed2e70c97a766bdf9c34ee2f6c3ef4d0962eb798c05afa5ac89a9bf4",
+    "blocking-paced/paced-2-64-c1-boost-poll.json": "778f6f6195fc03ba1edf866b1d3dd03358edb51be3e6282d10f2e0be80352e19",
+    "blocking-paced/paced-2-64-c1-iox-poll.json": "0dad0905998a9f2b8a1e737b1c12dfee2425f7ae338e14fbb991086708b78a79",
+    "blocking-paced/paced-2-64-c128-iox-poll.json": "347271fdaa29a94a405e8a0bce453750ae82858f83332c702e59623bd0684ffe",
+    "blocking-paced/paced-2-64-c128-boost-poll.json": "9a969a7d2dd1b08cd3a6642ed10e0db214018c0c9f00cc6da33affb759f32543",
+    "blocking-burst/burst-0-64-c128-boost-poll.json": "a830e21e4281df779e6fae2f2056cbeada699e3a7c244dad6eddb14e10d2270c",
+    "blocking-burst/burst-0-64-c128-iox-poll.json": "464bf3ecea98437daea43678896311b9ad9e6715d00dea1f602f45a64ab69203",
+    "blocking-burst/burst-1-64-c128-iox-poll.json": "db4838b338b922b0d7140a47b1c975d5fd9ca34b98003e0d9e82f89b74df1609",
+    "blocking-burst/burst-1-64-c128-boost-poll.json": "beca367948d5e07a6cc5a327e02e7e20c2e293b527b42cb23baf97e5ee4eddf4",
+    "blocking-burst/burst-2-64-c128-boost-poll.json": "4dc6b96bffc5a26e9bec91cfdf2b98bf887b527d0f334dba6570571720db6ce9",
+    "blocking-burst/burst-2-64-c128-iox-poll.json": "e5c61b2667af00a9b991e485682a736b739746db6551bdc6426841061e881b92"
+  },
+  "scope": "New notification implementation with matched polling controls; original five-library matrix unchanged. Idle/full/paced-closed-loop/10ms-on-90ms-off burst. CPU sampled before endpoint destruction."
+}

@@ -1,0 +1,364 @@
+{
+  "date": "2026-11-25",
+  "url": "https://yche.me/design/rpcbenchmark-refactoring-20261125.html",
+  "chapters": 6,
+  "publication": {
+    "base": "b276b54e75af1ec41950c7f6c0eddae316b02182",
+    "commit": "3b3e124f64ac942782cd255c719e1135233f388d",
+    "paths": [
+      "assets/js/document-index-20261011.json",
+      "design/rpcbenchmark-refactoring-20261125.html",
+      "index.html"
+    ],
+    "canonical_head_preserved": true,
+    "preexisting_edits_preserved": true
+  },
+  "browser_execution": "Local Chromium against public site; xqyun static/HTTP/gzip checks passed. xqyun Chromium lacked system libraries; no system packages changed.",
+  "browser_checks": [
+    {
+      "width": 1440,
+      "h2": 6,
+      "header": 1,
+      "toc": 1,
+      "toggles": "passed",
+      "chapter3_visible": true,
+      "active_middle": "#chapter-5",
+      "active_end": "#chapter-6",
+      "navigation_style": {
+        "font": "12px"
+      },
+      "global_overflow": false,
+      "page_errors": [],
+      "http_errors": [
+        {
+          "url": "https://yche.me/site-api/admin/pages",
+          "status": 401
+        }
+      ]
+    },
+    {
+      "width": 900,
+      "h2": 6,
+      "header": 1,
+      "toc": 1,
+      "toggles": "passed",
+      "chapter3_visible": true,
+      "active_middle": "#chapter-5",
+      "active_end": "#chapter-6",
+      "navigation_style": {
+        "font": "12px"
+      },
+      "global_overflow": false,
+      "page_errors": [],
+      "http_errors": [
+        {
+          "url": "https://yche.me/site-api/admin/pages",
+          "status": 401
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "h2": 6,
+      "header": 1,
+      "toc": 1,
+      "toggles": "passed",
+      "chapter3_visible": true,
+      "active_middle": "#chapter-5",
+      "active_end": "#chapter-6",
+      "navigation_style": {
+        "font": "12px"
+      },
+      "global_overflow": false,
+      "page_errors": [],
+      "http_errors": [
+        {
+          "url": "https://yche.me/site-api/admin/pages",
+          "status": 401
+        }
+      ]
+    },
+    {
+      "homepage_entry": {
+        "t": "RPCBenchmark 重构方案：功能模块、实验配置与测试",
+        "p": "design/rpcbenchmark-refactoring-20261125.html",
+        "d": "2026-11-25",
+        "u": "2026-11-25",
+        "c": "design",
+        "g": "arch",
+        "e": "源码按功能进入 src，YAML/JSON 描述实验，测试按契约分层；明确迁移顺序和已验证边界。",
+        "tg": [
+          "RPCBenchmark",
+          "重构",
+          "开发视图",
+          "benchmark",
+          "YAML",
+          "测试"
+        ]
+      },
+      "homepage_search": "passed",
+      "homepage_inputs": [
+        {
+          "id": "search",
+          "placeholder": "搜索标题 / 摘要 / 标签…",
+          "type": "text"
+        },
+        {
+          "id": "date-from",
+          "placeholder": "",
+          "type": "date"
+        },
+        {
+          "id": "date-to",
+          "placeholder": "",
+          "type": "date"
+        }
+      ]
+    }
+  ],
+  "configuration_example_cases": 36,
+  "markdown": "docs/REFACTORING.md",
+  "markdown_sha256": "3065f5cfe203ab6274ecdf6f0d04b88979172131d1ab48db21245c3f9b354602",
+  "post_publication": {
+    "browser_http": 200,
+    "chapters": 6,
+    "server_python_http": 403,
+    "note": "Public page verified with real browser; server urllib request was denied."
+  },
+  "rebase_gate_amendment": {
+    "commit": "6ad49acde3b4d4bd00fa5fec7494cc144f0b8b77",
+    "chapter": 5,
+    "url": "https://yche.me/design/rpcbenchmark-refactoring-20261125.html#final-integration-gate",
+    "browser_widths": [
+      1440,
+      390
+    ],
+    "status": "published; final code acceptance remains pending"
+  },
+  "diagram_amendment": {
+    "commit": "09f510aac273613ee921ff03e413082a1b5c1551",
+    "chapter": 2,
+    "diagrams": [
+      "docs/diagrams/rpcbenchmark-development-20261125.svg",
+      "docs/diagrams/rpcbenchmark-deployment-20261125.svg"
+    ],
+    "interfaces": {
+      "development": 6,
+      "deployment": 5
+    },
+    "browser_verification": [
+      {
+        "width": 1440,
+        "h2": 6,
+        "header": 1,
+        "toc": 1,
+        "toggles": "passed",
+        "chapter3_visible": true,
+        "active_middle": "#chapter-5",
+        "active_end": "#chapter-6",
+        "navigation_style": {
+          "font": "12px"
+        },
+        "global_overflow": false,
+        "page_errors": [],
+        "http_errors": [
+          {
+            "url": "https://yche.me/site-api/admin/pages",
+            "status": 401
+          }
+        ]
+      },
+      {
+        "width": 900,
+        "h2": 6,
+        "header": 1,
+        "toc": 1,
+        "toggles": "passed",
+        "chapter3_visible": true,
+        "active_middle": "#chapter-5",
+        "active_end": "#chapter-6",
+        "navigation_style": {
+          "font": "12px"
+        },
+        "global_overflow": false,
+        "page_errors": [],
+        "http_errors": [
+          {
+            "url": "https://yche.me/site-api/admin/pages",
+            "status": 401
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "h2": 6,
+        "header": 1,
+        "toc": 1,
+        "toggles": "passed",
+        "chapter3_visible": true,
+        "active_middle": "#chapter-5",
+        "active_end": "#chapter-6",
+        "navigation_style": {
+          "font": "12px"
+        },
+        "global_overflow": false,
+        "page_errors": [],
+        "http_errors": [
+          {
+            "url": "https://yche.me/site-api/admin/pages",
+            "status": 401
+          }
+        ]
+      },
+      {
+        "homepage_entry": {
+          "t": "RPCBenchmark 重构方案：功能模块、实验配置与测试",
+          "p": "design/rpcbenchmark-refactoring-20261125.html",
+          "d": "2026-11-25",
+          "u": "2026-11-25",
+          "c": "design",
+          "g": "arch",
+          "e": "源码按功能进入 src，YAML/JSON 描述实验，测试按契约分层；明确迁移顺序和已验证边界。",
+          "tg": [
+            "RPCBenchmark",
+            "重构",
+            "开发视图",
+            "benchmark",
+            "YAML",
+            "测试"
+          ]
+        },
+        "homepage_search": "passed",
+        "homepage_inputs": [
+          {
+            "id": "search",
+            "placeholder": "搜索标题 / 摘要 / 标签…",
+            "type": "text"
+          },
+          {
+            "id": "date-from",
+            "placeholder": "",
+            "type": "date"
+          },
+          {
+            "id": "date-to",
+            "placeholder": "",
+            "type": "date"
+          }
+        ]
+      }
+    ],
+    "images_loaded": true,
+    "mobile_horizontal_pan": "passed",
+    "visual_review": "SVGs and published development figure inspected",
+    "status": "published; diagrams document architecture, not new benchmark results"
+  },
+  "leaderboard_amendment": {
+    "commit": "d28f97df63cb24d661bc2d28a04d3c77bee2c20d",
+    "url": "https://yche.me/design/rpcbenchmark-refactoring-20261125.html#leaderboard-design",
+    "chapter": 3,
+    "status": "design published; ranking implementation and new performance measurements pending",
+    "browser_verification": [
+      {
+        "width": 1440,
+        "h2": 6,
+        "header": 1,
+        "toc": 1,
+        "toggles": "passed",
+        "chapter3_visible": true,
+        "active_middle": "#chapter-5",
+        "active_end": "#chapter-6",
+        "navigation_style": {
+          "font": "12px"
+        },
+        "global_overflow": false,
+        "page_errors": [],
+        "http_errors": [
+          {
+            "url": "https://yche.me/site-api/admin/pages",
+            "status": 401
+          }
+        ]
+      },
+      {
+        "width": 900,
+        "h2": 6,
+        "header": 1,
+        "toc": 1,
+        "toggles": "passed",
+        "chapter3_visible": true,
+        "active_middle": "#chapter-5",
+        "active_end": "#chapter-6",
+        "navigation_style": {
+          "font": "12px"
+        },
+        "global_overflow": false,
+        "page_errors": [],
+        "http_errors": [
+          {
+            "url": "https://yche.me/site-api/admin/pages",
+            "status": 401
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "h2": 6,
+        "header": 1,
+        "toc": 1,
+        "toggles": "passed",
+        "chapter3_visible": true,
+        "active_middle": "#chapter-5",
+        "active_end": "#chapter-6",
+        "navigation_style": {
+          "font": "12px"
+        },
+        "global_overflow": false,
+        "page_errors": [],
+        "http_errors": [
+          {
+            "url": "https://yche.me/site-api/admin/pages",
+            "status": 401
+          }
+        ]
+      },
+      {
+        "homepage_entry": {
+          "t": "RPCBenchmark 重构方案：功能模块、实验配置与测试",
+          "p": "design/rpcbenchmark-refactoring-20261125.html",
+          "d": "2026-11-25",
+          "u": "2026-11-25",
+          "c": "design",
+          "g": "arch",
+          "e": "源码按功能进入 src，YAML/JSON 描述实验，测试按契约分层；明确迁移顺序和已验证边界。",
+          "tg": [
+            "RPCBenchmark",
+            "重构",
+            "开发视图",
+            "benchmark",
+            "YAML",
+            "测试"
+          ]
+        },
+        "homepage_search": "passed",
+        "homepage_inputs": [
+          {
+            "id": "search",
+            "placeholder": "搜索标题 / 摘要 / 标签…",
+            "type": "text"
+          },
+          {
+            "id": "date-from",
+            "placeholder": "",
+            "type": "date"
+          },
+          {
+            "id": "date-to",
+            "placeholder": "",
+            "type": "date"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+{"binary": "boost-mq", "idle_peer_sigkill": "bounded failure", "failure_exit": 1, "failure_seconds": 0.23791639300179668, "diagnostic": "at least one lane had zero successful warmup requests", "explicit_cleanup_and_reuse": "passed"}
+{"binary": "cpp-ipc-probe", "idle_peer_sigkill": "bounded failure", "failure_exit": 1, "failure_seconds": 0.23812090497813188, "diagnostic": "at least one lane had zero successful warmup requests", "explicit_cleanup_and_reuse": "passed"}

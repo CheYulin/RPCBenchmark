@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-24",
+  "reviewed_main": "111ffc6f0d11895fb3b5c3e02ca6933e16e55745",
+  "module_count": 7,
+  "main_supplemental_files": 250,
+  "main_snapshot_sources_unchanged": true,
+  "unowned_files": [],
+  "unregistered_python_tests": [],
+  "offline_status": "passed",
+  "offline_tests": 336,
+  "manual_validation": "not_run",
+  "suites": [
+    {
+      "id": "pipeline-counters",
+      "tests": 3,
+      "status": "passed"
+    },
+    {
+      "id": "bulk-validator",
+      "tests": 7,
+      "status": "passed"
+    },
+    {
+      "id": "finite-contracts",
+      "tests": 73,
+      "status": "passed"
+    },
+    {
+      "id": "fixed32-contracts",
+      "tests": 81,
+      "status": "passed"
+    },
+    {
+      "id": "owner8-contracts",
+      "tests": 25,
+      "status": "passed"
+    },
+    {
+      "id": "queued-contracts",
+      "tests": 28,
+      "status": "passed"
+    },
+    {
+      "id": "pod-contracts",
+      "tests": 47,
+      "status": "passed"
+    },
+    {
+      "id": "sampled-contracts",
+      "tests": 32,
+      "status": "passed"
+    },
+    {
+      "id": "sched-contracts",
+      "tests": 31,
+      "status": "passed"
+    },
+    {
+      "id": "perf-parser",
+      "tests": 9,
+      "status": "passed"
+    }
+  ],
+  "catalog_unit_tests": 7,
+  "ipc_availability": "Uncommitted workspace module; separately checked with --require-workspace",
+  "evidence": "results/module-review-20261124-v2/summary.json",
+  "evidence_sha256": "14a511d134863c7338029e305b16381dfa09719dd19a63df485d89d6bc2a5a36",
+  "scope": "Module catalog and isolated offline validation only; no relocation, native builds, real SDK/BPF run or performance acceptance."
+}

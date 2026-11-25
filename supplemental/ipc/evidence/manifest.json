@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-11",
+  "host_alias": "tiantiyun-80c128g",
+  "remote_directory": "/opt/rpc-ipc-validation-20261111",
+  "compiler": "GCC 11.5.0 20240719 (Red Hat 11.5.0-14)",
+  "baseline_source_commit": "02cce72d0c6c2b77f04a5a522307f05eb3394e80",
+  "boost": "1.87.0",
+  "cpp_ipc_commit": "2e28547cd32b22c2e1f2c85d22d0882810838503",
+  "archives": {
+    "cpp-ipc.tar.gz": "23e9d01096294d1510f6d42fba05079612d63e041edf39004743ec9881c99c3a",
+    "boost_1_87_0.tar.bz2": "af57be25cb4c4f4b413ed692fe378affb4352ea50fbe294a11ef548f4d527d89",
+    "boost-1.87.0-headers.tar.gz": "cbb9d429d3290de21c900c77058098c1ec4db09d8b8403a3d58521932fc5ec02"
+  },
+  "source_sha256": {
+    "supplemental/ipc/boost-mq.cpp": "34b7f4038d77924be2ceedba01d4f1d3c0038b1c5d811ff9451cc07f5e665781",
+    "supplemental/ipc/cpp-ipc.cpp": "0f4c2a8b7c0bbfb0a6ebcab68a83e42453e73e3a9378544a55989cd15bbf9d97",
+    "src/lab.cpp": "3139c97f4a5b9d7368b2cb56859d4239e0c4f9331ea8ded80ef3a340ebc3da6b",
+    "src/lab.h": "72d008f27817ca8fae462b3996e99ba71cdc8279b6030e04f3ae269cb71b4ea0",
+    "supplemental/ipc/check_failure.py": "91bc764d3955027a046deca4c04744064e8718b6f7c782e5a861b351bab0d7fd",
+    "supplemental/ipc/run_linux.py": "5e7b9c8c91d7369d451b7dd979e446dfdc081064e38f54668c0b1287863edf96",
+    "supplemental/ipc/run_probe.py": "0ac4e9972bd375d9cd92ef61a6609eaafd2aa9473a46010970a1c659222262af",
+    "supplemental/ipc/summarize.py": "9c3de0abcb150b153ab22d634afcbbf26bdc8328f7e02a780b5329f0ec23805e",
+    "supplemental/ipc/build.sh": "82eb89221cc6a56c7a291848c9505ed9a9d0499adfce7fd6599cfd935aa770e5"
+  },
+  "build": "IPC adapters: -std=c++20 -O3 -DNDEBUG -pthread; cpp-ipc library: upstream CMake Release defaults; RPC: reused verified source and binary hashes from prior GCC 11 Release build",
+  "excluded_runs": [
+    "results-c1 (incorrect Boost deadline clock)",
+    "results-c1-fixed (GCC 15 IPC, stopped before completion)"
+  ],
+  "libbrpc_sha256": "5b7b8aa555f3752d0a7bfd04f3fb47bfbbc101843c9291957f71788ec8f54785",
+  "cleanup_verification": "After final runs: 0 /dev/shm names matching rpc_ipc_* and 0 /sys/fs/cgroup/rpc_ipc_* directories"
+}

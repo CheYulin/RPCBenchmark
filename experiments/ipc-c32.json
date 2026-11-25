@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "ipc-c32-backoff",
+  "host": {"server_cpus": [16,18,20,22], "client_cpus": [24,26,28,30], "monitor_cpu": 15},
+  "experiments": [
+    {"id": "paced", "runner": "ipc-adaptive", "binary_dir": "build-concurrent", "parameters": {
+      "variants": ["poll", "spin20-sleep1", "server-spin20-sleep1"],
+      "profiles": ["paced"], "payloads": [64], "concurrencies": [32], "seconds": 10, "repeats": 3, "rate": 1000
+    }},
+    {"id": "other-loads", "runner": "ipc-adaptive", "binary_dir": "build-concurrent", "parameters": {
+      "variants": ["poll", "spin20-sleep1", "server-spin20-sleep1"],
+      "profiles": ["idle", "full", "burst"], "payloads": [64], "concurrencies": [32], "seconds": 2, "repeats": 3
+    }}
+  ]
+}

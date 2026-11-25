@@ -1,8 +1,6 @@
-"""Byte-identical frozen seed17/mod64 selection function; no BPF sampling flag."""
-def selected(phase, arrival):
-    mask = (1 << 64) - 1
-    def mix(value):
-        value = ((value ^ (value >> 30)) * 0xbf58476d1ce4e5b9) & mask
-        value = ((value ^ (value >> 27)) * 0x94d049bb133111eb) & mask
-        return value ^ (value >> 31)
-    return mix(17 ^ mix(phase) ^ mix((arrival + 0x9e3779b97f4a7c15) & mask)) % 64 == 0
+"""Compatibility import for the frozen POD selector."""
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'src'))
+from rpcbench.analysis.selection import selected_seed17_mod64 as selected

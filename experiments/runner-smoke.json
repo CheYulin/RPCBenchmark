@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "runner-smoke",
+  "host": {"server_cpus": [16,18,20,22], "client_cpus": [24,26,28,30], "monitor_cpu": 15},
+  "experiments": [
+    {"id": "adaptive", "runner": "ipc-adaptive", "binary_dir": "build-concurrent", "parameters": {
+      "variants": ["poll"], "profiles": ["full"], "payloads": [64], "concurrencies": [32], "seconds": 1, "repeats": 1
+    }},
+    {"id": "blocking", "runner": "ipc-blocking", "binary_dir": "build-concurrent", "parameters": {
+      "engines": ["boost-block", "iox-block"], "profile": "full", "payloads": [64], "concurrencies": [32], "workers": 1, "seconds": 1, "repeats": 1
+    }},
+    {"id": "rpc", "runner": "rpc-matrix", "binary_dir": "build-rpc-v2", "parameters": {
+      "engines": ["brpc", "coro"], "cases": ["64B-c1"], "seconds": 1, "warmup": 1, "repeats": 1
+    }}
+  ]
+}
