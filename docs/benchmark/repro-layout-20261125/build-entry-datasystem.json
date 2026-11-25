@@ -1,0 +1,67 @@
+{
+  "host": "tiantiyun-80c128g",
+  "source_revision": "acf2936ce030739f5f99377d3afe96741dcbe06a",
+  "clean_checkout": true,
+  "remote_run_dir": "/opt/rpcbench-ds-style-acf2936.T8haZx",
+  "archive_sha256": "3adbc5ddb7c6eeea2a91f40e54fd0a7cd8d89debd3d3198dae6122a6c4767c0f",
+  "started_utc": "2026-11-25T15:51:16Z",
+  "finished_utc": "2026-11-25T15:54:30Z",
+  "release_smoke": {
+    "command": "./verify.sh --profile smoke --preset tiantiyun -B /opt/rpcbench-ds-style-acf2936.T8haZx/release-build -u 2 --out /opt/rpcbench-ds-style-acf2936.T8haZx/smoke -- -j 10 -r",
+    "build_flags": "-O3 -DNDEBUG",
+    "build_receipt_sha256": "cbc9c8a5fe87c7abcedf581bb3860fa16653a8c29e2c475401f7dfb02ace3bc3",
+    "test_jobs": 2,
+    "python_ut_count": 373,
+    "ctest_ut": [
+      "rpc_histogram_test",
+      "rpc_core_contract_test",
+      "rpc_result_contracts",
+      "rpc_caller_io_drain",
+      "rpc_caller_io_drain_negative"
+    ],
+    "ctest_st": [
+      "ipc_blocking_lifecycle",
+      "ipc_adaptive_lifecycle",
+      "rpc_brpc_smoke",
+      "rpc_coro_smoke",
+      "rpc_coro_pooled_smoke",
+      "rpc_caller_io_asio",
+      "rpc_caller_io_lifecycle",
+      "rpc_coro_mixed_smoke",
+      "rpc_coro_pipeline_checks",
+      "rpc_coro_pipeline_lifecycle"
+    ],
+    "benchmark_run_id": "9584d80c8dca45969b4cbc7bff287166",
+    "benchmark_case_count": 6,
+    "benchmark_errors": 0,
+    "verified_raw_results": 6,
+    "benchmark_dataset_sha256": "7dec8c95095f5c2f830f1bd1f79e5e1b9e45293a398f0fa6aa085e4c31c715c9"
+  },
+  "debug_core": {
+    "build_command": "./build.sh --profile core -B /opt/rpcbench-ds-style-acf2936.T8haZx/debug-build -j 4 -d",
+    "test_command": "ctest --test-dir /opt/rpcbench-ds-style-acf2936.T8haZx/debug-build --label-regex \\^UT\\$ --parallel 2 --no-tests=error --output-on-failure --output-junit /opt/rpcbench-ds-style-acf2936.T8haZx/debug-ut.xml",
+    "build_flags": "-g",
+    "build_receipt_sha256": "56f59d11e4493b8e70def722e416fa3620b88141a7b54656aade0ffae7557398",
+    "ctest_ut": [
+      "rpc_histogram_test",
+      "rpc_core_contract_test",
+      "rpc_result_contracts"
+    ]
+  },
+  "reference": {
+    "repository": "https://gitcode.com/openeuler/yuanrong-datasystem",
+    "revision": "55dff5c1145b355632588fecc7f14d9e996f387d",
+    "paths": [
+      "build.sh",
+      "scripts/build_common.sh",
+      "scripts/build_cmake.sh"
+    ]
+  },
+  "first_attempt": {
+    "source_revision": "760f3b3354016939c177014cffdece0fcf207f29",
+    "host_python_version": "3.9.25",
+    "remote_run_dir": "/opt/rpcbench-ds-style-760f3b3.2HKPIV",
+    "failed_stage": "root-verification-contracts",
+    "reason": "Argparse treated an explicit --build-type Release matching the default as absent from its exclusivity check."
+  }
+}

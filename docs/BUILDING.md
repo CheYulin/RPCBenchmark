@@ -10,7 +10,7 @@ ctest --test-dir build/full -L '^UT$' --output-on-failure --no-tests=error
 ctest --test-dir build/full -L '^ST$' --output-on-failure --no-tests=error
 ```
 
-入口沿用 DataSystem 的常用短参数。`-B` 等价于 `--build-dir`，`-j` 等价于 `--jobs`，`-r` 和 `-d` 对应 Release 和 Debug。构建回执记录 CMake 缓存中的各构建类型编译选项，benchmark 使用当前构建类型的选项标记产物。[DataSystem 构建入口](https://gitcode.com/openeuler/yuanrong-datasystem/blob/master/build.sh)
+入口沿用 DataSystem 的常用短参数。`-B` 等价于 `--build-dir`，`-j` 等价于 `--jobs`，`-r` 和 `-d` 对应 Release 和 Debug。长参数使用完整拼写。构建回执记录 CMake 缓存中的各构建类型编译选项，benchmark 使用当前构建类型的选项标记产物。[DataSystem 构建入口](https://gitcode.com/openeuler/yuanrong-datasystem/blob/master/build.sh)
 
 [tiantiyun 预设](../experiments/environments/tiantiyun.json) 记录固定依赖位置和用于 benchmark 的核布局。该预设保持原有 sysroot、bRPC/YLT 归档和 IPC 依赖。构建时将选定 sysroot 加入子进程的动态库查找路径，给目标配置 CMake build RPATH。当前 shell 的环境不变。验收脚本可从构建回执的 `runtime_environment.LD_LIBRARY_PATH` 继承相同路径。
 
@@ -45,6 +45,8 @@ ctest --test-dir build/full -L '^ST$' --output-on-failure --no-tests=error
 ```bash
 ./verify.sh --profile smoke --preset tiantiyun -B build/full -u 2 -- -j 10 -r
 ```
+
+Release smoke 和 Debug core 已在 tiantiyun 从干净 checkout 验证，回执包含两种构建的编译选项、测试命令和 smoke 原始结果哈希。[构建入口复验](benchmark/repro-layout-20261125/build-entry-datasystem.json)
 
 `--out` 可选指定一个新证据目录。默认目录在 `results/` 下，包含 `verification.json`、构建回执、UT/ST 日志、JUnit 和 benchmark 报告。默认 108-case 矩阵与 smoke 的 6 个实际 C32 case 分开记录。自定义矩阵用 `--benchmark-config`，通用产物按本次构建目录查找。有关外部 SDK、Worker、BPF 和冻结实验的专用环境与命令，见 [复现索引](../repro/README.md)。
 
