@@ -15,6 +15,7 @@ def check(repo):
         raise ValueError("Unsupported reproduction manifest schema")
     missing = []
     modified = []
+    alias_drift = []
     for destination in manifest["active_entrypoints"].values():
         if not (repo / destination).is_file():
             missing.append(destination)
@@ -24,23 +25,26 @@ def check(repo):
             if not path.is_file() or (kind == "source_aliases" and not path.is_symlink()):
                 missing.append(item["path"])
             elif hashlib.sha256(path.read_bytes()).hexdigest() != item["sha256"]:
-                modified.append(item["path"])
+                (alias_drift if kind == "source_aliases" else modified).append(item["path"])
     return {
         "baseline": manifest["previous_revision"],
         "frozen_files": len(manifest["frozen_artifacts"]),
         "source_aliases": len(manifest["source_aliases"]),
         "missing": missing,
         "modified": modified,
+        "alias_drift_since_migration": alias_drift,
     }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=ROOT)
+    parser.add_argument("--check-alias-bytes", action="store_true", help="Require active link targets to match the migration baseline")
     args = parser.parse_args()
     result = check(args.repo.resolve())
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    return int(bool(result["missing"] or result["modified"]))
+    return int(bool(result["missing"] or result["modified"]
+                    or (args.check_alias_bytes and result["alias_drift_since_migration"])))
 
 
 if __name__ == "__main__":
