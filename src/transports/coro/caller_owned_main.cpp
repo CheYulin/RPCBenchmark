@@ -38,6 +38,16 @@ std::size_t processEntries(const char* path)
                                                   std::filesystem::directory_iterator{}));
 }
 
+std::vector<std::string> taskIds()
+{
+    std::vector<std::string> ids;
+    for (const auto& entry : std::filesystem::directory_iterator("/proc/self/task")) {
+        ids.push_back(entry.path().filename().string());
+    }
+    std::sort(ids.begin(), ids.end());
+    return ids;
+}
+
 [[noreturn]] void failDrain(const char* reason)
 {
     std::cerr << "CALLER_IO_DRAIN_FAILURE " << reason << std::endl;
@@ -220,8 +230,8 @@ void lane(const lab::Options& options, unsigned index, Group& group, lab::Stats&
 int verify(const lab::Options& options, unsigned rounds, bool firstError)
 {
     auto payload = payloadFor(options.payload, 0);
-    std::size_t baselineFds = 0;
-    std::size_t baselineThreads = 0;
+    const auto baselineFds = processEntries("/proc/self/fd");
+    const auto baselineTasks = taskIds();
     for (unsigned i = 0; i <= rounds; ++i) {
         {
             Owner owner(options.timeout_ms);
@@ -233,13 +243,28 @@ int verify(const lab::Options& options, unsigned rounds, bool firstError)
             if (owner.request(payload) != lab::Result::Success) throw std::runtime_error("caller IO reconnect failed");
             owner.close();
         }
-        const auto fds = processEntries("/proc/self/fd");
-        const auto threads = processEntries("/proc/self/task");
-        if (i == 0) { baselineFds = fds; baselineThreads = threads; }
-        else if (fds != baselineFds || threads != baselineThreads) throw std::runtime_error("caller IO FD/thread growth");
+        if (processEntries("/proc/self/fd") != baselineFds) {
+            throw std::runtime_error("caller IO FD count changed after round " + std::to_string(i));
+        }
+        // The resolver worker joins during io_context destruction. Linux can
+        // still list its TID in /proc briefly after pthread_join returns.
+        const auto deadline = lab::Clock::now() + 100ms;
+        auto tasks = taskIds();
+        while (tasks != baselineTasks && lab::Clock::now() < deadline) {
+            std::this_thread::sleep_for(1ms);
+            tasks = taskIds();
+        }
+        if (tasks != baselineTasks) {
+            std::cerr << "caller IO TIDs after round " << i << ":";
+            for (const auto& tid : tasks) std::cerr << ' ' << tid;
+            std::cerr << "; expected:";
+            for (const auto& tid : baselineTasks) std::cerr << ' ' << tid;
+            std::cerr << '\n';
+            throw std::runtime_error("caller IO TID set did not return to baseline");
+        }
     }
     std::cout << "{\"verified\":true,\"rounds\":" << rounds << ",\"live_fds\":" << baselineFds
-              << ",\"process_threads\":" << baselineThreads << ",\"cleanup\":\"natural_idle_twice\"}" << std::endl;
+              << ",\"process_threads\":" << baselineTasks.size() << ",\"cleanup\":\"natural_idle_twice\"}" << std::endl;
     return 0;
 }
 
