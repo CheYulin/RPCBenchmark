@@ -1,0 +1,4 @@
+ipc-polling-smoke 0
+ipc-probe-build 0
+ipc-probe-smoke 0
+adaptive-and-pipeline-runner-smoke 0

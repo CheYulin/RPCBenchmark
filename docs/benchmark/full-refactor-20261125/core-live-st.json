@@ -1,0 +1,370 @@
+{
+  "verified_utc": "2026-11-25T09:39:43.659776+00:00",
+  "scope": "validation of existing functional ST raw rows; not a rerun",
+  "original_runner_exit": 1,
+  "original_reader_issue": "actual historical WriteNew appends one extra newline after complete JSONL; initial parser treated blank as a row",
+  "original_receipt_sha256": "f6031bcedfe2b85c47d0676d1a4faaec0c67b3630fa7a99db148c30f72d10ed6",
+  "cases": [
+    {
+      "case": "base",
+      "started_utc": "2026-11-25T09:32:35.510141+00:00",
+      "phases_expected": [
+        4096,
+        8192
+      ],
+      "server_argv": [
+        "taskset",
+        "-c",
+        "16,18,20,22",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/echo-server-base",
+        "serve",
+        "127.0.0.1",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/component-smoke/base/server-ready.json"
+      ],
+      "client_argv": [
+        "taskset",
+        "-c",
+        "24,26,28,30",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/core-closed-probe",
+        "call-closed",
+        "127.0.0.1",
+        "45549",
+        "shared",
+        "32",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/component-smoke/base/client-output"
+      ],
+      "client_exit": 0,
+      "server_exit": 0,
+      "quality_valid": true,
+      "client_completed": [
+        4096,
+        8192
+      ],
+      "standalone_st_passed": false,
+      "error": "JSONDecodeError: Expecting value: line 2 column 1 (char 1)",
+      "finished_utc": "2026-11-25T09:32:35.886394+00:00",
+      "client_final": 0,
+      "server_final": 0,
+      "rows_valid": true,
+      "functional_pass": true,
+      "raw_bytes": 3987541,
+      "raw_sha256": "ec85279bd8da09cd210853b4fb3ad51ac38b1d44ffb95443cb60ded113eea74a",
+      "trailing_empty_lines": 1,
+      "server_stop": {
+        "normal_stop": true,
+        "prime_entered": 32,
+        "inline_echo_count": 0,
+        "RPC30_accepted": false
+      }
+    },
+    {
+      "case": "inline",
+      "started_utc": "2026-11-25T09:32:35.886988+00:00",
+      "phases_expected": [
+        4096,
+        8192
+      ],
+      "server_argv": [
+        "taskset",
+        "-c",
+        "16,18,20,22",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/echo-server-inline",
+        "serve",
+        "127.0.0.1",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/component-smoke/inline/server-ready.json"
+      ],
+      "client_argv": [
+        "taskset",
+        "-c",
+        "24,26,28,30",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/core-closed-probe",
+        "call-closed",
+        "127.0.0.1",
+        "33325",
+        "shared",
+        "32",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/component-smoke/inline/client-output"
+      ],
+      "client_exit": 0,
+      "server_exit": 0,
+      "quality_valid": true,
+      "client_completed": [
+        4096,
+        8192
+      ],
+      "standalone_st_passed": false,
+      "error": "JSONDecodeError: Expecting value: line 2 column 1 (char 1)",
+      "finished_utc": "2026-11-25T09:32:36.262640+00:00",
+      "client_final": 0,
+      "server_final": 0,
+      "rows_valid": true,
+      "functional_pass": true,
+      "raw_bytes": 3987541,
+      "raw_sha256": "beae1848b71569ca078b3d15a98631adc2a9ce5a8f90be2b4e101e7494d1cbf3",
+      "trailing_empty_lines": 1,
+      "server_stop": {
+        "normal_stop": true,
+        "prime_entered": 32,
+        "inline_echo_count": 12288,
+        "RPC30_accepted": false
+      }
+    },
+    {
+      "case": "parent-control",
+      "started_utc": "2026-11-25T09:32:36.269076+00:00",
+      "phases_expected": [
+        32768,
+        262144
+      ],
+      "server_argv": [
+        "taskset",
+        "-c",
+        "16,18,20,22",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/echo-server-base",
+        "serve",
+        "127.0.0.1",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/component-smoke/parent-control/server-ready.json"
+      ],
+      "client_argv": [
+        "taskset",
+        "-c",
+        "24,26,28,30",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/core-parent-probe",
+        "call-closed",
+        "127.0.0.1",
+        "40909",
+        "shared",
+        "32",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/component-smoke/parent-control/client-output"
+      ],
+      "client_exit": 0,
+      "server_exit": 0,
+      "quality_valid": true,
+      "client_completed": [
+        32768,
+        262144
+      ],
+      "standalone_st_passed": false,
+      "error": "JSONDecodeError: Expecting value: line 2 column 1 (char 1)",
+      "finished_utc": "2026-11-25T09:32:40.050124+00:00",
+      "client_final": 0,
+      "server_final": 0,
+      "rows_valid": true,
+      "functional_pass": true,
+      "raw_bytes": 96189077,
+      "raw_sha256": "94c1e3e5f44102a8cd11b94aacf3d3b7bc4a3a32590c0d0db4f13255560bcc93",
+      "trailing_empty_lines": 1,
+      "server_stop": {
+        "normal_stop": true,
+        "prime_entered": 32,
+        "inline_echo_count": 0,
+        "RPC30_accepted": false
+      }
+    },
+    {
+      "case": "parent",
+      "started_utc": "2026-11-25T09:32:40.050798+00:00",
+      "phases_expected": [
+        32768,
+        262144
+      ],
+      "server_argv": [
+        "taskset",
+        "-c",
+        "16,18,20,22",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/echo-server-parent",
+        "serve",
+        "127.0.0.1",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/component-smoke/parent/server-ready.json"
+      ],
+      "client_argv": [
+        "taskset",
+        "-c",
+        "24,26,28,30",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/core-parent-probe",
+        "call-closed",
+        "127.0.0.1",
+        "45147",
+        "shared",
+        "32",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/component-smoke/parent/client-output"
+      ],
+      "client_exit": 0,
+      "server_exit": 0,
+      "quality_valid": true,
+      "client_completed": [
+        32768,
+        262144
+      ],
+      "standalone_st_passed": false,
+      "error": "JSONDecodeError: Expecting value: line 2 column 1 (char 1)",
+      "finished_utc": "2026-11-25T09:32:45.860665+00:00",
+      "client_final": 0,
+      "server_final": 0,
+      "rows_valid": true,
+      "functional_pass": true,
+      "raw_bytes": 96189077,
+      "raw_sha256": "fb373fa7a144f1285afcccaec0eee462c6c82ccabbd611a285e6e8a8c8ca8f36",
+      "trailing_empty_lines": 1,
+      "server_stop": {
+        "normal_stop": true,
+        "prime_entered": 32,
+        "inline_echo_count": 0,
+        "RPC30_accepted": false
+      }
+    },
+    {
+      "case": "notify-control",
+      "started_utc": "2026-11-25T09:32:45.870898+00:00",
+      "phases_expected": [
+        32768,
+        262144
+      ],
+      "server_argv": [
+        "taskset",
+        "-c",
+        "16,18,20,22",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/echo-server-notify-base",
+        "serve",
+        "127.0.0.1",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/component-smoke/notify-control/server-ready.json"
+      ],
+      "client_argv": [
+        "taskset",
+        "-c",
+        "24,26,28,30",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/core-native-notify-probe",
+        "call-closed",
+        "127.0.0.1",
+        "34625",
+        "shared",
+        "32",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/component-smoke/notify-control/client-output"
+      ],
+      "client_exit": 0,
+      "server_exit": 0,
+      "quality_valid": true,
+      "client_completed": [
+        32768,
+        262144
+      ],
+      "standalone_st_passed": false,
+      "error": "JSONDecodeError: Expecting value: line 2 column 1 (char 1)",
+      "finished_utc": "2026-11-25T09:32:49.706697+00:00",
+      "client_final": 0,
+      "server_final": 0,
+      "rows_valid": true,
+      "functional_pass": true,
+      "raw_bytes": 96189077,
+      "raw_sha256": "522879c354655094de50f8866a394be6e35c267b946e88de7a4c9db3b18c244a",
+      "trailing_empty_lines": 1,
+      "server_stop": {
+        "normal_stop": true,
+        "prime_entered": 32,
+        "notification_batch": {
+          "successful_nosignal_starts": 0,
+          "nonempty_flush_calls": 0,
+          "max_successful_starts_per_flush": 0,
+          "submission_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scope": "successful submissions per helper flush; not OS wakeups or tasks held until flush"
+        },
+        "RPC30_accepted": false
+      }
+    },
+    {
+      "case": "notify",
+      "started_utc": "2026-11-25T09:32:49.707388+00:00",
+      "phases_expected": [
+        32768,
+        262144
+      ],
+      "server_argv": [
+        "taskset",
+        "-c",
+        "16,18,20,22",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/echo-server-notify",
+        "serve",
+        "127.0.0.1",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/component-smoke/notify/server-ready.json"
+      ],
+      "client_argv": [
+        "taskset",
+        "-c",
+        "24,26,28,30",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/core-native-notify-probe",
+        "call-closed",
+        "127.0.0.1",
+        "38917",
+        "shared",
+        "32",
+        "/opt/rpc-full-refactor-20261125/core-component-cwFCyT/component-smoke/notify/client-output"
+      ],
+      "client_exit": 0,
+      "server_exit": 0,
+      "quality_valid": true,
+      "client_completed": [
+        32768,
+        262144
+      ],
+      "standalone_st_passed": false,
+      "error": "JSONDecodeError: Expecting value: line 2 column 1 (char 1)",
+      "finished_utc": "2026-11-25T09:32:53.607219+00:00",
+      "client_final": 0,
+      "server_final": 0,
+      "rows_valid": true,
+      "functional_pass": true,
+      "raw_bytes": 96189077,
+      "raw_sha256": "222a44ecd6b1fb26133d17daf6541a01faf35d53442942bb53b24e9b596b843b",
+      "trailing_empty_lines": 1,
+      "server_stop": {
+        "normal_stop": true,
+        "prime_entered": 32,
+        "notification_batch": {
+          "successful_nosignal_starts": 294944,
+          "nonempty_flush_calls": 133512,
+          "max_successful_starts_per_flush": 8,
+          "submission_histogram": [
+            0,
+            36487,
+            49051,
+            33886,
+            11930,
+            1983,
+            164,
+            10,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scope": "successful submissions per helper flush; not OS wakeups or tasks held until flush"
+        },
+        "RPC30_accepted": false
+      }
+    }
+  ],
+  "passed": true
+}

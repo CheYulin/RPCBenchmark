@@ -1,0 +1,628 @@
+Extracting Bazel installation...
+Starting local Bazel server and connecting to it...
+Computing main repo mapping: 
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 13 targets (1 packages loaded, 0 targets configured)
+Analyzing: 13 targets (1 packages loaded, 0 targets configured)
+
+Analyzing: 13 targets (108 packages loaded, 2855 targets configured)
+
+Analyzing: 13 targets (159 packages loaded, 10343 targets configured)
+[61 / 99] Compiling src/benchmark/config.cpp; 0s linux-sandbox ... (12 actions, 11 running)
+INFO: Analyzed 13 targets (159 packages loaded, 10345 targets configured).
+[498 / 1,472] 5 / 13 tests; Compiling tests/integration/execution/caller_io_asio_test.cpp; 1s linux-sandbox ... (13 actions, 11 running)
+[512 / 1,472] 5 / 13 tests; Compiling tests/integration/execution/caller_io_asio_test.cpp; 2s linux-sandbox ... (13 actions, 11 running)
+[526 / 1,472] 5 / 13 tests; Compiling tests/integration/execution/caller_io_asio_test.cpp; 3s linux-sandbox ... (13 actions, 11 running)
+[543 / 1,473] 5 / 13 tests; Compiling src/transports/coro/caller_owned_main.cpp; 3s linux-sandbox ... (13 actions, 11 running)
+[560 / 1,473] 6 / 13 tests; Compiling src/transports/coro/caller_owned_main.cpp; 4s linux-sandbox ... (12 actions, 11 running)
+[579 / 1,473] 6 / 13 tests; Compiling src/transports/coro/caller_owned_main.cpp; 5s linux-sandbox ... (13 actions, 11 running)
+[594 / 1,473] 6 / 13 tests; Compiling src/transports/coro/caller_owned_main.cpp; 6s linux-sandbox ... (12 actions, 11 running)
+[612 / 1,473] 6 / 13 tests; Compiling src/transports/coro/caller_owned_main.cpp; 7s linux-sandbox ... (13 actions, 11 running)
+[632 / 1,473] 6 / 13 tests; Compiling src/transports/coro/caller_owned_main.cpp; 8s linux-sandbox ... (13 actions, 11 running)
+[671 / 1,473] 6 / 13 tests; Compiling src/transports/coro/caller_owned_main.cpp; 9s linux-sandbox ... (13 actions, 11 running)
+[687 / 1,473] 6 / 13 tests; Compiling src/transports/coro/caller_owned_main.cpp; 10s linux-sandbox ... (12 actions, 11 running)
+[705 / 1,473] 6 / 13 tests; Compiling src/transports/coro/caller_owned_main.cpp; 12s linux-sandbox ... (13 actions, 11 running)
+[720 / 1,473] 6 / 13 tests; Compiling src/transports/coro/caller_owned_main.cpp; 13s linux-sandbox ... (13 actions, 12 running)
+[734 / 1,473] 6 / 13 tests; Compiling src/transports/coro/caller_owned_main.cpp; 14s linux-sandbox ... (13 actions, 12 running)
+[742 / 1,473] 6 / 13 tests; Compiling src/transports/coro/caller_owned_main.cpp; 15s linux-sandbox ... (13 actions, 11 running)
+[752 / 1,473] 6 / 13 tests; Compiling src/transports/coro/caller_owned_main.cpp; 16s linux-sandbox ... (12 actions, 11 running)
+INFO: From Compiling absl/crc/internal/crc_memcpy_x86_64.cc [for tool]:
+external/abseil-cpp~/absl/crc/internal/crc_memcpy_x86_64.cc: In function 'void absl::lts_20230802::crc_internal::{anonymous}::LargeTailCopy(absl::lts_20230802::crc32c_t*, char**, const char**, size_t, size_t)':
+external/abseil-cpp~/absl/crc/internal/crc_memcpy_x86_64.cc:91:34: warning: ignoring attributes on template argument '__m128i' [-Wignored-attributes]
+   91 |   std::array<__m128i, vec_regions> data;
+      |                                  ^
+external/abseil-cpp~/absl/crc/internal/crc_memcpy_x86_64.cc: In member function 'absl::lts_20230802::crc32c_t absl::lts_20230802::crc_internal::AcceleratedCrcMemcpyEngine<vec_regions, int_regions>::Compute(void*, const void*, std::size_t, absl::lts_20230802::crc32c_t) const':
+external/abseil-cpp~/absl/crc/internal/crc_memcpy_x86_64.cc:238:34: warning: ignoring attributes on template argument '__m128i' [-Wignored-attributes]
+  238 |   std::array<__m128i, vec_regions> vec_data;
+      |                                  ^
+[762 / 1,473] 6 / 13 tests; Compiling src/transports/coro/caller_owned_main.cpp; 17s linux-sandbox ... (12 actions, 11 running)
+[772 / 1,473] 6 / 13 tests; Compiling src/transports/coro/caller_owned_main.cpp; 18s linux-sandbox ... (12 actions, 11 running)
+[783 / 1,473] 6 / 13 tests; Compiling src/transports/coro/pipeline.cpp; 19s linux-sandbox ... (13 actions, 11 running)
+[793 / 1,473] 6 / 13 tests; Compiling src/transports/coro/pipeline.cpp; 20s linux-sandbox ... (12 actions, 11 running)
+[806 / 1,473] 6 / 13 tests; Compiling src/transports/coro/pipeline.cpp; 21s linux-sandbox ... (12 actions, 11 running)
+[818 / 1,473] 6 / 13 tests; Compiling src/transports/coro/pipeline.cpp; 22s linux-sandbox ... (12 actions, 11 running)
+INFO: From Compiling absl/crc/internal/crc_memcpy_x86_64.cc:
+external/abseil-cpp~/absl/crc/internal/crc_memcpy_x86_64.cc: In function 'void absl::lts_20230802::crc_internal::{anonymous}::LargeTailCopy(absl::lts_20230802::crc32c_t*, char**, const char**, size_t, size_t)':
+external/abseil-cpp~/absl/crc/internal/crc_memcpy_x86_64.cc:91:34: warning: ignoring attributes on template argument '__m128i' [-Wignored-attributes]
+   91 |   std::array<__m128i, vec_regions> data;
+      |                                  ^
+external/abseil-cpp~/absl/crc/internal/crc_memcpy_x86_64.cc: In member function 'absl::lts_20230802::crc32c_t absl::lts_20230802::crc_internal::AcceleratedCrcMemcpyEngine<vec_regions, int_regions>::Compute(void*, const void*, std::size_t, absl::lts_20230802::crc32c_t) const':
+external/abseil-cpp~/absl/crc/internal/crc_memcpy_x86_64.cc:238:34: warning: ignoring attributes on template argument '__m128i' [-Wignored-attributes]
+  238 |   std::array<__m128i, vec_regions> vec_data;
+      |                                  ^
+[827 / 1,473] 6 / 13 tests; Compiling src/transports/coro/pipeline.cpp; 23s linux-sandbox ... (12 actions, 11 running)
+INFO: From Compiling src/google/protobuf/compiler/rust/relative_path.cc [for tool]:
+external/protobuf~/src/google/protobuf/compiler/rust/relative_path.cc: In member function 'std::string google::protobuf::compiler::rust::RelativePath::Relative(const google::protobuf::compiler::rust::RelativePath&) const':
+external/protobuf~/src/google/protobuf/compiler/rust/relative_path.cc:66:21: warning: comparison of integer expressions of different signedness: 'int' and 'std::vector<std::basic_string_view<char> >::size_type' {aka 'long unsigned int'} [-Wsign-compare]
+   66 |   for (int i = 0; i < current_segments.size(); ++i) {
+      |                   ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+[835 / 1,473] 6 / 13 tests; Compiling src/transports/coro/pipeline.cpp; 24s linux-sandbox ... (13 actions, 12 running)
+[843 / 1,473] 6 / 13 tests; Compiling src/transports/coro/pipeline.cpp; 25s linux-sandbox ... (13 actions, 12 running)
+[856 / 1,475] 6 / 13 tests; Compiling src/transports/coro/pipeline.cpp; 26s linux-sandbox ... (12 actions, 11 running)
+[866 / 1,476] 6 / 13 tests; BootstrapGNUMake external/rules_foreign_cc~/toolchains/private/make [for tool]; 18s linux-sandbox ... (12 actions, 11 running)
+[877 / 1,479] 6 / 13 tests; BootstrapGNUMake external/rules_foreign_cc~/toolchains/private/make [for tool]; 19s linux-sandbox ... (12 actions, 11 running)
+INFO: From Compiling src/google/protobuf/wire_format_lite.cc:
+external/protobuf~/src/google/protobuf/wire_format_lite.cc:669: warning: ignoring '#pragma clang loop' [-Wunknown-pragmas]
+  669 | #pragma clang loop vectorize(disable) unroll(disable) interleave(disable)
+      | 
+external/protobuf~/src/google/protobuf/wire_format_lite.cc:711: warning: ignoring '#pragma clang loop' [-Wunknown-pragmas]
+  711 | #pragma clang loop vectorize(disable) unroll(disable) interleave(disable)
+      | 
+[883 / 1,479] 6 / 13 tests; BootstrapGNUMake external/rules_foreign_cc~/toolchains/private/make [for tool]; 20s linux-sandbox ... (13 actions, 12 running)
+[888 / 1,479] 7 / 13 tests; BootstrapGNUMake external/rules_foreign_cc~/toolchains/private/make [for tool]; 21s linux-sandbox ... (12 actions, 11 running)
+[893 / 1,479] 7 / 13 tests; BootstrapGNUMake external/rules_foreign_cc~/toolchains/private/make [for tool]; 23s linux-sandbox ... (12 actions, 11 running)
+INFO: From Compiling src/google/protobuf/wire_format_lite.cc [for tool]:
+external/protobuf~/src/google/protobuf/wire_format_lite.cc:669: warning: ignoring '#pragma clang loop' [-Wunknown-pragmas]
+  669 | #pragma clang loop vectorize(disable) unroll(disable) interleave(disable)
+      | 
+external/protobuf~/src/google/protobuf/wire_format_lite.cc:711: warning: ignoring '#pragma clang loop' [-Wunknown-pragmas]
+  711 | #pragma clang loop vectorize(disable) unroll(disable) interleave(disable)
+      | 
+[898 / 1,479] 8 / 13 tests; BootstrapGNUMake external/rules_foreign_cc~/toolchains/private/make [for tool]; 24s linux-sandbox ... (12 actions running)
+[902 / 1,479] 8 / 13 tests; BootstrapGNUMake external/rules_foreign_cc~/toolchains/private/make [for tool]; 25s linux-sandbox ... (13 actions, 12 running)
+[905 / 1,479] 10 / 13 tests; BootstrapGNUMake external/rules_foreign_cc~/toolchains/private/make [for tool]; 26s linux-sandbox ... (13 actions, 12 running)
+[907 / 1,479] 10 / 13 tests; BootstrapGNUMake external/rules_foreign_cc~/toolchains/private/make [for tool]; 27s linux-sandbox ... (12 actions, 11 running)
+[913 / 1,479] 11 / 13 tests; BootstrapGNUMake external/rules_foreign_cc~/toolchains/private/make [for tool]; 28s linux-sandbox ... (12 actions, 11 running)
+INFO: From Compiling src/google/protobuf/generated_message_tctable_lite.cc:
+external/protobuf~/src/google/protobuf/generated_message_tctable_lite.cc:807:36: warning: 'always_inline' function might not be inlinable [-Wattributes]
+  807 | PROTOBUF_ALWAYS_INLINE const char* TcParser::FastVarintS1(
+      |                                    ^~~~~~~~
+external/protobuf~/src/google/protobuf/generated_message_tctable_lite.cc:807:36: warning: 'always_inline' function might not be inlinable [-Wattributes]
+external/protobuf~/src/google/protobuf/generated_message_tctable_lite.cc:730:29: warning: 'always_inline' function might not be inlinable [-Wattributes]
+  730 | PROTOBUF_ALWAYS_INLINE bool EnumIsValidAux(int32_t val, uint16_t xform_val,
+      |                             ^~~~~~~~~~~~~~
+external/protobuf~/src/google/protobuf/generated_message_tctable_lite.cc:718:29: warning: 'always_inline' function might not be inlinable [-Wattributes]
+  718 | PROTOBUF_ALWAYS_INLINE void PrefetchEnumData(uint16_t xform_val,
+      |                             ^~~~~~~~~~~~~~~~
+[919 / 1,479] 11 / 13 tests; Testing //:rpc_coro_pipeline_lifecycle; 5s linux-sandbox ... (13 actions, 12 running)
+[921 / 1,479] 11 / 13 tests; Testing //:rpc_coro_pipeline_lifecycle; 6s linux-sandbox ... (13 actions, 12 running)
+[928 / 1,479] 12 / 13 tests; Compiling src/google/protobuf/generated_message_tctable_lite.cc [for tool]; 6s linux-sandbox ... (12 actions, 11 running)
+INFO: From Compiling src/google/protobuf/generated_message_tctable_lite.cc [for tool]:
+external/protobuf~/src/google/protobuf/generated_message_tctable_lite.cc:807:36: warning: 'always_inline' function might not be inlinable [-Wattributes]
+  807 | PROTOBUF_ALWAYS_INLINE const char* TcParser::FastVarintS1(
+      |                                    ^~~~~~~~
+external/protobuf~/src/google/protobuf/generated_message_tctable_lite.cc:807:36: warning: 'always_inline' function might not be inlinable [-Wattributes]
+external/protobuf~/src/google/protobuf/generated_message_tctable_lite.cc:730:29: warning: 'always_inline' function might not be inlinable [-Wattributes]
+  730 | PROTOBUF_ALWAYS_INLINE bool EnumIsValidAux(int32_t val, uint16_t xform_val,
+      |                             ^~~~~~~~~~~~~~
+external/protobuf~/src/google/protobuf/generated_message_tctable_lite.cc:718:29: warning: 'always_inline' function might not be inlinable [-Wattributes]
+  718 | PROTOBUF_ALWAYS_INLINE void PrefetchEnumData(uint16_t xform_val,
+      |                             ^~~~~~~~~~~~~~~~
+[932 / 1,479] 12 / 13 tests; Compiling src/google/protobuf/text_format.cc; 4s linux-sandbox ... (12 actions, 11 running)
+[936 / 1,479] 12 / 13 tests; Compiling src/google/protobuf/text_format.cc; 6s linux-sandbox ... (12 actions, 11 running)
+[942 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 6s linux-sandbox ... (13 actions, 12 running)
+[943 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 8s linux-sandbox ... (12 actions, 11 running)
+[948 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 9s linux-sandbox ... (12 actions, 11 running)
+[952 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 10s linux-sandbox ... (12 actions, 11 running)
+[955 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 11s linux-sandbox ... (13 actions, 12 running)
+[960 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 12s linux-sandbox ... (13 actions, 12 running)
+[962 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 14s linux-sandbox ... (12 actions, 11 running)
+[965 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 15s linux-sandbox ... (12 actions, 11 running)
+[968 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 16s linux-sandbox ... (12 actions, 11 running)
+[970 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 17s linux-sandbox ... (13 actions, 12 running)
+[972 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 18s linux-sandbox ... (13 actions, 12 running)
+[979 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 20s linux-sandbox ... (12 actions, 11 running)
+[979 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 21s linux-sandbox ... (13 actions, 12 running)
+[983 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 22s linux-sandbox ... (13 actions, 12 running)
+[984 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 23s linux-sandbox ... (13 actions, 12 running)
+[988 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 25s linux-sandbox ... (12 actions, 11 running)
+[991 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 26s linux-sandbox ... (12 actions, 11 running)
+[995 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 27s linux-sandbox ... (12 actions, 11 running)
+[998 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 28s linux-sandbox ... (12 actions, 11 running)
+[1,001 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 29s linux-sandbox ... (13 actions, 12 running)
+[1,009 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 30s linux-sandbox ... (13 actions, 12 running)
+[1,011 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 31s linux-sandbox ... (13 actions, 12 running)
+[1,013 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 32s linux-sandbox ... (13 actions, 12 running)
+[1,016 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 33s linux-sandbox ... (13 actions, 12 running)
+[1,019 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 34s linux-sandbox ... (13 actions, 12 running)
+[1,023 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 35s linux-sandbox ... (13 actions, 12 running)
+[1,024 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 37s linux-sandbox ... (12 actions, 11 running)
+[1,028 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 38s linux-sandbox ... (12 actions, 11 running)
+[1,032 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 39s linux-sandbox ... (12 actions, 11 running)
+[1,034 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 40s linux-sandbox ... (13 actions, 12 running)
+[1,040 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 41s linux-sandbox ... (12 actions, 11 running)
+[1,043 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 43s linux-sandbox ... (12 actions, 11 running)
+[1,046 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 44s linux-sandbox ... (12 actions, 11 running)
+INFO: From Compiling src/google/protobuf/compiler/java/full/enum.cc [for tool]:
+external/protobuf~/src/google/protobuf/compiler/java/full/enum.cc: In member function 'virtual void google::protobuf::compiler::java::EnumNonLiteGenerator::Generate(google::protobuf::io::Printer*)':
+external/protobuf~/src/google/protobuf/compiler/java/full/enum.cc:72:21: warning: comparison of integer expressions of different signedness: 'int' and 'std::vector<const google::protobuf::EnumValueDescriptor*>::size_type' {aka 'long unsigned int'} [-Wsign-compare]
+   72 |   for (int i = 0; i < canonical_values_.size(); i++) {
+      |                   ~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+external/protobuf~/src/google/protobuf/compiler/java/full/enum.cc:80:21: warning: comparison of integer expressions of different signedness: 'int' and 'std::vector<const google::protobuf::EnumValueDescriptor*>::size_type' {aka 'long unsigned int'} [-Wsign-compare]
+   80 |   for (int i = 0; i < canonical_values_.size(); i++) {
+      |                   ~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+external/protobuf~/src/google/protobuf/compiler/java/full/enum.cc:120:21: warning: comparison of integer expressions of different signedness: 'int' and 'std::vector<google::protobuf::compiler::java::EnumNonLiteGenerator::Alias>::size_type' {aka 'long unsigned int'} [-Wsign-compare]
+  120 |   for (int i = 0; i < aliases_.size(); i++) {
+      |                   ~~^~~~~~~~~~~~~~~~~
+external/protobuf~/src/google/protobuf/compiler/java/full/enum.cc:204:21: warning: comparison of integer expressions of different signedness: 'int' and 'std::vector<const google::protobuf::EnumValueDescriptor*>::size_type' {aka 'long unsigned int'} [-Wsign-compare]
+  204 |   for (int i = 0; i < canonical_values_.size(); i++) {
+      |                   ~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+external/protobuf~/src/google/protobuf/compiler/java/full/enum.cc: In member function 'bool google::protobuf::compiler::java::EnumNonLiteGenerator::CanUseEnumValues()':
+external/protobuf~/src/google/protobuf/compiler/java/full/enum.cc:378:32: warning: comparison of integer expressions of different signedness: 'std::vector<const google::protobuf::EnumValueDescriptor*>::size_type' {aka 'long unsigned int'} and 'int' [-Wsign-compare]
+  378 |   if (canonical_values_.size() != descriptor_->value_count()) {
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[1,052 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 45s linux-sandbox ... (13 actions, 12 running)
+[1,053 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 46s linux-sandbox ... (13 actions, 12 running)
+[1,054 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 47s linux-sandbox ... (12 actions, 11 running)
+INFO: From Compiling src/google/protobuf/compiler/java/lite/enum.cc [for tool]:
+external/protobuf~/src/google/protobuf/compiler/java/lite/enum.cc: In member function 'virtual void google::protobuf::compiler::java::EnumLiteGenerator::Generate(google::protobuf::io::Printer*)':
+external/protobuf~/src/google/protobuf/compiler/java/lite/enum.cc:65:21: warning: comparison of integer expressions of different signedness: 'int' and 'std::vector<const google::protobuf::EnumValueDescriptor*>::size_type' {aka 'long unsigned int'} [-Wsign-compare]
+   65 |   for (int i = 0; i < canonical_values_.size(); i++) {
+      |                   ~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+external/protobuf~/src/google/protobuf/compiler/java/lite/enum.cc:89:21: warning: comparison of integer expressions of different signedness: 'int' and 'std::vector<google::protobuf::compiler::java::EnumLiteGenerator::Alias>::size_type' {aka 'long unsigned int'} [-Wsign-compare]
+   89 |   for (int i = 0; i < aliases_.size(); i++) {
+      |                   ~~^~~~~~~~~~~~~~~~~
+external/protobuf~/src/google/protobuf/compiler/java/lite/enum.cc:160:21: warning: comparison of integer expressions of different signedness: 'int' and 'std::vector<const google::protobuf::EnumValueDescriptor*>::size_type' {aka 'long unsigned int'} [-Wsign-compare]
+  160 |   for (int i = 0; i < canonical_values_.size(); i++) {
+      |                   ~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+[1,057 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 49s linux-sandbox ... (13 actions, 12 running)
+[1,061 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 50s linux-sandbox ... (13 actions, 12 running)
+INFO: From Compiling src/google/protobuf/compiler/java/kotlin_generator.cc [for tool]:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf~/src/google/protobuf/compiler/java/_virtual_includes/helpers/google/protobuf/compiler/java/helpers.h:23,
+                 from external/protobuf~/src/google/protobuf/compiler/java/kotlin_generator.cc:13:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf~/src/google/protobuf/io/_virtual_includes/printer/google/protobuf/io/printer.h: In instantiation of 'void google::protobuf::io::AnnotationProtoCollector<AnnotationProto>::AddAnnotation(size_t, size_t, const string&, const std::vector<int>&, std::optional<google::protobuf::io::AnnotationCollector::Semantic>) [with AnnotationProto = google::protobuf::GeneratedCodeInfo; size_t = long unsigned int; std::string = std::__cxx11::basic_string<char>]':
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf~/src/google/protobuf/io/_virtual_includes/printer/google/protobuf/io/printer.h:123:8:   required from here
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf~/src/google/protobuf/io/_virtual_includes/printer/google/protobuf/io/printer.h:127:23: warning: comparison of integer expressions of different signedness: 'int' and 'std::vector<int>::size_type' {aka 'long unsigned int'} [-Wsign-compare]
+  127 |     for (int i = 0; i < path.size(); ++i) {
+      |                     ~~^~~~~~~~~~~~~
+[1,064 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 51s linux-sandbox ... (12 actions, 11 running)
+[1,066 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 53s linux-sandbox ... (13 actions, 12 running)
+[1,068 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 54s linux-sandbox ... (12 actions, 11 running)
+[1,076 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 56s linux-sandbox ... (12 actions, 11 running)
+[1,078 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 57s linux-sandbox ... (12 actions, 11 running)
+[1,079 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 58s linux-sandbox ... (12 actions, 11 running)
+[1,082 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 59s linux-sandbox ... (12 actions, 11 running)
+INFO: From Compiling src/google/protobuf/compiler/java/full/message_builder.cc [for tool]:
+external/protobuf~/src/google/protobuf/compiler/java/full/message_builder.cc: In member function 'void google::protobuf::compiler::java::MessageBuilderGenerator::GenerateDescriptorMethods(google::protobuf::io::Printer*)':
+external/protobuf~/src/google/protobuf/compiler/java/full/message_builder.cc:214:23: warning: comparison of integer expressions of different signedness: 'int' and 'std::vector<const google::protobuf::FieldDescriptor*>::size_type' {aka 'long unsigned int'} [-Wsign-compare]
+  214 |     for (int i = 0; i < map_fields.size(); ++i) {
+      |                     ~~^~~~~~~~~~~~~~~~~~~
+external/protobuf~/src/google/protobuf/compiler/java/full/message_builder.cc:240:23: warning: comparison of integer expressions of different signedness: 'int' and 'std::vector<const google::protobuf::FieldDescriptor*>::size_type' {aka 'long unsigned int'} [-Wsign-compare]
+  240 |     for (int i = 0; i < map_fields.size(); ++i) {
+      |                     ~~^~~~~~~~~~~~~~~~~~~
+INFO: From Compiling src/google/protobuf/compiler/java/full/message.cc [for tool]:
+external/protobuf~/src/google/protobuf/compiler/java/full/message.cc: In member function 'void google::protobuf::compiler::java::ImmutableMessageGenerator::GenerateDescriptorMethods(google::protobuf::io::Printer*)':
+external/protobuf~/src/google/protobuf/compiler/java/full/message.cc:805:23: warning: comparison of integer expressions of different signedness: 'int' and 'std::vector<const google::protobuf::FieldDescriptor*>::size_type' {aka 'long unsigned int'} [-Wsign-compare]
+  805 |     for (int i = 0; i < map_fields.size(); ++i) {
+      |                     ~~^~~~~~~~~~~~~~~~~~~
+[1,088 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 60s linux-sandbox ... (6 actions running)
+[1,089 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 61s linux-sandbox ... (5 actions running)
+[1,093 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 63s linux-sandbox ... (2 actions, 1 running)
+[1,119 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 64s linux-sandbox ... (12 actions running)
+[1,142 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 65s linux-sandbox ... (13 actions, 12 running)
+[1,146 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 66s linux-sandbox ... (13 actions, 12 running)
+[1,149 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 67s linux-sandbox ... (13 actions, 12 running)
+[1,152 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 68s linux-sandbox ... (13 actions, 12 running)
+[1,157 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 70s linux-sandbox ... (12 actions, 11 running)
+[1,163 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 71s linux-sandbox ... (12 actions, 11 running)
+[1,170 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 72s linux-sandbox ... (5 actions running)
+[1,174 / 1,479] 12 / 13 tests; BootstrapPkgConfig external/rules_foreign_cc~/toolchains/private/pkgconfig [for tool]; 73s linux-sandbox
+[1,175 / 1,479] 12 / 13 tests; [Prepa] Foreign Cc - Configure: Building openssl
+[1,175 / 1,479] 12 / 13 tests; Foreign Cc - Configure: Building openssl; 1s linux-sandbox
+[1,175 / 1,479] 12 / 13 tests; Foreign Cc - Configure: Building openssl; 11s linux-sandbox
+[1,175 / 1,479] 12 / 13 tests; Foreign Cc - Configure: Building openssl; 41s linux-sandbox
+[1,176 / 1,479] 12 / 13 tests; [Scann] Compiling src/butil/file_util_posix.cc ... (9 actions, 0 running)
+[1,181 / 1,479] 12 / 13 tests; Compiling src/json2pb/protobuf_type_resolver.cpp; 1s linux-sandbox ... (12 actions, 11 running)
+[1,193 / 1,479] 12 / 13 tests; Compiling src/mcpack2pb/serializer.cpp; 2s linux-sandbox ... (12 actions, 11 running)
+[1,199 / 1,479] 12 / 13 tests; Compiling src/transports/brpc/echo_main.cpp; 2s linux-sandbox ... (12 actions, 11 running)
+[1,212 / 1,479] 12 / 13 tests; Compiling src/brpc/ts.cpp; 2s linux-sandbox ... (11 actions, 10 running)
+INFO: From Compiling src/bthread/task_group.cpp:
+external/brpc~/src/bthread/task_group.cpp: In member function 'void bthread::AtomicInteger128::store(bthread::AtomicInteger128::Value)':
+external/brpc~/src/bthread/task_group.cpp:108:6: note: the ABI for passing parameters with 64-byte alignment has changed in GCC 4.6
+  108 | void AtomicInteger128::store(Value value) {
+      |      ^~~~~~~~~~~~~~~~
+[1,221 / 1,479] 12 / 13 tests; Compiling src/json2pb/json_to_pb.cpp; 3s linux-sandbox ... (12 actions, 11 running)
+[1,234 / 1,479] 12 / 13 tests; Compiling src/json2pb/json_to_pb.cpp; 4s linux-sandbox ... (12 actions, 11 running)
+[1,245 / 1,479] 12 / 13 tests; Compiling src/json2pb/pb_to_json.cpp; 3s linux-sandbox ... (13 actions, 12 running)
+[1,262 / 1,479] 12 / 13 tests; Compiling src/butil/logging.cc; 1s linux-sandbox ... (13 actions, 12 running)
+[1,278 / 1,479] 12 / 13 tests; Compiling src/brpc/adaptive_connection_type.cpp; 1s linux-sandbox ... (12 actions, 11 running)
+[1,293 / 1,479] 12 / 13 tests; Compiling src/brpc/stream.cpp; 2s linux-sandbox ... (12 actions, 11 running)
+[1,306 / 1,479] 12 / 13 tests; Compiling src/brpc/stream.cpp; 3s linux-sandbox ... (12 actions, 11 running)
+[1,317 / 1,479] 12 / 13 tests; Compiling src/brpc/adaptive_max_concurrency.cpp; 2s linux-sandbox ... (12 actions, 11 running)
+[1,334 / 1,479] 12 / 13 tests; Compiling src/brpc/amf.cpp; 2s linux-sandbox ... (12 actions, 11 running)
+[1,344 / 1,479] 12 / 13 tests; Compiling src/brpc/builtin/bad_method_service.cpp; 2s linux-sandbox ... (13 actions, 12 running)
+[1,348 / 1,479] 12 / 13 tests; Compiling src/brpc/builtin/common.cpp; 2s linux-sandbox ... (12 actions, 11 running)
+[1,354 / 1,479] 12 / 13 tests; Compiling src/brpc/builtin/connections_service.cpp; 3s linux-sandbox ... (12 actions, 11 running)
+[1,358 / 1,479] 12 / 13 tests; Compiling src/brpc/builtin/hotspots_service.cpp; 3s linux-sandbox ... (13 actions, 12 running)
+[1,362 / 1,479] 12 / 13 tests; Compiling src/brpc/builtin/hotspots_service.cpp; 4s linux-sandbox ... (12 actions, 11 running)
+[1,369 / 1,479] 12 / 13 tests; Compiling src/brpc/builtin/rpcz_service.cpp; 4s linux-sandbox ... (13 actions, 12 running)
+[1,376 / 1,479] 12 / 13 tests; Compiling src/brpc/builtin/version_service.cpp; 2s linux-sandbox ... (12 actions, 11 running)
+[1,382 / 1,479] 12 / 13 tests; Compiling src/brpc/channel.cpp; 3s linux-sandbox ... (12 actions, 11 running)
+[1,388 / 1,479] 12 / 13 tests; Compiling src/brpc/socket.cpp; 4s linux-sandbox ... (13 actions, 12 running)
+INFO: From Compiling src/brpc/esp_message.cpp:
+In file included from external/brpc~/src/brpc/esp_message.cpp:18:
+external/brpc~/src/brpc/esp_message.h: In member function 'int brpc::EspMessage::GetCachedSize() const':
+external/brpc~/src/brpc/esp_message.h:44:64: warning: 'int google::protobuf::MessageLite::ByteSize() const' is deprecated: Please use ByteSizeLong() instead [-Wdeprecated-declarations]
+   44 |     int GetCachedSize() const PB_425_OVERRIDE { return ByteSize(); }
+      |                                                        ~~~~~~~~^~
+In file included from bazel-out/k8-opt/bin/external/protobuf~/src/google/protobuf/_virtual_includes/protobuf_lite/google/protobuf/extension_set.h:36,
+                 from bazel-out/k8-opt/bin/external/protobuf~/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.h:56,
+                 from bazel-out/k8-opt/bin/external/protobuf~/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/generated_message_reflection.h:25,
+                 from external/brpc~/src/brpc/nonreflectable_message.h:21,
+                 from external/brpc~/src/brpc/esp_message.h:22,
+                 from external/brpc~/src/brpc/esp_message.cpp:18:
+bazel-out/k8-opt/bin/external/protobuf~/src/google/protobuf/_virtual_includes/protobuf_lite/google/protobuf/message_lite.h:463:59: note: declared here
+  463 |   [[deprecated("Please use ByteSizeLong() instead")]] int ByteSize() const {
+      |                                                           ^~~~~~~~
+[1,392 / 1,479] 12 / 13 tests; Compiling src/brpc/socket.cpp; 6s linux-sandbox ... (12 actions, 11 running)
+INFO: From Compiling src/brpc/controller.cpp:
+external/brpc~/src/brpc/controller.cpp: In member function 'void brpc::Controller::AppendServerIdentiy()':
+external/brpc~/src/brpc/controller.cpp:410:12: warning: 'unsigned char* MD5(const unsigned char*, size_t, unsigned char*)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  410 |         MD5((const unsigned char*)ipbuf, len, digest);
+      |         ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from external/brpc~/src/brpc/controller.cpp:20:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/md5.h:52:38: note: declared here
+   52 | OSSL_DEPRECATEDIN_3_0 unsigned char *MD5(const unsigned char *d, size_t n,
+      |                                      ^~~
+INFO: From Compiling src/brpc/socket.cpp:
+In file included from external/brpc~/src/bthread/types.h:26,
+                 from external/brpc~/src/bthread/unstable.h:27,
+                 from external/brpc~/src/brpc/socket.cpp:30:
+external/brpc~/src/brpc/socket.cpp: In member function 'void brpc::Socket::GetStat(brpc::SocketStat*) const':
+external/brpc~/src/brpc/socket.cpp:2964:28: warning: 'offsetof' within non-standard-layout type 'brpc::Socket' is conditionally-supported [-Winvalid-offsetof]
+ 2964 |     BAIDU_CASSERT(offsetof(Socket, _preferred_index) >= 64, different_cacheline);
+      |                            ^
+INFO: From Compiling src/brpc/details/ssl_helper.cpp:
+external/brpc~/src/brpc/details/ssl_helper.cpp: In function 'SSL_CTX* brpc::CreateServerSSLContext(const string&, const string&, const brpc::ServerSSLOptions&, const string*, std::vector<std::__cxx11::basic_string<char> >*)':
+external/brpc~/src/brpc/details/ssl_helper.cpp:551:32: warning: 'void SSL_CTX_set_tmp_dh_callback(SSL_CTX*, DH* (*)(SSL*, int, int))' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  551 |     SSL_CTX_set_tmp_dh_callback(ssl_ctx.get(), SSLGetDHCallback);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from external/brpc~/src/brpc/details/ssl_helper.cpp:24:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/ssl.h:2275:6: note: declared here
+ 2275 | void SSL_CTX_set_tmp_dh_callback(SSL_CTX *ctx,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+external/brpc~/src/brpc/details/ssl_helper.cpp:556:48: warning: 'EC_KEY* EC_KEY_new_by_curve_name(int)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  556 |     if (!i || ((ecdh = EC_KEY_new_by_curve_name(i)) == NULL)) {
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+In file included from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/x509.h:33,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/ssl.h:32,
+                 from external/brpc~/src/brpc/details/ssl_helper.cpp:24:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/ec.h:1017:31: note: declared here
+ 1017 | OSSL_DEPRECATEDIN_3_0 EC_KEY *EC_KEY_new_by_curve_name(int nid);
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~
+external/brpc~/src/brpc/details/ssl_helper.cpp:563:16: warning: 'void EC_KEY_free(EC_KEY*)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  563 |     EC_KEY_free(ecdh);
+      |     ~~~~~~~~~~~^~~~~~
+In file included from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/x509.h:33,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/ssl.h:32,
+                 from external/brpc~/src/brpc/details/ssl_helper.cpp:24:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/ec.h:1022:28: note: declared here
+ 1022 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+external/brpc~/src/brpc/details/ssl_helper.cpp: In function 'DH* brpc::SSLGetDH1024()':
+external/brpc~/src/brpc/details/ssl_helper.cpp:725:20: warning: 'DH* DH_new()' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  725 |     DH *dh = DH_new();
+      |              ~~~~~~^~
+In file included from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dsa.h:31,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/x509.h:37,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/ssl.h:32,
+                 from external/brpc~/src/brpc/details/ssl_helper.cpp:24:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dh.h:210:27: note: declared here
+  210 | OSSL_DEPRECATEDIN_3_0 DH *DH_new(void);
+      |                           ^~~~~~
+external/brpc~/src/brpc/details/ssl_helper.cpp:731:16: warning: 'int DH_set0_pqg(DH*, BIGNUM*, BIGNUM*, BIGNUM*)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  731 |     DH_set0_pqg(dh, p, NULL, g);
+      |     ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+In file included from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dsa.h:31,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/x509.h:37,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/ssl.h:32,
+                 from external/brpc~/src/brpc/details/ssl_helper.cpp:24:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dh.h:266:27: note: declared here
+  266 | OSSL_DEPRECATEDIN_3_0 int DH_set0_pqg(DH *dh, BIGNUM *p, BIGNUM *q, BIGNUM *g);
+      |                           ^~~~~~~~~~~
+external/brpc~/src/brpc/details/ssl_helper.cpp: In function 'DH* brpc::SSLGetDH2048()':
+external/brpc~/src/brpc/details/ssl_helper.cpp:748:20: warning: 'DH* DH_new()' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  748 |     DH* dh = DH_new();
+      |              ~~~~~~^~
+In file included from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dsa.h:31,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/x509.h:37,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/ssl.h:32,
+                 from external/brpc~/src/brpc/details/ssl_helper.cpp:24:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dh.h:210:27: note: declared here
+  210 | OSSL_DEPRECATEDIN_3_0 DH *DH_new(void);
+      |                           ^~~~~~
+external/brpc~/src/brpc/details/ssl_helper.cpp:754:16: warning: 'int DH_set0_pqg(DH*, BIGNUM*, BIGNUM*, BIGNUM*)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  754 |     DH_set0_pqg(dh, p, NULL, g);
+      |     ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+In file included from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dsa.h:31,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/x509.h:37,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/ssl.h:32,
+                 from external/brpc~/src/brpc/details/ssl_helper.cpp:24:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dh.h:266:27: note: declared here
+  266 | OSSL_DEPRECATEDIN_3_0 int DH_set0_pqg(DH *dh, BIGNUM *p, BIGNUM *q, BIGNUM *g);
+      |                           ^~~~~~~~~~~
+external/brpc~/src/brpc/details/ssl_helper.cpp: In function 'DH* brpc::SSLGetDH4096()':
+external/brpc~/src/brpc/details/ssl_helper.cpp:771:20: warning: 'DH* DH_new()' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  771 |     DH *dh = DH_new();
+      |              ~~~~~~^~
+In file included from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dsa.h:31,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/x509.h:37,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/ssl.h:32,
+                 from external/brpc~/src/brpc/details/ssl_helper.cpp:24:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dh.h:210:27: note: declared here
+  210 | OSSL_DEPRECATEDIN_3_0 DH *DH_new(void);
+      |                           ^~~~~~
+external/brpc~/src/brpc/details/ssl_helper.cpp:777:16: warning: 'int DH_set0_pqg(DH*, BIGNUM*, BIGNUM*, BIGNUM*)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  777 |     DH_set0_pqg(dh, p, NULL, g);
+      |     ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+In file included from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dsa.h:31,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/x509.h:37,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/ssl.h:32,
+                 from external/brpc~/src/brpc/details/ssl_helper.cpp:24:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dh.h:266:27: note: declared here
+  266 | OSSL_DEPRECATEDIN_3_0 int DH_set0_pqg(DH *dh, BIGNUM *p, BIGNUM *q, BIGNUM *g);
+      |                           ^~~~~~~~~~~
+external/brpc~/src/brpc/details/ssl_helper.cpp: In function 'DH* brpc::SSLGetDH8192()':
+external/brpc~/src/brpc/details/ssl_helper.cpp:794:20: warning: 'DH* DH_new()' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  794 |     DH *dh = DH_new();
+      |              ~~~~~~^~
+In file included from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dsa.h:31,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/x509.h:37,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/ssl.h:32,
+                 from external/brpc~/src/brpc/details/ssl_helper.cpp:24:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dh.h:210:27: note: declared here
+  210 | OSSL_DEPRECATEDIN_3_0 DH *DH_new(void);
+      |                           ^~~~~~
+external/brpc~/src/brpc/details/ssl_helper.cpp:800:16: warning: 'int DH_set0_pqg(DH*, BIGNUM*, BIGNUM*, BIGNUM*)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  800 |     DH_set0_pqg(dh, p, NULL, g);
+      |     ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+In file included from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dsa.h:31,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/x509.h:37,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/ssl.h:32,
+                 from external/brpc~/src/brpc/details/ssl_helper.cpp:24:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dh.h:266:27: note: declared here
+  266 | OSSL_DEPRECATEDIN_3_0 int DH_set0_pqg(DH *dh, BIGNUM *p, BIGNUM *q, BIGNUM *g);
+      |                           ^~~~~~~~~~~
+[1,399 / 1,479] 12 / 13 tests; Compiling src/brpc/details/method_status.cpp; 4s linux-sandbox ... (12 actions, 11 running)
+[1,406 / 1,479] 12 / 13 tests; Compiling src/brpc/global.cpp; 4s linux-sandbox ... (12 actions, 11 running)
+[1,411 / 1,479] 12 / 13 tests; Compiling src/brpc/global.cpp; 5s linux-sandbox ... (12 actions, 11 running)
+[1,415 / 1,479] 12 / 13 tests; Compiling src/brpc/nshead_pb_service_adaptor.cpp; 3s linux-sandbox ... (13 actions, 12 running)
+INFO: From Compiling src/brpc/policy/dh.cpp:
+external/brpc~/src/brpc/policy/dh.cpp: In member function 'void brpc::policy::DHWrapper::clear()':
+external/brpc~/src/brpc/policy/dh.cpp:29:16: warning: 'void DH_free(DH*)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   29 |         DH_free(_pdh);
+      |         ~~~~~~~^~~~~~
+In file included from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dsa.h:31,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/x509.h:37,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/ssl.h:32,
+                 from external/brpc~/src/butil/ssl_compat.h:21,
+                 from external/brpc~/src/brpc/policy/dh.cpp:20:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dh.h:211:28: note: declared here
+  211 | OSSL_DEPRECATEDIN_3_0 void DH_free(DH *dh);
+      |                            ^~~~~~~
+external/brpc~/src/brpc/policy/dh.cpp: In member function 'int brpc::policy::DHWrapper::initialize(bool)':
+external/brpc~/src/brpc/policy/dh.cpp:41:24: warning: 'void DH_get0_key(const DH*, const BIGNUM**, const BIGNUM**)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   41 |             DH_get0_key(_pdh, &pub_key, NULL);
+      |             ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+In file included from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dsa.h:31,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/x509.h:37,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/ssl.h:32,
+                 from external/brpc~/src/butil/ssl_compat.h:21,
+                 from external/brpc~/src/brpc/policy/dh.cpp:20:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dh.h:267:28: note: declared here
+  267 | OSSL_DEPRECATEDIN_3_0 void DH_get0_key(const DH *dh, const BIGNUM **pub_key,
+      |                            ^~~~~~~~~~~
+external/brpc~/src/brpc/policy/dh.cpp: In member function 'int brpc::policy::DHWrapper::copy_public_key(char*, int*) const':
+external/brpc~/src/brpc/policy/dh.cpp:56:16: warning: 'void DH_get0_key(const DH*, const BIGNUM**, const BIGNUM**)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   56 |     DH_get0_key(_pdh, &pub_key, NULL);
+      |     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+In file included from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dsa.h:31,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/x509.h:37,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/ssl.h:32,
+                 from external/brpc~/src/butil/ssl_compat.h:21,
+                 from external/brpc~/src/brpc/policy/dh.cpp:20:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dh.h:267:28: note: declared here
+  267 | OSSL_DEPRECATEDIN_3_0 void DH_get0_key(const DH *dh, const BIGNUM **pub_key,
+      |                            ^~~~~~~~~~~
+external/brpc~/src/brpc/policy/dh.cpp: In member function 'int brpc::policy::DHWrapper::copy_shared_key(const void*, int, void*, int*) const':
+external/brpc~/src/brpc/policy/dh.cpp:83:34: warning: 'int DH_compute_key(unsigned char*, const BIGNUM*, DH*)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   83 |     int key_size = DH_compute_key((unsigned char*)skey, ppk, _pdh);
+      |                    ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dsa.h:31,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/x509.h:37,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/ssl.h:32,
+                 from external/brpc~/src/butil/ssl_compat.h:21,
+                 from external/brpc~/src/brpc/policy/dh.cpp:20:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dh.h:235:27: note: declared here
+  235 | OSSL_DEPRECATEDIN_3_0 int DH_compute_key(unsigned char *key,
+      |                           ^~~~~~~~~~~~~~
+external/brpc~/src/brpc/policy/dh.cpp: In member function 'int brpc::policy::DHWrapper::do_initialize()':
+external/brpc~/src/brpc/policy/dh.cpp:106:18: warning: 'DH* DH_new()' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  106 |     _pdh = DH_new();
+      |            ~~~~~~^~
+In file included from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dsa.h:31,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/x509.h:37,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/ssl.h:32,
+                 from external/brpc~/src/butil/ssl_compat.h:21,
+                 from external/brpc~/src/brpc/policy/dh.cpp:20:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dh.h:210:27: note: declared here
+  210 | OSSL_DEPRECATEDIN_3_0 DH *DH_new(void);
+      |                           ^~~~~~
+external/brpc~/src/brpc/policy/dh.cpp:112:16: warning: 'int DH_set0_pqg(DH*, BIGNUM*, BIGNUM*, BIGNUM*)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  112 |     DH_set0_pqg(_pdh, p, NULL, g);
+      |     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+In file included from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dsa.h:31,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/x509.h:37,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/ssl.h:32,
+                 from external/brpc~/src/butil/ssl_compat.h:21,
+                 from external/brpc~/src/brpc/policy/dh.cpp:20:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dh.h:266:27: note: declared here
+  266 | OSSL_DEPRECATEDIN_3_0 int DH_set0_pqg(DH *dh, BIGNUM *p, BIGNUM *q, BIGNUM *g);
+      |                           ^~~~~~~~~~~
+external/brpc~/src/brpc/policy/dh.cpp:115:25: warning: 'int DH_generate_key(DH*)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  115 |     if (!DH_generate_key(_pdh)) {
+      |          ~~~~~~~~~~~~~~~^~~~~~
+In file included from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dsa.h:31,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/x509.h:37,
+                 from bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/ssl.h:32,
+                 from external/brpc~/src/butil/ssl_compat.h:21,
+                 from external/brpc~/src/brpc/policy/dh.cpp:20:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/dh.h:234:27: note: declared here
+  234 | OSSL_DEPRECATEDIN_3_0 int DH_generate_key(DH *dh);
+      |                           ^~~~~~~~~~~~~~~
+INFO: From Compiling src/brpc/parallel_channel.cpp:
+In file included from /usr/include/stdio.h:33,
+                 from /usr/lib/gcc/x86_64-redhat-linux/11/../../../../include/c++/11/cstdio:42,
+                 from /usr/lib/gcc/x86_64-redhat-linux/11/../../../../include/c++/11/ext/string_conversions.h:43,
+                 from /usr/lib/gcc/x86_64-redhat-linux/11/../../../../include/c++/11/bits/basic_string.h:6608,
+                 from /usr/lib/gcc/x86_64-redhat-linux/11/../../../../include/c++/11/string:55,
+                 from external/brpc~/src/butil/string_printf.h:21,
+                 from external/brpc~/src/butil/macros.h:18,
+                 from external/brpc~/src/bthread/types.h:26,
+                 from external/brpc~/src/bthread/bthread.h:27,
+                 from external/brpc~/src/brpc/parallel_channel.cpp:19:
+external/brpc~/src/brpc/parallel_channel.cpp: In static member function 'static brpc::ParallelChannelDone* brpc::ParallelChannelDone::Create(int, int, int, const brpc::SubCall*, int, brpc::Controller*, google::protobuf::Closure*)':
+external/brpc~/src/brpc/parallel_channel.cpp:100:36: warning: 'offsetof' within non-standard-layout type 'brpc::ParallelChannelDone' is conditionally-supported [-Winvalid-offsetof]
+  100 |         size_t req_size = offsetof(ParallelChannelDone, _sub_done) +
+      |                                    ^
+[1,421 / 1,479] 12 / 13 tests; Compiling src/brpc/policy/baidu_rpc_protocol.cpp; 3s linux-sandbox ... (13 actions, 12 running)
+INFO: From Compiling src/brpc/policy/hasher.cpp:
+external/brpc~/src/brpc/policy/hasher.cpp: In function 'void brpc::policy::MD5HashSignature(const void*, size_t, unsigned char*)':
+external/brpc~/src/brpc/policy/hasher.cpp:30:13: warning: 'int MD5_Init(MD5_CTX*)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   30 |     MD5_Init(&my_md5);
+      |     ~~~~~~~~^~~~~~~~~
+In file included from external/brpc~/src/brpc/policy/hasher.cpp:20:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/md5.h:49:27: note: declared here
+   49 | OSSL_DEPRECATEDIN_3_0 int MD5_Init(MD5_CTX *c);
+      |                           ^~~~~~~~
+external/brpc~/src/brpc/policy/hasher.cpp:31:15: warning: 'int MD5_Update(MD5_CTX*, const void*, size_t)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   31 |     MD5_Update(&my_md5, key, len);
+      |     ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+In file included from external/brpc~/src/brpc/policy/hasher.cpp:20:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/md5.h:50:27: note: declared here
+   50 | OSSL_DEPRECATEDIN_3_0 int MD5_Update(MD5_CTX *c, const void *data, size_t len);
+      |                           ^~~~~~~~~~
+external/brpc~/src/brpc/policy/hasher.cpp:32:14: warning: 'int MD5_Final(unsigned char*, MD5_CTX*)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   32 |     MD5_Final(results, &my_md5);
+      |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~
+In file included from external/brpc~/src/brpc/policy/hasher.cpp:20:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/md5.h:51:27: note: declared here
+   51 | OSSL_DEPRECATEDIN_3_0 int MD5_Final(unsigned char *md, MD5_CTX *c);
+      |                           ^~~~~~~~~
+external/brpc~/src/brpc/policy/hasher.cpp: In function 'uint32_t brpc::policy::MD5Hash32V(const StringPiece*, size_t)':
+external/brpc~/src/brpc/policy/hasher.cpp:46:13: warning: 'int MD5_Init(MD5_CTX*)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   46 |     MD5_Init(&ctx);
+      |     ~~~~~~~~^~~~~~
+In file included from external/brpc~/src/brpc/policy/hasher.cpp:20:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/md5.h:49:27: note: declared here
+   49 | OSSL_DEPRECATEDIN_3_0 int MD5_Init(MD5_CTX *c);
+      |                           ^~~~~~~~
+external/brpc~/src/brpc/policy/hasher.cpp:48:19: warning: 'int MD5_Update(MD5_CTX*, const void*, size_t)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   48 |         MD5_Update(&ctx, (const unsigned char *)keys[i].data(),
+      |         ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   49 |                    keys[i].size());
+      |                    ~~~~~~~~~~~~~~~
+In file included from external/brpc~/src/brpc/policy/hasher.cpp:20:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/md5.h:50:27: note: declared here
+   50 | OSSL_DEPRECATEDIN_3_0 int MD5_Update(MD5_CTX *c, const void *data, size_t len);
+      |                           ^~~~~~~~~~
+external/brpc~/src/brpc/policy/hasher.cpp:52:14: warning: 'int MD5_Final(unsigned char*, MD5_CTX*)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   52 |     MD5_Final(results, &ctx);
+      |     ~~~~~~~~~^~~~~~~~~~~~~~~
+In file included from external/brpc~/src/brpc/policy/hasher.cpp:20:
+bazel-out/k8-opt/bin/external/openssl~/openssl/include/openssl/md5.h:51:27: note: declared here
+   51 | OSSL_DEPRECATEDIN_3_0 int MD5_Final(unsigned char *md, MD5_CTX *c);
+      |                           ^~~~~~~~~
+[1,426 / 1,479] 12 / 13 tests; Compiling src/brpc/policy/baidu_rpc_protocol.cpp; 4s linux-sandbox ... (13 actions, 12 running)
+[1,431 / 1,479] 12 / 13 tests; Compiling src/brpc/policy/baidu_rpc_protocol.cpp; 5s linux-sandbox ... (12 actions, 11 running)
+[1,436 / 1,479] 12 / 13 tests; Compiling src/brpc/server.cpp; 5s linux-sandbox ... (13 actions, 12 running)
+INFO: From Compiling src/brpc/policy/http2_rpc_protocol.cpp:
+In file included from /usr/include/bits/socket.h:27,
+                 from /usr/include/sys/socket.h:33,
+                 from /usr/include/netinet/in.h:23,
+                 from external/brpc~/src/butil/endpoint.h:25,
+                 from external/brpc~/src/brpc/details/http_message.h:27,
+                 from external/brpc~/src/brpc/policy/http_rpc_protocol.h:22,
+                 from external/brpc~/src/brpc/policy/http2_rpc_protocol.h:22,
+                 from external/brpc~/src/brpc/policy/http2_rpc_protocol.cpp:19:
+external/brpc~/src/brpc/policy/http2_rpc_protocol.cpp: In static member function 'static brpc::policy::H2UnsentRequest* brpc::policy::H2UnsentRequest::New(brpc::Controller*)':
+external/brpc~/src/brpc/policy/http2_rpc_protocol.cpp:1396:37: warning: 'offsetof' within non-standard-layout type 'brpc::policy::H2UnsentRequest' is conditionally-supported [-Winvalid-offsetof]
+ 1396 |     const size_t memsize = offsetof(H2UnsentRequest, _list) +
+      |                                     ^
+external/brpc~/src/brpc/policy/http2_rpc_protocol.cpp: In static member function 'static brpc::policy::H2UnsentResponse* brpc::policy::H2UnsentResponse::New(brpc::Controller*, int, bool)':
+external/brpc~/src/brpc/policy/http2_rpc_protocol.cpp:1658:37: warning: 'offsetof' within non-standard-layout type 'brpc::policy::H2UnsentResponse' is conditionally-supported [-Winvalid-offsetof]
+ 1658 |     const size_t memsize = offsetof(H2UnsentResponse, _list) +
+      |                                     ^
+[1,437 / 1,479] 12 / 13 tests; Compiling src/brpc/server.cpp; 7s linux-sandbox ... (12 actions, 11 running)
+INFO: From Compiling src/brpc/server.cpp:
+In file included from external/brpc~/src/bthread/types.h:26,
+                 from external/brpc~/src/bthread/unstable.h:27,
+                 from external/brpc~/src/brpc/server.cpp:26:
+external/brpc~/src/brpc/server.cpp: In constructor 'brpc::Server::Server(brpc::ProfilerLinker)':
+external/brpc~/src/brpc/server.cpp:443:28: warning: 'offsetof' within non-standard-layout type 'brpc::Server' is conditionally-supported [-Winvalid-offsetof]
+  443 |     BAIDU_CASSERT(offsetof(Server, _concurrency) % 64 == 0,
+      |                            ^
+[1,442 / 1,479] 12 / 13 tests; Compiling src/brpc/policy/mongo_protocol.cpp; 4s linux-sandbox ... (12 actions, 11 running)
+[1,449 / 1,479] 12 / 13 tests; Compiling src/brpc/policy/randomized_load_balancer.cpp; 2s linux-sandbox ... (13 actions, 12 running)
+[1,450 / 1,479] 12 / 13 tests; Compiling src/brpc/policy/randomized_load_balancer.cpp; 3s linux-sandbox ... (12 actions, 11 running)
+INFO: From Compiling src/brpc/policy/redis_protocol.cpp:
+external/brpc~/src/brpc/policy/redis_protocol.cpp: In function 'void brpc::policy::ProcessRedisResponse(brpc::InputMessageBase*)':
+external/brpc~/src/brpc/policy/redis_protocol.cpp:244:55: warning: 'int google::protobuf::MessageLite::ByteSize() const' is deprecated: Please use ByteSizeLong() instead [-Wdeprecated-declarations]
+  244 |         span->set_response_size(msg->response.ByteSize());
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~^~
+In file included from bazel-out/k8-opt/bin/external/protobuf~/src/google/protobuf/_virtual_includes/protobuf_lite/google/protobuf/extension_set.h:36,
+                 from bazel-out/k8-opt/bin/external/protobuf~/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.h:56,
+                 from external/brpc~/src/brpc/policy/redis_protocol.cpp:20:
+bazel-out/k8-opt/bin/external/protobuf~/src/google/protobuf/_virtual_includes/protobuf_lite/google/protobuf/message_lite.h:463:59: note: declared here
+  463 |   [[deprecated("Please use ByteSizeLong() instead")]] int ByteSize() const {
+      |                                                           ^~~~~~~~
+external/brpc~/src/brpc/policy/redis_protocol.cpp: In function 'void brpc::policy::SerializeRedisRequest(butil::IOBuf*, brpc::Controller*, const google::protobuf::Message*)':
+external/brpc~/src/brpc/policy/redis_protocol.cpp:286:21: warning: 'int google::protobuf::MessageLite::ByteSize() const' is deprecated: Please use ByteSizeLong() instead [-Wdeprecated-declarations]
+  286 |     if (rr->ByteSize() == 0) {
+      |         ~~~~~~~~~~~~^~
+In file included from bazel-out/k8-opt/bin/external/protobuf~/src/google/protobuf/_virtual_includes/protobuf_lite/google/protobuf/extension_set.h:36,
+                 from bazel-out/k8-opt/bin/external/protobuf~/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.h:56,
+                 from external/brpc~/src/brpc/policy/redis_protocol.cpp:20:
+bazel-out/k8-opt/bin/external/protobuf~/src/google/protobuf/_virtual_includes/protobuf_lite/google/protobuf/message_lite.h:463:59: note: declared here
+  463 |   [[deprecated("Please use ByteSizeLong() instead")]] int ByteSize() const {
+      |                                                           ^~~~~~~~
+[1,455 / 1,479] 12 / 13 tests; Compiling src/brpc/policy/round_robin_load_balancer.cpp; 3s linux-sandbox ... (12 actions, 11 running)
+[1,462 / 1,479] 12 / 13 tests; Compiling src/brpc/policy/rtmp_protocol.cpp; 4s linux-sandbox ... (12 actions, 11 running)
+[1,469 / 1,479] 12 / 13 tests; Compiling src/brpc/policy/rtmp_protocol.cpp; 6s linux-sandbox ... (9 actions running)
+[1,472 / 1,479] 12 / 13 tests; Compiling src/brpc/policy/rtmp_protocol.cpp; 7s linux-sandbox ... (6 actions running)
+[1,475 / 1,479] 12 / 13 tests; Compiling src/brpc/policy/rtmp_protocol.cpp; 8s linux-sandbox ... (3 actions running)
+[1,477 / 1,479] 12 / 13 tests; Compiling src/brpc/rtmp.cpp; 5s linux-sandbox
+[1,478 / 1,479] 12 / 13 tests; Linking rpc_brpc; 0s linux-sandbox
+[1,479 / 1,480] 12 / 13 tests; Testing //:rpc_brpc_smoke; 1s linux-sandbox
+INFO: Found 13 test targets...
+INFO: Elapsed time: 263.297s, Critical Path: 196.50s
+INFO: 1480 processes: 495 internal, 985 linux-sandbox.
+INFO: Build completed successfully, 1480 total actions
+//:rpc_brpc_smoke                                                        PASSED in 2.2s
+//:rpc_caller_io_asio                                                    PASSED in 0.1s
+//:rpc_caller_io_drain_red                                               PASSED in 0.1s
+//:rpc_caller_io_drain_test                                              PASSED in 0.0s
+//:rpc_caller_io_lifecycle                                               PASSED in 4.6s
+//:rpc_core_contract_test                                                PASSED in 0.1s
+//:rpc_coro_mixed_smoke                                                  PASSED in 2.2s
+//:rpc_coro_pipeline_checks                                              PASSED in 4.4s
+//:rpc_coro_pipeline_lifecycle                                           PASSED in 7.2s
+//:rpc_coro_pooled_smoke                                                 PASSED in 2.2s
+//:rpc_coro_smoke                                                        PASSED in 2.2s
+//:rpc_histogram_test                                                    PASSED in 0.1s
+//:rpc_result_contracts                                                  PASSED in 0.1s
+
+Executed 13 out of 13 tests: 13 tests pass.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.

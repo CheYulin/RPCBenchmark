@@ -1,5 +1,5 @@
 {
-  "status": "in_progress",
+  "status": "complete",
   "remote_root": "/opt/rpc-full-refactor-20261125",
   "host": "tiantiyun-80c128g",
   "benchmark": {
@@ -34,10 +34,52 @@
     "started_utc": "2026-11-25T07:44:01Z",
     "finished_utc": "2026-11-25T07:52:06Z"
   },
-  "pending": [
-    "Run refactored shared IPC lifecycle ST (old drivers already passed on new binaries)",
-    "Remaining SDK/capture/diagnostics/orchestration modularization, all-source review",
-    "Unified suites/acceptance/leaderboard and final RPC+IPC comparison",
-    "Final commit/rebase/CMake+Bazel+UT/ST/performance acceptance and publication"
-  ]
+  "pending": [],
+  "rebased_validation": {
+    "source_revision": "33d65aaf7791cd4491df658fca4571facee302d2",
+    "master": "111ffc6f0d11895fb3b5c3e02ca6933e16e55745",
+    "clean_checkout": true,
+    "host": "tiantiyun-80c128g",
+    "remote_root": "/opt/rpc-full-refactor-20261125/rebased-eGHPe9",
+    "run_id": "90bf0f75fd844663823916ae22e712e3",
+    "started_utc": "2026-11-25T08:54:10.499937+00:00",
+    "finished_utc": "2026-11-25T09:04:49.671252+00:00",
+    "archive_sha256": "0363ee17a4ab70f8aece716d77e1365da71620413d68262aec21c139bad26751",
+    "benchmarks": {
+      "raw_files_verified": 108,
+      "rpc_cases": 36,
+      "ipc_cases": 72,
+      "cohorts": 12,
+      "min_samples_per_round": 76192
+    },
+    "tests": {
+      "offline": 365,
+      "ctest_rpc": 13,
+      "bazel_rpc": 13,
+      "ctest_ipc": 2,
+      "ipc_lifecycle_scenarios": 12,
+      "capture_dso_steps": 22
+    }
+  },
+  "website": {
+    "url": "https://yche.me/perf/rpcbenchmark-refactor-20261125.html",
+    "commit": "d339151246d4e624ec7199ca7c75b25d0f7a1474",
+    "browser_widths": [
+      1440,
+      900,
+      390
+    ]
+  },
+  "live_sdk": {
+    "cases": 20,
+    "calls": 9216,
+    "readbacks": 1280
+  },
+  "core_component": {
+    "calls": 1204224,
+    "verification_steps": 60
+  },
+  "legacy_compatibility": "43d0cf5ad217774b8cb2e677bba07f6bfdfbfd6e",
+  "source_head": "9a46dfd868b33aebf456d1f268d54ddffb60eb02",
+  "head_verification": "head-verification.json"
 }

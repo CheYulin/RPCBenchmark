@@ -1,0 +1,12 @@
+ownership 0
+offline 0
+capture-dso 0
+cmake-rpc-configure 0
+cmake-rpc-build 0
+ctest-rpc 0
+cmake-ipc-configure 0
+cmake-ipc-build 0
+ctest-ipc 0
+bazel-rpc 0
+benchmark-plan 0
+benchmark-matrix 0

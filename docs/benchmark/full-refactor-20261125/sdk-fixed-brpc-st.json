@@ -1,0 +1,340 @@
+{
+  "kind": "SDK fixed arrival/admission bRPC functional ST; same SDK/Worker images across profiles",
+  "repository_source": {
+    "commit": "33d65aaf7791cd4491df658fca4571facee302d2",
+    "tree": "0d3dc3e9a6379a5a565e5955ca36efe7600f9ead",
+    "source_archive_sha256": "fd4c1db0c0f5931aee8a8c8c9b6716f8a128f75e4b735a276aba0696cc85f886",
+    "controller_sha256": "897e3cec4fb44dc24677ee0c0297d63bb44e83433d97f77e9d52d5ace25dd2e5"
+  },
+  "datasystem_source_commit": "b81a93a18336589dd1c7761fa5cd9f2fb13f0641",
+  "sdk_cache_policy": "Historical options.enableLocalCache=true (DS_BENCH_ROUTED absent); Worker IPC SHM disabled",
+  "earlier_route_control": "/opt/rpc-sdk-exact-st-20261125.7WyD8i/fixed-functional",
+  "bindings": {
+    "sdk": {
+      "path": "/home/worktrees/ds-pooled-callstate-init-20261119-v1/runtime-images/sdk/libdatasystem.so",
+      "sha256": "56d6a4dceb98a62128900147e0d57ade5fa3105551a603117340ce6b1cc31791",
+      "expected": "56d6a4dceb98a62128900147e0d57ade5fa3105551a603117340ce6b1cc31791"
+    },
+    "worker_dso": {
+      "path": "/home/worktrees/ds-pooled-callstate-init-20261119-v1/runtime-images/worker/libdatasystem_worker.so",
+      "sha256": "6302bc84d50c3ee0020207f3f9c175397c3faa477f86d42aaf67322eddf8b162",
+      "expected": "6302bc84d50c3ee0020207f3f9c175397c3faa477f86d42aaf67322eddf8b162"
+    },
+    "worker_binary": {
+      "path": "/home/worktrees/ds-coro-caller-io-20261111-coexist1/source/build/cmake-caller/src/datasystem/worker/datasystem_worker",
+      "sha256": "6b92f252e74b957b9a6d66e2a9d36cb60ca2a7c3b321be05afd4fc0b664388de",
+      "expected": "6b92f252e74b957b9a6d66e2a9d36cb60ca2a7c3b321be05afd4fc0b664388de"
+    },
+    "public_sdk_header": {
+      "path": "/home/worktrees/ds-coro-caller-io-20261111-coexist1/source/include/datasystem/kv_client.h",
+      "sha256": "ed625713bdd0f497ca522eccf3bfc4c07e234f6d6a58f95b947f31684888d266",
+      "expected": "ed625713bdd0f497ca522eccf3bfc4c07e234f6d6a58f95b947f31684888d266"
+    }
+  },
+  "cases": [
+    {
+      "profile": "strict32",
+      "operation": "get",
+      "mode": "enabled",
+      "argv": [
+        "/opt/rpc-sdk-fixed-st-20261125.KGgWLW/fixed-functional/build-strict32/fixed-owner-sdk-smoke",
+        "get",
+        "33719",
+        "/opt/rpc-sdk-fixed-brpc-st-20261125.ASOf4O/fixed-functional/strict32-get/logs",
+        "/opt/rpc-sdk-fixed-brpc-st-20261125.ASOf4O/fixed-functional/strict32-get/driver"
+      ],
+      "status": "PASSED",
+      "driver_pid": 1263511,
+      "driver_start_ticks": "137434304",
+      "sdk_mapping_rows": 4,
+      "worker_mapping_rows": 4,
+      "exit": 0,
+      "counts": [
+        128,
+        256
+      ],
+      "readback_keys": 64,
+      "readback_errors": 0,
+      "diagnostic_valid": true,
+      "capture_available": true,
+      "qualification_sha256": "cbe8861b79ef0b8b49ac1505bcba1b9421f526bdfa0272d3c82f0b21e6ae4fae"
+    },
+    {
+      "profile": "strict32",
+      "operation": "set",
+      "mode": "enabled",
+      "argv": [
+        "/opt/rpc-sdk-fixed-st-20261125.KGgWLW/fixed-functional/build-strict32/fixed-owner-sdk-smoke",
+        "set",
+        "33719",
+        "/opt/rpc-sdk-fixed-brpc-st-20261125.ASOf4O/fixed-functional/strict32-set/logs",
+        "/opt/rpc-sdk-fixed-brpc-st-20261125.ASOf4O/fixed-functional/strict32-set/driver"
+      ],
+      "status": "PASSED",
+      "driver_pid": 1263747,
+      "driver_start_ticks": "137434489",
+      "sdk_mapping_rows": 4,
+      "worker_mapping_rows": 4,
+      "exit": 0,
+      "counts": [
+        128,
+        256
+      ],
+      "readback_keys": 64,
+      "readback_errors": 0,
+      "diagnostic_valid": true,
+      "capture_available": true,
+      "qualification_sha256": "1f96db5763fd6787cf3224b412767f61113b15f8a30fc0a4beb169c32b2bf678"
+    },
+    {
+      "profile": "bounded32",
+      "operation": "get",
+      "mode": "enabled",
+      "argv": [
+        "/opt/rpc-sdk-fixed-st-20261125.KGgWLW/fixed-functional/build-bounded32/bounded-owner-sdk-smoke",
+        "get",
+        "33719",
+        "/opt/rpc-sdk-fixed-brpc-st-20261125.ASOf4O/fixed-functional/bounded32-get/logs",
+        "/opt/rpc-sdk-fixed-brpc-st-20261125.ASOf4O/fixed-functional/bounded32-get/driver"
+      ],
+      "status": "PASSED",
+      "driver_pid": 1263820,
+      "driver_start_ticks": "137434671",
+      "sdk_mapping_rows": 4,
+      "worker_mapping_rows": 4,
+      "exit": 0,
+      "counts": [
+        128,
+        256
+      ],
+      "readback_keys": 64,
+      "readback_errors": 0,
+      "diagnostic_valid": true,
+      "capture_available": true,
+      "qualification_sha256": "f387cd35fce940f8492ebe096ceee8297f0049cc683fb3dc028939eb92ebdea7"
+    },
+    {
+      "profile": "bounded32",
+      "operation": "set",
+      "mode": "enabled",
+      "argv": [
+        "/opt/rpc-sdk-fixed-st-20261125.KGgWLW/fixed-functional/build-bounded32/bounded-owner-sdk-smoke",
+        "set",
+        "33719",
+        "/opt/rpc-sdk-fixed-brpc-st-20261125.ASOf4O/fixed-functional/bounded32-set/logs",
+        "/opt/rpc-sdk-fixed-brpc-st-20261125.ASOf4O/fixed-functional/bounded32-set/driver"
+      ],
+      "status": "PASSED",
+      "driver_pid": 1263898,
+      "driver_start_ticks": "137434851",
+      "sdk_mapping_rows": 4,
+      "worker_mapping_rows": 4,
+      "exit": 0,
+      "counts": [
+        128,
+        256
+      ],
+      "readback_keys": 64,
+      "readback_errors": 0,
+      "diagnostic_valid": true,
+      "capture_available": true,
+      "qualification_sha256": "da329d7cd2703c7a19edc3126a9e320b6e04acda60a6b9b3ae6ffb6861ae5113"
+    },
+    {
+      "profile": "owner8",
+      "operation": "get",
+      "mode": "enabled",
+      "argv": [
+        "/opt/rpc-sdk-fixed-st-20261125.KGgWLW/fixed-functional/build-owner8/owner8-bounded-sdk-smoke",
+        "get",
+        "33719",
+        "/opt/rpc-sdk-fixed-brpc-st-20261125.ASOf4O/fixed-functional/owner8-get/logs",
+        "/opt/rpc-sdk-fixed-brpc-st-20261125.ASOf4O/fixed-functional/owner8-get/driver"
+      ],
+      "status": "PASSED",
+      "driver_pid": 1263987,
+      "driver_start_ticks": "137435031",
+      "sdk_mapping_rows": 4,
+      "worker_mapping_rows": 4,
+      "exit": 0,
+      "counts": [
+        128,
+        256
+      ],
+      "readback_keys": 64,
+      "readback_errors": 0,
+      "diagnostic_valid": true,
+      "capture_available": true,
+      "qualification_sha256": "d2d9056b1f0607671838a7082eae21e4fbb0192d3e43691ce39a7797d7b4f567"
+    },
+    {
+      "profile": "owner8",
+      "operation": "set",
+      "mode": "enabled",
+      "argv": [
+        "/opt/rpc-sdk-fixed-st-20261125.KGgWLW/fixed-functional/build-owner8/owner8-bounded-sdk-smoke",
+        "set",
+        "33719",
+        "/opt/rpc-sdk-fixed-brpc-st-20261125.ASOf4O/fixed-functional/owner8-set/logs",
+        "/opt/rpc-sdk-fixed-brpc-st-20261125.ASOf4O/fixed-functional/owner8-set/driver"
+      ],
+      "status": "PASSED",
+      "driver_pid": 1264034,
+      "driver_start_ticks": "137435209",
+      "sdk_mapping_rows": 4,
+      "worker_mapping_rows": 4,
+      "exit": 0,
+      "counts": [
+        128,
+        256
+      ],
+      "readback_keys": 64,
+      "readback_errors": 0,
+      "diagnostic_valid": true,
+      "capture_available": true,
+      "qualification_sha256": "58807b745953a4b6a54228fd06acd1b89009856ea713d3ba457cc09fba6a1dcc"
+    },
+    {
+      "profile": "queued8",
+      "operation": "get",
+      "mode": "enabled",
+      "argv": [
+        "/opt/rpc-sdk-fixed-st-20261125.KGgWLW/fixed-functional/build-queued8/owner8-queued-sdk-smoke",
+        "get",
+        "33719",
+        "/opt/rpc-sdk-fixed-brpc-st-20261125.ASOf4O/fixed-functional/queued8-get/logs",
+        "/opt/rpc-sdk-fixed-brpc-st-20261125.ASOf4O/fixed-functional/queued8-get/driver"
+      ],
+      "status": "PASSED",
+      "driver_pid": 1264108,
+      "driver_start_ticks": "137435384",
+      "sdk_mapping_rows": 4,
+      "worker_mapping_rows": 4,
+      "exit": 0,
+      "counts": [
+        128,
+        256
+      ],
+      "readback_keys": 64,
+      "readback_errors": 0,
+      "diagnostic_valid": true,
+      "capture_available": true,
+      "qualification_sha256": "202d97549c3882eb1151578c5f0b41d839e0a520c174bf14f22278963fd13b0c"
+    },
+    {
+      "profile": "queued8",
+      "operation": "set",
+      "mode": "enabled",
+      "argv": [
+        "/opt/rpc-sdk-fixed-st-20261125.KGgWLW/fixed-functional/build-queued8/owner8-queued-sdk-smoke",
+        "set",
+        "33719",
+        "/opt/rpc-sdk-fixed-brpc-st-20261125.ASOf4O/fixed-functional/queued8-set/logs",
+        "/opt/rpc-sdk-fixed-brpc-st-20261125.ASOf4O/fixed-functional/queued8-set/driver"
+      ],
+      "status": "PASSED",
+      "driver_pid": 1264160,
+      "driver_start_ticks": "137435567",
+      "sdk_mapping_rows": 4,
+      "worker_mapping_rows": 4,
+      "exit": 0,
+      "counts": [
+        128,
+        256
+      ],
+      "readback_keys": 64,
+      "readback_errors": 0,
+      "diagnostic_valid": true,
+      "capture_available": true,
+      "qualification_sha256": "712d0bd2406174bc9c18ce3929e5a5b3fc5dae52ab1b6646006aa46294eaffc8"
+    }
+  ],
+  "setup": [
+    {
+      "label": "compiler",
+      "argv": [
+        "/opt/rh/gcc-toolset-15/root/usr/bin/g++",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "etcd",
+      "argv": [
+        "/usr/local/bin/etcd",
+        "--data-dir",
+        "/opt/rpc-sdk-fixed-brpc-st-20261125.ASOf4O/fixed-functional/etcd-data",
+        "--listen-client-urls",
+        "http://127.0.0.1:38977",
+        "--advertise-client-urls",
+        "http://127.0.0.1:38977",
+        "--listen-peer-urls",
+        "http://127.0.0.1:37295",
+        "--initial-advertise-peer-urls",
+        "http://127.0.0.1:37295",
+        "--initial-cluster",
+        "default=http://127.0.0.1:37295"
+      ],
+      "pid": 1263202,
+      "start_ticks": "137433771",
+      "exit": -15,
+      "gone": true
+    },
+    {
+      "label": "worker",
+      "argv": [
+        "/home/worktrees/ds-coro-caller-io-20261111-coexist1/source/build/cmake-caller/src/datasystem/worker/datasystem_worker",
+        "--worker_address=127.0.0.1:33719",
+        "--etcd_address=127.0.0.1:38977",
+        "--cluster_name=rpcbenchmark-finite-st",
+        "--shared_memory_size_mb=1024",
+        "--rocksdb_store_dir=/opt/rpc-sdk-fixed-brpc-st-20261125.ASOf4O/fixed-functional/rocksdb",
+        "--l2_cache_type=none",
+        "--spill_directory=",
+        "--spill_size_limit=0",
+        "--log_dir=/opt/rpc-sdk-fixed-brpc-st-20261125.ASOf4O/fixed-functional/worker-logs",
+        "--health_check_path=/opt/rpc-sdk-fixed-brpc-st-20261125.ASOf4O/fixed-functional/healthy",
+        "--unix_domain_socket_dir=/opt/rpc-sdk-fixed-brpc-st-20261125.ASOf4O/fixed-functional/sockets",
+        "--enable_urma=false",
+        "--enable_rdma=false",
+        "--ipc_through_shared_memory=false",
+        "--oc_thread_num=8",
+        "--brpc_server_num_threads=8",
+        "--brpc_max_concurrency=128",
+        "--log_monitor=false",
+        "--enable_perf_trace_log=false",
+        "--request_sample_rate=0",
+        "--access_sample_rate=0",
+        "--minloglevel=2",
+        "--rpc_backend=brpc"
+      ],
+      "pid": 1263211,
+      "start_ticks": "137433776",
+      "exit": 0,
+      "gone": true
+    }
+  ],
+  "passed": true,
+  "builds": {
+    "strict32": {
+      "receipt_sha256": "d953f376dadb626e6db65b998335d29dad71cd70085bebf6daf4e3d7a545d58d",
+      "binary_sha256": "b36440f685b26f9d2ff654933acc9545a9ff5981454ff082f53fd0a95e06c3a0",
+      "path": "/opt/rpc-sdk-fixed-st-20261125.KGgWLW/fixed-functional/build-strict32"
+    },
+    "bounded32": {
+      "receipt_sha256": "488ea5f4b409f1527d66be99ba945e4740bff817668effe0ee05fc1403be55ec",
+      "binary_sha256": "156970b832e0319d753f08f851e732019bfb6a3496d9b6c34570cb7ab16742b1",
+      "path": "/opt/rpc-sdk-fixed-st-20261125.KGgWLW/fixed-functional/build-bounded32"
+    },
+    "owner8": {
+      "receipt_sha256": "4e0d33dd3bfb4f64f08804114c92032fe59a70ae336260bc1bdddf14c08e75c2",
+      "binary_sha256": "4e291f691248f557b393fb2fccbe560a02e04f9b0920bd73e9e6461f3c08ae4f",
+      "path": "/opt/rpc-sdk-fixed-st-20261125.KGgWLW/fixed-functional/build-owner8"
+    },
+    "queued8": {
+      "receipt_sha256": "d52b3e7acc735e021c0258f48f399f6659bfee32684b17ede3c58f0eb1e172a0",
+      "binary_sha256": "4a86279ae1a65a16aca2cd7895c557e7b6c77d1c6710a406f1457a467f298cc1",
+      "path": "/opt/rpc-sdk-fixed-st-20261125.KGgWLW/fixed-functional/build-queued8"
+    }
+  }
+}

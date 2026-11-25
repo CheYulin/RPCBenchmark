@@ -1,0 +1,100 @@
+{
+  "source_revision": "9a46dfd868b33aebf456d1f268d54ddffb60eb02",
+  "master": "111ffc6f0d11895fb3b5c3e02ca6933e16e55745",
+  "clean_checkout": true,
+  "remote_root": "/opt/rpc-full-refactor-20261125/caller-final-qmpiTH",
+  "started_utc": "2026-11-25T10:55:10Z",
+  "finished_utc": "2026-11-25T11:03:39Z",
+  "archive_sha256": "50a6a1f6ad26b8abad9b766f9c129a11763f6281dac780ac97d4dc25e7b20bdc",
+  "exit_codes": {
+    "pipeline-legacy-build": 0,
+    "pipeline-legacy-smoke": 0,
+    "mixed-legacy-build": 0,
+    "mixed-legacy-smoke": 0,
+    "ownership": 0,
+    "offline": 0,
+    "capture-dso": 0,
+    "cmake-rpc-configure": 0,
+    "cmake-rpc-build": 0,
+    "ctest-rpc": 0,
+    "caller-stress": 0,
+    "cmake-ipc-configure": 0,
+    "cmake-ipc-build": 0,
+    "ctest-ipc": 0,
+    "bazel-rpc": 0
+  },
+  "rpc_ctest": [
+    "rpc_histogram_test",
+    "rpc_core_contract_test",
+    "rpc_result_contracts",
+    "rpc_brpc_smoke",
+    "rpc_coro_smoke",
+    "rpc_coro_pooled_smoke",
+    "rpc_caller_io_drain",
+    "rpc_caller_io_drain_negative",
+    "rpc_caller_io_asio",
+    "rpc_caller_io_lifecycle",
+    "rpc_coro_mixed_smoke",
+    "rpc_coro_pipeline_checks",
+    "rpc_coro_pipeline_lifecycle"
+  ],
+  "ipc_ctest": [
+    "ipc_blocking_lifecycle",
+    "ipc_adaptive_lifecycle"
+  ],
+  "bazel_passed": 13,
+  "offline_tests": 365,
+  "capture_dso_steps": 22,
+  "caller_stress": {
+    "processes": 250,
+    "rebuild_rounds_per_process": 128
+  },
+  "c32_smoke": {
+    "cases": 6,
+    "run_id": "412b2d5e5df941eab7136ab2ce8b2ce4",
+    "started_utc": "2026-11-25T11:04:03.853836+00:00",
+    "finished_utc": "2026-11-25T11:04:21.298818+00:00",
+    "raw_result_hashes_checked": 6
+  },
+  "baseline_bazel_failure": "original retained under legacy-final-MVjAG9/evidence/bazel-rpc.log",
+  "measured_revision": "33d65aaf7791cd4491df658fca4571facee302d2",
+  "post_benchmark_source_changes": [
+    "src/coro_pipeline.cpp",
+    "src/transports/coro/caller_owned_main.cpp",
+    "src/transports/coro/pipeline_legacy.inc",
+    "supplemental/native-bulk-io/mixed_entry.cpp"
+  ],
+  "additional_sdk_legacy_guards": {
+    "selector_goldens": 34,
+    "selector_negative_expected_exit": 1,
+    "fixed_owner_groups": [
+      {
+        "group": "arrival",
+        "status": "PASS",
+        "deadline_seconds": 8
+      },
+      {
+        "group": "plan",
+        "status": "PASS",
+        "deadline_seconds": 8
+      },
+      {
+        "group": "end-boundary",
+        "status": "PASS",
+        "deadline_seconds": 8
+      },
+      {
+        "group": "session",
+        "status": "PASS",
+        "deadline_seconds": 8
+      },
+      {
+        "group": "mode-snapshot",
+        "status": "PASS",
+        "deadline_seconds": 8
+      }
+    ],
+    "passed": true,
+    "remote_root": "/opt/rpc-full-refactor-20261125/sdk-legacy-Zqs7Lo"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "host": "tiantiyun-80c128g",
+  "full_sched": {
+    "started_utc": "2026-11-25T10:16:15Z",
+    "finished_utc": "2026-11-25T10:16:24Z",
+    "exit": 0,
+    "scope": "canonical full scheduler loader with original native8 fixture and two-second horizon",
+    "calls": 512,
+    "events": 25232,
+    "expected_pairs_per_owner": 64,
+    "events_by_owner": [
+      3188,
+      3149,
+      3182,
+      3124,
+      3176,
+      3143,
+      3151,
+      3119
+    ],
+    "entry_return_links": 2,
+    "writer_drained": true,
+    "owned_programs_released": 8,
+    "owned_maps_released": 13,
+    "source_sha256": {
+      "owned_fixture.c": "eb22779d79a7cba5a7847b00f86812150146dcf9e033c0d8ab5d4d9a236f9129",
+      "run_qualification.py": "3e4de507b389ff7b7e06ed8d64e2c55b7436dbcf019b36f220934d7648c2b683",
+      "synthetic_entry.py": "c217e89a5cfe9fbce49854203a3ab0845170a4d2b4f47a3f7b8bdae25ef649a3",
+      "owned_sched8.bpf.c": "637c048f275203c44278d2b10ae51c65a78366ac1eb207fe3b137a3ebe4800e7",
+      "owned_sched8.py": "a829e20ea0a5f0aa70fa93ff1c03065b3577e67a83a6d9efdbddd06a3193b64a"
+    },
+    "binary_sha256": "9d8954e241f236532d9155f95b2e4b0b1a839307024b6f32f344af7b18ecedef",
+    "raw_events_sha256": "66b86c9588bf51083fb2bc2730422a290a284ff57e11a6e37d764accb0dfcfa0",
+    "raw_receipt": "/opt/rpc-full-refactor-20261125/full-sched-fixture-BLiroW/qualification-result.json",
+    "raw_receipt_sha256": "31423c5ce92b4353098cf0274ec2e9c2cc3919166f622e88ca24b725b731ffeb"
+  },
+  "sampled": {
+    "started_utc": "2026-11-25T10:20:19Z",
+    "finished_utc": "2026-11-25T10:20:23Z",
+    "exit": 0,
+    "scope": "historical single-thread fixture with unmodified BPF and canonical selection and interval model",
+    "api_begin": 8192,
+    "api_end": 8192,
+    "selected_api": 124,
+    "offcpu_intervals": 124,
+    "stale_wake_preserved_unknown": 1,
+    "selector_inputs_agreed": 200000,
+    "pending_count": 0,
+    "child_gone": true,
+    "fds_restored": true,
+    "first_exit": 1,
+    "first_failure": "Linux sched.h absent in old kernel header bundle, BPF compile rejected and fixture gone",
+    "isolated_btf_header": {
+      "utc": "2026-11-25T10:20:19.008926+00:00",
+      "scope": "fixture-only reduced header; actual sampled BPF program bytes and native fixture untouched",
+      "btf_sha256": "b785f1dddfa7368e3a3aaecf6fa82d1a5cd777a64b2519c48c3d7ae2b0576f91",
+      "header_sha256": "193f0c885c664cb3398582b699195ded50e4580fe2a505b61595b430bd212200",
+      "task_struct_size": 10560,
+      "fields": [
+        {
+          "name": "__state",
+          "offset": 32,
+          "size": 4,
+          "type": "unsigned int"
+        },
+        {
+          "name": "pid",
+          "offset": 2712,
+          "size": 4,
+          "type": "int"
+        },
+        {
+          "name": "tgid",
+          "offset": 2716,
+          "size": 4,
+          "type": "int"
+        },
+        {
+          "name": "start_time",
+          "offset": 3072,
+          "size": 8,
+          "type": "long long unsigned int"
+        }
+      ]
+    },
+    "bpf_sha256": "0ffdec65332741d0a8fe5d5749a8548d9a5053917eebe93fd925c23336fd4796",
+    "source_prepost_verified": true,
+    "raw_receipt": "/opt/rpc-full-refactor-20261125/sampled-btf-fixture-5Vb6Sn/supplemental/sampled-api-scheduler/fixture-result.json",
+    "raw_receipt_sha256": "9bdc1e8b9b3c0bce50b764bc250652b3065baa9c3771a19166cf2941aba0dd4e"
+  },
+  "limits": [
+    "The sampled SDK ExactProfile lifecycle with 32 callers is unqualified.",
+    "The full-scheduler fixture does not attest actual SDK clock alignment.",
+    "Observer overhead, SDK load-scale buffers, and backend performance acceptance remain unmeasured."
+  ]
+}

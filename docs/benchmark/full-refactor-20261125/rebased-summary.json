@@ -1,0 +1,2709 @@
+{
+  "schema_version": 1,
+  "name": "rebased-rpc-ipc-leaderboard",
+  "status": "complete",
+  "case_count": 108,
+  "groups": [
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "brpc",
+        "framework": "brpc",
+        "payload": 4096,
+        "concurrency": 1,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 0.9182660073979884,
+          "min": 0.9178734583247535,
+          "max": 0.9203527404545394
+        },
+        "cpu_us_per_request": {
+          "median": 36.67929009526295,
+          "min": 36.320169362043735,
+          "max": 36.79963775724485
+        },
+        "max_us": {
+          "median": 490.636,
+          "min": 439.279,
+          "max": 521.908
+        },
+        "p50_us": {
+          "median": 38,
+          "min": 38,
+          "max": 38
+        },
+        "p999_us": {
+          "median": 123,
+          "min": 95,
+          "max": 125
+        },
+        "p99_us": {
+          "median": 75,
+          "min": 59,
+          "max": 81
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 25543.079,
+          "min": 25397.283,
+          "max": 25743.443
+        },
+        "rss_mib": {
+          "median": 73.1953125,
+          "min": 73.18359375,
+          "max": 75.80078125
+        },
+        "samples": {
+          "median": 76630,
+          "min": 76192,
+          "max": 77231
+        }
+      },
+      "samples": 230053,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-4KiB-c1-brpc/result.json",
+        "native-rpc/raw/r2-4KiB-c1-brpc/result.json",
+        "native-rpc/raw/r3-4KiB-c1-brpc/result.json"
+      ]
+    },
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "coro",
+        "framework": "coro_rpc",
+        "payload": 4096,
+        "concurrency": 1,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 0.9542811132198232,
+          "min": 0.9519469451308538,
+          "max": 0.9544795279092113
+        },
+        "cpu_us_per_request": {
+          "median": 31.979010231414396,
+          "min": 31.75711413209774,
+          "max": 31.980408082626305
+        },
+        "max_us": {
+          "median": 279.828,
+          "min": 274.884,
+          "max": 281.333
+        },
+        "p50_us": {
+          "median": 33,
+          "min": 33,
+          "max": 33
+        },
+        "p999_us": {
+          "median": 77,
+          "min": 77,
+          "max": 95
+        },
+        "p99_us": {
+          "median": 51,
+          "min": 49,
+          "max": 52
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 30369.378,
+          "min": 30363.796,
+          "max": 30502.421
+        },
+        "rss_mib": {
+          "median": 13.9921875,
+          "min": 11.98828125,
+          "max": 16.1015625
+        },
+        "samples": {
+          "median": 91109,
+          "min": 91092,
+          "max": 91508
+        }
+      },
+      "samples": 273709,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-4KiB-c1-coro/result.json",
+        "native-rpc/raw/r2-4KiB-c1-coro/result.json",
+        "native-rpc/raw/r3-4KiB-c1-coro/result.json"
+      ]
+    },
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "brpc",
+        "framework": "brpc",
+        "payload": 4096,
+        "concurrency": 128,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.5714317333078485,
+          "min": 1.5608085469181774,
+          "max": 1.5715874210504557
+        },
+        "cpu_us_per_request": {
+          "median": 31.22149178419783,
+          "min": 30.95108275328693,
+          "max": 31.327958013386844
+        },
+        "max_us": {
+          "median": 9305.105,
+          "min": 9031.476,
+          "max": 11332.964
+        },
+        "p50_us": {
+          "median": 2272,
+          "min": 2240,
+          "max": 2272
+        },
+        "p999_us": {
+          "median": 8192,
+          "min": 7872,
+          "max": 9088
+        },
+        "p99_us": {
+          "median": 7232,
+          "min": 7040,
+          "max": 7488
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 51246.15,
+          "min": 50731.208,
+          "max": 51704.218
+        },
+        "rss_mib": {
+          "median": 87.18359375,
+          "min": 81.58984375,
+          "max": 90.1484375
+        },
+        "samples": {
+          "median": 153789,
+          "min": 152239,
+          "max": 155160
+        }
+      },
+      "samples": 461188,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-4KiB-c128-brpc/result.json",
+        "native-rpc/raw/r2-4KiB-c128-brpc/result.json",
+        "native-rpc/raw/r3-4KiB-c128-brpc/result.json"
+      ]
+    },
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "coro",
+        "framework": "coro_rpc",
+        "payload": 4096,
+        "concurrency": 128,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 6.067985302723703,
+          "min": 6.019941064183533,
+          "max": 6.07451104211747
+        },
+        "cpu_us_per_request": {
+          "median": 21.691085513448503,
+          "min": 21.55380864604059,
+          "max": 22.365614124592316
+        },
+        "max_us": {
+          "median": 1710.189,
+          "min": 1555.521,
+          "max": 2946.933
+        },
+        "p50_us": {
+          "median": 444,
+          "min": 444,
+          "max": 445
+        },
+        "p999_us": {
+          "median": 988,
+          "min": 775,
+          "max": 1648
+        },
+        "p99_us": {
+          "median": 509,
+          "min": 500,
+          "max": 1023
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 285451.723,
+          "min": 274394.458,
+          "max": 286961.818
+        },
+        "rss_mib": {
+          "median": 20.4765625,
+          "min": 20.44921875,
+          "max": 21.171875
+        },
+        "samples": {
+          "median": 856415,
+          "min": 823245,
+          "max": 860949
+        }
+      },
+      "samples": 2540609,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-4KiB-c128-coro/result.json",
+        "native-rpc/raw/r2-4KiB-c128-coro/result.json",
+        "native-rpc/raw/r3-4KiB-c128-coro/result.json"
+      ]
+    },
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "brpc",
+        "framework": "brpc",
+        "payload": 4096,
+        "concurrency": 32,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.5531837197008225,
+          "min": 1.5272321763045527,
+          "max": 1.5571177674772074
+        },
+        "cpu_us_per_request": {
+          "median": 31.74680368504506,
+          "min": 31.724548861650906,
+          "max": 32.89738108340742
+        },
+        "max_us": {
+          "median": 3096.718,
+          "min": 3087.601,
+          "max": 3238.196
+        },
+        "p50_us": {
+          "median": 573,
+          "min": 572,
+          "max": 575
+        },
+        "p999_us": {
+          "median": 2080,
+          "min": 2032,
+          "max": 2432
+        },
+        "p99_us": {
+          "median": 1920,
+          "min": 1920,
+          "max": 1952
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 49818.891,
+          "min": 47241.894,
+          "max": 49980.586
+        },
+        "rss_mib": {
+          "median": 77.5625,
+          "min": 75.6640625,
+          "max": 79.8984375
+        },
+        "samples": {
+          "median": 149469,
+          "min": 141738,
+          "max": 149954
+        }
+      },
+      "samples": 441161,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-4KiB-c32-brpc/result.json",
+        "native-rpc/raw/r2-4KiB-c32-brpc/result.json",
+        "native-rpc/raw/r3-4KiB-c32-brpc/result.json"
+      ]
+    },
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "coro",
+        "framework": "coro_rpc",
+        "payload": 4096,
+        "concurrency": 32,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 6.166242214660941,
+          "min": 6.151819125594622,
+          "max": 6.167220220757849
+        },
+        "cpu_us_per_request": {
+          "median": 23.014607944499843,
+          "min": 22.76253877707754,
+          "max": 23.01726620110606
+        },
+        "max_us": {
+          "median": 497.664,
+          "min": 400.558,
+          "max": 542.902
+        },
+        "p50_us": {
+          "median": 116,
+          "min": 115,
+          "max": 117
+        },
+        "p999_us": {
+          "median": 207,
+          "min": 202,
+          "max": 303
+        },
+        "p99_us": {
+          "median": 140,
+          "min": 138,
+          "max": 140
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 272972.172,
+          "min": 272423.295,
+          "max": 276035.956
+        },
+        "rss_mib": {
+          "median": 19.2578125,
+          "min": 15.26953125,
+          "max": 19.2890625
+        },
+        "samples": {
+          "median": 818941,
+          "min": 817295,
+          "max": 828131
+        }
+      },
+      "samples": 2464367,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-4KiB-c32-coro/result.json",
+        "native-rpc/raw/r2-4KiB-c32-coro/result.json",
+        "native-rpc/raw/r3-4KiB-c32-coro/result.json"
+      ]
+    },
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "brpc",
+        "framework": "brpc",
+        "payload": 64,
+        "concurrency": 1,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 0.9095623413692872,
+          "min": 0.8916915559225567,
+          "max": 0.9101640703855318
+        },
+        "cpu_us_per_request": {
+          "median": 33.03637357804272,
+          "min": 32.84597475654723,
+          "max": 33.22505060790089
+        },
+        "max_us": {
+          "median": 539.244,
+          "min": 496.469,
+          "max": 29545.081
+        },
+        "p50_us": {
+          "median": 34,
+          "min": 34,
+          "max": 34
+        },
+        "p999_us": {
+          "median": 111,
+          "min": 110,
+          "max": 174
+        },
+        "p99_us": {
+          "median": 73,
+          "min": 73,
+          "max": 73
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 28042.16,
+          "min": 27498.975,
+          "max": 28205.108
+        },
+        "rss_mib": {
+          "median": 73.1796875,
+          "min": 71.93359375,
+          "max": 78.3984375
+        },
+        "samples": {
+          "median": 84127,
+          "min": 82497,
+          "max": 84616
+        }
+      },
+      "samples": 251240,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-64B-c1-brpc/result.json",
+        "native-rpc/raw/r2-64B-c1-brpc/result.json",
+        "native-rpc/raw/r3-64B-c1-brpc/result.json"
+      ]
+    },
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "coro",
+        "framework": "coro_rpc",
+        "payload": 64,
+        "concurrency": 1,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 0.9547023779612337,
+          "min": 0.9524970822949169,
+          "max": 0.9547521762627181
+        },
+        "cpu_us_per_request": {
+          "median": 29.518124012798186,
+          "min": 29.38299866940849,
+          "max": 29.66327592539689
+        },
+        "max_us": {
+          "median": 260.144,
+          "min": 237.22,
+          "max": 287.349
+        },
+        "p50_us": {
+          "median": 30,
+          "min": 30,
+          "max": 30
+        },
+        "p999_us": {
+          "median": 67,
+          "min": 65,
+          "max": 76
+        },
+        "p99_us": {
+          "median": 46,
+          "min": 46,
+          "max": 50
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 32921.122,
+          "min": 32670.582,
+          "max": 33067.995
+        },
+        "rss_mib": {
+          "median": 16.00390625,
+          "min": 11.9921875,
+          "max": 16.10546875
+        },
+        "samples": {
+          "median": 98764,
+          "min": 98012,
+          "max": 99204
+        }
+      },
+      "samples": 295980,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-64B-c1-coro/result.json",
+        "native-rpc/raw/r2-64B-c1-coro/result.json",
+        "native-rpc/raw/r3-64B-c1-coro/result.json"
+      ]
+    },
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "brpc",
+        "framework": "brpc",
+        "payload": 64,
+        "concurrency": 128,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.5404039630092776,
+          "min": 1.535462254193121,
+          "max": 1.5450116151909765
+        },
+        "cpu_us_per_request": {
+          "median": 27.11852137880159,
+          "min": 26.806726623840113,
+          "max": 27.51652103871544
+        },
+        "max_us": {
+          "median": 7371.321,
+          "min": 7191.394,
+          "max": 16514.434
+        },
+        "p50_us": {
+          "median": 1968,
+          "min": 1952,
+          "max": 1968
+        },
+        "p999_us": {
+          "median": 6912,
+          "min": 6912,
+          "max": 13824
+        },
+        "p99_us": {
+          "median": 6528,
+          "min": 6400,
+          "max": 6656
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 57822.918,
+          "min": 57095.051,
+          "max": 58359.777
+        },
+        "rss_mib": {
+          "median": 84.53125,
+          "min": 82.1953125,
+          "max": 87.44140625
+        },
+        "samples": {
+          "median": 173513,
+          "min": 171327,
+          "max": 175125
+        }
+      },
+      "samples": 519965,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-64B-c128-brpc/result.json",
+        "native-rpc/raw/r2-64B-c128-brpc/result.json",
+        "native-rpc/raw/r3-64B-c128-brpc/result.json"
+      ]
+    },
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "coro",
+        "framework": "coro_rpc",
+        "payload": 64,
+        "concurrency": 128,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 5.995744200826098,
+          "min": 5.991587064910241,
+          "max": 6.0044201138473925
+        },
+        "cpu_us_per_request": {
+          "median": 18.911463837516514,
+          "min": 18.867142915878627,
+          "max": 18.97863405305163
+        },
+        "max_us": {
+          "median": 1171.964,
+          "min": 932.988,
+          "max": 1508.301
+        },
+        "p50_us": {
+          "median": 392,
+          "min": 391,
+          "max": 394
+        },
+        "p999_us": {
+          "median": 576,
+          "min": 575,
+          "max": 700
+        },
+        "p99_us": {
+          "median": 446,
+          "min": 446,
+          "max": 457
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 322964.686,
+          "min": 322082.706,
+          "max": 324275.551
+        },
+        "rss_mib": {
+          "median": 18.47265625,
+          "min": 18.4609375,
+          "max": 20.48046875
+        },
+        "samples": {
+          "median": 968960,
+          "min": 966304,
+          "max": 972880
+        }
+      },
+      "samples": 2908144,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-64B-c128-coro/result.json",
+        "native-rpc/raw/r2-64B-c128-coro/result.json",
+        "native-rpc/raw/r3-64B-c128-coro/result.json"
+      ]
+    },
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "brpc",
+        "framework": "brpc",
+        "payload": 64,
+        "concurrency": 32,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.5389130482203188,
+          "min": 1.530372501720433,
+          "max": 1.5394584984045918
+        },
+        "cpu_us_per_request": {
+          "median": 26.66895721207901,
+          "min": 26.36727804910872,
+          "max": 27.206569212168894
+        },
+        "max_us": {
+          "median": 2676.079,
+          "min": 2527.93,
+          "max": 4123.283
+        },
+        "p50_us": {
+          "median": 483,
+          "min": 480,
+          "max": 485
+        },
+        "p999_us": {
+          "median": 1776,
+          "min": 1776,
+          "max": 3392
+        },
+        "p99_us": {
+          "median": 1680,
+          "min": 1664,
+          "max": 1696
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 58400.798,
+          "min": 57610.265,
+          "max": 59442.806
+        },
+        "rss_mib": {
+          "median": 75.0625,
+          "min": 73.83984375,
+          "max": 80.765625
+        },
+        "samples": {
+          "median": 175213,
+          "min": 172867,
+          "max": 178339
+        }
+      },
+      "samples": 526419,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-64B-c32-brpc/result.json",
+        "native-rpc/raw/r2-64B-c32-brpc/result.json",
+        "native-rpc/raw/r3-64B-c32-brpc/result.json"
+      ]
+    },
+    {
+      "experiment": "native-rpc",
+      "runner": "rpc-matrix",
+      "dimensions": {
+        "engine": "coro",
+        "framework": "coro_rpc",
+        "payload": 64,
+        "concurrency": 32,
+        "workers": 4,
+        "handler_us": 0,
+        "profile": "full",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_process_exit"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 6.103772415702956,
+          "min": 6.103442560494179,
+          "max": 6.105537085599824
+        },
+        "cpu_us_per_request": {
+          "median": 20.454258090750564,
+          "min": 20.44214963811359,
+          "max": 20.742030303468255
+        },
+        "max_us": {
+          "median": 711.333,
+          "min": 364.107,
+          "max": 1706.179
+        },
+        "p50_us": {
+          "median": 104,
+          "min": 104,
+          "max": 105
+        },
+        "p999_us": {
+          "median": 180,
+          "min": 177,
+          "max": 214
+        },
+        "p99_us": {
+          "median": 130,
+          "min": 125,
+          "max": 132
+        },
+        "pss_mib": null,
+        "rps": {
+          "median": 304114.367,
+          "min": 299824.598,
+          "max": 304415.878
+        },
+        "rss_mib": {
+          "median": 17.25390625,
+          "min": 14.7109375,
+          "max": 18.6640625
+        },
+        "samples": {
+          "median": 912369,
+          "min": 899501,
+          "max": 913270
+        }
+      },
+      "samples": 2725140,
+      "tail_warning": false,
+      "raw_files": [
+        "native-rpc/raw/r1-64B-c32-coro/result.json",
+        "native-rpc/raw/r2-64B-c32-coro/result.json",
+        "native-rpc/raw/r3-64B-c32-coro/result.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "boost-block",
+        "framework": "boost_mq_notification",
+        "family": "boost",
+        "profile": "full",
+        "payload": 4096,
+        "concurrency": 1,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "block",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.1120771737198814,
+          "min": 1.1099191933502137,
+          "max": 1.1149424635456269
+        },
+        "cpu_us_per_request": {
+          "median": 12.2519831008486,
+          "min": 12.139026647794598,
+          "max": 12.455316435634806
+        },
+        "max_us": {
+          "median": 126.014,
+          "min": 121.143,
+          "max": 243.295
+        },
+        "p50_us": {
+          "median": 11,
+          "min": 11,
+          "max": 11
+        },
+        "p999_us": {
+          "median": 32,
+          "min": 27,
+          "max": 32
+        },
+        "p99_us": {
+          "median": 21,
+          "min": 21,
+          "max": 22
+        },
+        "pss_mib": {
+          "median": 2.8818359375,
+          "min": 2.880859375,
+          "max": 2.8896484375
+        },
+        "rps": {
+          "median": 91523.036,
+          "min": 90439.484,
+          "max": 92552.817
+        },
+        "rss_mib": {
+          "median": 8.125,
+          "min": 8.125,
+          "max": 8.125
+        },
+        "samples": {
+          "median": 274570,
+          "min": 271319,
+          "max": 277659
+        }
+      },
+      "samples": 823548,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-4096-c1-boost-block.json",
+        "blocking/raw/full-1-4096-c1-boost-block.json",
+        "blocking/raw/full-2-4096-c1-boost-block.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "boost-poll",
+        "framework": "boost_mq_notification",
+        "family": "boost",
+        "profile": "full",
+        "payload": 4096,
+        "concurrency": 1,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "poll",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.9833395545677643,
+          "min": 1.9719862308180742,
+          "max": 1.9842383542441764
+        },
+        "cpu_us_per_request": {
+          "median": 13.228669508518918,
+          "min": 13.006674481678699,
+          "max": 13.467620773785653
+        },
+        "max_us": {
+          "median": 130.25,
+          "min": 87.64,
+          "max": 9073.011
+        },
+        "p50_us": {
+          "median": 7,
+          "min": 7,
+          "max": 7
+        },
+        "p999_us": {
+          "median": 24,
+          "min": 23,
+          "max": 47
+        },
+        "p99_us": {
+          "median": 11,
+          "min": 10,
+          "max": 12
+        },
+        "pss_mib": {
+          "median": 2.8857421875,
+          "min": 2.884765625,
+          "max": 2.8896484375
+        },
+        "rps": {
+          "median": 150605.974,
+          "min": 148783.27,
+          "max": 154119.306
+        },
+        "rss_mib": {
+          "median": 8.125,
+          "min": 8.125,
+          "max": 8.125
+        },
+        "samples": {
+          "median": 451818,
+          "min": 446351,
+          "max": 462358
+        }
+      },
+      "samples": 1360527,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-4096-c1-boost-poll.json",
+        "blocking/raw/full-1-4096-c1-boost-poll.json",
+        "blocking/raw/full-2-4096-c1-boost-poll.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "iox-block",
+        "framework": "iceoryx2_notification",
+        "family": "iox",
+        "profile": "full",
+        "payload": 4096,
+        "concurrency": 1,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "block",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.3663734337843187,
+          "min": 1.3657934548230064,
+          "max": 1.368717472170136
+        },
+        "cpu_us_per_request": {
+          "median": 46.308322711925044,
+          "min": 45.79102418348988,
+          "max": 46.35286016593329
+        },
+        "max_us": {
+          "median": 270.132,
+          "min": 241.702,
+          "max": 330.256
+        },
+        "p50_us": {
+          "median": 30,
+          "min": 30,
+          "max": 30
+        },
+        "p999_us": {
+          "median": 90,
+          "min": 77,
+          "max": 93
+        },
+        "p99_us": {
+          "median": 47,
+          "min": 46,
+          "max": 47
+        },
+        "pss_mib": {
+          "median": 9.7734375,
+          "min": 9.767578125,
+          "max": 9.775390625
+        },
+        "rps": {
+          "median": 29813.753,
+          "min": 29770.746,
+          "max": 30199.613
+        },
+        "rss_mib": {
+          "median": 18.77734375,
+          "min": 18.3125,
+          "max": 18.78515625
+        },
+        "samples": {
+          "median": 89442,
+          "min": 89313,
+          "max": 90599
+        }
+      },
+      "samples": 269354,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-4096-c1-iox-block.json",
+        "blocking/raw/full-1-4096-c1-iox-block.json",
+        "blocking/raw/full-2-4096-c1-iox-block.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "iox-poll",
+        "framework": "iceoryx2_notification",
+        "family": "iox",
+        "profile": "full",
+        "payload": 4096,
+        "concurrency": 1,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "poll",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.9857693543260684,
+          "min": 1.9855263690870937,
+          "max": 1.9861031323670044
+        },
+        "cpu_us_per_request": {
+          "median": 7.930673594652242,
+          "min": 7.842817079082763,
+          "max": 8.102716222892628
+        },
+        "max_us": {
+          "median": 107.932,
+          "min": 106.934,
+          "max": 111.749
+        },
+        "p50_us": {
+          "median": 4,
+          "min": 4,
+          "max": 4
+        },
+        "p999_us": {
+          "median": 20,
+          "min": 20,
+          "max": 20
+        },
+        "p99_us": {
+          "median": 5,
+          "min": 5,
+          "max": 5
+        },
+        "pss_mib": {
+          "median": 9.77734375,
+          "min": 9.767578125,
+          "max": 9.779296875
+        },
+        "rps": {
+          "median": 253015.388,
+          "min": 247610.732,
+          "max": 255782.547
+        },
+        "rss_mib": {
+          "median": 18.78125,
+          "min": 18.31640625,
+          "max": 18.78515625
+        },
+        "samples": {
+          "median": 759047,
+          "min": 742833,
+          "max": 767348
+        }
+      },
+      "samples": 2269228,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-4096-c1-iox-poll.json",
+        "blocking/raw/full-1-4096-c1-iox-poll.json",
+        "blocking/raw/full-2-4096-c1-iox-poll.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "boost-block",
+        "framework": "boost_mq_notification",
+        "family": "boost",
+        "profile": "full",
+        "payload": 4096,
+        "concurrency": 128,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "block",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.72666120708137,
+          "min": 1.7206768973667703,
+          "max": 1.7306572192160543
+        },
+        "cpu_us_per_request": {
+          "median": 2.0258233683461473,
+          "min": 2.0014039258080674,
+          "max": 2.123369993646341
+        },
+        "max_us": {
+          "median": 4115.248,
+          "min": 3291.736,
+          "max": 4392.135
+        },
+        "p50_us": {
+          "median": 70,
+          "min": 68,
+          "max": 73
+        },
+        "p999_us": {
+          "median": 109,
+          "min": 107,
+          "max": 179
+        },
+        "p99_us": {
+          "median": 89,
+          "min": 87,
+          "max": 96
+        },
+        "pss_mib": {
+          "median": 269.1162109375,
+          "min": 269.1123046875,
+          "max": 269.1171875
+        },
+        "rps": {
+          "median": 861891.821,
+          "min": 819465.646,
+          "max": 874436.611
+        },
+        "rss_mib": {
+          "median": 274.38671875,
+          "min": 274.38671875,
+          "max": 274.38671875
+        },
+        "samples": {
+          "median": 2585720,
+          "min": 2458426,
+          "max": 2623358
+        }
+      },
+      "samples": 7667504,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-4096-c128-boost-block.json",
+        "blocking/raw/full-1-4096-c128-boost-block.json",
+        "blocking/raw/full-2-4096-c128-boost-block.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "boost-poll",
+        "framework": "boost_mq_notification",
+        "family": "boost",
+        "profile": "full",
+        "payload": 4096,
+        "concurrency": 128,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "poll",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.9846701898581023,
+          "min": 1.9845811690591422,
+          "max": 1.9847141376525832
+        },
+        "cpu_us_per_request": {
+          "median": 2.241289249516157,
+          "min": 2.189203231765869,
+          "max": 2.2648587169434355
+        },
+        "max_us": {
+          "median": 4314.343,
+          "min": 3346.791,
+          "max": 4395.667
+        },
+        "p50_us": {
+          "median": 68,
+          "min": 67,
+          "max": 69
+        },
+        "p999_us": {
+          "median": 107,
+          "min": 105,
+          "max": 162
+        },
+        "p99_us": {
+          "median": 87,
+          "min": 86,
+          "max": 89
+        },
+        "pss_mib": {
+          "median": 269.1181640625,
+          "min": 269.115234375,
+          "max": 269.1201171875
+        },
+        "rps": {
+          "median": 895416.439,
+          "min": 886244.908,
+          "max": 916758.182
+        },
+        "rss_mib": {
+          "median": 274.390625,
+          "min": 274.390625,
+          "max": 274.390625
+        },
+        "samples": {
+          "median": 2686307,
+          "min": 2658776,
+          "max": 2750323
+        }
+      },
+      "samples": 8095406,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-4096-c128-boost-poll.json",
+        "blocking/raw/full-1-4096-c128-boost-poll.json",
+        "blocking/raw/full-2-4096-c128-boost-poll.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "iox-block",
+        "framework": "iceoryx2_notification",
+        "family": "iox",
+        "profile": "full",
+        "payload": 4096,
+        "concurrency": 128,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "block",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.8174407517850106,
+          "min": 1.7800405890825919,
+          "max": 1.830467846800646
+        },
+        "cpu_us_per_request": {
+          "median": 6.29743333207701,
+          "min": 6.2864851015262415,
+          "max": 6.305911382070431
+        },
+        "max_us": {
+          "median": 5473.241,
+          "min": 5419.796,
+          "max": 6784.974
+        },
+        "p50_us": {
+          "median": 211,
+          "min": 210,
+          "max": 215
+        },
+        "p999_us": {
+          "median": 570,
+          "min": 294,
+          "max": 728
+        },
+        "p99_us": {
+          "median": 260,
+          "min": 251,
+          "max": 267
+        },
+        "pss_mib": {
+          "median": 316.5966796875,
+          "min": 316.5947265625,
+          "max": 316.5966796875
+        },
+        "rps": {
+          "median": 291853.092,
+          "min": 286212.658,
+          "max": 293546.914
+        },
+        "rss_mib": {
+          "median": 343.41796875,
+          "min": 342.6171875,
+          "max": 344.40234375
+        },
+        "samples": {
+          "median": 875571,
+          "min": 858645,
+          "max": 880657
+        }
+      },
+      "samples": 2614873,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-4096-c128-iox-block.json",
+        "blocking/raw/full-1-4096-c128-iox-block.json",
+        "blocking/raw/full-2-4096-c128-iox-block.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "iox-poll",
+        "framework": "iceoryx2_notification",
+        "family": "iox",
+        "profile": "full",
+        "payload": 4096,
+        "concurrency": 128,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "poll",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.9840880049622291,
+          "min": 1.9838438877867142,
+          "max": 1.9840881645800799
+        },
+        "cpu_us_per_request": {
+          "median": 6.6308942910207165,
+          "min": 6.28747523133955,
+          "max": 6.7216203627687845
+        },
+        "max_us": {
+          "median": 5554.474,
+          "min": 5519.179,
+          "max": 6031.99
+        },
+        "p50_us": {
+          "median": 207,
+          "min": 195,
+          "max": 211
+        },
+        "p999_us": {
+          "median": 463,
+          "min": 339,
+          "max": 511
+        },
+        "p99_us": {
+          "median": 247,
+          "min": 234,
+          "max": 252
+        },
+        "pss_mib": {
+          "median": 316.5927734375,
+          "min": 316.587890625,
+          "max": 318.5458984375
+        },
+        "rps": {
+          "median": 302399.419,
+          "min": 298411.985,
+          "max": 319112.921
+        },
+        "rss_mib": {
+          "median": 344.40234375,
+          "min": 343.8984375,
+          "max": 346.109375
+        },
+        "samples": {
+          "median": 907255,
+          "min": 895281,
+          "max": 957359
+        }
+      },
+      "samples": 2759895,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-4096-c128-iox-poll.json",
+        "blocking/raw/full-1-4096-c128-iox-poll.json",
+        "blocking/raw/full-2-4096-c128-iox-poll.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "boost-block",
+        "framework": "boost_mq_notification",
+        "family": "boost",
+        "profile": "full",
+        "payload": 4096,
+        "concurrency": 32,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "block",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.7544815907778588,
+          "min": 1.7412743675002404,
+          "max": 1.7728813121567473
+        },
+        "cpu_us_per_request": {
+          "median": 2.1056092631183114,
+          "min": 2.0882011863995174,
+          "max": 2.152077601214006
+        },
+        "max_us": {
+          "median": 1264.028,
+          "min": 1053.655,
+          "max": 1341.86
+        },
+        "p50_us": {
+          "median": 19,
+          "min": 19,
+          "max": 19
+        },
+        "p999_us": {
+          "median": 37,
+          "min": 37,
+          "max": 38
+        },
+        "p99_us": {
+          "median": 30,
+          "min": 29,
+          "max": 31
+        },
+        "pss_mib": {
+          "median": 67.8701171875,
+          "min": 67.865234375,
+          "max": 67.8740234375
+        },
+        "rps": {
+          "median": 842769.995,
+          "min": 823937.03,
+          "max": 850970.133
+        },
+        "rss_mib": {
+          "median": 72.5,
+          "min": 72.5,
+          "max": 72.5
+        },
+        "samples": {
+          "median": 2528322,
+          "min": 2471817,
+          "max": 2552920
+        }
+      },
+      "samples": 7553059,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-4096-c32-boost-block.json",
+        "blocking/raw/full-1-4096-c32-boost-block.json",
+        "blocking/raw/full-2-4096-c32-boost-block.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "boost-poll",
+        "framework": "boost_mq_notification",
+        "family": "boost",
+        "profile": "full",
+        "payload": 4096,
+        "concurrency": 32,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "poll",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.9856157483567032,
+          "min": 1.9849786810283714,
+          "max": 1.985730655129792
+        },
+        "cpu_us_per_request": {
+          "median": 2.199675601750347,
+          "min": 2.1603891492634735,
+          "max": 2.2041789324663164
+        },
+        "max_us": {
+          "median": 1090.953,
+          "min": 987.967,
+          "max": 1262.93
+        },
+        "p50_us": {
+          "median": 18,
+          "min": 18,
+          "max": 18
+        },
+        "p999_us": {
+          "median": 39,
+          "min": 39,
+          "max": 40
+        },
+        "p99_us": {
+          "median": 30,
+          "min": 28,
+          "max": 30
+        },
+        "pss_mib": {
+          "median": 67.8701171875,
+          "min": 67.8681640625,
+          "max": 67.873046875
+        },
+        "rps": {
+          "median": 912042.874,
+          "min": 910498.301,
+          "max": 928927.262
+        },
+        "rss_mib": {
+          "median": 72.5,
+          "min": 72.5,
+          "max": 72.5
+        },
+        "samples": {
+          "median": 2736143,
+          "min": 2731511,
+          "max": 2786797
+        }
+      },
+      "samples": 8254451,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-4096-c32-boost-poll.json",
+        "blocking/raw/full-1-4096-c32-boost-poll.json",
+        "blocking/raw/full-2-4096-c32-boost-poll.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "iox-block",
+        "framework": "iceoryx2_notification",
+        "family": "iox",
+        "profile": "full",
+        "payload": 4096,
+        "concurrency": 32,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "block",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.9269845605932638,
+          "min": 1.9264486951523438,
+          "max": 1.941404786661384
+        },
+        "cpu_us_per_request": {
+          "median": 5.751659110193266,
+          "min": 5.725532517611725,
+          "max": 5.772860289459387
+        },
+        "max_us": {
+          "median": 1855.912,
+          "min": 1844.902,
+          "max": 1908.229
+        },
+        "p50_us": {
+          "median": 45,
+          "min": 45,
+          "max": 46
+        },
+        "p999_us": {
+          "median": 141,
+          "min": 136,
+          "max": 157
+        },
+        "p99_us": {
+          "median": 64,
+          "min": 63,
+          "max": 64
+        },
+        "pss_mib": {
+          "median": 83.3388671875,
+          "min": 83.3359375,
+          "max": 83.345703125
+        },
+        "rps": {
+          "median": 339893.738,
+          "min": 338633.121,
+          "max": 340063.865
+        },
+        "rss_mib": {
+          "median": 95.0,
+          "min": 95.0,
+          "max": 95.625
+        },
+        "samples": {
+          "median": 1019694,
+          "min": 1015906,
+          "max": 1020201
+        }
+      },
+      "samples": 3055801,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-4096-c32-iox-block.json",
+        "blocking/raw/full-1-4096-c32-iox-block.json",
+        "blocking/raw/full-2-4096-c32-iox-block.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "iox-poll",
+        "framework": "iceoryx2_notification",
+        "family": "iox",
+        "profile": "full",
+        "payload": 4096,
+        "concurrency": 32,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "poll",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.9849935783370498,
+          "min": 1.9848632526749728,
+          "max": 1.9850315504003502
+        },
+        "cpu_us_per_request": {
+          "median": 4.685529190289263,
+          "min": 4.599510317491248,
+          "max": 4.755432708980273
+        },
+        "max_us": {
+          "median": 1836.643,
+          "min": 1499.443,
+          "max": 1837.754
+        },
+        "p50_us": {
+          "median": 38,
+          "min": 38,
+          "max": 39
+        },
+        "p999_us": {
+          "median": 100,
+          "min": 100,
+          "max": 105
+        },
+        "p99_us": {
+          "median": 54,
+          "min": 54,
+          "max": 55
+        },
+        "pss_mib": {
+          "median": 83.3427734375,
+          "min": 83.341796875,
+          "max": 83.3828125
+        },
+        "rps": {
+          "median": 428143.385,
+          "min": 421962.266,
+          "max": 436198.197
+        },
+        "rss_mib": {
+          "median": 95.625,
+          "min": 94.375,
+          "max": 95.625
+        },
+        "samples": {
+          "median": 1284434,
+          "min": 1265897,
+          "max": 1308603
+        }
+      },
+      "samples": 3858934,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-4096-c32-iox-poll.json",
+        "blocking/raw/full-1-4096-c32-iox-poll.json",
+        "blocking/raw/full-2-4096-c32-iox-poll.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "boost-block",
+        "framework": "boost_mq_notification",
+        "family": "boost",
+        "profile": "full",
+        "payload": 64,
+        "concurrency": 1,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "block",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.1474079328715634,
+          "min": 1.1427604383814864,
+          "max": 1.1538724134402472
+        },
+        "cpu_us_per_request": {
+          "median": 10.761683298522472,
+          "min": 10.671869659684585,
+          "max": 11.089779098398711
+        },
+        "max_us": {
+          "median": 163.751,
+          "min": 132.98,
+          "max": 498.986
+        },
+        "p50_us": {
+          "median": 10,
+          "min": 9,
+          "max": 10
+        },
+        "p999_us": {
+          "median": 26,
+          "min": 26,
+          "max": 28
+        },
+        "p99_us": {
+          "median": 17,
+          "min": 14,
+          "max": 19
+        },
+        "pss_mib": {
+          "median": 2.8701171875,
+          "min": 2.8701171875,
+          "max": 2.8701171875
+        },
+        "rps": {
+          "median": 107724.915,
+          "min": 104103.482,
+          "max": 109232.0
+        },
+        "rss_mib": {
+          "median": 8.125,
+          "min": 8.125,
+          "max": 8.125
+        },
+        "samples": {
+          "median": 323175,
+          "min": 312311,
+          "max": 327696
+        }
+      },
+      "samples": 963182,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-64-c1-boost-block.json",
+        "blocking/raw/full-1-64-c1-boost-block.json",
+        "blocking/raw/full-2-64-c1-boost-block.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "boost-poll",
+        "framework": "boost_mq_notification",
+        "family": "boost",
+        "profile": "full",
+        "payload": 64,
+        "concurrency": 1,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "poll",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.985558536277393,
+          "min": 1.9854478116518401,
+          "max": 1.9857843253353806
+        },
+        "cpu_us_per_request": {
+          "median": 9.68452199937248,
+          "min": 6.934856002452003,
+          "max": 9.978391326691312
+        },
+        "max_us": {
+          "median": 193.723,
+          "min": 108.275,
+          "max": 449.765
+        },
+        "p50_us": {
+          "median": 5,
+          "min": 3,
+          "max": 5
+        },
+        "p999_us": {
+          "median": 21,
+          "min": 18,
+          "max": 21
+        },
+        "p99_us": {
+          "median": 9,
+          "min": 7,
+          "max": 9
+        },
+        "pss_mib": {
+          "median": 2.8662109375,
+          "min": 2.8642578125,
+          "max": 2.873046875
+        },
+        "rps": {
+          "median": 207164.742,
+          "min": 201076.338,
+          "max": 289287.195
+        },
+        "rss_mib": {
+          "median": 8.125,
+          "min": 8.125,
+          "max": 8.125
+        },
+        "samples": {
+          "median": 621495,
+          "min": 603230,
+          "max": 867862
+        }
+      },
+      "samples": 2092587,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-64-c1-boost-poll.json",
+        "blocking/raw/full-1-64-c1-boost-poll.json",
+        "blocking/raw/full-2-64-c1-boost-poll.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "iox-block",
+        "framework": "iceoryx2_notification",
+        "family": "iox",
+        "profile": "full",
+        "payload": 64,
+        "concurrency": 1,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "block",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.380632434744044,
+          "min": 1.3718144832681776,
+          "max": 1.3887617661666578
+        },
+        "cpu_us_per_request": {
+          "median": 45.11449855003719,
+          "min": 44.10439410766297,
+          "max": 45.934751867073224
+        },
+        "max_us": {
+          "median": 238.052,
+          "min": 181.987,
+          "max": 353.551
+        },
+        "p50_us": {
+          "median": 29,
+          "min": 28,
+          "max": 29
+        },
+        "p999_us": {
+          "median": 76,
+          "min": 60,
+          "max": 87
+        },
+        "p99_us": {
+          "median": 46,
+          "min": 45,
+          "max": 54
+        },
+        "pss_mib": {
+          "median": 9.75,
+          "min": 9.744140625,
+          "max": 9.755859375
+        },
+        "rps": {
+          "median": 30920.083,
+          "min": 30171.697,
+          "max": 31815.333
+        },
+        "rss_mib": {
+          "median": 18.7734375,
+          "min": 18.31640625,
+          "max": 18.7734375
+        },
+        "samples": {
+          "median": 92761,
+          "min": 90516,
+          "max": 95446
+        }
+      },
+      "samples": 278723,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-64-c1-iox-block.json",
+        "blocking/raw/full-1-64-c1-iox-block.json",
+        "blocking/raw/full-2-64-c1-iox-block.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "iox-poll",
+        "framework": "iceoryx2_notification",
+        "family": "iox",
+        "profile": "full",
+        "payload": 64,
+        "concurrency": 1,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "poll",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.9857578147681432,
+          "min": 1.9855490569308658,
+          "max": 1.9861539652696911
+        },
+        "cpu_us_per_request": {
+          "median": 5.829111030612502,
+          "min": 5.6824862372850635,
+          "max": 5.902888078500666
+        },
+        "max_us": {
+          "median": 154.502,
+          "min": 103.159,
+          "max": 252.226
+        },
+        "p50_us": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "p999_us": {
+          "median": 14,
+          "min": 14,
+          "max": 16
+        },
+        "p99_us": {
+          "median": 4,
+          "min": 4,
+          "max": 4
+        },
+        "pss_mib": {
+          "median": 9.75,
+          "min": 9.7490234375,
+          "max": 9.751953125
+        },
+        "rps": {
+          "median": 344151.271,
+          "min": 339937.585,
+          "max": 353127.89
+        },
+        "rss_mib": {
+          "median": 18.76953125,
+          "min": 18.3203125,
+          "max": 18.77734375
+        },
+        "samples": {
+          "median": 1032454,
+          "min": 1019813,
+          "max": 1059384
+        }
+      },
+      "samples": 3111651,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-64-c1-iox-poll.json",
+        "blocking/raw/full-1-64-c1-iox-poll.json",
+        "blocking/raw/full-2-64-c1-iox-poll.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "boost-block",
+        "framework": "boost_mq_notification",
+        "family": "boost",
+        "profile": "full",
+        "payload": 64,
+        "concurrency": 128,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "block",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.8948641406850855,
+          "min": 1.753762100189483,
+          "max": 1.9219401580594573
+        },
+        "cpu_us_per_request": {
+          "median": 1.1427777045498781,
+          "min": 1.0330833646109763,
+          "max": 1.1714938465485365
+        },
+        "max_us": {
+          "median": 3966.343,
+          "min": 3785.314,
+          "max": 4356.533
+        },
+        "p50_us": {
+          "median": 37,
+          "min": 35,
+          "max": 38
+        },
+        "p999_us": {
+          "median": 64,
+          "min": 61,
+          "max": 67
+        },
+        "p99_us": {
+          "median": 53,
+          "min": 50,
+          "max": 53
+        },
+        "pss_mib": {
+          "median": 267.6181640625,
+          "min": 267.6142578125,
+          "max": 267.619140625
+        },
+        "rps": {
+          "median": 1676637.265,
+          "min": 1659190.402,
+          "max": 1716695.76
+        },
+        "rss_mib": {
+          "median": 272.640625,
+          "min": 272.640625,
+          "max": 272.640625
+        },
+        "samples": {
+          "median": 5029959,
+          "min": 4977613,
+          "max": 5150111
+        }
+      },
+      "samples": 15157683,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-64-c128-boost-block.json",
+        "blocking/raw/full-1-64-c128-boost-block.json",
+        "blocking/raw/full-2-64-c128-boost-block.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "boost-poll",
+        "framework": "boost_mq_notification",
+        "family": "boost",
+        "profile": "full",
+        "payload": 64,
+        "concurrency": 128,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "poll",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.9856976200862715,
+          "min": 1.9855795230121784,
+          "max": 1.9857275793889013
+        },
+        "cpu_us_per_request": {
+          "median": 1.1064189207805093,
+          "min": 1.081304180756363,
+          "max": 1.113283284613095
+        },
+        "max_us": {
+          "median": 4271.726,
+          "min": 3436.903,
+          "max": 4321.252
+        },
+        "p50_us": {
+          "median": 35,
+          "min": 34,
+          "max": 36
+        },
+        "p999_us": {
+          "median": 80,
+          "min": 72,
+          "max": 85
+        },
+        "p99_us": {
+          "median": 51,
+          "min": 48,
+          "max": 51
+        },
+        "pss_mib": {
+          "median": 267.619140625,
+          "min": 267.615234375,
+          "max": 267.6201171875
+        },
+        "rps": {
+          "median": 1814773.356,
+          "min": 1804050.828,
+          "max": 1857236.134
+        },
+        "rss_mib": {
+          "median": 272.640625,
+          "min": 272.640625,
+          "max": 272.640625
+        },
+        "samples": {
+          "median": 5444342,
+          "min": 5412193,
+          "max": 5571743
+        }
+      },
+      "samples": 16428278,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-64-c128-boost-poll.json",
+        "blocking/raw/full-1-64-c128-boost-poll.json",
+        "blocking/raw/full-2-64-c128-boost-poll.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "iox-block",
+        "framework": "iceoryx2_notification",
+        "family": "iox",
+        "profile": "full",
+        "payload": 64,
+        "concurrency": 128,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "block",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.9361420895186303,
+          "min": 1.9094275862720724,
+          "max": 1.9512387927312997
+        },
+        "cpu_us_per_request": {
+          "median": 4.5541980420092845,
+          "min": 4.547822338349042,
+          "max": 4.6268773365670395
+        },
+        "max_us": {
+          "median": 7174.438,
+          "min": 5549.274,
+          "max": 9859.86
+        },
+        "p50_us": {
+          "median": 143,
+          "min": 142,
+          "max": 146
+        },
+        "p999_us": {
+          "median": 592,
+          "min": 435,
+          "max": 643
+        },
+        "p99_us": {
+          "median": 180,
+          "min": 178,
+          "max": 184
+        },
+        "pss_mib": {
+          "median": 314.6689453125,
+          "min": 314.66796875,
+          "max": 314.6708984375
+        },
+        "rps": {
+          "median": 430673.182,
+          "min": 417535.415,
+          "max": 433057.047
+        },
+        "rss_mib": {
+          "median": 341.71875,
+          "min": 340.46875,
+          "max": 341.9140625
+        },
+        "samples": {
+          "median": 1292074,
+          "min": 1252639,
+          "max": 1299189
+        }
+      },
+      "samples": 3843902,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-64-c128-iox-block.json",
+        "blocking/raw/full-1-64-c128-iox-block.json",
+        "blocking/raw/full-2-64-c128-iox-block.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "iox-poll",
+        "framework": "iceoryx2_notification",
+        "family": "iox",
+        "profile": "full",
+        "payload": 64,
+        "concurrency": 128,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "poll",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.9847724512603386,
+          "min": 1.984533966441248,
+          "max": 1.984874982590073
+        },
+        "cpu_us_per_request": {
+          "median": 4.220290486941686,
+          "min": 4.216580990814792,
+          "max": 4.225551252462155
+        },
+        "max_us": {
+          "median": 6155.687,
+          "min": 5860.9,
+          "max": 8475.533
+        },
+        "p50_us": {
+          "median": 132,
+          "min": 132,
+          "max": 133
+        },
+        "p999_us": {
+          "median": 277,
+          "min": 228,
+          "max": 341
+        },
+        "p99_us": {
+          "median": 161,
+          "min": 161,
+          "max": 162
+        },
+        "pss_mib": {
+          "median": 314.66015625,
+          "min": 314.6552734375,
+          "max": 314.6650390625
+        },
+        "rps": {
+          "median": 475532.886,
+          "min": 475015.045,
+          "max": 476011.93
+        },
+        "rss_mib": {
+          "median": 342.07421875,
+          "min": 341.88671875,
+          "max": 342.08203125
+        },
+        "samples": {
+          "median": 1426639,
+          "min": 1425073,
+          "max": 1428057
+        }
+      },
+      "samples": 4279769,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-64-c128-iox-poll.json",
+        "blocking/raw/full-1-64-c128-iox-poll.json",
+        "blocking/raw/full-2-64-c128-iox-poll.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "boost-block",
+        "framework": "boost_mq_notification",
+        "family": "boost",
+        "profile": "full",
+        "payload": 64,
+        "concurrency": 32,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "block",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.7086634181813518,
+          "min": 1.6938201818316305,
+          "max": 1.7195335617575627
+        },
+        "cpu_us_per_request": {
+          "median": 1.241127193363837,
+          "min": 1.2309985575533344,
+          "max": 1.2550541576195389
+        },
+        "max_us": {
+          "median": 1054.397,
+          "min": 1052.913,
+          "max": 1965.47
+        },
+        "p50_us": {
+          "median": 11,
+          "min": 11,
+          "max": 11
+        },
+        "p999_us": {
+          "median": 29,
+          "min": 29,
+          "max": 30
+        },
+        "p99_us": {
+          "median": 18,
+          "min": 18,
+          "max": 18
+        },
+        "pss_mib": {
+          "median": 67.494140625,
+          "min": 67.4912109375,
+          "max": 67.4970703125
+        },
+        "rps": {
+          "median": 1390689.265,
+          "min": 1385029.393,
+          "max": 1391524.529
+        },
+        "rss_mib": {
+          "median": 72.5,
+          "min": 72.5,
+          "max": 72.5
+        },
+        "samples": {
+          "median": 4172078,
+          "min": 4155094,
+          "max": 4174581
+        }
+      },
+      "samples": 12501753,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-64-c32-boost-block.json",
+        "blocking/raw/full-1-64-c32-boost-block.json",
+        "blocking/raw/full-2-64-c32-boost-block.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "boost-poll",
+        "framework": "boost_mq_notification",
+        "family": "boost",
+        "profile": "full",
+        "payload": 64,
+        "concurrency": 32,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "poll",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.9853536047141225,
+          "min": 1.9852449124054965,
+          "max": 1.986381309983479
+        },
+        "cpu_us_per_request": {
+          "median": 1.247470365061164,
+          "min": 1.133597083899257,
+          "max": 1.2775154626792697
+        },
+        "max_us": {
+          "median": 1137.733,
+          "min": 1049.265,
+          "max": 1916.1
+        },
+        "p50_us": {
+          "median": 10,
+          "min": 9,
+          "max": 10
+        },
+        "p999_us": {
+          "median": 29,
+          "min": 26,
+          "max": 29
+        },
+        "p99_us": {
+          "median": 15,
+          "min": 14,
+          "max": 16
+        },
+        "pss_mib": {
+          "median": 67.4951171875,
+          "min": 67.494140625,
+          "max": 67.501953125
+        },
+        "rps": {
+          "median": 1608429.506,
+          "min": 1570768.148,
+          "max": 1770946.657
+        },
+        "rss_mib": {
+          "median": 72.5,
+          "min": 72.5,
+          "max": 72.5
+        },
+        "samples": {
+          "median": 4825301,
+          "min": 4712314,
+          "max": 5312848
+        }
+      },
+      "samples": 14850463,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-64-c32-boost-poll.json",
+        "blocking/raw/full-1-64-c32-boost-poll.json",
+        "blocking/raw/full-2-64-c32-boost-poll.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "iox-block",
+        "framework": "iceoryx2_notification",
+        "family": "iox",
+        "profile": "full",
+        "payload": 64,
+        "concurrency": 32,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "block",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.9442157995271507,
+          "min": 1.9314208831393247,
+          "max": 1.9494592357561527
+        },
+        "cpu_us_per_request": {
+          "median": 4.863814318133571,
+          "min": 4.840107613481404,
+          "max": 4.94471713259059
+        },
+        "max_us": {
+          "median": 1694.41,
+          "min": 1628.804,
+          "max": 2610.796
+        },
+        "p50_us": {
+          "median": 38,
+          "min": 38,
+          "max": 39
+        },
+        "p999_us": {
+          "median": 107,
+          "min": 105,
+          "max": 212
+        },
+        "p99_us": {
+          "median": 54,
+          "min": 53,
+          "max": 73
+        },
+        "pss_mib": {
+          "median": 82.9462890625,
+          "min": 82.943359375,
+          "max": 82.951171875
+        },
+        "rps": {
+          "median": 405105.179,
+          "min": 394899.194,
+          "max": 406016.698
+        },
+        "rss_mib": {
+          "median": 95.0,
+          "min": 95.0,
+          "max": 95.03515625
+        },
+        "samples": {
+          "median": 1215326,
+          "min": 1184707,
+          "max": 1218063
+        }
+      },
+      "samples": 3618096,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-64-c32-iox-block.json",
+        "blocking/raw/full-1-64-c32-iox-block.json",
+        "blocking/raw/full-2-64-c32-iox-block.json"
+      ]
+    },
+    {
+      "experiment": "blocking",
+      "runner": "ipc-blocking",
+      "dimensions": {
+        "engine": "iox-poll",
+        "framework": "iceoryx2_notification",
+        "family": "iox",
+        "profile": "full",
+        "payload": 64,
+        "concurrency": 32,
+        "workers": 1,
+        "effective_workers": 1,
+        "mode": "poll",
+        "histogram_schema": "us1_then_log64_v2",
+        "cpu_window": "warmup_marker_to_report_flush"
+      },
+      "runs": 3,
+      "metrics": {
+        "cores": {
+          "median": 1.9852788712230993,
+          "min": 1.9847848022896244,
+          "max": 1.9856892068664223
+        },
+        "cpu_us_per_request": {
+          "median": 3.9615018351419313,
+          "min": 3.8792926861181853,
+          "max": 3.973548217628098
+        },
+        "max_us": {
+          "median": 1698.816,
+          "min": 1693.643,
+          "max": 2666.474
+        },
+        "p50_us": {
+          "median": 33,
+          "min": 32,
+          "max": 33
+        },
+        "p999_us": {
+          "median": 87,
+          "min": 86,
+          "max": 111
+        },
+        "p99_us": {
+          "median": 48,
+          "min": 47,
+          "max": 49
+        },
+        "pss_mib": {
+          "median": 82.9462890625,
+          "min": 82.9453125,
+          "max": 82.955078125
+        },
+        "rps": {
+          "median": 506498.351,
+          "min": 505055.767,
+          "max": 517145.318
+        },
+        "rss_mib": {
+          "median": 95.0,
+          "min": 93.75,
+          "max": 95.0
+        },
+        "samples": {
+          "median": 1519501,
+          "min": 1515172,
+          "max": 1551447
+        }
+      },
+      "samples": 4586120,
+      "tail_warning": false,
+      "raw_files": [
+        "blocking/raw/full-0-64-c32-iox-poll.json",
+        "blocking/raw/full-1-64-c32-iox-poll.json",
+        "blocking/raw/full-2-64-c32-iox-poll.json"
+      ]
+    }
+  ],
+  "aggregation": "Median of per-run quantiles, not pooled quantiles. Grouped by experiment and complete measurement dimensions."
+}

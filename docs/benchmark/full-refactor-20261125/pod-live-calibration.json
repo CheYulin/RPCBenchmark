@@ -1,0 +1,166 @@
+{
+  "host": "tiantiyun-80c128g",
+  "started_utc": "2026-11-25T09:51:55Z",
+  "finished_utc": "2026-11-25T09:51:58Z",
+  "first_setup_rejection": "generated utsrelease.h missing and no BPF attachment in attempt 1",
+  "recovery": "isolated header closure; recovered file matched its preregistered SHA256",
+  "first_exit": 1,
+  "retry_exit": 0,
+  "kernel": "5.14.0-514.el9.x86_64",
+  "bcc": "0.35.0",
+  "owned_process_cleanup": [
+    {
+      "owner": {
+        "pid": 1269626,
+        "tid": 1269626,
+        "startticks": 137499868,
+        "ppid": 1269518
+      },
+      "exit": 2,
+      "signals": [],
+      "no_live_child": true
+    },
+    {
+      "owner": {
+        "pid": 1269592,
+        "tid": 1269592,
+        "startticks": 137499867,
+        "ppid": 1269518
+      },
+      "exit": 0,
+      "signals": [],
+      "no_live_child": true
+    },
+    {
+      "owner": {
+        "pid": 1269558,
+        "tid": 1269558,
+        "startticks": 137499855,
+        "ppid": 1269518
+      },
+      "exit": 0,
+      "signals": [],
+      "no_live_child": true
+    },
+    {
+      "owner": {
+        "pid": 1269556,
+        "tid": 1269556,
+        "startticks": 137499764,
+        "ppid": 1269518
+      },
+      "exit": 0,
+      "signals": [],
+      "no_live_child": true
+    },
+    {
+      "owner": {
+        "pid": 1269521,
+        "tid": 1269521,
+        "startticks": 137499763,
+        "ppid": 1269518
+      },
+      "exit": 0,
+      "signals": [],
+      "no_live_child": true
+    }
+  ],
+  "stages": [
+    {
+      "stage": "normal",
+      "native_callback_bytes": 76,
+      "records": 64,
+      "record_bytes": 72,
+      "counters": {
+        "allowed_seen": 64,
+        "read_failed": 0,
+        "submit_succeeded": 64,
+        "submit_failed": 0
+      },
+      "lost": 0,
+      "remaining_perf_fds": 0,
+      "transport_check": {
+        "eligible": true,
+        "conserved": true,
+        "errors": [],
+        "raw": {
+          "allowed_seen": 64,
+          "read_failed": 0,
+          "submit_succeeded": 64,
+          "submit_failed": 0
+        },
+        "decoded": 64,
+        "lost": 0,
+        "lost_not_added_to_submit_failed": true
+      },
+      "reader_result": "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/run-frozen-headers/evidence/normal/reader-result.json",
+      "reader_exception": null
+    },
+    {
+      "stage": "readfail",
+      "native_callback_bytes": 76,
+      "records": 64,
+      "record_bytes": 72,
+      "counters": {
+        "allowed_seen": 96,
+        "read_failed": 32,
+        "submit_succeeded": 64,
+        "submit_failed": 0
+      },
+      "lost": 0,
+      "remaining_perf_fds": 0,
+      "transport_check": {
+        "eligible": false,
+        "conserved": true,
+        "errors": [
+          "read_failed"
+        ],
+        "raw": {
+          "allowed_seen": 96,
+          "read_failed": 32,
+          "submit_succeeded": 64,
+          "submit_failed": 0
+        },
+        "decoded": 64,
+        "lost": 0,
+        "lost_not_added_to_submit_failed": true
+      },
+      "reader_result": "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/run-frozen-headers/evidence/readfail/reader-result.json",
+      "reader_exception": "RuntimeError('read_failed during capture')"
+    }
+  ],
+  "source_bindings_canonical": {
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/run-frozen-headers/out/fixture": "1d1641cdb3b07cdadd5f8f9f9f91b0acf0500b29a401829f5d802d26974708cd",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/library/._contracts.py": "2b65e724a325759aae4b378dcef8fb2f4c534097bac17d26fa42c018148f0c59",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/library/._observer.py": "2b65e724a325759aae4b378dcef8fb2f4c534097bac17d26fa42c018148f0c59",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/library/._rpcbench": "2b65e724a325759aae4b378dcef8fb2f4c534097bac17d26fa42c018148f0c59",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/library/contracts.py": "ab2337eec2ca0996ddfe85b1d761cc950a3e8c2b167a46f7c1b01ff35f399961",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/library/observer.py": "e13cf893a6f608611b99988316025050d10c080d377884fb08cc7431e830538f",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/library/rpcbench/.___init__.py": "2b65e724a325759aae4b378dcef8fb2f4c534097bac17d26fa42c018148f0c59",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/library/rpcbench/._analysis": "2b65e724a325759aae4b378dcef8fb2f4c534097bac17d26fa42c018148f0c59",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/library/rpcbench/._observe": "2b65e724a325759aae4b378dcef8fb2f4c534097bac17d26fa42c018148f0c59",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/library/rpcbench/__init__.py": "ebb1288b4d6efe21085657e5b76cdde114aba813f8f569b91da3b7943ca2d77f",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/library/rpcbench/analysis/.___init__.py": "2b65e724a325759aae4b378dcef8fb2f4c534097bac17d26fa42c018148f0c59",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/library/rpcbench/analysis/._pod.py": "2b65e724a325759aae4b378dcef8fb2f4c534097bac17d26fa42c018148f0c59",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/library/rpcbench/analysis/._selection.py": "2b65e724a325759aae4b378dcef8fb2f4c534097bac17d26fa42c018148f0c59",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/library/rpcbench/analysis/__init__.py": "f6e97c471023d98296a920e85116396f590ba7bb83f66f4bf6793189d9ca0a16",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/library/rpcbench/analysis/pod.py": "3f7f5e02ff62f4d85637782793edfe19c0568ba170630ef98e5279cff7efe878",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/library/rpcbench/analysis/selection.py": "6ee8085ba49143271bc9c86dbd5ba5687461a3767ec93bd1c7346d5b569745ee",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/library/rpcbench/observe/.___init__.py": "2b65e724a325759aae4b378dcef8fb2f4c534097bac17d26fa42c018148f0c59",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/library/rpcbench/observe/._observe.bpf.c": "2b65e724a325759aae4b378dcef8fb2f4c534097bac17d26fa42c018148f0c59",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/library/rpcbench/observe/._pod.py": "2b65e724a325759aae4b378dcef8fb2f4c534097bac17d26fa42c018148f0c59",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/library/rpcbench/observe/__init__.py": "c821282e260d76dc5b749b8bc81c80192b311473fd631fb1f59ff82fcc2d589d",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/library/rpcbench/observe/observe.bpf.c": "8641e4355d225a6a7090559ae62dff0f006de581b3aa3065b77f2a5e4168933f",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/library/rpcbench/observe/pod.py": "6073993ac7975817b7d86277d856a30b743c48294f86a8f2ee3974f51d59921c",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/controller.py": "a50a7abbe1def0193b487676d310a478ab7458e34b866b5aef0c3419ca8b7569",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/reader.py": "54687ffe16cf9d3f452cbbb869877ebac7c71b72363d9bab23cd6bb04a9b51a2",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/fixture.cpp": "1c945985a0ab0aef5b1f233ef5db23e5d931fb3c2dff350595f32063224c44ad",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/core/capture_observe.h": "a9b2208e937dcea650443755759744eecbd355e0f7cb8b668209fe3a8cb0fc3a",
+    "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/input-v2/core/capture_abi.h": "d8a60b80a6cfbe4b2055a0ac8c1848a25ead7057556a73f3489bd4c378ca1a2c"
+  },
+  "raw_receipt_path": "/opt/rpc-full-refactor-20261125/pod-fixture-P3QfLA/run-frozen-headers/evidence/result.json",
+  "raw_receipt_sha256": "f1410fbafd6704bb6cbd2fe56f611a207b119fba7cd6e926ed8c462c94f27091",
+  "scope": "local owned fixture, native callback calibration and null read negative only",
+  "actual_SDK_verified": false,
+  "performance_qualified": false
+}

@@ -1,0 +1,209 @@
+{
+  "candidate_sha": "33d65aaf7791cd4491df658fca4571facee302d2",
+  "started_utc": "2026-11-25T09:48:44Z",
+  "finished_utc": "2026-11-25T10:02:55.148005+00:00",
+  "compiler_versions": {
+    "GCC11": "11.5.0",
+    "GCC15": "g++ (GCC) 15.2.1 20260123 (Red Hat 15.2.1-7)"
+  },
+  "cpu_notes": "68/70 write256 and singleflight; 72/74 poll and idle; private network namespaces for singleflight and idle RPC",
+  "results": [
+    {
+      "name": "write256/compile-unit-64k",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "evidence": {
+        "write256/compile-unit-64k.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "write256/compile-unit-256k",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "evidence": {
+        "write256/compile-unit-256k.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "write256/unit-old-red",
+      "expected_exit": 1,
+      "exit": 1,
+      "passed": true,
+      "evidence": {
+        "write256/unit-old-red.stdout": "12e62b8047ff5a8b1beaeaf826b4eba779b3e18ce00a9ada14f59e9d1fbefe49"
+      }
+    },
+    {
+      "name": "write256/unit-old-contract",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "evidence": {
+        "write256/unit-old-contract.stdout": "d539e95fd86254f8b74fa13ddecba78604ba4d7537269235d5cca6e2271ea5b6"
+      }
+    },
+    {
+      "name": "write256/unit-new-green",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "evidence": {
+        "write256/unit-new-green.stdout": "438098083f945f81d15656db579c679bd28894ec362e7741c983ad26bed43dd8"
+      }
+    },
+    {
+      "name": "write256/native-preflight-at-33d65aa",
+      "expected_exit": 0,
+      "exit": 1,
+      "passed": false,
+      "expected_diagnostic": null,
+      "evidence": {
+        "write256/compile-native-64k.stderr": "3c33a673e018b2be6c9219768e18f4f159d245afdde1eec13459e1363fa684c5"
+      }
+    },
+    {
+      "name": "native-poll-0/case-1",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "evidence": {
+        "pool-0-case1.stdout": "689148c576a5c4a17e821e33820f6b784f0c94bbe76775db0da559edae967fec",
+        "pool-0-case1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "native-poll-0/case-2",
+      "expected_exit": 1,
+      "exit": 1,
+      "passed": true,
+      "evidence": {
+        "pool-0-case2.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pool-0-case2.stderr": "3c97585332c2aac30c1b8cb0784354d3e1776f4c739ab931a8929755006d525e"
+      }
+    },
+    {
+      "name": "native-poll-0/case-3",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "evidence": {
+        "pool-0-case3.stdout": "c6f927f84659edd9cbe7814d1bf7aafef666ab9a2ed84019c88f04b8bd2c7e77",
+        "pool-0-case3.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "native-poll-2000/case-1",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "evidence": {
+        "pool-2000-case1.stdout": "689148c576a5c4a17e821e33820f6b784f0c94bbe76775db0da559edae967fec",
+        "pool-2000-case1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "native-poll-2000/case-2",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "evidence": {
+        "pool-2000-case2.stdout": "f8810423fdc9d3946749ffff977c802a32568bbd24277095bd9859d8bbe083b6",
+        "pool-2000-case2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "native-poll-2000/case-3",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "evidence": {
+        "pool-2000-case3.stdout": "c6f927f84659edd9cbe7814d1bf7aafef666ab9a2ed84019c88f04b8bd2c7e77",
+        "pool-2000-case3.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "singleflight/original-overlay",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "expected_diagnostic": "SINGLEFLIGHT_TESTS_PASS 30 FD_RESTORED",
+      "evidence": {
+        "singleflight.stdout": "c42cda672541bf5b9e1b5a193df17c6e9055ccd465a817db1aed2c353afcbc4c"
+      }
+    },
+    {
+      "name": "singleflight/buffered-overlay",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "expected_diagnostic": "SINGLEFLIGHT_TESTS_PASS 39 FD_RESTORED",
+      "evidence": {
+        "buffered-singleflight.stdout": "f14a33fa7c8f310cda01216a6efbed1d63ab5257fbe036a680f9cdd7295a8cf1"
+      }
+    },
+    {
+      "name": "singleflight/buffered-reset-red",
+      "expected_exit": 1,
+      "exit": 1,
+      "passed": true,
+      "expected_diagnostic": "reset discards old cache before replacing socket",
+      "evidence": {
+        "buffered-reset-red.stderr": "97f742afa9fe5d4f89756ea93833363f6aa5a435ea71c85b9d9ab8bf6c9c1de3"
+      }
+    },
+    {
+      "name": "idle-timer/upstream-compile-red",
+      "expected_exit": 1,
+      "exit": 1,
+      "passed": true,
+      "expected_diagnostic": "idle_timeout_policy",
+      "evidence": {
+        "idle-original.build.stderr": "c9454c92dbc2a50511185289e96a6567c542396eb374bb001caabb7ac8dc7033"
+      }
+    },
+    {
+      "name": "idle-timer/coalesced-and-original",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "expected_diagnostic": "IDLE_TIMER_TESTS_PASS 9 FD_RESTORED",
+      "evidence": {
+        "idle-green.stdout": "7f32104b08cf91cfbd2cea2a825bd94ad5534d0efec21ceddccad7e4ce6781de"
+      }
+    },
+    {
+      "name": "idle-timer/omit-cancel-red",
+      "expected_exit": 1,
+      "exit": 1,
+      "passed": true,
+      "expected_diagnostic": "close must cancel self-held idle wait promptly",
+      "evidence": {
+        "idle-close-red.stderr": "f172de0acfa2b35b4439dfb3fd255a0ad0d3da326e9496e561b2adeaa7f8ab20"
+      }
+    },
+    {
+      "name": "idle-close/real-rpc-with-buffered-client",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "expected_diagnostic": "RPC_LIFECYCLE_TESTS_PASS 4",
+      "evidence": {
+        "idle-lifecycle.stdout": "693f67bfe05fdc06132db59bc5a0740c6a9ee78907110fbfedb51451610a1e2e"
+      }
+    }
+  ],
+  "extra_evidence_sha256": {
+    "singleflight.identities": "0706458edca60725bd30b65070595fd76c5946abf1e1ee84031134df4e9fba73",
+    "buffered-singleflight.identities": "0c4244ce4b04b0013d5da5a7cc592740396b128bc1b5f5eb78714e3c4ba7bed4",
+    "buffered-reset-red.identities": "80cab7fa1d818071a3207639ff3e754105140d07ffaa786552e7c59300ce04f2",
+    "idle-lifecycle.identities": "d3679d0bedf23754db3729b354ca915b3778535cfea65d996bd10dd45df445dc",
+    "poll-identities.txt": "4433d791f692ab20a906619abb38c31da860edc01baa56c15d50293e9edd9b09",
+    "singleflight-build-inputs.txt": "eb8b316f6e50cc61b717a501662474e730a3cf743cb25ca0dbc2fdba0e6e1309",
+    "write256/ylt-overlay/overlay-manifest.json": "90fbda077c33e2125af059887fc4302c3e05988f982ca04b681980fd40d262a0",
+    "write256/unit-results.json": "3ad4e76ed4bdf9db61d5c8434a2eee66853d0b92c30f8cca45fe89160e6892ae"
+  },
+  "performance_run": false,
+  "scope": "Functional native experiments only; sanitizer and measured campaign not run"
+}

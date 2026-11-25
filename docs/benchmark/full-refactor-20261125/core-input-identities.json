@@ -1,0 +1,19 @@
+{
+  "checked_utc": "2026-11-25T09:03:22.226243+00:00",
+  "matches": {
+    "src/datasystem/common/rpc/coro_unary.cpp": [
+      {
+        "commit": "b81a93a18336589dd1c7761fa5cd9f2fb13f0641",
+        "blob": "085629aada9c2babd3840618e8e05a6c343b7e94",
+        "sha256": "23bb005761a9012c994a532f04fc2c7c60b446737b003c86ce63999936437566"
+      }
+    ],
+    "src/datasystem/common/rpc/coro_unary.h": [
+      {
+        "commit": "7f7e7e34be66eb97bbca4a8643f8c9f1fa589f78",
+        "blob": "b624ff027e288e29770bde5fac7e8d41fb104adf",
+        "sha256": "91d46287b36a964bf88aa42ef42a454ad36507a9cc8bac11f15f399dac653210"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "viewport": 1440,
+    "navigation": "passed",
+    "figures": 2,
+    "global_overflow": false
+  },
+  {
+    "viewport": 900,
+    "navigation": "passed",
+    "figures": 2,
+    "global_overflow": false
+  },
+  {
+    "viewport": 390,
+    "navigation": "passed",
+    "figures": 2,
+    "global_overflow": false
+  },
+  {
+    "home_search": "passed"
+  }
+]

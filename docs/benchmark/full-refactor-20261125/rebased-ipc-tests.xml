@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-c++"
+	tests="2"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="localhost.localdomain"
+	time="58"
+	timestamp="2026-11-25T16:48:48"
+	>
+	<testcase name="ipc_blocking_lifecycle" classname="ipc_blocking_lifecycle" time="30.0479" status="run">
+		<properties/>
+		<system-out>[{"engine": "boost", "test": "idle graceful shutdown and namespace reuse", "attempt": 0, "worker_wakeup_s": 0.005676019936800003, "shutdown_s": 0.02131708012893796, "exit": 0}, {"engine": "boost", "test": "idle graceful shutdown and namespace reuse", "attempt": 1, "worker_wakeup_s": 0.0054807348642498255, "shutdown_s": 0.02094011497683823, "exit": 0}, {"engine": "boost", "test": "idle stopped-peer request timeout", "exit": 2, "result_s": 0.45012409798800945, "exit_s": 0.4685101618524641, "rpc_errors": 128}, {"engine": "iox", "test": "idle graceful shutdown and namespace reuse", "attempt": 0, "worker_wakeup_s": 0.0055628030095249414, "shutdown_s": 0.972310964949429, "exit": 0}, {"engine": "iox", "test": "idle graceful shutdown and namespace reuse", "attempt": 1, "worker_wakeup_s": 0.0054804179817438126, "shutdown_s": 0.9721837288234383, "exit": 0}, {"engine": "iox", "test": "idle stopped-peer request timeout", "exit": 2, "result_s": 0.45582347991876304, "exit_s": 3.6958541779313236, "rpc_errors": 128}]
+</system-out>
+	</testcase>
+	<testcase name="ipc_adaptive_lifecycle" classname="ipc_adaptive_lifecycle" time="28.1908" status="run">
+		<properties/>
+		<system-out>[{"engine": "boost", "test": "idle graceful shutdown and namespace reuse", "attempt": 0, "worker_wakeup_s": 0.00037922710180282593, "shutdown_s": 0.03205217397771776, "exit": 0}, {"engine": "boost", "test": "idle graceful shutdown and namespace reuse", "attempt": 1, "worker_wakeup_s": 0.00032530399039387703, "shutdown_s": 0.03193932888098061, "exit": 0}, {"engine": "boost", "test": "idle stopped-peer request timeout", "exit": 2, "result_s": 0.45356844109483063, "exit_s": 0.4754116309341043, "rpc_errors": 128}, {"engine": "iox", "test": "idle graceful shutdown and namespace reuse", "attempt": 0, "worker_wakeup_s": 0.00034707714803516865, "shutdown_s": 0.9168714901898056, "exit": 0}, {"engine": "iox", "test": "idle graceful shutdown and namespace reuse", "attempt": 1, "worker_wakeup_s": 0.0003256029449403286, "shutdown_s": 0.9168566139414907, "exit": 0}, {"engine": "iox", "test": "idle stopped-peer request timeout", "exit": 2, "result_s": 0.452624571043998, "exit_s": 3.3669247669167817, "rpc_errors": 128}]
+</system-out>
+	</testcase>
+</testsuite>

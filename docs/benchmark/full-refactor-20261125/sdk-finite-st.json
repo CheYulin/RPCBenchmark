@@ -1,0 +1,242 @@
+{
+  "kind": "SDK finite closed-loop functional ST",
+  "repository_source": {
+    "commit": "33d65aaf7791cd4491df658fca4571facee302d2",
+    "tree": "0d3dc3e9a6379a5a565e5955ca36efe7600f9ead",
+    "source_archive_sha256": "fd4c1db0c0f5931aee8a8c8c9b6716f8a128f75e4b735a276aba0696cc85f886",
+    "controller_sha256": "ad84a06cf0ef14ceda031aea88f7d46cad79d0a53019829f4a32ce25a3ce96c7"
+  },
+  "datasystem_source_commit": "7f7e7e34be66eb97bbca4a8643f8c9f1fa589f78",
+  "sdk_cache_policy": "Historical options.enableLocalCache=true (DS_BENCH_ROUTED absent); Worker IPC SHM disabled",
+  "earlier_route_control": "/opt/rpc-sdk-exact-st-20261125.7WyD8i/finite-functional",
+  "bindings": {
+    "sdk": {
+      "path": "/home/worktrees/ds-buffered-sdk-paired-20261116-v1/sdk/libdatasystem.so",
+      "sha256": "74112f13e18ca727216d1f87b06b98b5e775932d9dcdc5c7c44d03af056308c3",
+      "expected": "74112f13e18ca727216d1f87b06b98b5e775932d9dcdc5c7c44d03af056308c3"
+    },
+    "worker_dso": {
+      "path": "/home/worktrees/ds-coro-caller-io-20261111-coexist1/source/build/cmake-caller/src/datasystem/worker/libdatasystem_worker.so",
+      "sha256": "98671d3762965dcc69b8a3cae74d8a0b82f3e8fcd3dec5e2a0d1103dc478e3fa",
+      "expected": "98671d3762965dcc69b8a3cae74d8a0b82f3e8fcd3dec5e2a0d1103dc478e3fa"
+    },
+    "worker_binary": {
+      "path": "/home/worktrees/ds-coro-caller-io-20261111-coexist1/source/build/cmake-caller/src/datasystem/worker/datasystem_worker",
+      "sha256": "6b92f252e74b957b9a6d66e2a9d36cb60ca2a7c3b321be05afd4fc0b664388de",
+      "expected": "6b92f252e74b957b9a6d66e2a9d36cb60ca2a7c3b321be05afd4fc0b664388de"
+    },
+    "public_sdk_header": {
+      "path": "/home/worktrees/ds-coro-caller-io-20261111-coexist1/source/include/datasystem/kv_client.h",
+      "sha256": "ed625713bdd0f497ca522eccf3bfc4c07e234f6d6a58f95b947f31684888d266",
+      "expected": "ed625713bdd0f497ca522eccf3bfc4c07e234f6d6a58f95b947f31684888d266"
+    }
+  },
+  "cases": [
+    {
+      "operation": "get",
+      "mode": "off",
+      "argv": [
+        "/opt/rpc-sdk-exact-st-20261125.YjUjSR/finite-functional/build/closed-loop-sdk-smoke",
+        "get",
+        "52617",
+        "/opt/rpc-sdk-exact-st-20261125.YjUjSR/finite-functional/get-off/logs",
+        "/opt/rpc-sdk-exact-st-20261125.YjUjSR/finite-functional/get-off/driver"
+      ],
+      "status": "PASSED",
+      "driver_pid": 1258389,
+      "driver_start_ticks": "137387900",
+      "sdk_mapping_rows": 4,
+      "worker_mapping_rows": 4,
+      "exit": 0,
+      "counts": [
+        256,
+        512
+      ],
+      "readback_keys": 64,
+      "readback_errors": 0,
+      "diagnostic_valid": true,
+      "capture_available": false,
+      "qualification_sha256": "d9b253c0d0d1d994729b55a4a0d9ea6cc015efc5558e8c7d99b4d441e3e4e4b1"
+    },
+    {
+      "operation": "get",
+      "mode": "enabled",
+      "argv": [
+        "/opt/rpc-sdk-exact-st-20261125.YjUjSR/finite-functional/build/closed-loop-sdk-smoke",
+        "get",
+        "52617",
+        "/opt/rpc-sdk-exact-st-20261125.YjUjSR/finite-functional/get-enabled/logs",
+        "/opt/rpc-sdk-exact-st-20261125.YjUjSR/finite-functional/get-enabled/driver"
+      ],
+      "status": "PASSED",
+      "driver_pid": 1258461,
+      "driver_start_ticks": "137387928",
+      "sdk_mapping_rows": 4,
+      "worker_mapping_rows": 4,
+      "exit": 0,
+      "counts": [
+        256,
+        512
+      ],
+      "readback_keys": 64,
+      "readback_errors": 0,
+      "diagnostic_valid": true,
+      "capture_available": true,
+      "qualification_sha256": "58c01494c7a9a56e764b0132eed80ac593a52e8ca85b9248d68cdcc637739bb6"
+    },
+    {
+      "operation": "set",
+      "mode": "off",
+      "argv": [
+        "/opt/rpc-sdk-exact-st-20261125.YjUjSR/finite-functional/build/closed-loop-sdk-smoke",
+        "set",
+        "52617",
+        "/opt/rpc-sdk-exact-st-20261125.YjUjSR/finite-functional/set-off/logs",
+        "/opt/rpc-sdk-exact-st-20261125.YjUjSR/finite-functional/set-off/driver"
+      ],
+      "status": "PASSED",
+      "driver_pid": 1258534,
+      "driver_start_ticks": "137387959",
+      "sdk_mapping_rows": 4,
+      "worker_mapping_rows": 4,
+      "exit": 0,
+      "counts": [
+        256,
+        512
+      ],
+      "readback_keys": 64,
+      "readback_errors": 0,
+      "diagnostic_valid": true,
+      "capture_available": false,
+      "qualification_sha256": "d9b253c0d0d1d994729b55a4a0d9ea6cc015efc5558e8c7d99b4d441e3e4e4b1"
+    },
+    {
+      "operation": "set",
+      "mode": "enabled",
+      "argv": [
+        "/opt/rpc-sdk-exact-st-20261125.YjUjSR/finite-functional/build/closed-loop-sdk-smoke",
+        "set",
+        "52617",
+        "/opt/rpc-sdk-exact-st-20261125.YjUjSR/finite-functional/set-enabled/logs",
+        "/opt/rpc-sdk-exact-st-20261125.YjUjSR/finite-functional/set-enabled/driver"
+      ],
+      "status": "PASSED",
+      "driver_pid": 1258606,
+      "driver_start_ticks": "137387985",
+      "sdk_mapping_rows": 4,
+      "worker_mapping_rows": 4,
+      "exit": 0,
+      "counts": [
+        256,
+        512
+      ],
+      "readback_keys": 64,
+      "readback_errors": 0,
+      "diagnostic_valid": true,
+      "capture_available": true,
+      "qualification_sha256": "b9ffdae1936da1531fdce58cd1d37156d4ec19273fe3a6b90e2c3ef3c1fffa39"
+    }
+  ],
+  "setup": [
+    {
+      "label": "compiler",
+      "argv": [
+        "/opt/rh/gcc-toolset-15/root/usr/bin/g++",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "finite-build",
+      "argv": [
+        "/usr/bin/python3",
+        "/opt/rpc-sdk-exact-st-20261125.YjUjSR/supplemental/finite-sdk-rpc-diagnostic/build_local.py",
+        "--sdk-dso",
+        "/home/worktrees/ds-buffered-sdk-paired-20261116-v1/sdk/libdatasystem.so",
+        "--sdk-include",
+        "/home/worktrees/ds-coro-caller-io-20261111-coexist1/source/include",
+        "--compiler",
+        "/opt/rh/gcc-toolset-15/root/usr/bin/g++",
+        "--output",
+        "/opt/rpc-sdk-exact-st-20261125.YjUjSR/finite-functional/build",
+        "--library-dir",
+        "/home/worktrees/ds-buffered-sdk-paired-20261116-v1/sdk",
+        "--library-dir",
+        "/home/worktrees/ds-owned-request-timer-sdk-build-20261113-v1/build-capture/src/datasystem/client",
+        "--library-dir",
+        "/home/worktrees/ds-owned-request-timer-sdk-build-20261113-v1/build-capture",
+        "--library-dir",
+        "/home/worktrees/ds-owned-request-timer-sdk-build-20261113-v1/build-capture/src/datasystem/common/flags",
+        "--library-dir",
+        "/home/worktrees/ds-owned-request-timer-sdk-build-20261113-v1/build-capture/src/datasystem/protos",
+        "--library-dir",
+        "/home/cache/kvc-fair-20261020/datasystem-thirdparty/protobuf_ee639f2a32f6ede5c8b8a8489f72dbc8fecedcd9296b12466fd0bed4c468f312/lib64",
+        "--library-dir",
+        "/opt/rh/gcc-toolset-15/root/usr/lib64",
+        "--library-dir",
+        "/opt/rh/gcc-toolset-15/root/usr/lib",
+        "--library-dir",
+        "/home/cache/kvc-fair-20261020/datasystem-thirdparty/absl_9f4e851fac7410381ee2bbc2b293b14f8c75060290739ef4006bbe98191449dd/lib64"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "etcd",
+      "argv": [
+        "/usr/local/bin/etcd",
+        "--data-dir",
+        "/opt/rpc-sdk-exact-st-20261125.YjUjSR/finite-functional/etcd-data",
+        "--listen-client-urls",
+        "http://127.0.0.1:59895",
+        "--advertise-client-urls",
+        "http://127.0.0.1:59895",
+        "--listen-peer-urls",
+        "http://127.0.0.1:42473",
+        "--initial-advertise-peer-urls",
+        "http://127.0.0.1:42473",
+        "--initial-cluster",
+        "default=http://127.0.0.1:42473"
+      ],
+      "pid": 1258063,
+      "start_ticks": "137387118",
+      "exit": -15,
+      "gone": true
+    },
+    {
+      "label": "worker",
+      "argv": [
+        "/home/worktrees/ds-coro-caller-io-20261111-coexist1/source/build/cmake-caller/src/datasystem/worker/datasystem_worker",
+        "--worker_address=127.0.0.1:52617",
+        "--etcd_address=127.0.0.1:59895",
+        "--cluster_name=rpcbenchmark-finite-st",
+        "--shared_memory_size_mb=1024",
+        "--rocksdb_store_dir=/opt/rpc-sdk-exact-st-20261125.YjUjSR/finite-functional/rocksdb",
+        "--l2_cache_type=none",
+        "--spill_directory=",
+        "--spill_size_limit=0",
+        "--log_dir=/opt/rpc-sdk-exact-st-20261125.YjUjSR/finite-functional/worker-logs",
+        "--health_check_path=/opt/rpc-sdk-exact-st-20261125.YjUjSR/finite-functional/healthy",
+        "--unix_domain_socket_dir=/opt/rpc-sdk-exact-st-20261125.YjUjSR/finite-functional/sockets",
+        "--enable_urma=false",
+        "--enable_rdma=false",
+        "--ipc_through_shared_memory=false",
+        "--oc_thread_num=8",
+        "--brpc_server_num_threads=8",
+        "--brpc_max_concurrency=128",
+        "--log_monitor=false",
+        "--enable_perf_trace_log=false",
+        "--request_sample_rate=0",
+        "--access_sample_rate=0",
+        "--minloglevel=2",
+        "--rpc_backend=coro_rpc",
+        "--coro_rpc_port=55277"
+      ],
+      "pid": 1258071,
+      "start_ticks": "137387124",
+      "exit": 0,
+      "gone": true
+    }
+  ],
+  "passed": true,
+  "build_receipt_sha256": "881885fc39ab831ae750b9dbbfa46ba48a769557241d1af9df27ca4207da62eb"
+}

@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-11-25T08:37:54.626807+00:00",
-  "head": "111ffc6f0d11895fb3b5c3e02ca6933e16e55745",
+  "generated_utc": "2026-11-25T10:56:31.045883+00:00",
+  "head": "9a46dfd868b33aebf456d1f268d54ddffb60eb02",
   "scope": "All tracked and unignored source/build/patch files; includes uncommitted work. Every entry requires review, not a claim of completion.",
   "counts": {
     "benchlib": 9,
@@ -24,7 +24,7 @@
     "src/reporting": 3,
     "src/rpcbench": 47,
     "src/runtime": 3,
-    "src/transports": 22,
+    "src/transports": 23,
     "src/workload": 14,
     "tests": 58,
     "tools": 12
@@ -190,7 +190,7 @@
       "path": "src/coro_pipeline.cpp",
       "module": "src/coro_pipeline.cpp",
       "disposition": "canonical-review-required",
-      "sha256": "09d1f365a0559b56be76d5419a74cd442b3ee49f664bfcee5d423d69840de760"
+      "sha256": "f5c59af84121a776829c046d79f82ea6970bef96e2d6b7082a2ab066bad265d7"
     },
     {
       "path": "src/echo.proto",
@@ -478,7 +478,7 @@
       "path": "src/rpcbench/validation/sdk/case.py",
       "module": "src/rpcbench",
       "disposition": "canonical-review-required",
-      "sha256": "7c178147ad85425b283de2e063e9a61fdcbd375aba66ed9565be8360ec0bc88c"
+      "sha256": "3671baac410e90439ddf21ff2a71e8ad90714cd28045765bdf219337453433d1"
     },
     {
       "path": "src/rpcbench/validation/sdk/finite_analysis.py",
@@ -598,7 +598,7 @@
       "path": "src/transports/coro/caller_owned_main.cpp",
       "module": "src/transports",
       "disposition": "canonical-review-required",
-      "sha256": "48b9897d2e70f8773a135edab110459b1d255b9083bf761a56e651d06e6b3244"
+      "sha256": "739a42e7aba3b62d2f668e094a4af628782e21a4cf101593a19c5969d9c5ae15"
     },
     {
       "path": "src/transports/coro/diagnostics/closed_probe.cpp",
@@ -679,6 +679,12 @@
       "sha256": "e65433f99539db5a76e37e3c7865146a3b07e8af53771bf0d846d46c60f87bb3"
     },
     {
+      "path": "src/transports/coro/pipeline_legacy.inc",
+      "module": "src/transports",
+      "disposition": "canonical-review-required",
+      "sha256": "1a916984a988e91778634a5e164414579b4570c5c7a6a7d694c49905278677c3"
+    },
+    {
       "path": "src/transports/coro/pipeline_main.cpp",
       "module": "src/transports",
       "disposition": "canonical-review-required",
@@ -712,7 +718,7 @@
       "path": "src/transports/ipc/notification_transport.h",
       "module": "src/transports",
       "disposition": "canonical-review-required",
-      "sha256": "f85cd260332d1ea89034d7591533580000b4010832fa584e687e1df80479624f"
+      "sha256": "c1a50635e21c1a759c73c2eeb456edba804d60403b83060562a998c1fce1550e"
     },
     {
       "path": "src/transports/ipc/polling_main.cpp",
@@ -1828,7 +1834,7 @@
       "path": "supplemental/native-bulk-io/mixed_entry.cpp",
       "module": "native-rpc",
       "disposition": "migrate-or-document-frozen-identity",
-      "sha256": "79a16b6025e605e11c33b93fbc870b35873d631341b62839ae93177f0e45e07b"
+      "sha256": "f6a5fe0464c91d47ae034658ab755b4834402a9d3b085bd32df2e3f05ef748b3"
     },
     {
       "path": "supplemental/native-bulk-io/run_gate.py",
@@ -2038,7 +2044,7 @@
       "path": "tests/benchmark_tool_test.py",
       "module": "tests",
       "disposition": "test-purpose-and-registration-review-required",
-      "sha256": "e84bc4893d89a48c6d05b002bb47c5c07ca4fb6fd09d43cdd84975102c0f5009"
+      "sha256": "a5e92719b677624b5a84f2140663e548703a82be96389237c99b3f81e2898173"
     },
     {
       "path": "tests/caller_io_asio_test.cpp",
@@ -2200,7 +2206,7 @@
       "path": "tests/support/full_sched_fixtures.py",
       "module": "tests",
       "disposition": "test-purpose-and-registration-review-required",
-      "sha256": "08d8604e2752ed609dbe394e2e72faa41664f2a09d07eb9f2d34b90cb4a35b87"
+      "sha256": "37312a3ab48507a1983f2868c31af2aae3686c1b6a93b5ec113274de946a1c4b"
     },
     {
       "path": "tests/support/pod_fixtures.py",
@@ -2212,7 +2218,7 @@
       "path": "tests/support/rpc_process.py",
       "module": "tests",
       "disposition": "test-purpose-and-registration-review-required",
-      "sha256": "79219f65f05db0965507f07fa2f68bbdbff43cea3dac2fce8bc33330259e0e21"
+      "sha256": "eb37b1bab6f8be53cfdf5e6988032d3c93c5b2c78c47fee6a3c0be918f519f3c"
     },
     {
       "path": "tests/support/sched_gate_model.py",
