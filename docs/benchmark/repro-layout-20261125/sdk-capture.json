@@ -1,0 +1,71 @@
+{
+  "commit": "00c2f8712da4f65ce7e14a11b403c0cd1fba0d2f",
+  "tree": "96058e9b49376f739310d84f7636048245f12acf",
+  "host": "tiantiyun-80c128g",
+  "started_utc": "2026-11-25T15:32:08.721444+00:00",
+  "finished_utc": "2026-11-25T15:32:41Z",
+  "exit_codes": {
+    "sdk-policy": 0,
+    "capture-dso": 0,
+    "finite-st": 0
+  },
+  "sdk_policy_commands": 17,
+  "sdk_policy_expected_negative_exits": [
+    "owner8-red",
+    "queued8-red"
+  ],
+  "capture_dso_commands": 22,
+  "finite_cases": [
+    {
+      "operation": "get",
+      "mode": "off",
+      "success_counts": [
+        256,
+        512
+      ],
+      "readback_keys": 64,
+      "readback_errors": 0,
+      "diagnostic_valid": true
+    },
+    {
+      "operation": "get",
+      "mode": "enabled",
+      "success_counts": [
+        256,
+        512
+      ],
+      "readback_keys": 64,
+      "readback_errors": 0,
+      "diagnostic_valid": true
+    },
+    {
+      "operation": "set",
+      "mode": "off",
+      "success_counts": [
+        256,
+        512
+      ],
+      "readback_keys": 64,
+      "readback_errors": 0,
+      "diagnostic_valid": true
+    },
+    {
+      "operation": "set",
+      "mode": "enabled",
+      "success_counts": [
+        256,
+        512
+      ],
+      "readback_keys": 64,
+      "readback_errors": 0,
+      "diagnostic_valid": true
+    }
+  ],
+  "finite_staged_source_hashes_equal_prior_run": true,
+  "finite_source_bundle_hash_equal_prior_run": true,
+  "owned_processes_cleaned_up": true,
+  "checkout_unchanged": true,
+  "primary_finished_utc": "2026-11-25T15:32:07Z",
+  "archive_sha256": "8fb1835e64c2239623c3e6741d303b7094d9997e4c1338fd38d67a0d8efbdb00",
+  "remote_root": "/opt/rpc-layout-v2-20261125-yHYPaX/specialized-sOA0Mn"
+}

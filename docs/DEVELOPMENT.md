@@ -1,6 +1,6 @@
 # RPCBenchmark 开发视图
 
-目录迁移、复现协议与验收目标见 [重构方案](REFACTORING.md)。本页描述第二轮目标结构，完成情况以验收报告为准。[第一轮验收](benchmark/full-refactor-20261125/REPORT.md)
+目录迁移、复现协议和运行结果见 [重构方案](REFACTORING.md) 与 [第二轮验收](benchmark/repro-layout-20261125/REPORT.md)。
 
 ## 源码与依赖
 

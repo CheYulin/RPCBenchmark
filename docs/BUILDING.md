@@ -2,7 +2,7 @@
 
 根目录的 `build.sh` 是 CMake 入口。Linux 上的默认 `full` 构建 bRPC、coro、pipeline、mixed、caller-owned IO，以及 Boost、cpp-ipc、iceoryx2 的 IPC poll、blocking、adaptive 和 probes。 `native` 选取原生 RPC 和对应测试。 `core` 只构建共享模块与核心单测。
 
-从 tiantiyun 的独立目录执行：
+按 [tiantiyun 预设](../experiments/environments/tiantiyun.json) 配置构建和运行。以下命令在仓库根执行：
 
 ```bash
 ./build.sh --preset tiantiyun --build-dir build/full --jobs 10
@@ -12,7 +12,7 @@ ctest --test-dir build/full -L '^ST$' --output-on-failure --no-tests=error
 
 [tiantiyun 预设](../experiments/environments/tiantiyun.json) 记录固定依赖位置和用于 benchmark 的核布局。该预设保持原有 sysroot、bRPC/YLT 归档和 IPC 依赖。构建时将选定 sysroot 加入子进程的动态库查找路径，给目标配置 CMake build RPATH。当前 shell 的环境不变。验收脚本可从构建回执的 `runtime_environment.LD_LIBRARY_PATH` 继承相同路径。
 
-在新环境准备 C++20 编译器、Python 和 CMake 3.20 以上版本。原生 RPC 需要相容的 protobuf/protoc、gflags、LevelDB、OpenSSL 和 zlib。IPC 需要 Boost 1.87.0、cpp-ipc `2e28547` 的头文件和静态库、iceoryx2 `6d03340` 的 C++ 安装。共享的 bRPC/YLT 依赖归档由 CMake 检查 SHA256。编译器通过 `CC`/`CXX` 或 `--compiler` 选择：
+在新环境准备 C++20 编译器和 Python 3.9 以上版本。构建使用 CMake，`verify.sh` 使用 CTest 3.21 以上版本的 JUnit 输出。离线套件和 YAML 配置使用 [已锁定的 PyYAML 依赖](../requirements-benchmark-yaml.txt)。原生 RPC 需要相容的 protobuf/protoc、gflags、LevelDB、OpenSSL 和 zlib。IPC 需要 Boost 1.87.0、cpp-ipc `2e28547` 的头文件和静态库、iceoryx2 `6d03340` 的 C++ 安装。共享的 bRPC/YLT 依赖归档由 CMake 检查 SHA256。编译器通过 `CC`/`CXX` 或 `--compiler` 选择：
 
 ```bash
 ./build.sh --build-dir build/full \
@@ -28,10 +28,24 @@ ctest --test-dir build/full -L '^ST$' --output-on-failure --no-tests=error
 
 可执行程序落在选定构建目录的根层。保留该目录中的 `build-receipt.json`、`CMakeCache.txt`、`compile_commands.json`（Make/Ninja）和 `rpcbench-{configure,build}.log` 以核对实际源提交、工具链、命令、退出码、时间、依赖文件和二进制摘要。最终验收使用新构建目录。
 
-Bazel 继续构建并测试原生目标：
+## 一键验收
+
+默认验收从独立构建目录开始，也可指定已有构建目录并触发配置/增量构建。
+
+```bash
+./verify.sh --preset tiantiyun
+./verify.sh --profile smoke --preset tiantiyun -- --jobs 10
+./verify.sh --profile core
+```
+
+`--out` 可选指定一个新证据目录。默认目录在 `results/` 下，包含 `verification.json`、构建回执、UT/ST 日志、JUnit 和 benchmark 报告。默认 108-case 矩阵与 smoke 的 6 个实际 C32 case 分开记录。自定义矩阵用 `--benchmark-config`，通用产物按本次构建目录查找。有关外部 SDK、Worker、BPF 和冻结实验的专用环境与命令，见 [复现索引](../repro/README.md)。
+
+Bazel 原生目标单独复验。
 
 ```bash
 bazel test --test_output=errors //:all
 ```
+
+tiantiyun 的编译器路径如果经过 ccache，可用 `--repo_env=CC=/usr/bin/gcc --repo_env=CXX=/usr/bin/g++ --action_env=CCACHE_DISABLE=1` 选择系统编译器。第二轮 Bazel 复验使用该设置。
 
 独立 IPC 构建仍可使用 `cmake -S repro/ipc -B build/ipc`。它与根目录 CMake 共享目标定义，接收 `BOOST_HEADERS`、`CPP_IPC_SOURCE`、`CPP_IPC_LIBRARY` 和 `CMAKE_PREFIX_PATH`。

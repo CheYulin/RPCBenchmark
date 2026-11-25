@@ -1,0 +1,1130 @@
+{
+  "baseline_revision": "687a52cf3b1bf5e224566a78f57bdaf8e7ca066f",
+  "revision": "00c2f8712da4f65ce7e14a11b403c0cd1fba0d2f",
+  "host": "tiantiyun-80c128g",
+  "remote_root": "/opt/rpc-layout-v2-20261125-yHYPaX",
+  "finished_utc": "2026-11-25T15:32:07Z",
+  "clean_checkout": true,
+  "raw_archive_sha256": "f9e1b451182a1ada18ba7b8d0315d04fe31bd7f60cc25077db4ec299ac90517a",
+  "exit_codes": {
+    "smoke": 0,
+    "full": 0,
+    "bazel": 1
+  },
+  "runs": {
+    "smoke": {
+      "verification": {
+        "schema_version": 1,
+        "run_id": "smoke",
+        "profile": "smoke",
+        "status": "passed",
+        "source": {
+          "commit": "00c2f8712da4f65ce7e14a11b403c0cd1fba0d2f",
+          "branch": "codex/reproducible-layout",
+          "worktree": ""
+        },
+        "build_directory": "/opt/rpc-layout-v2-20261125-yHYPaX/build",
+        "started_utc": "2026-11-25T15:15:49.686417+00:00",
+        "steps": [
+          {
+            "id": "catalog",
+            "purpose": "Check source layout and registered suite paths",
+            "argv": [
+              "/usr/bin/python3",
+              "-B",
+              "/opt/rpc-layout-v2-20261125-yHYPaX/repo/tools/check_modules.py",
+              "check",
+              "--require-workspace"
+            ],
+            "log": "catalog.log",
+            "status": "passed",
+            "started_utc": "2026-11-25T15:15:49.687614+00:00",
+            "exit_code": 0,
+            "finished_utc": "2026-11-25T15:15:49.780324+00:00",
+            "elapsed_s": 0.0921344340313226
+          },
+          {
+            "id": "reproduction",
+            "purpose": "Verify archived source, patch and link identities",
+            "argv": [
+              "/usr/bin/python3",
+              "-B",
+              "-m",
+              "rpcbench.build.check_reproduction"
+            ],
+            "log": "reproduction.log",
+            "status": "passed",
+            "started_utc": "2026-11-25T15:15:49.781599+00:00",
+            "exit_code": 0,
+            "finished_utc": "2026-11-25T15:15:49.832479+00:00",
+            "elapsed_s": 0.05031124083325267
+          },
+          {
+            "id": "build",
+            "purpose": "Configure and compile the selected native targets",
+            "argv": [
+              "/opt/rpc-layout-v2-20261125-yHYPaX/repo/build.sh",
+              "--profile",
+              "full",
+              "--build-dir",
+              "/opt/rpc-layout-v2-20261125-yHYPaX/build",
+              "--python",
+              "/usr/bin/python3",
+              "--preset",
+              "tiantiyun",
+              "--jobs",
+              "10"
+            ],
+            "log": "build.log",
+            "status": "passed",
+            "started_utc": "2026-11-25T15:15:49.833833+00:00",
+            "exit_code": 0,
+            "finished_utc": "2026-11-25T15:16:58.090266+00:00",
+            "elapsed_s": 68.25580022903159
+          },
+          {
+            "id": "ut-python",
+            "purpose": "Run isolated Python contracts and expected failure controls",
+            "argv": [
+              "/usr/bin/python3",
+              "-B",
+              "/opt/rpc-layout-v2-20261125-yHYPaX/repo/tools/check_modules.py",
+              "test",
+              "--out",
+              "/opt/rpc-layout-v2-20261125-yHYPaX/smoke/ut-python"
+            ],
+            "log": "ut-python.log",
+            "status": "passed",
+            "started_utc": "2026-11-25T15:16:58.091745+00:00",
+            "exit_code": 0,
+            "finished_utc": "2026-11-25T15:17:35.097874+00:00",
+            "elapsed_s": 37.005410940153524
+          },
+          {
+            "id": "ut-cpp",
+            "purpose": "Check native contracts, histograms and negative controls",
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/opt/rpc-layout-v2-20261125-yHYPaX/build",
+              "--output-on-failure",
+              "--no-tests=error",
+              "-L",
+              "^UT$",
+              "--output-junit",
+              "/opt/rpc-layout-v2-20261125-yHYPaX/smoke/ut-cpp.xml"
+            ],
+            "log": "ut-cpp.log",
+            "status": "passed",
+            "started_utc": "2026-11-25T15:17:35.100791+00:00",
+            "exit_code": 0,
+            "finished_utc": "2026-11-25T15:17:35.272531+00:00",
+            "elapsed_s": 0.17081213206984103
+          },
+          {
+            "id": "st",
+            "purpose": "Exercise real RPC/IPC endpoints and lifecycle under CTest",
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/opt/rpc-layout-v2-20261125-yHYPaX/build",
+              "--output-on-failure",
+              "--no-tests=error",
+              "-L",
+              "^ST$",
+              "--output-junit",
+              "/opt/rpc-layout-v2-20261125-yHYPaX/smoke/st.xml"
+            ],
+            "log": "st.log",
+            "status": "passed",
+            "started_utc": "2026-11-25T15:17:35.274254+00:00",
+            "exit_code": 0,
+            "finished_utc": "2026-11-25T15:18:57.292716+00:00",
+            "elapsed_s": 82.01753000798635
+          },
+          {
+            "id": "benchmark",
+            "purpose": "Run the declared matrix and validate per-case results",
+            "argv": [
+              "/usr/bin/python3",
+              "-B",
+              "/opt/rpc-layout-v2-20261125-yHYPaX/repo/bench.py",
+              "run",
+              "/opt/rpc-layout-v2-20261125-yHYPaX/smoke/benchmark-config.json",
+              "--out",
+              "/opt/rpc-layout-v2-20261125-yHYPaX/smoke/benchmark"
+            ],
+            "log": "benchmark.log",
+            "status": "passed",
+            "started_utc": "2026-11-25T15:18:57.319590+00:00",
+            "exit_code": 0,
+            "finished_utc": "2026-11-25T15:19:14.838054+00:00",
+            "elapsed_s": 17.518217251170427
+          }
+        ],
+        "build_receipt": {
+          "path": "build-receipt.json",
+          "sha256": "7cdb86b3a1c57b5d95f39fc62fa8b890c9f14ce87891af0306563fddb7318b1e"
+        },
+        "benchmark": {
+          "manifest": "benchmark/manifest.json",
+          "report": "benchmark/index.html",
+          "run_id": "68ba98a284e8433f9fc51e6d8ccbd213"
+        },
+        "finished_utc": "2026-11-25T15:19:14.840887+00:00",
+        "elapsed_s": 205.24799255095422
+      },
+      "ut_python_count": 367,
+      "ut_cpp_cases": [
+        "rpc_histogram_test",
+        "rpc_core_contract_test",
+        "rpc_result_contracts",
+        "rpc_caller_io_drain",
+        "rpc_caller_io_drain_negative"
+      ],
+      "st_cases": [
+        "ipc_blocking_lifecycle",
+        "ipc_adaptive_lifecycle",
+        "rpc_brpc_smoke",
+        "rpc_coro_smoke",
+        "rpc_coro_pooled_smoke",
+        "rpc_caller_io_asio",
+        "rpc_caller_io_lifecycle",
+        "rpc_coro_mixed_smoke",
+        "rpc_coro_pipeline_checks",
+        "rpc_coro_pipeline_lifecycle"
+      ],
+      "benchmark": {
+        "run_id": "68ba98a284e8433f9fc51e6d8ccbd213",
+        "cases": 6,
+        "cohorts": 2,
+        "verified_raw_count": 6,
+        "errors": 0,
+        "min_samples_per_case": 59633,
+        "started_utc": "2026-11-25T15:18:57.438453+00:00",
+        "finished_utc": "2026-11-25T15:19:14.820254+00:00",
+        "elapsed_s": 17.381822718074545,
+        "config_sha256": "e38904629629343304b0dac9b31a716a88155fa7a91349c6c048d8a729fa7bc5",
+        "dataset_sha256": "f832327c28f2dfe8699d70718a2d28225d90d3adbdcaece50c0ec375c09edfb4",
+        "leaderboard_sha256": "4e0a78e2bb2fe4ca228d1ab67b8a62ef7d34ee7db3741bda2ea3cb8f8287d1cc",
+        "summary_sha256": "0de7269f110f84eeb808c8bdb8191a00c3e72467849d1a26f5c626270af8f634",
+        "c32_payload64": [
+          {
+            "engine": "brpc",
+            "workers": 4,
+            "runs": 1,
+            "metrics": {
+              "cores": {
+                "median": 1.5025929523660513,
+                "min": 1.5025929523660513,
+                "max": 1.5025929523660513
+              },
+              "cpu_us_per_request": {
+                "median": 26.226569181493467,
+                "min": 26.226569181493467,
+                "max": 26.226569181493467
+              },
+              "max_us": {
+                "median": 1912.252,
+                "min": 1912.252,
+                "max": 1912.252
+              },
+              "p50_us": {
+                "median": 473,
+                "min": 473,
+                "max": 473
+              },
+              "p999_us": {
+                "median": 1744,
+                "min": 1744,
+                "max": 1744
+              },
+              "p99_us": {
+                "median": 1664,
+                "min": 1664,
+                "max": 1664
+              },
+              "pss_mib": null,
+              "rps": {
+                "median": 59622.235,
+                "min": 59622.235,
+                "max": 59622.235
+              },
+              "rss_mib": {
+                "median": 78.15234375,
+                "min": 78.15234375,
+                "max": 78.15234375
+              },
+              "samples": {
+                "median": 59633,
+                "min": 59633,
+                "max": 59633
+              }
+            }
+          },
+          {
+            "engine": "coro",
+            "workers": 4,
+            "runs": 1,
+            "metrics": {
+              "cores": {
+                "median": 5.970419236135713,
+                "min": 5.970419236135713,
+                "max": 5.970419236135713
+              },
+              "cpu_us_per_request": {
+                "median": 20.5203507195433,
+                "min": 20.5203507195433,
+                "max": 20.5203507195433
+              },
+              "max_us": {
+                "median": 374.295,
+                "min": 374.295,
+                "max": 374.295
+              },
+              "p50_us": {
+                "median": 104,
+                "min": 104,
+                "max": 104
+              },
+              "p999_us": {
+                "median": 309,
+                "min": 309,
+                "max": 309
+              },
+              "p99_us": {
+                "median": 139,
+                "min": 139,
+                "max": 139
+              },
+              "pss_mib": null,
+              "rps": {
+                "median": 302673.29,
+                "min": 302673.29,
+                "max": 302673.29
+              },
+              "rss_mib": {
+                "median": 17.265625,
+                "min": 17.265625,
+                "max": 17.265625
+              },
+              "samples": {
+                "median": 302692,
+                "min": 302692,
+                "max": 302692
+              }
+            }
+          },
+          {
+            "engine": "boost-block",
+            "workers": 1,
+            "runs": 1,
+            "metrics": {
+              "cores": {
+                "median": 1.6785102810043873,
+                "min": 1.6785102810043873,
+                "max": 1.6785102810043873
+              },
+              "cpu_us_per_request": {
+                "median": 1.2516259207162512,
+                "min": 1.2516259207162512,
+                "max": 1.2516259207162512
+              },
+              "max_us": {
+                "median": 1876.874,
+                "min": 1876.874,
+                "max": 1876.874
+              },
+              "p50_us": {
+                "median": 11,
+                "min": 11,
+                "max": 11
+              },
+              "p999_us": {
+                "median": 52,
+                "min": 52,
+                "max": 52
+              },
+              "p99_us": {
+                "median": 20,
+                "min": 20,
+                "max": 20
+              },
+              "pss_mib": {
+                "median": 67.544921875,
+                "min": 67.544921875,
+                "max": 67.544921875
+              },
+              "rps": {
+                "median": 1382755.0,
+                "min": 1382755.0,
+                "max": 1382755.0
+              },
+              "rss_mib": {
+                "median": 72.5,
+                "min": 72.5,
+                "max": 72.5
+              },
+              "samples": {
+                "median": 1382755,
+                "min": 1382755,
+                "max": 1382755
+              }
+            }
+          },
+          {
+            "engine": "boost-poll",
+            "workers": 1,
+            "runs": 1,
+            "metrics": {
+              "cores": {
+                "median": 1.9653576732078553,
+                "min": 1.9653576732078553,
+                "max": 1.9653576732078553
+              },
+              "cpu_us_per_request": {
+                "median": 1.245143845655133,
+                "min": 1.245143845655133,
+                "max": 1.245143845655133
+              },
+              "max_us": {
+                "median": 63.625,
+                "min": 63.625,
+                "max": 63.625
+              },
+              "p50_us": {
+                "median": 10,
+                "min": 10,
+                "max": 10
+              },
+              "p999_us": {
+                "median": 27,
+                "min": 27,
+                "max": 27
+              },
+              "p99_us": {
+                "median": 17,
+                "min": 17,
+                "max": 17
+              },
+              "pss_mib": {
+                "median": 67.5546875,
+                "min": 67.5546875,
+                "max": 67.5546875
+              },
+              "rps": {
+                "median": 1627255.744,
+                "min": 1627255.744,
+                "max": 1627255.744
+              },
+              "rss_mib": {
+                "median": 72.5,
+                "min": 72.5,
+                "max": 72.5
+              },
+              "samples": {
+                "median": 1627265,
+                "min": 1627265,
+                "max": 1627265
+              }
+            }
+          },
+          {
+            "engine": "iox-block",
+            "workers": 1,
+            "runs": 1,
+            "metrics": {
+              "cores": {
+                "median": 1.910100156224116,
+                "min": 1.910100156224116,
+                "max": 1.910100156224116
+              },
+              "cpu_us_per_request": {
+                "median": 4.908301415673835,
+                "min": 4.908301415673835,
+                "max": 4.908301415673835
+              },
+              "max_us": {
+                "median": 2663.018,
+                "min": 2663.018,
+                "max": 2663.018
+              },
+              "p50_us": {
+                "median": 38,
+                "min": 38,
+                "max": 38
+              },
+              "p999_us": {
+                "median": 121,
+                "min": 121,
+                "max": 121
+              },
+              "p99_us": {
+                "median": 56,
+                "min": 56,
+                "max": 56
+              },
+              "pss_mib": {
+                "median": 84.9912109375,
+                "min": 84.9912109375,
+                "max": 84.9912109375
+              },
+              "rps": {
+                "median": 401286.224,
+                "min": 401286.224,
+                "max": 401286.224
+              },
+              "rss_mib": {
+                "median": 97.0390625,
+                "min": 97.0390625,
+                "max": 97.0390625
+              },
+              "samples": {
+                "median": 401293,
+                "min": 401293,
+                "max": 401293
+              }
+            }
+          },
+          {
+            "engine": "iox-poll",
+            "workers": 1,
+            "runs": 1,
+            "metrics": {
+              "cores": {
+                "median": 1.9662588456789705,
+                "min": 1.9662588456789705,
+                "max": 1.9662588456789705
+              },
+              "cpu_us_per_request": {
+                "median": 3.995597326863992,
+                "min": 3.995597326863992,
+                "max": 3.995597326863992
+              },
+              "max_us": {
+                "median": 169.503,
+                "min": 169.503,
+                "max": 169.503
+              },
+              "p50_us": {
+                "median": 32,
+                "min": 32,
+                "max": 32
+              },
+              "p999_us": {
+                "median": 93,
+                "min": 93,
+                "max": 93
+              },
+              "p99_us": {
+                "median": 50,
+                "min": 50,
+                "max": 50
+              },
+              "pss_mib": {
+                "median": 83.0009765625,
+                "min": 83.0009765625,
+                "max": 83.0009765625
+              },
+              "rps": {
+                "median": 507417.088,
+                "min": 507417.088,
+                "max": 507417.088
+              },
+              "rss_mib": {
+                "median": 95.0,
+                "min": 95.0,
+                "max": 95.0
+              },
+              "samples": {
+                "median": 507419,
+                "min": 507419,
+                "max": 507419
+              }
+            }
+          }
+        ]
+      }
+    },
+    "full": {
+      "verification": {
+        "schema_version": 1,
+        "run_id": "full",
+        "profile": "full",
+        "status": "passed",
+        "source": {
+          "commit": "00c2f8712da4f65ce7e14a11b403c0cd1fba0d2f",
+          "branch": "codex/reproducible-layout",
+          "worktree": ""
+        },
+        "build_directory": "/opt/rpc-layout-v2-20261125-yHYPaX/build",
+        "started_utc": "2026-11-25T15:19:14.963822+00:00",
+        "steps": [
+          {
+            "id": "catalog",
+            "purpose": "Check source layout and registered suite paths",
+            "argv": [
+              "/usr/bin/python3",
+              "-B",
+              "/opt/rpc-layout-v2-20261125-yHYPaX/repo/tools/check_modules.py",
+              "check",
+              "--require-workspace"
+            ],
+            "log": "catalog.log",
+            "status": "passed",
+            "started_utc": "2026-11-25T15:19:14.964789+00:00",
+            "exit_code": 0,
+            "finished_utc": "2026-11-25T15:19:15.063886+00:00",
+            "elapsed_s": 0.09869803790934384
+          },
+          {
+            "id": "reproduction",
+            "purpose": "Verify archived source, patch and link identities",
+            "argv": [
+              "/usr/bin/python3",
+              "-B",
+              "-m",
+              "rpcbench.build.check_reproduction"
+            ],
+            "log": "reproduction.log",
+            "status": "passed",
+            "started_utc": "2026-11-25T15:19:15.065171+00:00",
+            "exit_code": 0,
+            "finished_utc": "2026-11-25T15:19:15.118750+00:00",
+            "elapsed_s": 0.052978052059188485
+          },
+          {
+            "id": "build",
+            "purpose": "Configure and compile the selected native targets",
+            "argv": [
+              "/opt/rpc-layout-v2-20261125-yHYPaX/repo/build.sh",
+              "--profile",
+              "full",
+              "--build-dir",
+              "/opt/rpc-layout-v2-20261125-yHYPaX/build",
+              "--python",
+              "/usr/bin/python3",
+              "--preset",
+              "tiantiyun",
+              "--jobs",
+              "10"
+            ],
+            "log": "build.log",
+            "status": "passed",
+            "started_utc": "2026-11-25T15:19:15.120139+00:00",
+            "exit_code": 0,
+            "finished_utc": "2026-11-25T15:19:17.363721+00:00",
+            "elapsed_s": 2.2429477639961988
+          },
+          {
+            "id": "ut-python",
+            "purpose": "Run isolated Python contracts and expected failure controls",
+            "argv": [
+              "/usr/bin/python3",
+              "-B",
+              "/opt/rpc-layout-v2-20261125-yHYPaX/repo/tools/check_modules.py",
+              "test",
+              "--out",
+              "/opt/rpc-layout-v2-20261125-yHYPaX/full/ut-python"
+            ],
+            "log": "ut-python.log",
+            "status": "passed",
+            "started_utc": "2026-11-25T15:19:17.365215+00:00",
+            "exit_code": 0,
+            "finished_utc": "2026-11-25T15:19:54.276797+00:00",
+            "elapsed_s": 36.91087611904368
+          },
+          {
+            "id": "ut-cpp",
+            "purpose": "Check native contracts, histograms and negative controls",
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/opt/rpc-layout-v2-20261125-yHYPaX/build",
+              "--output-on-failure",
+              "--no-tests=error",
+              "-L",
+              "^UT$",
+              "--output-junit",
+              "/opt/rpc-layout-v2-20261125-yHYPaX/full/ut-cpp.xml"
+            ],
+            "log": "ut-cpp.log",
+            "status": "passed",
+            "started_utc": "2026-11-25T15:19:54.279565+00:00",
+            "exit_code": 0,
+            "finished_utc": "2026-11-25T15:19:54.448586+00:00",
+            "elapsed_s": 0.16810649586841464
+          },
+          {
+            "id": "st",
+            "purpose": "Exercise real RPC/IPC endpoints and lifecycle under CTest",
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/opt/rpc-layout-v2-20261125-yHYPaX/build",
+              "--output-on-failure",
+              "--no-tests=error",
+              "-L",
+              "^ST$",
+              "--output-junit",
+              "/opt/rpc-layout-v2-20261125-yHYPaX/full/st.xml"
+            ],
+            "log": "st.log",
+            "status": "passed",
+            "started_utc": "2026-11-25T15:19:54.450335+00:00",
+            "exit_code": 0,
+            "finished_utc": "2026-11-25T15:21:16.450752+00:00",
+            "elapsed_s": 81.99946713703685
+          },
+          {
+            "id": "benchmark",
+            "purpose": "Run the declared matrix and validate per-case results",
+            "argv": [
+              "/usr/bin/python3",
+              "-B",
+              "/opt/rpc-layout-v2-20261125-yHYPaX/repo/bench.py",
+              "run",
+              "/opt/rpc-layout-v2-20261125-yHYPaX/full/benchmark-config.json",
+              "--out",
+              "/opt/rpc-layout-v2-20261125-yHYPaX/full/benchmark"
+            ],
+            "log": "benchmark.log",
+            "status": "passed",
+            "started_utc": "2026-11-25T15:21:16.478166+00:00",
+            "exit_code": 0,
+            "finished_utc": "2026-11-25T15:31:53.824019+00:00",
+            "elapsed_s": 637.3456126961391
+          }
+        ],
+        "build_receipt": {
+          "path": "build-receipt.json",
+          "sha256": "889d0734db75cea00cd9fc78512d3d9137dde403b047840ddecd2361cccaf0c9"
+        },
+        "benchmark": {
+          "manifest": "benchmark/manifest.json",
+          "report": "benchmark/index.html",
+          "run_id": "31ec31446cb4477794ef384855965b8c"
+        },
+        "finished_utc": "2026-11-25T15:31:53.826940+00:00",
+        "elapsed_s": 758.9005201470573
+      },
+      "ut_python_count": 367,
+      "ut_cpp_cases": [
+        "rpc_histogram_test",
+        "rpc_core_contract_test",
+        "rpc_result_contracts",
+        "rpc_caller_io_drain",
+        "rpc_caller_io_drain_negative"
+      ],
+      "st_cases": [
+        "ipc_blocking_lifecycle",
+        "ipc_adaptive_lifecycle",
+        "rpc_brpc_smoke",
+        "rpc_coro_smoke",
+        "rpc_coro_pooled_smoke",
+        "rpc_caller_io_asio",
+        "rpc_caller_io_lifecycle",
+        "rpc_coro_mixed_smoke",
+        "rpc_coro_pipeline_checks",
+        "rpc_coro_pipeline_lifecycle"
+      ],
+      "benchmark": {
+        "run_id": "31ec31446cb4477794ef384855965b8c",
+        "cases": 108,
+        "cohorts": 12,
+        "verified_raw_count": 108,
+        "errors": 0,
+        "min_samples_per_case": 74883,
+        "started_utc": "2026-11-25T15:21:16.595760+00:00",
+        "finished_utc": "2026-11-25T15:31:53.751513+00:00",
+        "elapsed_s": 637.1557786581106,
+        "config_sha256": "99c90aa07cdb1a17a5ba56514588a7e5c15b29e9c6d0fe780d25c3ce99b10188",
+        "dataset_sha256": "ef25472587ab59e0ed61df012a66e077eb5acbfcab4e8c097c1f127c62363463",
+        "leaderboard_sha256": "4642830040b923cbce987d94982e04c153d13d8588e8e9e2a09311dcc1d7c103",
+        "summary_sha256": "a69851f49d2c61a0621330043e3f93131594255f48bfc59d4e7fbee8a063d24b",
+        "c32_payload64": [
+          {
+            "engine": "brpc",
+            "workers": 4,
+            "runs": 3,
+            "metrics": {
+              "cores": {
+                "median": 1.5286784043359083,
+                "min": 1.5211229552394923,
+                "max": 1.5376802762791388
+              },
+              "cpu_us_per_request": {
+                "median": 27.09351077474884,
+                "min": 26.65252770574316,
+                "max": 27.472907452520044
+              },
+              "max_us": {
+                "median": 2418.603,
+                "min": 1993.558,
+                "max": 3958.581
+              },
+              "p50_us": {
+                "median": 490,
+                "min": 485,
+                "max": 496
+              },
+              "p999_us": {
+                "median": 1760,
+                "min": 1728,
+                "max": 1824
+              },
+              "p99_us": {
+                "median": 1680,
+                "min": 1664,
+                "max": 1728
+              },
+              "pss_mib": null,
+              "rps": {
+                "median": 57429.694,
+                "min": 56371.228,
+                "max": 58738.605
+              },
+              "rss_mib": {
+                "median": 78.78515625,
+                "min": 77.5,
+                "max": 79.38671875
+              },
+              "samples": {
+                "median": 172301,
+                "min": 169124,
+                "max": 176227
+              }
+            }
+          },
+          {
+            "engine": "coro",
+            "workers": 4,
+            "runs": 3,
+            "metrics": {
+              "cores": {
+                "median": 6.113187548806089,
+                "min": 6.100894039285846,
+                "max": 6.114150818650455
+              },
+              "cpu_us_per_request": {
+                "median": 20.780730324588706,
+                "min": 20.755730557196735,
+                "max": 20.814831096611222
+              },
+              "max_us": {
+                "median": 449.767,
+                "min": 448.979,
+                "max": 493.58
+              },
+              "p50_us": {
+                "median": 105,
+                "min": 105,
+                "max": 105
+              },
+              "p999_us": {
+                "median": 282,
+                "min": 193,
+                "max": 308
+              },
+              "p99_us": {
+                "median": 132,
+                "min": 130,
+                "max": 133
+              },
+              "pss_mib": null,
+              "rps": {
+                "median": 299857.707,
+                "min": 298742.054,
+                "max": 300138.507
+              },
+              "rss_mib": {
+                "median": 15.3359375,
+                "min": 15.27734375,
+                "max": 21.37109375
+              },
+              "samples": {
+                "median": 899600,
+                "min": 896252,
+                "max": 900436
+              }
+            }
+          },
+          {
+            "engine": "boost-block",
+            "workers": 1,
+            "runs": 3,
+            "metrics": {
+              "cores": {
+                "median": 1.7081983897849404,
+                "min": 1.6899778442866322,
+                "max": 1.708533537035884
+              },
+              "cpu_us_per_request": {
+                "median": 1.2636759560628315,
+                "min": 1.2618000345225728,
+                "max": 1.2830705553889312
+              },
+              "max_us": {
+                "median": 1271.678,
+                "min": 996.481,
+                "max": 1902.401
+              },
+              "p50_us": {
+                "median": 11,
+                "min": 11,
+                "max": 11
+              },
+              "p999_us": {
+                "median": 33,
+                "min": 30,
+                "max": 34
+              },
+              "p99_us": {
+                "median": 20,
+                "min": 18,
+                "max": 21
+              },
+              "pss_mib": {
+                "median": 67.5419921875,
+                "min": 67.5419921875,
+                "max": 67.5458984375
+              },
+              "rps": {
+                "median": 1353701.912,
+                "min": 1345897.477,
+                "max": 1366190.733
+              },
+              "rss_mib": {
+                "median": 72.5,
+                "min": 72.5,
+                "max": 72.5
+              },
+              "samples": {
+                "median": 4061111,
+                "min": 4037693,
+                "max": 4098580
+              }
+            }
+          },
+          {
+            "engine": "boost-poll",
+            "workers": 1,
+            "runs": 3,
+            "metrics": {
+              "cores": {
+                "median": 1.985245196690308,
+                "min": 1.9849813124894902,
+                "max": 1.9859983516076278
+              },
+              "cpu_us_per_request": {
+                "median": 1.2365130259862345,
+                "min": 1.2290553748853492,
+                "max": 1.270981151173404
+              },
+              "max_us": {
+                "median": 1224.789,
+                "min": 1142.412,
+                "max": 2060.102
+              },
+              "p50_us": {
+                "median": 10,
+                "min": 10,
+                "max": 10
+              },
+              "p999_us": {
+                "median": 30,
+                "min": 29,
+                "max": 31
+              },
+              "p99_us": {
+                "median": 15,
+                "min": 14,
+                "max": 16
+              },
+              "pss_mib": {
+                "median": 67.5400390625,
+                "min": 67.5380859375,
+                "max": 67.5478515625
+              },
+              "rps": {
+                "median": 1622601.682,
+                "min": 1578753.6,
+                "max": 1633216.662
+              },
+              "rss_mib": {
+                "median": 72.5,
+                "min": 72.5,
+                "max": 72.5
+              },
+              "samples": {
+                "median": 4867808,
+                "min": 4736263,
+                "max": 4899658
+              }
+            }
+          },
+          {
+            "engine": "iox-block",
+            "workers": 1,
+            "runs": 3,
+            "metrics": {
+              "cores": {
+                "median": 1.93158712093217,
+                "min": 1.9284760766376479,
+                "max": 1.9519217573294867
+              },
+              "cpu_us_per_request": {
+                "median": 4.82389152323559,
+                "min": 4.79701006255723,
+                "max": 4.902388542907512
+              },
+              "max_us": {
+                "median": 1693.792,
+                "min": 1592.103,
+                "max": 2608.655
+              },
+              "p50_us": {
+                "median": 38,
+                "min": 38,
+                "max": 39
+              },
+              "p999_us": {
+                "median": 114,
+                "min": 110,
+                "max": 125
+              },
+              "p99_us": {
+                "median": 55,
+                "min": 54,
+                "max": 56
+              },
+              "pss_mib": {
+                "median": 83.0009765625,
+                "min": 82.998046875,
+                "max": 83.00390625
+              },
+              "rps": {
+                "median": 406984.021,
+                "min": 397630.956,
+                "max": 408984.496
+              },
+              "rss_mib": {
+                "median": 95.0,
+                "min": 94.375,
+                "max": 95.0
+              },
+              "samples": {
+                "median": 1220962,
+                "min": 1192903,
+                "max": 1226954
+              }
+            }
+          },
+          {
+            "engine": "iox-poll",
+            "workers": 1,
+            "runs": 3,
+            "metrics": {
+              "cores": {
+                "median": 1.9855527149329335,
+                "min": 1.9850234708815988,
+                "max": 1.9859255836079552
+              },
+              "cpu_us_per_request": {
+                "median": 3.910813590619398,
+                "min": 3.856710902173774,
+                "max": 3.9179279279865615
+              },
+              "max_us": {
+                "median": 1751.179,
+                "min": 1076.8,
+                "max": 2562.46
+              },
+              "p50_us": {
+                "median": 32,
+                "min": 32,
+                "max": 32
+              },
+              "p999_us": {
+                "median": 82,
+                "min": 73,
+                "max": 88
+              },
+              "p99_us": {
+                "median": 46,
+                "min": 45,
+                "max": 47
+              },
+              "pss_mib": {
+                "median": 82.998046875,
+                "min": 82.994140625,
+                "max": 83.0
+              },
+              "rps": {
+                "median": 513029.75,
+                "min": 512161.371,
+                "max": 520442.798
+              },
+              "rss_mib": {
+                "median": 95.0,
+                "min": 95.0,
+                "max": 95.0
+              },
+              "samples": {
+                "median": 1539091,
+                "min": 1536491,
+                "max": 1561340
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "bazel_first_attempt": {
+    "exit_code": 1,
+    "failure": "Compiler wrapper ccache temporary directory was read-only in the Bazel sandbox.",
+    "log_sha256": "52e006a814cc6999d352fb2d55dac889f84abbeef8c4e5ee62348dbb31b8f28c"
+  },
+  "bazel_system_gcc_retry": {
+    "exit_code": 0,
+    "passed": 13,
+    "command": "/opt/rpc-framework-lab-tiantiyun-20261108/tools/bazel-7.4.1 --output_user_root=/opt/rpc-layout-v2-20261125-yHYPaX/bazel-user --host_jvm_args=-Xmx4g test --jobs=12 --lockfile_mode=error --repository_cache=/opt/rpc-framework-lab-tiantiyun-20261108/bazel-cache --distdir=/opt/rpc-framework-lab-tiantiyun-20261108/bazel-dist --repo_env=CC=/usr/bin/gcc --repo_env=CXX=/usr/bin/g++ --action_env=CCACHE_DISABLE=1 --test_output=errors --build_tests_only //:all",
+    "compiler": "gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+    "started_utc": "2026-11-25T15:34:00Z",
+    "finished_utc": "2026-11-25T15:38:05Z",
+    "log_sha256": "fd5b75a742a3169adcd89c6d13b349a518d930088a8f09151676dd6ae91425ae"
+  },
+  "standalone_ipc": {
+    "exit_code": 0,
+    "st_cases": [
+      "ipc_blocking_lifecycle",
+      "ipc_adaptive_lifecycle"
+    ],
+    "commands": [
+      "cmake -S repro/ipc -B /opt/rpc-layout-v2-20261125-yHYPaX/legacy-ipc-verify/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DCMAKE_PREFIX_PATH=/home/cache/rpc-ipc-iceoryx2-20261111/install -DBOOST_HEADERS=/opt/rpc-ipc-validation-20261111/deps/boost_1_87_0 -DCPP_IPC_SOURCE=/opt/rpc-ipc-validation-20261111/deps/cpp-ipc-2e28547cd32b22c2e1f2c85d22d0882810838503 -DCPP_IPC_LIBRARY=/opt/rpc-ipc-validation-20261111/build-gcc11/cpp-ipc/lib/libipc.a",
+      "cmake --build /opt/rpc-layout-v2-20261125-yHYPaX/legacy-ipc-verify/build --parallel 4",
+      "ctest --test-dir /opt/rpc-layout-v2-20261125-yHYPaX/legacy-ipc-verify/build --no-tests=error --output-on-failure --output-junit /opt/rpc-layout-v2-20261125-yHYPaX/legacy-ipc-verify/st.xml"
+    ],
+    "started_utc": "2026-11-25T15:37:17Z",
+    "finished_utc": "2026-11-25T15:38:26Z",
+    "report_sha256": "f5d11de5a3548627c0248d3e7328edbd205596f4be30e2fbe9da1da612568e9d"
+  },
+  "supplemental_receipts_archive_sha256": "f76722a872cf116ba2220cf8bca9037950db33c489fd8d05c6d7c9711de08d58",
+  "benchmark_report_browser": {
+    "result": "passed",
+    "summary_rows": 36,
+    "cohorts": 12,
+    "metrics": [
+      "p99_us",
+      "p999_us",
+      "rps",
+      "cores"
+    ],
+    "concurrencies": [
+      1,
+      32,
+      128
+    ]
+  }
+}

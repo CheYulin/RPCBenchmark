@@ -1,0 +1,59 @@
+{
+  "baseline_revision": "687a52cf3b1bf5e224566a78f57bdaf8e7ca066f",
+  "revision": "00c2f8712da4f65ce7e14a11b403c0cd1fba0d2f",
+  "experiments": {
+    "ipc-c32.json": {
+      "expected_cases": 72,
+      "equivalent_invocation_parameters": true,
+      "entrypoints": [
+        "$REPO/tools/run_ipc_adaptive.py",
+        "$REPO/tools/run_ipc_adaptive.py"
+      ]
+    },
+    "ipc-c32.yaml": {
+      "expected_cases": 72,
+      "equivalent_invocation_parameters": true,
+      "entrypoints": [
+        "$REPO/tools/run_ipc_adaptive.py",
+        "$REPO/tools/run_ipc_adaptive.py"
+      ]
+    },
+    "ipc-leaderboard.json": {
+      "expected_cases": 72,
+      "equivalent_invocation_parameters": true,
+      "entrypoints": [
+        "$REPO/tools/run_ipc_blocking.py"
+      ]
+    },
+    "native-pipeline.json": {
+      "expected_cases": 36,
+      "equivalent_invocation_parameters": true,
+      "entrypoints": [
+        "$REPO/tools/run_native_pipeline.py"
+      ]
+    },
+    "native-rpc-leaderboard.json": {
+      "expected_cases": 36,
+      "equivalent_invocation_parameters": true,
+      "entrypoints": [
+        "$REPO/tools/run_matrix.py"
+      ]
+    },
+    "runner-smoke.json": {
+      "expected_cases": 6,
+      "equivalent_invocation_parameters": true,
+      "entrypoints": [
+        "$REPO/tools/run_ipc_adaptive.py",
+        "$REPO/tools/run_ipc_blocking.py",
+        "$REPO/tools/run_matrix.py"
+      ]
+    }
+  },
+  "frozen_artifacts": 123,
+  "source_aliases": 51,
+  "legacy_paths_retained": 308,
+  "legacy_files_with_identical_git_blobs": 197,
+  "legacy_files_with_updated_content": 60,
+  "legacy_links_with_identical_target_sha256": 51,
+  "language_constraints": "passed"
+}

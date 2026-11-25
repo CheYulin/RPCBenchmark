@@ -1,0 +1,27 @@
+{
+  "url": "https://yche.me/design/rpcbenchmark-reproducible-layout-20261125.html",
+  "site_commit": "4ed2f5b27f3052ef456785494f073cebf79472e9",
+  "checks": [
+    {
+      "viewport": 1440,
+      "chapters": 6,
+      "diagrams": 2,
+      "navigation": "passed"
+    },
+    {
+      "viewport": 900,
+      "chapters": 6,
+      "diagrams": 2,
+      "navigation": "passed"
+    },
+    {
+      "viewport": 390,
+      "chapters": 6,
+      "diagrams": 2,
+      "navigation": "passed"
+    },
+    {
+      "home_search": "passed"
+    }
+  ]
+}

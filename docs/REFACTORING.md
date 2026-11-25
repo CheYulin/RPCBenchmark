@@ -6,7 +6,7 @@
 
 第二轮交付三个可执行结果。C/C++ 与 Python 各有唯一源码根，现有实验能从干净 checkout 复现，根目录提供 `build.sh` 与一键验收入口 `verify.sh`。
 
-目前 `src/rpcbench` 混放 Python 与 BPF C 源码，Python 编排又分散在 `benchlib`。直接移除 `supplemental/` 会让两个 IPC runner、native pipeline、IPC CMake、测试目录清单和 SDK 锁定源码闭包丢失。迁移完成后按新目录执行这些路径，并逐项核对历史实验的依赖、补丁和口径。
+在基线中，`src/rpcbench` 混放 Python 与 BPF C 源码，Python 编排又分散在 `benchlib`。直接移除 `supplemental/` 会让两个 IPC runner、native pipeline、IPC CMake、测试目录清单和 SDK 锁定源码闭包丢失。迁移完成后按新目录执行这些路径，并逐项核对历史实验的依赖、补丁和口径。
 
 ## 2. 模块与依赖
 

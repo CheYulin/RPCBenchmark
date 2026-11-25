@@ -1,0 +1,101 @@
+{
+  "revision": "00c2f8712da4f65ce7e14a11b403c0cd1fba0d2f",
+  "host": "tiantiyun-80c128g",
+  "started_utc": "2026-11-25T15:32:10Z",
+  "finished_utc": "2026-11-25T15:32:14Z",
+  "formal_finished_utc": "2026-11-25T15:32:07Z",
+  "controller_exit": 0,
+  "runtime_binding": {
+    "kernel": "5.14.0-514.el9.x86_64",
+    "bcc": "0.35.0",
+    "header_sha256": {
+      "include/linux/kconfig.h": "6f15b861a406ea47871edf94e0a3381384b02472c000f4a8607c0c1dc1e0e6d3",
+      "include/generated/autoconf.h": "476328f68b940d4094b334d448c0d2aed8df4f7c3f7157fd7abcefaf78ba5ce6",
+      "include/generated/utsrelease.h": "5ac3f5e20721018f52a43e95c7c94ffa25eba421a3c2c2acb9fec50736f40bbd",
+      "include/generated/uapi/linux/version.h": "fa07532fcc00a74e80393a53010fcc26a46a0cf8b733c040ebfb470e9ca50758",
+      "include/linux/types.h": "ace8f0a7630a784b66a301abdf015bee51446899ac99336ecf2d0c29725057bf"
+    },
+    "affinity": [
+      35
+    ],
+    "net_ns": "net:[4026534095]",
+    "mount_ns": "mnt:[4026534094]",
+    "python": "/opt/rpc-layout-v2-20261125-yHYPaX/repo/python/rpcbench/observe/pod.py",
+    "bpf_c": "/opt/rpc-layout-v2-20261125-yHYPaX/repo/src/observe/bpf/observe.bpf.c"
+  },
+  "source_sha256": {
+    "/opt/rpc-layout-v2-20261125-yHYPaX/repo/repro/ds-rpc-capture/observe-pod/observer.py": "b71901e471c76a824e347b860db8f2fe1c435182c0c2cfb199a9a82ada06a233",
+    "/opt/rpc-layout-v2-20261125-yHYPaX/repo/repro/ds-rpc-capture/observe-pod/contracts.py": "75f59a92f14939410f58fe926cee8cc65b742bb6449f776e2621c9089f72e308",
+    "/opt/rpc-layout-v2-20261125-yHYPaX/repo/repro/ds-rpc-capture/observe-pod/fixture.cpp": "1c945985a0ab0aef5b1f233ef5db23e5d931fb3c2dff350595f32063224c44ad",
+    "/opt/rpc-layout-v2-20261125-yHYPaX/repo/src/capture/abi/capture_observe.h": "a9b2208e937dcea650443755759744eecbd355e0f7cb8b668209fe3a8cb0fc3a",
+    "/opt/rpc-layout-v2-20261125-yHYPaX/repo/src/capture/abi/capture_abi.h": "d8a60b80a6cfbe4b2055a0ac8c1848a25ead7057556a73f3489bd4c378ca1a2c",
+    "/opt/rpc-layout-v2-20261125-yHYPaX/repo/src/observe/bpf/observe.bpf.c": "8641e4355d225a6a7090559ae62dff0f006de581b3aa3065b77f2a5e4168933f",
+    "/opt/rpc-layout-v2-20261125-yHYPaX/repo/python/rpcbench/__init__.py": "ebb1288b4d6efe21085657e5b76cdde114aba813f8f569b91da3b7943ca2d77f",
+    "/opt/rpc-layout-v2-20261125-yHYPaX/repo/python/rpcbench/observe/__init__.py": "0bb22fd31c76d3b2b972673025337b83fd32e4c370daf117696e22cd5569f90b",
+    "/opt/rpc-layout-v2-20261125-yHYPaX/repo/python/rpcbench/observe/pod.py": "4982e48b71bd9c22c63daa4137595796287324c23d0ffcdd6da4a88fd8ae7b99",
+    "/opt/rpc-layout-v2-20261125-yHYPaX/repo/python/rpcbench/analysis/__init__.py": "f6e97c471023d98296a920e85116396f590ba7bb83f66f4bf6793189d9ca0a16",
+    "/opt/rpc-layout-v2-20261125-yHYPaX/repo/python/rpcbench/analysis/pod.py": "3f7f5e02ff62f4d85637782793edfe19c0568ba170630ef98e5279cff7efe878",
+    "/opt/rpc-layout-v2-20261125-yHYPaX/repo/python/rpcbench/analysis/selection.py": "6ee8085ba49143271bc9c86dbd5ba5687461a3767ec93bd1c7346d5b569745ee"
+  },
+  "source_and_binary_prepost_verified": true,
+  "binary_sha256": "77089e16c1ac654cd2e2b0b5bbf8bb897a3c87c2db55c950b7968c5c5338d184",
+  "owned_children_cleaned": 5,
+  "stages": [
+    {
+      "stage": "normal",
+      "status": "PASS_FIXTURE_ONLY",
+      "records": 64,
+      "native_callback_bytes": 76,
+      "SDK": false,
+      "performance": false,
+      "unlisted_tid": 1557213,
+      "target_identity": {
+        "pid": 1557180,
+        "tid": 1557180,
+        "startticks": 139541316,
+        "ppid": 1557177
+      },
+      "counters": {
+        "allowed_seen": 64,
+        "read_failed": 0,
+        "submit_succeeded": 64,
+        "submit_failed": 0
+      },
+      "lost_callbacks": 0,
+      "remaining_perf_FDs": {},
+      "explicit_detach_before_drain": true,
+      "negative_expected": false,
+      "reader_exception": null
+    },
+    {
+      "stage": "readfail",
+      "status": "PASS_FIXTURE_ONLY",
+      "records": 64,
+      "native_callback_bytes": 76,
+      "SDK": false,
+      "performance": false,
+      "unlisted_tid": 1557306,
+      "target_identity": {
+        "pid": 1557273,
+        "tid": 1557273,
+        "startticks": 139541447,
+        "ppid": 1557177
+      },
+      "counters": {
+        "allowed_seen": 96,
+        "read_failed": 32,
+        "submit_succeeded": 64,
+        "submit_failed": 0
+      },
+      "lost_callbacks": 0,
+      "remaining_perf_FDs": {},
+      "explicit_detach_before_drain": true,
+      "negative_expected": true,
+      "reader_exception": "RuntimeError('read_failed during capture')"
+    }
+  ],
+  "raw_result": "/opt/rpc-layout-v2-pod-TM80eb/evidence/result.json",
+  "raw_result_sha256": "0f40fca129697cc4a898ebd38a6f08849e76b2140d259b3d34d03cfd3fe711e5",
+  "SDK": false,
+  "performance": false
+}

@@ -120,8 +120,6 @@ substitute the appropriate CPU sets. The profiling command in
 
 ## 源码功能模块与开发视图
 
-从 [开发视图](docs/DEVELOPMENT.md) 查看 `src` 功能模块、构建依赖、`tests/unit` / `tests/integration` 的职责及 复现实验归档。实验领域目录索引不能替代源码架构。
+查看源码模块、构建依赖、UT/ST 和复现入口。[开发视图](docs/DEVELOPMENT.md) · [重构方案](docs/REFACTORING.md) · [在线设计文档](https://yche.me/design/rpcbenchmark-reproducible-layout-20261125.html)
 
-重构方案：[在线设计文档](https://yche.me/design/rpcbenchmark-refactoring-20261125.html) · [仓库文档](docs/REFACTORING.md)。
-
-全仓重构的模块归属、UT/ST 目的、运行证据及性能曲线见 [验证报告](docs/benchmark/full-refactor-20261125/REPORT.md)。
+按源码版本核对迁移、验收结果和性能数据。[第二轮验收](docs/benchmark/repro-layout-20261125/REPORT.md) · [第一轮验收](docs/benchmark/full-refactor-20261125/REPORT.md)

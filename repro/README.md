@@ -22,6 +22,16 @@
 | `supplemental/ipc/build.sh` | `repro/ipc/build.sh`，原脚本身份在 `repro/ipc/frozen/build.sh` |
 | `supplemental/ipc/build-rpc-v2.sh` | `repro/ipc/build-rpc-v2.sh [NEW_BUILD_DIR]`，原配方在 `repro/ipc/frozen/build-rpc-v2.sh` |
 
+从仓库根目录复现 DataSystem core 组件时，用新路径执行源码 staging。编译参数和依赖锁见 [core 复现说明](coro-core-component/README.md)。
+
+```bash
+MODULE="$PWD/repro/coro-core-component"
+DS_SOURCE=/path/to/matching-datasystem-source
+BUILD=/path/to/new-component-build
+python3 "$MODULE/stage_sources.py" --datasystem-source "$DS_SOURCE" \
+  --core-compile-command /path/to/core-command.json --output "$BUILD"
+```
+
 SDK 路由、采集模式、负例、锁定编译参数和执行窗口以单项闭包的说明为准。仅重放历史数据时使用对应解析器和归档结果。重新生成结果时使用独立工作目录，并为新构建、运行和图表保存独立回执。[第一轮验收示例](../docs/benchmark/full-refactor-20261125/REPORT.md) · [早期模块审阅快照](MODULES.md)
 
 ## coro_rpc 线程位置与队头阻塞探针
