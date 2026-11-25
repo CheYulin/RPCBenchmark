@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 import sys
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "python"))
 sys.path.insert(0, str(ROOT / "tests"))
 from rpcbench.validation.native import parse_output, validate, counters
 from support.rpc_process import server, client

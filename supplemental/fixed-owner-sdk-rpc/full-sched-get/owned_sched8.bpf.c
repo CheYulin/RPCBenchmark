@@ -1,1 +1,0 @@
-../../../src/rpcbench/observe/owned_sched8.bpf.c

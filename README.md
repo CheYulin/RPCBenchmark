@@ -2,7 +2,7 @@
 
 两个二进制各自启动真实 RPC Server 和 Client，用同一个二进制 Echo 负载观测 Linux TCP 回环上的开销。运行时不依赖 YuanRong DataSystem 或 Mooncake 的服务进程。
 
-本机共享内存 IPC 的候选调研、独立 Echo 探针与对比边界见 [IPC 验证](supplemental/ipc/README.md)。
+本机共享内存 IPC 的候选调研、独立 Echo 探针与对比边界见 [IPC 验证](repro/ipc/README.md)。
 
 ## 源码锁定
 
@@ -12,6 +12,17 @@
 | yaLanTingLibs | [45c6463](https://github.com/alibaba/yalantinglibs/tree/45c6463c0afbcc46262e373effa30635be3846a0)，[Mooncake v0.3.14 的版本锁](https://github.com/kvcache-ai/Mooncake/blob/e1ea5d31bb5e46ff2df9f90e7c2fbaf52fcdee8c/mooncake-common/FindYLT.cmake)，GitHub 源码包 SHA256 `baa6b5c9ffcc0af8252742bba8f0fb9c6d37387c13b2ff5b26d29c6aaff6ee37` | coro_rpc + struct_pack，使用源码包自带 Asio 与 async_simple；可选应用 handler 线程池复现 `coro_io::post` 调度边界 |
 
 ## 构建和验收
+
+在 tiantiyun 上用锁定环境一键构建和验收。
+
+```bash
+./build.sh --preset tiantiyun
+./verify.sh --preset tiantiyun
+./verify.sh --profile smoke --preset tiantiyun
+```
+
+默认验收覆盖 UT、ST 和 108-case 正式比较。快速模式同样执行 UT、ST，并用 6 个 64B/C32 case 检查整个 benchmark 链路。`--profile core` 只运行核心构建与单元契约。`--benchmark-config FILE` 接受已有 YAML/JSON，并绑定本次构建中的通用产物。依赖与输出目录见 [构建说明](docs/BUILDING.md)，历史试验闭包见 [复现索引](repro/README.md)。
+
 
 ### CMake
 
@@ -103,13 +114,13 @@ substitute the appropriate CPU sets. The profiling command in
 
 ## Supplemental 模块与开发验证
 
-模块边界及测试分层见 [模块说明](supplemental/MODULES.md)。
+模块边界及测试分层见 [模块说明](repro/MODULES.md)。
 通过 `python3 tools/check_modules.py list` 查看模块，使用 `check` 核对目录归属，
 使用 `test --repo /path/to/latest-master --out results/module-check-new` 隔离运行已登记的离线测试。
 
 ## 源码功能模块与开发视图
 
-从 [开发视图](docs/DEVELOPMENT.md) 查看 `src` 功能模块、构建依赖、`tests/unit` / `tests/integration` 的职责及 supplemental 迁移路线。实验领域目录索引不能替代源码架构。
+从 [开发视图](docs/DEVELOPMENT.md) 查看 `src` 功能模块、构建依赖、`tests/unit` / `tests/integration` 的职责及 复现实验归档。实验领域目录索引不能替代源码架构。
 
 重构方案：[在线设计文档](https://yche.me/design/rpcbenchmark-refactoring-20261125.html) · [仓库文档](docs/REFACTORING.md)。
 

@@ -329,7 +329,7 @@ class Observer(unittest.TestCase):
         self.assertEqual(item.decoded, 0)
 
     def test_source_typed45bytes_padding_poison_model_not_bpf_execution(self):
-        text = Path(module.__file__).with_name('observe.bpf.c').read_text()
+        text = (module.BPF_SOURCE_ROOT / 'observe.bpf.c').read_text()
         fields = re.findall(r'READ_MEMBER\((\w+), (\d+)\);', text)
         layout = [('send_ns', 0, 'Q'), ('recv_ns', 8, 'Q'), ('method', 16, 'H'), ('failed', 18, 'B'),
                   ('controller_error', 20, 'i'), ('ds_error', 24, 'i'), ('server_processing_ns', 32, 'Q'),

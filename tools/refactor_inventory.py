@@ -7,14 +7,17 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
-from module_checks.registry import load, owner
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'python'))
+from rpcbench.suites.registry import load, owner
 
 ROOT = Path(__file__).resolve().parents[1]
 SUFFIXES = {'.py', '.cpp', '.cc', '.c', '.h', '.hpp', '.sh', '.js', '.css', '.inc', '.proto', '.cmake', '.bazel', '.bzl', '.patch'}
 
 
 def inventory(repo):
-    catalog = load(repo / 'supplemental/modules.json')
+    catalog = load(repo / 'experiments/modules.json')
     names = subprocess.check_output(['git', '-C', str(repo), 'ls-files', '-z', '--cached', '--others', '--exclude-standard']).decode().split('\0')
     rows = []
     for name in sorted(set(names) - {''}):
@@ -26,9 +29,9 @@ def inventory(repo):
             module = '/'.join(path.relative_to(repo).parts[:2]); disposition = 'canonical-review-required'
         elif name.startswith('tests/'):
             module = 'tests'; disposition = 'test-purpose-and-registration-review-required'
-        elif name.startswith('supplemental/'):
+        elif name.startswith('repro/'):
             module = domain or 'UNOWNED'; disposition = 'migrate-or-document-frozen-identity'
-        elif name.startswith(('benchlib/', 'tools/')):
+        elif name.startswith(('python/', 'tools/')):
             module = name.split('/')[0]; disposition = 'orchestration-review-required'
         else:
             module = 'build-or-entry'; disposition = 'review-required'

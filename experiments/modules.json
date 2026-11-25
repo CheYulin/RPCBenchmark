@@ -1,0 +1,806 @@
+{
+  "schema_version": 1,
+  "reviewed_main": "111ffc6f0d11895fb3b5c3e02ca6933e16e55745",
+  "scope": "Logical ownership and test purposes. Longest path wins. depends_on describes source or contract reuse.",
+  "index_files": [
+    "repro/README.md",
+    "repro/experiments.md",
+    "repro/MODULES.md",
+    "experiments/modules.json",
+    "repro/relocation.json"
+  ],
+  "modules": [
+    {
+      "id": "native-rpc",
+      "title": "原生 RPC 传输与执行模型",
+      "paths": [
+        "repro/native-pipeline.md",
+        "tools/run_native_pipeline.py",
+        "repro/coro-thread-probe.cpp",
+        "repro/run-coro-thread-probe.sh",
+        "repro/caller-owned-io",
+        "repro/native-bulk-io",
+        "repro/native-write256",
+        "repro/native-singleflight",
+        "repro/native-buffered-singleflight",
+        "repro/native-idle-coalescing",
+        "repro/native-server-poll",
+        "src",
+        "src/benchmark",
+        "src/execution",
+        "src/transports",
+        "src/workload",
+        "src/runtime",
+        "src/reporting",
+        "python/rpcbench/validation",
+        "tests/unit/benchmark",
+        "tests/unit/execution",
+        "tests/unit/validation",
+        "tests/integration/rpc",
+        "tests/integration/execution",
+        "tools/profile_one.sh",
+        "tools/run-host.sh",
+        "tools/run_matrix.py",
+        "tools/summarize.py"
+      ],
+      "docs": [
+        "repro/native-pipeline.md",
+        "repro/caller-owned-io/README.md",
+        "repro/native-bulk-io/gate_plan.md"
+      ],
+      "profiles": [
+        "pipeline",
+        "sync-caller",
+        "caller-owned-io",
+        "mixed-bulk",
+        "write256-rejected",
+        "singleflight-rejected",
+        "buffered-singleflight",
+        "idle-coalescing-rejected",
+        "native-server-poll",
+        "thread-probe"
+      ],
+      "offline_suites": [
+        {
+          "id": "pipeline-counters",
+          "path": "tests/unit/validation",
+          "pattern": "pipeline_counters_test.py",
+          "pythonpath": [],
+          "requires": [],
+          "timeout_seconds": 180,
+          "purpose": "拒绝错误的计数、lane 深度及样本归并。",
+          "level": "UT"
+        },
+        {
+          "id": "bulk-validator",
+          "path": "repro/native-bulk-io",
+          "pattern": "validator_test.py",
+          "pythonpath": [],
+          "requires": [],
+          "timeout_seconds": 180,
+          "purpose": "验证混合负载分组守恒、配对门槛和失败传播。",
+          "level": "UT"
+        }
+      ],
+      "depends_on": [],
+      "availability": "main",
+      "external_suites": [
+        {
+          "id": "cpp-core-histogram",
+          "level": "UT",
+          "sources": [
+            "tests/unit/benchmark/histogram_test.cpp",
+            "tests/unit/benchmark/core_contract_test.cpp"
+          ],
+          "purpose": "核对测量分桶、分位数、配置边界和核心报告统计。",
+          "command": "ctest --test-dir BUILD -R '^rpc_(histogram_test|core_contract_test)$' --output-on-failure",
+          "prerequisites": "启用 BUILD_TESTING 的新构建",
+          "expected_exit": 0
+        },
+        {
+          "id": "caller-drain-contract",
+          "level": "UT",
+          "sources": [
+            "tests/unit/execution/caller_io_drain_test.cpp"
+          ],
+          "purpose": "同一 fake IO 验证排空，提前报告 idle 的负例必须失败。",
+          "command": "ctest --test-dir BUILD -R '^rpc_caller_io_drain(_negative)?$' --output-on-failure",
+          "prerequisites": "启用 caller-owned IO 实验。CTest 使用 WILL_FAIL 包装负例。",
+          "expected_exit": 0,
+          "negative_cases": [
+            {
+              "case": "rpc_caller_io_drain_negative binary; checks=5 failures=4",
+              "expected_exit": 1
+            }
+          ]
+        },
+        {
+          "id": "caller-asio-ownership",
+          "level": "ST",
+          "sources": [
+            "tests/integration/execution/caller_io_asio_test.cpp"
+          ],
+          "purpose": "验证真实 Asio context 的回调继续执行、排空和资源收尾。",
+          "command": "ctest --test-dir BUILD -R ^rpc_caller_io_asio$ --output-on-failure",
+          "prerequisites": "启用 caller-owned IO 实验",
+          "expected_exit": 0
+        },
+        {
+          "id": "real-echo",
+          "level": "ST",
+          "sources": [
+            "tests/integration/rpc/smoke.py"
+          ],
+          "purpose": "核对 bRPC 与 coro 真实进程的字节、重复及服务端线程池路径。",
+          "command": "ctest --test-dir BUILD -R '^rpc_(brpc|coro|coro_pooled)_smoke$' --output-on-failure",
+          "prerequisites": "两个原生框架均已构建，回环 TCP 可用",
+          "expected_exit": 0
+        },
+        {
+          "id": "pipeline-lifecycle",
+          "level": "ST",
+          "sources": [
+            "tests/integration/rpc/pipeline_smoke.py",
+            "tests/integration/rpc/pipeline_lifecycle.py"
+          ],
+          "purpose": "核对连接、pipeline 深度、响应关联、超时、坏响应和端点不等候退出。",
+          "command": "ctest --test-dir BUILD -R '^rpc_coro_pipeline_(checks|lifecycle)$' --output-on-failure",
+          "prerequisites": "启用 native pipeline 并允许回环 TCP",
+          "expected_exit": 0,
+          "negative_cases": [
+            {
+              "case": "pipeline_lifecycle: stalled in-flight request",
+              "expected_exit": 1
+            },
+            {
+              "case": "pipeline_lifecycle: unreachable peer",
+              "expected_exit": 1
+            }
+          ]
+        },
+        {
+          "id": "caller-io-lifecycle",
+          "level": "ST",
+          "sources": [
+            "tests/integration/rpc/caller_io_smoke.py"
+          ],
+          "purpose": "核对独立 owner 的线程绑定、重连、排空和失败退出。",
+          "command": "ctest --test-dir BUILD -R ^rpc_caller_io_lifecycle$ --output-on-failure",
+          "prerequisites": "caller-owned IO 和 native pipeline 二进制，回环 TCP",
+          "expected_exit": 0,
+          "negative_cases": [
+            {
+              "case": "caller IO: corrupted reply",
+              "expected_exit": 1
+            },
+            {
+              "case": "caller IO: request timeout",
+              "expected_exit": 1
+            },
+            {
+              "case": "caller IO: connection failure",
+              "expected_exit": 1
+            }
+          ]
+        },
+        {
+          "id": "mixed-routing",
+          "level": "ST",
+          "sources": [
+            "tests/integration/rpc/mixed_smoke.py"
+          ],
+          "purpose": "核对混合负载路由（native / delegated）、返回统计及退出。",
+          "command": "ctest --test-dir BUILD -R ^rpc_coro_mixed_smoke$ --output-on-failure",
+          "prerequisites": "启用 native mixed 和 native pipeline 的新构建，回环 TCP",
+          "expected_exit": 0
+        },
+        {
+          "id": "native-experimental-invariants",
+          "level": "UT",
+          "sources": [
+            "tests/coro_write_chunk_test.cpp",
+            "repro/native-singleflight/singleflight_test.cpp",
+            "repro/native-buffered-singleflight/singleflight_test.cpp",
+            "repro/native-idle-coalescing/idle_timer_test.cpp",
+            "repro/native-server-poll/native_poll_pool_test.cpp"
+          ],
+          "purpose": "验证冻结写分块、单飞、idle 定时器及轮询归属实验的组件契约。",
+          "command": "按各实验 README 的构建命令使用相应冻结 patch 和 include tree",
+          "prerequisites": "隔离且版本匹配的 YLT 构建",
+          "expected_exit": 0
+        },
+        {
+          "id": "native-idle-close",
+          "level": "ST",
+          "sources": [
+            "repro/native-idle-coalescing/rpc_lifecycle_test.cpp"
+          ],
+          "purpose": "验证冻结的 idle coalescing 在真实回环请求、连接 churn、handler 与关闭时序下的行为。",
+          "command": "按 repro/native-idle-coalescing/README.md 执行",
+          "prerequisites": "锁定 YLT 源码、补丁和可用回环 TCP",
+          "expected_exit": 0
+        }
+      ]
+    },
+    {
+      "id": "sdk-workloads",
+      "title": "SDK 负载、到达策略与数据验收",
+      "paths": [
+        "repro/ds-latency30",
+        "repro/finite-sdk-rpc-diagnostic",
+        "repro/fixed-owner-sdk-rpc",
+        "src/workload/sdk",
+        "src/execution/admission",
+        "python/rpcbench/validation/sdk",
+        "python/rpcbench/build",
+        "python/rpcbench/workload",
+        "tests/unit/sdk"
+      ],
+      "docs": [
+        "repro/ds-latency30/README.md",
+        "repro/finite-sdk-rpc-diagnostic/README.md",
+        "repro/fixed-owner-sdk-rpc/README.md",
+        "repro/fixed-owner-sdk-rpc/README-bounded.md",
+        "repro/fixed-owner-sdk-rpc/owner8/README.md",
+        "repro/fixed-owner-sdk-rpc/owner8/queued/README.md"
+      ],
+      "profiles": [
+        "paced-preflight",
+        "finite-closed-loop",
+        "fixed32-strict",
+        "fixed32-bounded",
+        "owner8-strict",
+        "owner8-queued"
+      ],
+      "offline_suites": [
+        {
+          "id": "finite-contracts",
+          "path": "repro/finite-sdk-rpc-diagnostic",
+          "pattern": "test_*.py",
+          "pythonpath": [],
+          "requires": [],
+          "timeout_seconds": 180,
+          "purpose": "验证有限 closed-loop、计数守恒与 capture 身份。",
+          "level": "offline-contract"
+        },
+        {
+          "id": "fixed32-contracts",
+          "path": "repro/fixed-owner-sdk-rpc",
+          "pattern": "test_*.py",
+          "pythonpath": [],
+          "requires": [
+            "patch"
+          ],
+          "timeout_seconds": 180,
+          "purpose": "验证 strict/bounded 下校验、到达与欠账上限。",
+          "level": "offline-contract"
+        },
+        {
+          "id": "owner8-contracts",
+          "path": "repro/fixed-owner-sdk-rpc/owner8",
+          "pattern": "test_*.py",
+          "pythonpath": [
+            "repro/fixed-owner-sdk-rpc"
+          ],
+          "requires": [
+            "patch"
+          ],
+          "timeout_seconds": 180,
+          "purpose": "验证八 owner 的映射、配对身份和记录拒绝规则。",
+          "level": "offline-contract"
+        },
+        {
+          "id": "queued-contracts",
+          "path": "repro/fixed-owner-sdk-rpc/owner8/queued",
+          "pattern": "test_*.py",
+          "pythonpath": [
+            "repro/fixed-owner-sdk-rpc"
+          ],
+          "requires": [
+            "patch"
+          ],
+          "timeout_seconds": 180,
+          "purpose": "验证队列准入、完成及 debt 验收。",
+          "level": "offline-contract"
+        },
+        {
+          "id": "sdk-source-bundle",
+          "path": "tests/unit/sdk",
+          "pattern": "test_source_bundle.py",
+          "pythonpath": [],
+          "requires": [],
+          "timeout_seconds": 180,
+          "level": "UT",
+          "purpose": "验证源码摘要不匹配和 staging 期间的源码变化会被拒绝。"
+        }
+      ],
+      "depends_on": [
+        "capture"
+      ],
+      "availability": "main",
+      "external_suites": [
+        {
+          "id": "sdk-policy-cpp",
+          "level": "UT",
+          "sources": [
+            "tests/unit/sdk/run_policy_tests.py",
+            "tests/unit/sdk/paced/pacer_test.cpp",
+            "tests/unit/sdk/paced/planner_contract_test.cpp",
+            "tests/unit/sdk/paced/priming_gate_test.cpp",
+            "tests/unit/sdk/finite/plan_test.cpp",
+            "tests/unit/sdk/fixed/bounded_admission_test.cpp",
+            "tests/unit/sdk/owner8/owner8_profile_test.cpp",
+            "tests/unit/sdk/queued/owner8_queued_admission_test.cpp"
+          ],
+          "purpose": "用假时钟和隔离 staging 验证到达、priming、finite、bounded、owner8 和 queued 规则。",
+          "command": "python3 tests/unit/sdk/run_policy_tests.py --out NEW_EVIDENCE --compiler c++",
+          "prerequisites": "C++20 编译器和 patch",
+          "expected_exit": 0,
+          "negative_cases": [
+            {
+              "case": "pacing/old-contract-red",
+              "expected_exit": 1
+            },
+            {
+              "case": "priming/registered-ready-negative",
+              "expected_exit": 1
+            },
+            {
+              "case": "owner8-red",
+              "expected_exit": 1
+            },
+            {
+              "case": "queued8-red",
+              "expected_exit": 1
+            }
+          ]
+        },
+        {
+          "id": "sdk-legacy-guards",
+          "level": "UT",
+          "sources": [
+            "repro/ds-latency30/selection_test.cpp",
+            "repro/fixed-owner-sdk-rpc/tests/unit/arrival_loop_test.cpp",
+            "repro/fixed-owner-sdk-rpc/tests/unit/end_boundary_test.cpp",
+            "repro/fixed-owner-sdk-rpc/tests/unit/mode_snapshot_test.cpp",
+            "repro/fixed-owner-sdk-rpc/tests/unit/plan_test.cpp",
+            "repro/fixed-owner-sdk-rpc/tests/unit/session_test.cpp"
+          ],
+          "purpose": "验证冻结 selection 与 fixed-owner 的 deadline、mode、plan 和 session 契约。",
+          "command": "按 repro/ds-latency30/CAPTURE_README.md 和 repro/fixed-owner-sdk-rpc/tests/unit/README.md 分别构建执行",
+          "prerequisites": "锁定的实验源码与各测试要求的编译器",
+          "expected_exit": 0
+        },
+        {
+          "id": "sdk-worker-live",
+          "level": "ST",
+          "sources": [],
+          "purpose": "验证真实 SDK 与 Worker 的连通、READY、API 计数和 capture 窗口，再按相应 profile 核对失败与资源清理。",
+          "command": "按 repro/finite-sdk-rpc-diagnostic/README.md 及相应 fixed-owner profile 的已锁定产物和 smoke 计划执行",
+          "prerequisites": "版本匹配且可启动的 DataSystem SDK/Worker、隔离的 Linux 环境与配置",
+          "expected_exit": 0
+        }
+      ]
+    },
+    {
+      "id": "capture",
+      "title": "采集 ABI、核心和客户端 helper",
+      "paths": [
+        "repro/ds-rpc-capture",
+        "repro/ds-latency30/capture_abi.h",
+        "repro/ds-latency30/capture_helper.cpp",
+        "repro/ds-latency30/capture_helper.h",
+        "repro/ds-latency30/capture_observe.h",
+        "repro/ds-latency30/CAPTURE_README.md",
+        "src/capture",
+        "tests/unit/capture",
+        "tests/integration/capture"
+      ],
+      "docs": [
+        "repro/ds-rpc-capture/README.md",
+        "repro/ds-latency30/CAPTURE_README.md"
+      ],
+      "profiles": [
+        "capture-core",
+        "client-helper",
+        "frozen-ABI-snapshots"
+      ],
+      "offline_suites": [],
+      "depends_on": [],
+      "availability": "main",
+      "external_suites": [
+        {
+          "id": "capture-dso",
+          "level": "ST",
+          "sources": [
+            "tests/unit/capture/header_c.c",
+            "tests/integration/capture/run_dso.py",
+            "tests/integration/capture/driver.cpp"
+          ],
+          "purpose": "核对 C ABI、实际动态库边界、TLS owner、动态库可见性以及历史语义负例。",
+          "command": "python3 tests/integration/capture/run_dso.py --out NEW_EVIDENCE",
+          "prerequisites": "Linux、GNU 11 C/C++、nm、ldd",
+          "expected_exit": 0,
+          "negative_cases": [
+            {
+              "case": "old-admission-semantic-red",
+              "expected_exit": 1
+            },
+            {
+              "case": "split-tls-semantic-red",
+              "expected_exit": 1
+            },
+            {
+              "case": "allocation-semantic-red",
+              "expected_exit": 1
+            },
+            {
+              "case": "wrong-abi-rejected",
+              "expected_exit": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "observability",
+      "title": "离线分析、调度观察与实验埋点",
+      "paths": [
+        "repro/ds-rpc-capture/observe-pod",
+        "repro/sampled-api-scheduler",
+        "repro/fixed-owner-sdk-rpc/full-sched-get",
+        "repro/perf-usercpu",
+        "repro/server-request-markers",
+        "python/rpcbench/analysis",
+        "python/rpcbench/observe",
+        "src/reporting/diagnostics",
+        "tests/unit/observation",
+        "tests/unit/reporting",
+        "src/observe/bpf"
+      ],
+      "docs": [
+        "repro/ds-rpc-capture/observe-pod/README.md",
+        "repro/sampled-api-scheduler/README.md",
+        "repro/fixed-owner-sdk-rpc/full-sched-get/README.md",
+        "repro/perf-usercpu/README.md",
+        "repro/server-request-markers/README.md"
+      ],
+      "profiles": [
+        "pod-observer",
+        "sampled-scheduler",
+        "full-sched-get",
+        "perf-usercpu",
+        "server-request-markers"
+      ],
+      "offline_suites": [
+        {
+          "id": "pod-contracts",
+          "path": "tests/unit/observation/pod",
+          "pattern": "test_*.py",
+          "pythonpath": [
+            "python",
+            "tests/support"
+          ],
+          "requires": [],
+          "timeout_seconds": 180,
+          "purpose": "验证 POD 样本选择、时钟、连表和错误丢弃。",
+          "level": "offline-contract"
+        },
+        {
+          "id": "sampled-contracts",
+          "path": "tests/unit/observation/sampled",
+          "pattern": "test_*.py",
+          "pythonpath": [
+            "python",
+            "tests/support"
+          ],
+          "requires": [],
+          "timeout_seconds": 180,
+          "purpose": "验证采样调度事件解码、连接和采集器失败清理。",
+          "level": "offline-contract"
+        },
+        {
+          "id": "sched-contracts",
+          "path": "tests/unit/observation/full_sched",
+          "pattern": "test_*.py",
+          "pythonpath": [
+            "python",
+            "tests/support"
+          ],
+          "requires": [],
+          "timeout_seconds": 180,
+          "purpose": "验证 sched 事件归属、时间窗口与不完整证据。",
+          "level": "offline-contract"
+        },
+        {
+          "id": "perf-parser",
+          "path": "tests/unit/observation/perf",
+          "pattern": "test_*.py",
+          "pythonpath": [
+            "python",
+            "tests/support"
+          ],
+          "requires": [],
+          "timeout_seconds": 180,
+          "purpose": "验证 perf 调用栈、计权和丢失事件的解析。",
+          "level": "offline-contract"
+        }
+      ],
+      "depends_on": [
+        "capture",
+        "sdk-workloads"
+      ],
+      "availability": "main",
+      "external_suites": [
+        {
+          "id": "private-marker",
+          "level": "UT",
+          "sources": [
+            "tests/unit/reporting/private_request_marker_test.cpp"
+          ],
+          "purpose": "核对请求 marker 的采样、配对和溢出信息。",
+          "command": "按 repro/server-request-markers/README.md 编译 marker 测试并运行",
+          "prerequisites": "C++ 工具链",
+          "expected_exit": 0
+        },
+        {
+          "id": "pod-and-scheduler-live",
+          "level": "ST",
+          "sources": [
+            "repro/ds-rpc-capture/observe-pod/fixture.cpp"
+          ],
+          "purpose": "真实挂载 POD 与调度观察器，核对符号绑定、选样、丢失计数、退出前解绑和资源收尾。",
+          "command": "按 repro/ds-rpc-capture/observe-pod/README.md 和 repro/sampled-api-scheduler/README.md 执行 live fixture",
+          "prerequisites": "Linux BPF 工具链、经过校验的挂载权限、匹配 ABI 的二进制及可用内核事件",
+          "expected_exit": 0
+        }
+      ]
+    },
+    {
+      "id": "core-diagnostics",
+      "title": "DataSystem coro core 与 bthread 诊断",
+      "paths": [
+        "repro/coro-core-component",
+        "repro/bthread-init-order",
+        "src/transports/coro/diagnostics",
+        "src/runtime/diagnostics",
+        "src/execution/dispatch",
+        "tests/integration/execution/parent_bthread_dispatcher_test.cpp",
+        "tests/integration/execution/native_bthread_notify_batch_test.cpp"
+      ],
+      "docs": [
+        "repro/coro-core-component/README.md",
+        "repro/coro-core-component/parent-dispatch/README.md",
+        "repro/coro-core-component/native-notify/README.md",
+        "repro/bthread-init-order/README.md"
+      ],
+      "profiles": [
+        "shared-vs-per-owner",
+        "fixed-vs-closed",
+        "inline-dispatch",
+        "parent-dispatch",
+        "native-notify",
+        "bthread-init-order"
+      ],
+      "offline_suites": [],
+      "depends_on": [
+        "sdk-workloads"
+      ],
+      "availability": "main",
+      "external_suites": [
+        {
+          "id": "frozen-core-input",
+          "level": "UT",
+          "sources": [
+            "repro/coro-core-component/test_generate_core_variants.py",
+            "repro/coro-core-component/manual_cli_config.py"
+          ],
+          "purpose": "锁定源码摘要，验证生成的实验变体及命令行边界。",
+          "command": "按 repro/coro-core-component/README.md 的 component validation 命令执行",
+          "prerequisites": "锁定 DataSystem 源码、相关 probe 产物",
+          "expected_exit": 0
+        },
+        {
+          "id": "dispatch-components",
+          "level": "ST",
+          "sources": [
+            "tests/integration/execution/parent_bthread_dispatcher_test.cpp",
+            "tests/integration/execution/native_bthread_notify_batch_test.cpp"
+          ],
+          "purpose": "核对真实 bthread 调度、parent 执行上下文、通知批处理和失败语义。",
+          "command": "按 repro/coro-core-component/README.md 的 parent-dispatch 和 native-notify 测试命令执行",
+          "prerequisites": "Linux、经校验的 DataSystem/bthread 编译依赖",
+          "expected_exit": 0
+        }
+      ]
+    },
+    {
+      "id": "ipc",
+      "title": "本地 IPC 传输、等待策略和历史报告",
+      "paths": [
+        "repro/ipc",
+        "src/transports/ipc",
+        "tests/integration/ipc",
+        "tools/summarize_ipc_campaign.py",
+        "python/rpcbench/runners/ipc",
+        "tools/run_ipc_adaptive.py",
+        "tools/run_ipc_blocking.py"
+      ],
+      "docs": [
+        "repro/ipc/README.md",
+        "repro/ipc/BLOCKING.md",
+        "repro/ipc/ADAPTIVE.md"
+      ],
+      "profiles": [
+        "c1-probe",
+        "concurrency-matrix",
+        "blocking",
+        "adaptive",
+        "single-poll",
+        "adaptive-c32"
+      ],
+      "offline_suites": [],
+      "depends_on": [],
+      "availability": "main",
+      "external_suites": [
+        {
+          "id": "ipc-wait-lifecycle",
+          "level": "ST",
+          "sources": [
+            "tests/integration/ipc/wait_lifecycle.py"
+          ],
+          "purpose": "核对等待与唤醒、退出时延、名称复用及对端暂停后的请求超时。",
+          "command": "python3 tests/integration/ipc/wait_lifecycle.py BUILD NEW_EVIDENCE --strategy blocking 或 adaptive",
+          "prerequisites": "Linux 与对应的 Boost MQ、iceoryx2 产物",
+          "expected_exit": 0,
+          "negative_cases": [
+            {
+              "case": "idle stopped-peer request timeout",
+              "expected_exit": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "title": "历史业务性能实验记录",
+      "paths": [
+        "repro/datasystem-capacity-20261116"
+      ],
+      "docs": [
+        "repro/datasystem-capacity-20261116/README.md"
+      ],
+      "profiles": [
+        "sdk-capacity-tail-regression"
+      ],
+      "offline_suites": [],
+      "depends_on": [],
+      "availability": "main"
+    },
+    {
+      "id": "verification",
+      "title": "配置、验证编排与报告",
+      "paths": [
+        "bench.py",
+        "python/rpcbench/benchmark",
+        "experiments",
+        "tests",
+        "tools",
+        "requirements-benchmark-yaml.txt",
+        "CMakeLists.txt",
+        "BUILD.bazel",
+        "MODULE.bazel",
+        "MODULE.bazel.lock",
+        "yalantinglibs.BUILD.bazel",
+        ".bazelrc",
+        ".bazelversion",
+        "python/rpcbench/runners",
+        "build.sh",
+        "verify.sh",
+        "cmake",
+        "python/rpcbench/verification.py",
+        "python/rpcbench/suites",
+        "python/rpcbench/__init__.py"
+      ],
+      "docs": [
+        "docs/benchmark/README.md",
+        "tests/README.md"
+      ],
+      "profiles": [
+        "configuration",
+        "evidence",
+        "acceptance",
+        "leaderboard",
+        "history"
+      ],
+      "offline_suites": [
+        {
+          "id": "benchmark-report-contracts",
+          "path": "tests",
+          "pattern": "benchmark_tool_test.py",
+          "pythonpath": [],
+          "requires": [],
+          "timeout_seconds": 180,
+          "level": "offline-contract",
+          "purpose": "核对配置与矩阵、证据校验、排名资格、版本历史及输出页面。报告流程用隔离的子进程数据夹具。"
+        },
+        {
+          "id": "module-gate-contracts",
+          "path": "tests",
+          "pattern": "module_catalog_test.py",
+          "pythonpath": [],
+          "requires": [],
+          "timeout_seconds": 180,
+          "level": "offline-contract",
+          "purpose": "核对归属与套件登记、隔离、筛选、跳过、失败和超时门槛以及源码追溯。"
+        },
+        {
+          "id": "root-verification-contracts",
+          "path": "tests",
+          "pattern": "verification_test.py",
+          "pythonpath": [
+            "python"
+          ],
+          "requires": [],
+          "timeout_seconds": 30,
+          "level": "UT",
+          "purpose": "校验一键验收选取的矩阵、构建绑定与失败回执。"
+        }
+      ],
+      "depends_on": [
+        "native-rpc",
+        "ipc"
+      ],
+      "availability": "main",
+      "external_suites": [
+        {
+          "id": "native-measured-matrix",
+          "level": "performance",
+          "sources": [],
+          "purpose": "测量 bRPC/coro 在 C1/C32/C128 的时延、吞吐与资源，重新校验可比性。",
+          "command": "python3 bench.py run experiments/native-rpc-leaderboard.json --out NEW_EVIDENCE",
+          "prerequisites": "tiantiyun Linux、锁定产物、独立 CPU 与 cgroup",
+          "expected_exit": 0
+        },
+        {
+          "id": "ipc-measured-matrix",
+          "level": "performance",
+          "sources": [],
+          "purpose": "测量不同共享内存实现和等待策略，比较 CPU 与 P99/P999。",
+          "command": "python3 bench.py run experiments/ipc-leaderboard.json --out NEW_EVIDENCE",
+          "prerequisites": "tiantiyun Linux、锁定产物、独立 CPU 与 cgroup",
+          "expected_exit": 0
+        }
+      ]
+    }
+  ],
+  "manual_python_tests": [
+    "repro/coro-core-component/test_generate_core_variants.py",
+    "repro/coro-core-component/manual_cli_config.py"
+  ],
+  "manual_policy": "Offline runs schedule only offline_suites. C++ UT, actual endpoints, BPF, SDK/Worker and performance remain explicit external validation. Entries are test intent and never constitute successful execution.",
+  "compatibility_tests": {
+    "tests/caller_io_asio_test.cpp": "tests/integration/execution/caller_io_asio_test.cpp",
+    "tests/caller_io_drain_test.cpp": "tests/unit/execution/caller_io_drain_test.cpp",
+    "tests/caller_io_smoke.py": "tests/integration/rpc/caller_io_smoke.py",
+    "tests/histogram.cpp": "tests/unit/benchmark/histogram_test.cpp",
+    "tests/pipeline_counters_test.py": "tests/unit/validation/pipeline_counters_test.py",
+    "tests/pipeline_lifecycle.py": "tests/integration/rpc/pipeline_lifecycle.py",
+    "tests/pipeline_smoke.py": "tests/integration/rpc/pipeline_smoke.py",
+    "tests/smoke.py": "tests/integration/rpc/smoke.py",
+    "repro/ipc/check_adaptive.py": "tests/integration/ipc/wait_lifecycle.py",
+    "repro/ipc/check_blocking.py": "tests/integration/ipc/wait_lifecycle.py",
+    "repro/ds-rpc-capture/run_tests.py": "tests/integration/capture/run_dso.py",
+    "repro/ds-latency30/pacer_test.cpp": "tests/unit/sdk/paced/pacer_test.cpp",
+    "repro/ds-latency30/planner_contract_test.cpp": "tests/unit/sdk/paced/planner_contract_test.cpp",
+    "repro/ds-latency30/priming_gate_test.cpp": "tests/unit/sdk/paced/priming_gate_test.cpp",
+    "repro/finite-sdk-rpc-diagnostic/plan_test.cpp": "tests/unit/sdk/finite/plan_test.cpp",
+    "repro/fixed-owner-sdk-rpc/bounded_admission_test.cpp": "tests/unit/sdk/fixed/bounded_admission_test.cpp",
+    "repro/fixed-owner-sdk-rpc/owner8/owner8_profile_test.cpp": "tests/unit/sdk/owner8/owner8_profile_test.cpp",
+    "repro/fixed-owner-sdk-rpc/owner8/queued/owner8_queued_admission_test.cpp": "tests/unit/sdk/queued/owner8_queued_admission_test.cpp",
+    "repro/coro-core-component/parent-dispatch/parent_bthread_dispatcher_test.cpp": "tests/integration/execution/parent_bthread_dispatcher_test.cpp",
+    "repro/coro-core-component/native-notify/native_bthread_notify_batch_test.cpp": "tests/integration/execution/native_bthread_notify_batch_test.cpp",
+    "repro/server-request-markers/test_private_request_marker.cpp": "tests/unit/reporting/private_request_marker_test.cpp"
+  }
+}

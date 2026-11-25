@@ -8,4 +8,4 @@
 - 根目录中已迁移的旧文件名仅用于兼容旧脚本；CMake/Bazel 只注册规范路径，不能同时 discover 新旧两份入口。
 - benchmark 工具与目录工具测试尚在根目录；迁移源码时再迁移对应单测，不为目录一致性重复造测试。
 
-生产结果校验位于 `src/rpcbench/validation`。普通 Echo 与 pipeline 共用计数验收；pipeline/caller IO/lifecycle 保留各自的专有用例。不要合并 GREEN/RED 预期，不要让 skip、0 tests 或缺二进制被当成成功。
+生产结果校验位于 `python/rpcbench/validation`。普通 Echo 与 pipeline 共用计数验收；pipeline/caller IO/lifecycle 保留各自的专有用例。不要合并 GREEN/RED 预期，不要让 skip、0 tests 或缺二进制被当成成功。

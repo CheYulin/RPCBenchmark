@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "name": "tiantiyun",
+  "host": {
+    "server_cpus": [16, 18, 20, 22],
+    "client_cpus": [24, 26, 28, 30],
+    "monitor_cpu": 15
+  },
+  "build": {
+    "brpc_archive": "/opt/rpc-framework-lab-tiantiyun-20261108/upstream/apache-brpc-1.15.0-src.tar.gz",
+    "ylt_archive": "/opt/rpc-framework-lab-tiantiyun-20261108/upstream/ylt-45c6463.tar.gz",
+    "prefix_path": ["/opt/rpc-framework-lab-tiantiyun-20261108/sysroot/usr"],
+    "library_path": "/opt/rpc-framework-lab-tiantiyun-20261108/sysroot/usr/lib64",
+    "rpath": "/opt/rpc-framework-lab-tiantiyun-20261108/sysroot/usr/lib64",
+    "boost_headers": "/opt/rpc-ipc-validation-20261111/deps/boost_1_87_0",
+    "cpp_ipc_source": "/opt/rpc-ipc-validation-20261111/deps/cpp-ipc-2e28547cd32b22c2e1f2c85d22d0882810838503",
+    "cpp_ipc_library": "/opt/rpc-ipc-validation-20261111/build-gcc11/cpp-ipc/lib/libipc.a",
+    "iceoryx2_prefix": "/home/cache/rpc-ipc-iceoryx2-20261111/install"
+  }
+}

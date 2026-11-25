@@ -1,9 +1,9 @@
 import copy,json,tempfile,unittest,sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from benchlib.config import load,validate,ConfigError
-from benchlib.engine import plan,records
-from benchlib.report import summarize,report
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'python'))
+from rpcbench.benchmark.config import load,validate,ConfigError
+from rpcbench.benchmark.engine import plan,records
+from rpcbench.benchmark.report import summarize,report
 ROOT=Path(__file__).resolve().parents[1]
 
 class BenchmarkToolTest(unittest.TestCase):
@@ -54,14 +54,14 @@ class BenchmarkToolTest(unittest.TestCase):
 class LeaderboardTest(unittest.TestCase):
  def setUp(self):
   from unittest.mock import patch
-  from benchlib.engine import IPC_BLOCKING_DEPENDENCIES
+  from rpcbench.benchmark.engine import IPC_BLOCKING_DEPENDENCIES
   self.tmp=tempfile.TemporaryDirectory()
   self.addCleanup(self.tmp.cleanup)
   self.repo=Path(self.tmp.name)
   self.config=load(ROOT/'experiments/ipc-leaderboard.json')
   self.config['experiments'][0]['parameters'].update(engines=['boost-poll','iox-block'],payloads=[64,4096],
                                                     concurrencies=[32],seconds=1)
-  self.script=self.repo/'supplemental/ipc/run_blocking.py'
+  self.script=self.repo/'tools/run_ipc_blocking.py'
   self.script.parent.mkdir(parents=True)
   self.script.write_text(FAKE_RUNNER)
   for relative in IPC_BLOCKING_DEPENDENCIES:
@@ -71,18 +71,18 @@ class LeaderboardTest(unittest.TestCase):
   self.build=self.repo/'build-concurrent'
   self.build.mkdir()
   for family in ['boost','iox']:(self.build/f'ipc-{family}-blocking').write_text(family)
-  patcher=patch('benchlib.engine.runtime_check')  # CPU/cgroup preflight requires Linux and real root.
+  patcher=patch('rpcbench.benchmark.engine.runtime_check')  # CPU/cgroup preflight requires Linux and real root.
   patcher.start()
   self.addCleanup(patcher.stop)
 
  def run_fixture(self,name):
-  from benchlib.engine import execute
+  from rpcbench.benchmark.engine import execute
   out=self.repo/name
   execute(validate(self.config),self.repo,out,sys.executable)
   return out
 
  def test_normalized_matrix_through_report_and_provenance(self):
-  from benchlib.identity import sha
+  from rpcbench.benchmark.identity import sha
   self.config['experiments'][0]['builds']={
    'ipc-boost-blocking':{'binary_sha256':sha(self.build/'ipc-boost-blocking'),'revision':'example-a',
                          'dependencies':{'boost':'1.87.0'},'compiler':'fixture', 'flags':['-O3']},
@@ -136,8 +136,8 @@ class LeaderboardTest(unittest.TestCase):
    self.assertIsNone(cohort['candidates'][0]['metrics']['p99_us']['rank'])
 
  def test_version_history_and_distinct_environments(self):
-  from benchlib.history import collect
-  from benchlib.identity import sha
+  from rpcbench.benchmark.history import collect
+  from rpcbench.benchmark.identity import sha
   self.config['experiments'][0]['parameters'].update(engines=['boost-poll'])
   first=self.run_fixture('first')
   binary=self.build/'ipc-boost-blocking'
@@ -182,15 +182,15 @@ class LeaderboardTest(unittest.TestCase):
    records(job,out)
 
  def test_ipc_plan_tracks_canonical_runner_dependencies(self):
-  source=(self.repo/'src/rpcbench/runners/ipc/resources.py').resolve()
+  source=(self.repo/'python/rpcbench/runners/ipc/resources.py').resolve()
   source.unlink()
   job=plan(self.config,self.repo,self.repo/'run')['jobs'][0]
   self.assertIn(str(source),job['runner_dependencies'])
   self.assertIn(str(source),job['missing_files'])
 
  def test_presets_match_legacy_runner(self):
-  from tools.run_matrix import CASES
-  from benchlib.results import RPC_PRESETS
+  from rpcbench.runners.native_matrix import CASES
+  from rpcbench.benchmark.results import RPC_PRESETS
   self.assertEqual(RPC_PRESETS,CASES)
 
 

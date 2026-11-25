@@ -1,7 +1,7 @@
 load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_proto_library", "cc_test")
 load("@rules_proto//proto:defs.bzl", "proto_library")
 
-TEST_PY_SUPPORT = glob(["src/rpcbench/**/*.py", "tests/support/*.py"])
+TEST_PY_SUPPORT = glob(["python/rpcbench/**/*.py", "tests/support/*.py"])
 
 LAB_COPTS = ["-std=c++20", "-pthread"]
 
