@@ -5,14 +5,14 @@
 ## 环境与入口
 
 - 本地用于编辑、配置检查和离线测试；Linux 构建、真实进程及性能验证使用 `tiantiyun-80c128g`，采用独立构建/结果目录，依赖与工具链按 README 锁定。
-- 实验使用 `bench.py plan <yaml|json>` 审阅参数，再 `bench.py run <yaml|json>`；不支持的实验明确走独立入口，不静默忽略参数。
+- 根目录 `build.sh` 构建，`verify.sh` 驱动 UT、ST、benchmark。实验使用 `bench.py plan` 审阅，再 `bench.py run` 执行。专用实验由锁定清单选择。
 - 报告发布到 `xqyun-32c32g:/var/www/html` → `yche.me`，沿用已有页面及 workbench 的 `wb-html-publish` skill；站点不执行压测。
 
 ## 代码与模块
 
-- 可维护实现按功能放入 `src/`：负载、执行/生命周期、传输、测量、输出；公共校验由生产模块提供，禁止生产代码依赖 `tests/`。
+- `src/` 只放 C/C++、BPF C 与 Proto，按功能划分。Python 实现统一放入 `python/rpcbench/`，公共校验由生产模块提供，生产代码独立于 `tests/`。
 - `tests/unit` 测契约，`tests/integration` 测真实协作，`tests/support` 共享夹具；参数化输入，不复制测试或同时注册新旧兼容入口。
-- `supplemental/` 保留冻结实验、证据与薄兼容入口；不新增一套重复实现。CMake/Bazel 对支持目标同步维护。
+- 冻结实验、补丁和历史证据按复现闭包归入 `repro/`。迁移保持锁定字节和旧实验参数，CMake/Bazel 对支持目标同步维护。
 - 热路径关注分配、拷贝、锁、系统调用、线程切换和缓存竞争；避免逐请求日志。优化不得破坏数据校验、所有权、超时、排空和退出语义；新增等待策略可配置，保留基线实现。
 
 ## 性能对比逻辑
