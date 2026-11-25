@@ -10,6 +10,8 @@ ctest --test-dir build/full -L '^UT$' --output-on-failure --no-tests=error
 ctest --test-dir build/full -L '^ST$' --output-on-failure --no-tests=error
 ```
 
+入口沿用 DataSystem 的常用短参数。`-B` 等价于 `--build-dir`，`-j` 等价于 `--jobs`，`-r` 和 `-d` 对应 Release 和 Debug。构建回执记录 CMake 缓存中的各构建类型编译选项，benchmark 使用当前构建类型的选项标记产物。[DataSystem 构建入口](https://gitcode.com/openeuler/yuanrong-datasystem/blob/master/build.sh)
+
 [tiantiyun 预设](../experiments/environments/tiantiyun.json) 记录固定依赖位置和用于 benchmark 的核布局。该预设保持原有 sysroot、bRPC/YLT 归档和 IPC 依赖。构建时将选定 sysroot 加入子进程的动态库查找路径，给目标配置 CMake build RPATH。当前 shell 的环境不变。验收脚本可从构建回执的 `runtime_environment.LD_LIBRARY_PATH` 继承相同路径。
 
 在新环境准备 C++20 编译器和 Python 3.9 以上版本。构建使用 CMake，`verify.sh` 使用 CTest 3.21 以上版本的 JUnit 输出。离线套件和 YAML 配置使用 [已锁定的 PyYAML 依赖](../requirements-benchmark-yaml.txt)。原生 RPC 需要相容的 protobuf/protoc、gflags、LevelDB、OpenSSL 和 zlib。IPC 需要 Boost 1.87.0、cpp-ipc `2e28547` 的头文件和静态库、iceoryx2 `6d03340` 的 C++ 安装。共享的 bRPC/YLT 依赖归档由 CMake 检查 SHA256。编译器通过 `CC`/`CXX` 或 `--compiler` 选择：
@@ -36,6 +38,12 @@ ctest --test-dir build/full -L '^ST$' --output-on-failure --no-tests=error
 ./verify.sh --preset tiantiyun
 ./verify.sh --profile smoke --preset tiantiyun -- --jobs 10
 ./verify.sh --profile core
+```
+
+`verify.sh -B` 指定本次验收绑定的构建目录。`-u`（`--test-jobs`）单独设置 CTest UT/ST 并行度，省略时采用 CTest 默认调度。IPC 生命周期测试按 CTest 的 `RUN_SERIAL` 约束执行。构建并行度传给 `--` 后的 `-j`，benchmark 仍使用实验配置中的并发与线程数。[DataSystem CTest 入口](https://gitcode.com/openeuler/yuanrong-datasystem/blob/master/scripts/build_cmake.sh)
+
+```bash
+./verify.sh --profile smoke --preset tiantiyun -B build/full -u 2 -- -j 10 -r
 ```
 
 `--out` 可选指定一个新证据目录。默认目录在 `results/` 下，包含 `verification.json`、构建回执、UT/ST 日志、JUnit 和 benchmark 报告。默认 108-case 矩阵与 smoke 的 6 个实际 C32 case 分开记录。自定义矩阵用 `--benchmark-config`，通用产物按本次构建目录查找。有关外部 SDK、Worker、BPF 和冻结实验的专用环境与命令，见 [复现索引](../repro/README.md)。

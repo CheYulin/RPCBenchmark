@@ -12,6 +12,7 @@ import sys
 import time
 import uuid
 
+from rpcbench.build.entry import args_parser as build_args_parser
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -164,20 +165,22 @@ class Verification:
 
 def verify(args, build_args):
     run_id = "verify-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8]
-    out = (args.out or ROOT / "results" / run_id).resolve()
-    build_dir = (args.build_dir or out / "build").resolve()
-    out.mkdir(parents=True, exist_ok=False)
-    run = Verification(out, args.profile, build_dir)
+    output_dir = (args.out or ROOT / "results" / run_id).resolve()
+    build_dir = (args.build_dir or output_dir / "build").resolve()
+    output_dir.mkdir(parents=True, exist_ok=False)
+    run = Verification(output_dir, args.profile, build_dir)
     core = args.profile == "core"
     build_profile = "full" if args.profile == "smoke" else args.profile
-    python = sys.executable
-    checker = ROOT / "tools/check_modules.py"
-    ctest = ["ctest", "--test-dir", build_dir, "--output-on-failure", "--no-tests=error"]
+    python_executable = sys.executable
+    module_checker = ROOT / "tools/check_modules.py"
+    ctest_command = ["ctest", "--test-dir", build_dir, "--output-on-failure", "--no-tests=error"]
+    if args.test_jobs is not None:
+        ctest_command += ["--parallel", str(args.test_jobs)]
     try:
         catalog = run.step("catalog", "Check source layout and registered suite paths",
-                           [python, "-B", checker, "check", "--require-workspace"])
+                           [python_executable, "-B", module_checker, "check", "--require-workspace"])
         reproduction = run.step("reproduction", "Verify archived source, patch and link identities",
-                                [python, "-B", "-m", "rpcbench.build.check_reproduction"])
+                                [python_executable, "-B", "-m", "rpcbench.build.check_reproduction"])
         if not (catalog and reproduction):
             run.finish("failed", "Source layout or reproduction identities failed validation.")
             return 1
@@ -185,39 +188,39 @@ def verify(args, build_args):
             build_args = ["--preset", args.preset, *build_args]
         built = run.step("build", "Configure and compile the selected native targets",
                          [ROOT / "build.sh", "--profile", build_profile, "--build-dir", build_dir,
-                          "--python", python, *build_args])
+                          "--python", python_executable, *build_args])
         offline = run.step("ut-python", "Run isolated Python contracts and expected failure controls",
-                           [python, "-B", checker, "test", "--out", out / "ut-python"])
+                           [python_executable, "-B", module_checker, "test", "--out", output_dir / "ut-python"])
         if not built:
             run.finish("failed", "Native build failed. Native tests and benchmarks require a successful build.")
             return 1
 
-        receipt = build_dir / "build-receipt.json"
-        if not receipt.is_file():
-            raise RuntimeError(f"Missing build receipt: {receipt}")
-        shutil_target = out / "build-receipt.json"
-        shutil_target.write_bytes(receipt.read_bytes())
+        receipt_path = build_dir / "build-receipt.json"
+        if not receipt_path.is_file():
+            raise RuntimeError(f"Missing build receipt: {receipt_path}")
+        archived_receipt_path = output_dir / receipt_path.name
+        archived_receipt_path.write_bytes(receipt_path.read_bytes())
         run.manifest["build_receipt"] = {
-            "path": shutil_target.name,
-            "sha256": hashlib.sha256(shutil_target.read_bytes()).hexdigest(),
+            "path": archived_receipt_path.name,
+            "sha256": hashlib.sha256(archived_receipt_path.read_bytes()).hexdigest(),
         }
-        build = json.loads(shutil_target.read_text())
-        if build["status"] != "passed":
+        build_receipt = json.loads(archived_receipt_path.read_text())
+        if build_receipt["status"] != "passed":
             raise RuntimeError("Build receipt not marked passed")
-        run.environment.update(build["runtime_environment"])
+        run.environment.update(build_receipt["runtime_environment"])
         native_ut = run.step("ut-cpp", "Check native contracts, histograms and negative controls",
-                             [*ctest, "-L", "^UT$", "--output-junit", out / "ut-cpp.xml"])
+                             [*ctest_command, "-L", "^UT$", "--output-junit", output_dir / "ut-cpp.xml"])
         native_st = core or run.step("st", "Exercise real RPC/IPC endpoints and lifecycle under CTest",
-                                   [*ctest, "-L", "^ST$", "--output-junit", out / "st.xml"])
+                                     [*ctest_command, "-L", "^ST$", "--output-junit", output_dir / "st.xml"])
         if not (catalog and offline and native_ut and native_st):
             run.finish("failed", "A required test stage failed. Benchmark acceptance requires passing tests.")
             return 1
         if not core:
-            config_path = out / "benchmark-config.json"
-            write_json(config_path, benchmark_config(args.profile, args.benchmark_config, build_dir, build))
-            benchmark_dir = out / "benchmark"
+            config_path = output_dir / "benchmark-config.json"
+            write_json(config_path, benchmark_config(args.profile, args.benchmark_config, build_dir, build_receipt))
+            benchmark_dir = output_dir / "benchmark"
             if not run.step("benchmark", "Run the declared matrix and validate per-case results",
-                            [python, "-B", ROOT / "bench.py", "run", config_path, "--out", benchmark_dir]):
+                            [python_executable, "-B", ROOT / "bench.py", "run", config_path, "--out", benchmark_dir]):
                 run.finish("failed", "Benchmark runner failed.")
                 return 1
             result = json.loads((benchmark_dir / "manifest.json").read_text())
@@ -250,19 +253,22 @@ def main(argv=None):
         argv = argv[:split]
     parser = argparse.ArgumentParser(
         description=__doc__,
-        epilog="Pass dependency options to build.sh after --, for example: -- --jobs 8 --ylt-archive /path/to/ylt.tar.gz",
+        prog="verify.sh",
+        allow_abbrev=False,
+        epilog="Pass build options after --, for example: -- -j 8 --ylt-archive /path/to/ylt.tar.gz",
     )
     parser.add_argument("--profile", choices=("full", "smoke", "native", "core"), default="full")
     parser.add_argument("--preset", choices=("tiantiyun",), help="Use pinned host and dependency paths")
     parser.add_argument("--out", type=Path, help="New evidence directory")
-    parser.add_argument("--build-dir", type=Path, help="Build directory; defaults to an independent directory in the run")
+    parser.add_argument("-B", "--build-dir", type=Path, help="Build directory; defaults to an independent directory in the run")
+    parser.add_argument("-u", "--test-jobs", type=int, help="CTest jobs for native UT and ST")
     parser.add_argument("--benchmark-config", type=Path, help="Existing YAML/JSON experiment configuration")
     args = parser.parse_args(argv)
     if args.profile == "core" and args.benchmark_config:
         parser.error("--benchmark-config requires full, smoke or native")
-    for option in build_args:
-        if option.split("=", 1)[0] in {"--profile", "--build-dir", "--python", "--help", "-h"}:
-            parser.error(f"{option} cannot override the verification build contract")
+    if args.test_jobs is not None and args.test_jobs < 1:
+        parser.error("--test-jobs must be positive")
+    build_args_parser(forwarded=True).parse_args(build_args)
     try:
         return verify(args, build_args)
     except OSError as error:

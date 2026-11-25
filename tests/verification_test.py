@@ -1,16 +1,105 @@
 """Guard the selectors and failure evidence of the root verification entry."""
 
+from contextlib import redirect_stderr, redirect_stdout
+import io
 import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
+from rpcbench import verification
 from rpcbench.benchmark.engine import plan
+from rpcbench.build.entry import args_parser, attest
 from rpcbench.verification import ROOT, Verification, benchmark_config
 
 
+class BuildOptionsTest(unittest.TestCase):
+    def test_datasystem_aliases_select_build_settings(self):
+        parser = args_parser()
+        for flag, build_type in (("-r", "Release"), ("-d", "Debug")):
+            with self.subTest(flag=flag):
+                args = parser.parse_args(["-B", "output", "-j2", flag])
+                self.assertEqual(args.build_dir, Path("output"))
+                self.assertEqual(args.jobs, 2)
+                self.assertEqual(args.build_type, build_type)
+        args = parser.parse_args(["--build-dir", "output", "--jobs", "2", "--build-type", "RelWithDebInfo"])
+        self.assertEqual((args.build_dir, args.jobs, args.build_type), (Path("output"), 2, "RelWithDebInfo"))
+
+    def test_conflicting_build_types_and_abbreviated_directory_are_rejected(self):
+        parser = args_parser()
+        for argv in (["-r", "-d"], ["-d", "--build-type", "Release"], ["--build-di", "output"]):
+            with self.subTest(argv=argv), redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                parser.parse_args(argv)
+
+    def test_receipt_retains_flags_for_selected_build_type(self):
+        with tempfile.TemporaryDirectory() as folder:
+            build_dir = Path(folder)
+            (build_dir / "CMakeCache.txt").write_text(
+                "CMAKE_BUILD_TYPE:STRING=Debug\n"
+                "CMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG\n"
+                "CMAKE_CXX_FLAGS_DEBUG:STRING=-g -Og\n"
+            )
+            receipt = {}
+            attest(build_dir, receipt)
+            self.assertEqual(receipt["configured_values"]["CMAKE_CXX_FLAGS_DEBUG"], "-g -Og")
+            self.assertEqual(receipt["configured_values"]["CMAKE_CXX_FLAGS_RELEASE"], "-O3 -DNDEBUG")
+
+
 class VerificationTest(unittest.TestCase):
+    def test_build_dir_and_independent_test_jobs_options(self):
+        for options, jobs in (([], None), (["-u", "3"], 3), (["--test-jobs", "3"], 3)):
+            with self.subTest(options=options), patch.object(verification, "verify", return_value=0) as verify:
+                self.assertEqual(verification.main(["-B", "output", *options, "--", "-j2"]), 0)
+                args, forwarded = verify.call_args.args
+                self.assertEqual(args.build_dir, Path("output"))
+                self.assertEqual(args.test_jobs, jobs)
+                self.assertEqual(forwarded, ["-j2"])
+
+    def test_invalid_job_counts_and_forwarded_build_dir_are_rejected(self):
+        arguments = (["-u", "0"], ["--test-jobs", "-1"], ["--", "-B", "output"],
+                     ["--", "-Boutput"], ["--", "-B=output"], ["--", "-dBoutput"],
+                     ["--", "--build-di", "output"])
+        for argv in arguments:
+            with self.subTest(argv=argv), redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                verification.main(argv)
+
+    def test_test_jobs_only_configure_ctest(self):
+        for jobs in (None, 3):
+            with self.subTest(jobs=jobs), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                out, build_dir = root / "out", root / "build"
+                build_dir.mkdir()
+                (build_dir / "build-receipt.json").write_text(json.dumps({
+                    "status": "passed", "runtime_environment": {},
+                }))
+
+                def run_step(name, _purpose, argv):
+                    if name == "benchmark":
+                        benchmark_dir = Path(argv[-1])
+                        benchmark_dir.mkdir()
+                        (benchmark_dir / "manifest.json").write_text(json.dumps({
+                            "status": "complete", "run_id": "stub-benchmark",
+                        }))
+                    return True
+
+                argv = ["--out", str(out), "-B", str(build_dir)]
+                if jobs is not None:
+                    argv.extend(["-u", str(jobs)])
+                with patch.object(Verification, "step", side_effect=run_step) as step, \
+                     patch.object(verification, "benchmark_config", return_value={}), redirect_stdout(io.StringIO()):
+                    self.assertEqual(verification.main([*argv, "--", "-j2"]), 0)
+                commands = {name: command for name, _, command in (call.args for call in step.call_args_list)}
+                self.assertIn("-j2", commands["build"])
+                self.assertEqual({name for name, command in commands.items() if command[0] == "ctest"},
+                                 {"ut-cpp", "st"})
+                for name, command in commands.items():
+                    if jobs is not None and name in ("ut-cpp", "st"):
+                        self.assertEqual(command[command.index("--parallel") + 1], str(jobs))
+                    else:
+                        self.assertNotIn("--parallel", command)
+
     def test_standard_matrix_uses_this_build(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder).resolve()

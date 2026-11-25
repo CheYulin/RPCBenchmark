@@ -29,6 +29,7 @@ PROFILE_VARIABLES = (
     "RPC_LAB_BUILD_CALLER_IO_EXPERIMENT", "RPC_LAB_BUILD_IPC", "BUILD_TESTING",
 )
 IPC_OPTIONS = ("boost_headers", "cpp_ipc_source", "cpp_ipc_library", "iceoryx2_prefix")
+BUILD_TYPES = ("Release", "RelWithDebInfo", "Debug", "MinSizeRel")
 OPTIONS = {
     "brpc_archive": "RPC_LAB_BRPC_ARCHIVE",
     "brpc_root": "RPC_LAB_BRPC_ROOT",
@@ -68,49 +69,58 @@ def command_stdout(argv, env=None):
     return completed.stdout.strip() if completed.returncode == 0 else None
 
 
-def args_parser():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--profile", choices=("core", "native", "full"), default="full")
-    p.add_argument("--preset", choices=("tiantiyun",), help="Select versioned host and dependency paths")
-    p.add_argument("--build-dir", type=Path, help="Build directory (default: build/PROFILE)")
-    p.add_argument("--jobs", type=int, default=min(8, os.cpu_count() or 1))
-    p.add_argument("--build-type", choices=("Release", "RelWithDebInfo", "Debug", "MinSizeRel"), default="Release")
-    p.add_argument("--generator", help="Single-config CMake generator (default: CMake's platform default)")
-    p.add_argument("--brpc-archive", help="Locked bRPC 1.15.0 source archive path or URL")
-    p.add_argument("--brpc-root", help="Existing shared bRPC 1.15.0 installation")
-    p.add_argument("--ylt-archive", help="Locked yaLanTingLibs source archive path or URL")
-    p.add_argument("--boost-headers", help="Extracted Boost 1.87.0 tree")
-    p.add_argument("--cpp-ipc-source", help="Extracted pinned cpp-ipc tree")
-    p.add_argument("--cpp-ipc-library", help="Pinned cpp-ipc libipc.a")
-    p.add_argument("--iceoryx2-prefix", help="Pinned iceoryx2-cxx installation prefix")
-    p.add_argument("--prefix-path", action="append", default=[], help="CMake dependency prefix; repeatable")
-    p.add_argument("--library-path", help="CMake library search path")
-    p.add_argument("--rpath", help="CMake build-time runtime library search path")
-    p.add_argument("--compiler", help="C++ compiler executable")
-    p.add_argument("--python", help="Python interpreter for CTest")
-    p.add_argument("--cmake-arg", action="append", default=[], metavar="-DNAME=VALUE",
-                   help="Additional CMake cache definition, e.g. --cmake-arg=-DCMAKE_C_COMPILER=gcc")
-    return p
+def args_parser(*, forwarded=False):
+    parser = argparse.ArgumentParser(
+        prog="verify.sh --" if forwarded else "build.sh",
+        description=__doc__,
+        allow_abbrev=False,
+        add_help=not forwarded,
+    )
+    if not forwarded:
+        parser.add_argument("--profile", choices=("core", "native", "full"), default="full")
+        parser.add_argument("-B", "--build-dir", type=Path, help="Build directory (default: build/PROFILE)")
+        parser.add_argument("--python", help="Python interpreter for CTest")
+    parser.add_argument("--preset", choices=("tiantiyun",), help="Select versioned host and dependency paths")
+    parser.add_argument("-j", "--jobs", type=int, default=min(8, os.cpu_count() or 1), help="Compile jobs")
+    build_type = parser.add_mutually_exclusive_group()
+    build_type.add_argument("--build-type", choices=BUILD_TYPES, default="Release")
+    build_type.add_argument("-r", dest="build_type", action="store_const", const="Release", help="Release build")
+    build_type.add_argument("-d", dest="build_type", action="store_const", const="Debug", help="Debug build")
+    parser.add_argument("--generator", help="Single-config CMake generator (default: CMake's platform default)")
+    parser.add_argument("--brpc-archive", help="Locked bRPC 1.15.0 source archive path or URL")
+    parser.add_argument("--brpc-root", help="Existing shared bRPC 1.15.0 installation")
+    parser.add_argument("--ylt-archive", help="Locked yaLanTingLibs source archive path or URL")
+    parser.add_argument("--boost-headers", help="Extracted Boost 1.87.0 tree")
+    parser.add_argument("--cpp-ipc-source", help="Extracted pinned cpp-ipc tree")
+    parser.add_argument("--cpp-ipc-library", help="Pinned cpp-ipc libipc.a")
+    parser.add_argument("--iceoryx2-prefix", help="Pinned iceoryx2-cxx installation prefix")
+    parser.add_argument("--prefix-path", action="append", default=[], help="CMake dependency prefix; repeatable")
+    parser.add_argument("--library-path", help="CMake library search path")
+    parser.add_argument("--rpath", help="CMake build-time runtime library search path")
+    parser.add_argument("--compiler", help="C++ compiler executable")
+    parser.add_argument("--cmake-arg", action="append", default=[], metavar="-DNAME=VALUE",
+                        help="Additional CMake cache definition, e.g. --cmake-arg=-DCMAKE_C_COMPILER=gcc")
+    return parser
 
 
-def cmake_overrides(p, args):
+def cmake_overrides(parser, args):
     if args.jobs < 1:
-        p.error("--jobs must be positive")
+        parser.error("--jobs must be positive")
     definitions = {}
     for item in args.cmake_arg:
         match = re.fullmatch(r"-D([^:=]+)(?::[A-Za-z_]+)?=(.*)", item, re.DOTALL)
         if not match:
-            p.error(f"--cmake-arg must be a CMake cache definition: {item}")
+            parser.error(f"--cmake-arg must be a CMake cache definition: {item}")
         name = match[1]
         if name in PROFILE_VARIABLES or name in ("CMAKE_BUILD_TYPE", "CMAKE_EXPORT_COMPILE_COMMANDS"):
-            p.error(f"{name} is controlled by the selected build options")
+            parser.error(f"{name} is controlled by the selected build options")
         if name in definitions:
-            p.error(f"duplicate CMake definition: {name}")
+            parser.error(f"duplicate CMake definition: {name}")
         definitions[name] = item
     return definitions
 
 
-def select_environment(p, args, definitions):
+def select_environment(parser, args, definitions):
     env = os.environ.copy()
     if not args.preset:
         return env, None
@@ -128,7 +138,7 @@ def select_environment(p, args, definitions):
         if not isinstance(prefixes, list) or not all(isinstance(value, str) for value in prefixes):
             raise ValueError("expected a list of dependency prefixes")
     except (OSError, KeyError, TypeError, ValueError) as exc:
-        p.error(f"Invalid preset {path}: {exc}")
+        parser.error(f"Invalid preset {path}: {exc}")
     if args.profile != "core":
         for key, value in options.items():
             cmake_key = OPTIONS.get(key, "CMAKE_PREFIX_PATH")
@@ -146,8 +156,8 @@ def select_environment(p, args, definitions):
     return env, {"config": input_file(path), "name": args.preset, "host": preset.get("host")}
 
 
-def configure_argv(p, args, directory, definitions):
-    argv = ["cmake", "-S", str(ROOT), "-B", str(directory)]
+def configure_argv(parser, args, build_dir, definitions):
+    argv = ["cmake", "-S", str(ROOT), "-B", str(build_dir)]
     if args.generator:
         argv += ["-G", args.generator]
     argv += [f"-DCMAKE_BUILD_TYPE={args.build_type}", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON", "-DBUILD_TESTING=ON"]
@@ -159,7 +169,7 @@ def configure_argv(p, args, directory, definitions):
         value = getattr(args, option)
         if value is not None:
             if name in definitions:
-                p.error(f"{name} specified through both --{option.replace('_', '-')} and --cmake-arg")
+                parser.error(f"{name} specified through both --{option.replace('_', '-')} and --cmake-arg")
             # CMake resolves relative cache paths from its own working directory.
             if option in ("compiler", "python"):
                 value = shutil.which(value) or str(Path(value).expanduser().resolve())
@@ -168,7 +178,7 @@ def configure_argv(p, args, directory, definitions):
             argv.append(f"-D{name}={value}")
     if args.prefix_path:
         if "CMAKE_PREFIX_PATH" in definitions:
-            p.error("CMAKE_PREFIX_PATH specified through both --prefix-path and --cmake-arg")
+            parser.error("CMAKE_PREFIX_PATH specified through both --prefix-path and --cmake-arg")
         prefixes = ";".join(str(Path(path).expanduser().resolve()) for path in args.prefix_path)
         argv.append(f"-DCMAKE_PREFIX_PATH={prefixes}")
     return argv + list(definitions.values())
@@ -214,8 +224,9 @@ def attest(directory, receipt):
         receipt["cmake_cache"] = input_file(cache)
     if commands.is_file():
         receipt["compile_commands"] = input_file(commands)
+    build_type_flags = tuple(f"CMAKE_CXX_FLAGS_{build_type.upper()}" for build_type in BUILD_TYPES)
     config_keys = ("CMAKE_GENERATOR", "CMAKE_BUILD_TYPE", "CMAKE_CXX_COMPILER", "CMAKE_C_COMPILER",
-                   "CMAKE_CXX_FLAGS", "CMAKE_CXX_FLAGS_RELEASE", "CMAKE_PREFIX_PATH", "CMAKE_LIBRARY_PATH",
+                   "CMAKE_CXX_FLAGS", *build_type_flags, "CMAKE_PREFIX_PATH", "CMAKE_LIBRARY_PATH",
                    "CMAKE_BUILD_RPATH", "Protobuf_LIBRARY_RELEASE", "Protobuf_PROTOC_EXECUTABLE",
                    "iceoryx2-cxx_DIR", *PROFILE_VARIABLES, *OPTIONS.values())
     receipt["configured_values"] = {name: values[name] for name in config_keys if name in values}
@@ -239,21 +250,21 @@ def attest(directory, receipt):
 
 
 def main(argv=None):
-    p = args_parser()
-    args = p.parse_args(argv)
-    directory = (args.build_dir or ROOT / "build" / args.profile).expanduser().resolve()
-    definitions = cmake_overrides(p, args)
-    env, preset = select_environment(p, args, definitions)
-    configure = configure_argv(p, args, directory, definitions)
-    directory.mkdir(parents=True, exist_ok=True)
-    receipt_path = directory / "build-receipt.json"
+    parser = args_parser()
+    args = parser.parse_args(argv)
+    build_dir = (args.build_dir or ROOT / "build" / args.profile).expanduser().resolve()
+    definitions = cmake_overrides(parser, args)
+    env, preset = select_environment(parser, args, definitions)
+    configure_command = configure_argv(parser, args, build_dir, definitions)
+    build_dir.mkdir(parents=True, exist_ok=True)
+    receipt_path = build_dir / "build-receipt.json"
     receipt = {
         "schema_version": 1,
         "profile": args.profile,
         "source": str(ROOT),
         "source_revision": command_stdout(["git", "rev-parse", "HEAD"]),
         "source_status": command_stdout(["git", "status", "--porcelain"]),
-        "build_directory": str(directory),
+        "build_directory": str(build_dir),
         "started_utc": utc_now(),
         "host": platform.node(),
         "platform": platform.platform(),
@@ -267,15 +278,15 @@ def main(argv=None):
     result = 1
     try:
         for name, command in (
-            ("configure", configure),
-            ("build", ["cmake", "--build", str(directory), "--parallel", str(args.jobs)]),
+            ("configure", configure_command),
+            ("build", ["cmake", "--build", str(build_dir), "--parallel", str(args.jobs)]),
         ):
-            step = run_step(name, command, directory, env)
+            step = run_step(name, command, build_dir, env)
             receipt["steps"].append(step)
             result = step["exit_code"]
             if result:
                 break
-            if name == "configure" and cache_values(directory / "CMakeCache.txt").get("CMAKE_CONFIGURATION_TYPES"):
+            if name == "configure" and cache_values(build_dir / "CMakeCache.txt").get("CMAKE_CONFIGURATION_TYPES"):
                 receipt["error"] = "Use a single-config CMake generator, such as Ninja or Unix Makefiles."
                 print(receipt["error"], file=sys.stderr)
                 result = 1
@@ -286,13 +297,13 @@ def main(argv=None):
                 names += NATIVE_BINARIES
             if args.profile == "full":
                 names += IPC_BINARIES
-            missing = [name for name in names if not (directory / name).is_file()]
+            missing = [name for name in names if not (build_dir / name).is_file()]
             if missing:
-                receipt["error"] = f"Expected binaries missing from {directory}: {', '.join(missing)}"
+                receipt["error"] = f"Expected binaries missing from {build_dir}: {', '.join(missing)}"
                 print(receipt["error"], file=sys.stderr)
                 result = 1
             else:
-                receipt["binaries"] = {name: input_file(directory / name) for name in names}
+                receipt["binaries"] = {name: input_file(build_dir / name) for name in names}
     except KeyboardInterrupt:
         result = 130
         receipt["error"] = "Build interrupted"
@@ -302,7 +313,7 @@ def main(argv=None):
         print(f"build: {exc}", file=sys.stderr)
     finally:
         try:
-            attest(directory, receipt)
+            attest(build_dir, receipt)
         except OSError as exc:
             result = result or 1
             receipt["attestation_error"] = str(exc)
