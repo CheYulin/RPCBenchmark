@@ -11,13 +11,15 @@ from unittest.mock import patch
 
 from rpcbench import verification
 from rpcbench.benchmark.engine import plan
-from rpcbench.build.entry import args_parser, attest
+from rpcbench.build.entry import args_parser, attest, configure_argv
 from rpcbench.verification import ROOT, Verification, benchmark_config
 
 
 class BuildOptionsTest(unittest.TestCase):
     def test_datasystem_aliases_select_build_settings(self):
         parser = args_parser()
+        default_command = configure_argv(parser, parser.parse_args([]), Path("output"), {})
+        self.assertIn("-DCMAKE_BUILD_TYPE=Release", default_command)
         for flag, build_type in (("-r", "Release"), ("-d", "Debug")):
             with self.subTest(flag=flag):
                 args = parser.parse_args(["-B", "output", "-j2", flag])

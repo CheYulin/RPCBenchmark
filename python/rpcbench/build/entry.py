@@ -83,7 +83,7 @@ def args_parser(*, forwarded=False):
     parser.add_argument("--preset", choices=("tiantiyun",), help="Select versioned host and dependency paths")
     parser.add_argument("-j", "--jobs", type=int, default=min(8, os.cpu_count() or 1), help="Compile jobs")
     build_type = parser.add_mutually_exclusive_group()
-    build_type.add_argument("--build-type", choices=BUILD_TYPES, default="Release")
+    build_type.add_argument("--build-type", choices=BUILD_TYPES, help="Build type (default: Release)")
     build_type.add_argument("-r", dest="build_type", action="store_const", const="Release", help="Release build")
     build_type.add_argument("-d", dest="build_type", action="store_const", const="Debug", help="Debug build")
     parser.add_argument("--generator", help="Single-config CMake generator (default: CMake's platform default)")
@@ -160,7 +160,8 @@ def configure_argv(parser, args, build_dir, definitions):
     argv = ["cmake", "-S", str(ROOT), "-B", str(build_dir)]
     if args.generator:
         argv += ["-G", args.generator]
-    argv += [f"-DCMAKE_BUILD_TYPE={args.build_type}", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON", "-DBUILD_TESTING=ON"]
+    build_type = args.build_type or "Release"
+    argv += [f"-DCMAKE_BUILD_TYPE={build_type}", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON", "-DBUILD_TESTING=ON"]
     native = args.profile != "core"
     for name in PROFILE_VARIABLES[:-1]:
         enabled = args.profile == "full" if name == "RPC_LAB_BUILD_IPC" else native
