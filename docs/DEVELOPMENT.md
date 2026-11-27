@@ -23,6 +23,7 @@ python/rpcbench/
   build/         已锁定的源码与构建输入绑定
 experiments/     运行配置、环境预设、套件映射
 repro/           冻结实验闭包、绑定材料、历史结果
+docs/reproduction/  按实验领域组织的复现指南
 tests/           unit、integration、support
 ```
 
@@ -30,7 +31,7 @@ C++ 热路径独立运行。Python 通过明确的 argv、进程信号、stdout/
 
 ## 开发入口与验证
 
-构建入口 `./build.sh` 管理 CMake 配置及构建。验收入口 `./verify.sh` 串行执行构建、UT、ST 和正式矩阵。快速路径使用 `./verify.sh --profile smoke`。只需无依赖核心检查时，显式使用 `--profile core`。
+构建入口 `./build.sh` 管理 CMake 配置及构建。CMake 和 Bazel 直接引用 `src/`、`tests/` 及 Python 包。验收入口 `./verify.sh` 先检查归档身份与链接，再执行构建、UT、ST 和正式矩阵。快速路径用 `./verify.sh --profile smoke`，核心构建与单元契约用 `--profile core`。[归档材料与复现指南](reproduction/README.md)
 
 | 层级 | 验证内容 | 结果解释 |
 |---|---|---|

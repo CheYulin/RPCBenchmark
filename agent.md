@@ -13,7 +13,7 @@
 
 - `src/` 只放 C/C++、BPF C 与 Proto，按功能划分。Python 实现统一放入 `python/rpcbench/`，公共校验由生产模块提供，生产代码独立于 `tests/`。
 - `tests/unit` 测契约，`tests/integration` 测真实协作，`tests/support` 共享夹具；参数化输入，不复制测试或同时注册新旧兼容入口。
-- 冻结实验、补丁和历史证据按复现闭包归入 `repro/`。迁移保持锁定字节和旧实验参数，CMake/Bazel 对支持目标同步维护。
+- 冻结输入、补丁、专用脚本和原始证据按闭包归入 `repro/`；复现指南按实验领域放在 [docs/reproduction](docs/reproduction/README.md)。迁移保持锁定字节和旧实验参数，CMake/Bazel 对支持目标同步维护。
 - Shell 的共享环境和只读路径使用 `UPPER_SNAKE_CASE`，Shell、Python 的局部变量使用描述性的 `snake_case`，例如 `build_dir`、`test_jobs`。CMake 缓存和环境变量保持原接口拼写。
 - 热路径关注分配、拷贝、锁、系统调用、线程切换和缓存竞争；避免逐请求日志。优化不得破坏数据校验、所有权、超时、排空和退出语义；新增等待策略可配置，保留基线实现。
 

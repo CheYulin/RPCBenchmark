@@ -1,4 +1,4 @@
-"""Verify the frozen inputs and links named in the relocation manifest."""
+"""Verify the relocated files and frozen input identities."""
 
 import argparse
 import hashlib
@@ -16,7 +16,8 @@ def check(repo):
     missing = []
     modified = []
     alias_drift = []
-    for destination in manifest["active_entrypoints"].values():
+    moved_paths = (*manifest["active_entrypoints"].values(), *manifest.get("documentation_paths", {}).values())
+    for destination in moved_paths:
         if not (repo / destination).is_file():
             missing.append(destination)
     for kind in ("frozen_artifacts", "source_aliases"):

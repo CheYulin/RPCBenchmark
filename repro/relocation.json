@@ -25,7 +25,7 @@
     },
     {
       "previous": "supplemental/coro-core-component/README.md",
-      "path": "repro/coro-core-component/README.md",
+      "path": "docs/reproduction/diagnostics/coro/frozen/README.md",
       "sha256": "857dd35b1d2cd774cdf23cab870790fb0eef1a900407632a93235f3a4da47f30"
     },
     {
@@ -55,7 +55,7 @@
     },
     {
       "previous": "supplemental/coro-core-component/native-notify/component/access-and-origin-addendum.md",
-      "path": "repro/coro-core-component/native-notify/component/access-and-origin-addendum.md",
+      "path": "docs/reproduction/diagnostics/coro/native-notify/frozen/access-and-origin-addendum.md",
       "sha256": "29df77702fa4bb41a3989e957f1a668b63dab1697d439d5f17f7abd3070a6aa6"
     },
     {
@@ -885,5 +885,46 @@
       "path": "repro/server-request-markers/test_private_request_marker.cpp",
       "sha256": "6c2ac587787bf2b5c6fa4581b88e4a4544f705af1c97d1513dcd2d1278ff326a"
     }
-  ]
+  ],
+  "documentation_paths": {
+    "repro/MODULES.md": "docs/reproduction/MODULES-SNAPSHOT.md",
+    "repro/README.md": "docs/reproduction/README.md",
+    "repro/bthread-init-order/README.md": "docs/reproduction/diagnostics/bthread-init-order.md",
+    "repro/caller-owned-io/README.md": "docs/reproduction/native-rpc/caller-owned-io/README.md",
+    "repro/caller-owned-io/native-screen-result.md": "docs/reproduction/native-rpc/caller-owned-io/native-screen-result.md",
+    "repro/coro-core-component/README.md": "docs/reproduction/diagnostics/coro/frozen/README.md",
+    "repro/coro-core-component/native-notify/README.md": "docs/reproduction/diagnostics/coro/native-notify/README.md",
+    "repro/coro-core-component/native-notify/component/README.md": "docs/reproduction/diagnostics/coro/native-notify/component.md",
+    "repro/coro-core-component/native-notify/component/access-and-origin-addendum.md": "docs/reproduction/diagnostics/coro/native-notify/frozen/access-and-origin-addendum.md",
+    "repro/coro-core-component/parent-dispatch/README.md": "docs/reproduction/diagnostics/coro/parent-dispatch.md",
+    "repro/datasystem-capacity-20261116/README.md": "docs/reproduction/capacity/datasystem-20261116.md",
+    "repro/ds-latency30/CAPTURE_README.md": "docs/reproduction/observability/capture/paced-sdk.md",
+    "repro/ds-latency30/README.md": "docs/reproduction/sdk/paced/README.md",
+    "repro/ds-latency30/priming-design.md": "docs/reproduction/sdk/paced/priming-design.md",
+    "repro/ds-rpc-capture/README.md": "docs/reproduction/observability/capture/README.md",
+    "repro/ds-rpc-capture/observe-pod/README.md": "docs/reproduction/observability/capture/pod.md",
+    "repro/experiments.md": "docs/reproduction/EXPERIMENTS.md",
+    "repro/finite-sdk-rpc-diagnostic/README.md": "docs/reproduction/sdk/finite.md",
+    "repro/fixed-owner-sdk-rpc/README-bounded.md": "docs/reproduction/sdk/fixed-owner/bounded.md",
+    "repro/fixed-owner-sdk-rpc/README.md": "docs/reproduction/sdk/fixed-owner/README.md",
+    "repro/fixed-owner-sdk-rpc/full-sched-get/README.md": "docs/reproduction/observability/full-scheduler.md",
+    "repro/fixed-owner-sdk-rpc/owner8/README.md": "docs/reproduction/sdk/fixed-owner/owner8/README.md",
+    "repro/fixed-owner-sdk-rpc/owner8/queued/README.md": "docs/reproduction/sdk/fixed-owner/owner8/queued.md",
+    "repro/fixed-owner-sdk-rpc/tests/unit/README.md": "docs/reproduction/sdk/fixed-owner/unit-tests.md",
+    "repro/ipc/ADAPTIVE.md": "docs/reproduction/ipc/ADAPTIVE.md",
+    "repro/ipc/BLOCKING.md": "docs/reproduction/ipc/BLOCKING.md",
+    "repro/ipc/MATRIX.md": "docs/reproduction/ipc/MATRIX.md",
+    "repro/ipc/README.md": "docs/reproduction/ipc/README.md",
+    "repro/ipc/RESULTS.md": "docs/reproduction/ipc/RESULTS.md",
+    "repro/native-buffered-singleflight/README.md": "docs/reproduction/native-rpc/buffered-singleflight.md",
+    "repro/native-bulk-io/gate_plan.md": "docs/reproduction/native-rpc/bulk-io-gate.md",
+    "repro/native-idle-coalescing/README.md": "docs/reproduction/native-rpc/idle-coalescing.md",
+    "repro/native-pipeline.md": "docs/reproduction/native-rpc/pipeline.md",
+    "repro/native-server-poll/README.md": "docs/reproduction/native-rpc/server-poll.md",
+    "repro/native-singleflight/README.md": "docs/reproduction/native-rpc/singleflight.md",
+    "repro/native-write256/README.md": "docs/reproduction/native-rpc/write256.md",
+    "repro/perf-usercpu/README.md": "docs/reproduction/observability/perf-usercpu.md",
+    "repro/sampled-api-scheduler/README.md": "docs/reproduction/observability/sampled-scheduler.md",
+    "repro/server-request-markers/README.md": "docs/reproduction/observability/server-request-markers.md"
+  }
 }

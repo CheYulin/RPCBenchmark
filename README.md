@@ -2,7 +2,7 @@
 
 两个二进制各自启动真实 RPC Server 和 Client，用同一个二进制 Echo 负载观测 Linux TCP 回环上的开销。运行时不依赖 YuanRong DataSystem 或 Mooncake 的服务进程。
 
-本机共享内存 IPC 的候选调研、独立 Echo 探针与对比边界见 [IPC 验证](repro/ipc/README.md)。
+本机共享内存 IPC 的候选调研、独立 Echo 探针与对比边界见 [IPC 验证](docs/reproduction/ipc/README.md)。
 
 ## 源码锁定
 
@@ -21,7 +21,7 @@
 ./verify.sh --profile smoke --preset tiantiyun
 ```
 
-默认验收覆盖 UT、ST 和 108-case 正式比较。快速模式同样执行 UT、ST，并用 6 个 64B/C32 case 检查整个 benchmark 链路。`--profile core` 只运行核心构建与单元契约。`--benchmark-config FILE` 接受已有 YAML/JSON，并绑定本次构建中的通用产物。依赖与输出目录见 [构建说明](docs/BUILDING.md)，历史试验闭包见 [复现索引](repro/README.md)。
+默认验收覆盖 UT、ST 和 108-case 正式比较。快速模式同样执行 UT、ST，并用 6 个 64B/C32 case 检查整个 benchmark 链路。`--profile core` 只运行核心构建与单元契约。`--benchmark-config FILE` 接受已有 YAML/JSON，并绑定本次构建中的通用产物。依赖与输出目录见 [构建说明](docs/BUILDING.md)，历史试验闭包见 [复现索引](docs/reproduction/README.md)。
 
 
 ### CMake
@@ -112,9 +112,9 @@ substitute the appropriate CPU sets. The profiling command in
 详见 [Benchmark 工具](docs/benchmark/README.md) 和
 [分支覆盖审计](docs/benchmark/BRANCH_AUDIT.md)。
 
-## Supplemental 模块与开发验证
+## 模块清单与离线验证
 
-模块边界及测试分层见 [模块说明](repro/MODULES.md)。
+按实验领域查找运行指南和依赖，历史分层见早期审阅记录。[实验复现指南](docs/reproduction/README.md) · [模块审阅快照](docs/reproduction/MODULES-SNAPSHOT.md)
 通过 `python3 tools/check_modules.py list` 查看模块，使用 `check` 核对目录归属，
 使用 `test --repo /path/to/latest-master --out results/module-check-new` 隔离运行已登记的离线测试。
 

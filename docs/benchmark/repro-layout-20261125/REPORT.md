@@ -4,7 +4,7 @@
 
 在远端 master `687a52cf3b1bf5e224566a78f57bdaf8e7ca066f` 上完成重构。本轮验收使用干净 checkout `00c2f8712da4f65ce7e14a11b403c0cd1fba0d2f`，环境为 tiantiyun-80c128g。[第二轮方案](../../REFACTORING.md) · [线上开发与部署视图](https://yche.me/design/rpcbenchmark-reproducible-layout-20261125.html)
 
-旧 `supplemental/` 的 308 个跟踪路径均已迁移。常规构建、runner 和套件清单分别进入根目录 CMake、`tools/` 与 `experiments/`，历史闭包进入 `repro/`。123 个冻结文件和 51 个链接目标逐项核对 SHA256，与迁移前一致。旧路径已从活跃入口移除，历史回执中的原始路径可以通过映射定位。原目录已清理。[复现索引](../../../repro/README.md) · [迁移映射](../../../repro/relocation.json) · [兼容性回执](compatibility.json)
+旧 `supplemental/` 的 308 个跟踪路径均已迁移。常规构建、runner 和套件清单分别进入根目录 CMake、`tools/` 与 `experiments/`，历史闭包进入 `repro/`。123 个冻结文件和 51 个链接目标逐项核对 SHA256，与迁移前一致。旧路径已从活跃入口移除，历史回执中的原始路径可以通过映射定位。原目录已清理。[复现索引](../../reproduction/README.md) · [迁移映射](../../../repro/relocation.json) · [兼容性回执](compatibility.json)
 
 六份已有 YAML/JSON 配置在新旧版本生成相同的用例、实验参数和验收条件。使用固定 DataSystem 输入时，core、owner8、queued 的源码、编译参数、补丁和 staging 产物分别有 19、18、17 个文件与基线逐字节一致。[staging 回执](replay-stage-equivalence.json)
 

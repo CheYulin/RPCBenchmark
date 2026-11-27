@@ -3,10 +3,11 @@
   "reviewed_main": "111ffc6f0d11895fb3b5c3e02ca6933e16e55745",
   "scope": "Logical ownership and test purposes. Longest path wins. depends_on describes source or contract reuse.",
   "index_files": [
-    "repro/README.md",
-    "repro/experiments.md",
-    "repro/MODULES.md",
+    "docs/reproduction/README.md",
+    "docs/reproduction/EXPERIMENTS.md",
+    "docs/reproduction/MODULES-SNAPSHOT.md",
     "experiments/modules.json",
+    "repro/README.md",
     "repro/relocation.json"
   ],
   "modules": [
@@ -14,7 +15,7 @@
       "id": "native-rpc",
       "title": "原生 RPC 传输与执行模型",
       "paths": [
-        "repro/native-pipeline.md",
+        "docs/reproduction/native-rpc/pipeline.md",
         "tools/run_native_pipeline.py",
         "repro/coro-thread-probe.cpp",
         "repro/run-coro-thread-probe.sh",
@@ -44,9 +45,9 @@
         "tools/summarize.py"
       ],
       "docs": [
-        "repro/native-pipeline.md",
-        "repro/caller-owned-io/README.md",
-        "repro/native-bulk-io/gate_plan.md"
+        "docs/reproduction/native-rpc/pipeline.md",
+        "docs/reproduction/native-rpc/caller-owned-io/README.md",
+        "docs/reproduction/native-rpc/bulk-io-gate.md"
       ],
       "profiles": [
         "pipeline",
@@ -216,7 +217,7 @@
             "repro/native-idle-coalescing/rpc_lifecycle_test.cpp"
           ],
           "purpose": "验证冻结的 idle coalescing 在真实回环请求、连接 churn、handler 与关闭时序下的行为。",
-          "command": "按 repro/native-idle-coalescing/README.md 执行",
+          "command": "按 docs/reproduction/native-rpc/idle-coalescing.md 执行",
           "prerequisites": "锁定 YLT 源码、补丁和可用回环 TCP",
           "expected_exit": 0
         }
@@ -237,12 +238,12 @@
         "tests/unit/sdk"
       ],
       "docs": [
-        "repro/ds-latency30/README.md",
-        "repro/finite-sdk-rpc-diagnostic/README.md",
-        "repro/fixed-owner-sdk-rpc/README.md",
-        "repro/fixed-owner-sdk-rpc/README-bounded.md",
-        "repro/fixed-owner-sdk-rpc/owner8/README.md",
-        "repro/fixed-owner-sdk-rpc/owner8/queued/README.md"
+        "docs/reproduction/sdk/paced/README.md",
+        "docs/reproduction/sdk/finite.md",
+        "docs/reproduction/sdk/fixed-owner/README.md",
+        "docs/reproduction/sdk/fixed-owner/bounded.md",
+        "docs/reproduction/sdk/fixed-owner/owner8/README.md",
+        "docs/reproduction/sdk/fixed-owner/owner8/queued.md"
       ],
       "profiles": [
         "paced-preflight",
@@ -367,7 +368,7 @@
             "repro/fixed-owner-sdk-rpc/tests/unit/session_test.cpp"
           ],
           "purpose": "验证冻结 selection 与 fixed-owner 的 deadline、mode、plan 和 session 契约。",
-          "command": "按 repro/ds-latency30/CAPTURE_README.md 和 repro/fixed-owner-sdk-rpc/tests/unit/README.md 分别构建执行",
+          "command": "按 docs/reproduction/observability/capture/paced-sdk.md 和 docs/reproduction/sdk/fixed-owner/unit-tests.md 分别构建执行",
           "prerequisites": "锁定的实验源码与各测试要求的编译器",
           "expected_exit": 0
         },
@@ -376,7 +377,7 @@
           "level": "ST",
           "sources": [],
           "purpose": "验证真实 SDK 与 Worker 的连通、READY、API 计数和 capture 窗口，再按相应 profile 核对失败与资源清理。",
-          "command": "按 repro/finite-sdk-rpc-diagnostic/README.md 及相应 fixed-owner profile 的已锁定产物和 smoke 计划执行",
+          "command": "按 docs/reproduction/sdk/finite.md 及相应 fixed-owner profile 的已锁定产物和 smoke 计划执行",
           "prerequisites": "版本匹配且可启动的 DataSystem SDK/Worker、隔离的 Linux 环境与配置",
           "expected_exit": 0
         }
@@ -391,14 +392,14 @@
         "repro/ds-latency30/capture_helper.cpp",
         "repro/ds-latency30/capture_helper.h",
         "repro/ds-latency30/capture_observe.h",
-        "repro/ds-latency30/CAPTURE_README.md",
+        "docs/reproduction/observability/capture/paced-sdk.md",
         "src/capture",
         "tests/unit/capture",
         "tests/integration/capture"
       ],
       "docs": [
-        "repro/ds-rpc-capture/README.md",
-        "repro/ds-latency30/CAPTURE_README.md"
+        "docs/reproduction/observability/capture/README.md",
+        "docs/reproduction/observability/capture/paced-sdk.md"
       ],
       "profiles": [
         "capture-core",
@@ -459,11 +460,11 @@
         "src/observe/bpf"
       ],
       "docs": [
-        "repro/ds-rpc-capture/observe-pod/README.md",
-        "repro/sampled-api-scheduler/README.md",
-        "repro/fixed-owner-sdk-rpc/full-sched-get/README.md",
-        "repro/perf-usercpu/README.md",
-        "repro/server-request-markers/README.md"
+        "docs/reproduction/observability/capture/pod.md",
+        "docs/reproduction/observability/sampled-scheduler.md",
+        "docs/reproduction/observability/full-scheduler.md",
+        "docs/reproduction/observability/perf-usercpu.md",
+        "docs/reproduction/observability/server-request-markers.md"
       ],
       "profiles": [
         "pod-observer",
@@ -539,7 +540,7 @@
             "tests/unit/reporting/private_request_marker_test.cpp"
           ],
           "purpose": "核对请求 marker 的采样、配对和溢出信息。",
-          "command": "按 repro/server-request-markers/README.md 编译 marker 测试并运行",
+          "command": "按 docs/reproduction/observability/server-request-markers.md 编译 marker 测试并运行",
           "prerequisites": "C++ 工具链",
           "expected_exit": 0
         },
@@ -550,7 +551,7 @@
             "repro/ds-rpc-capture/observe-pod/fixture.cpp"
           ],
           "purpose": "真实挂载 POD 与调度观察器，核对符号绑定、选样、丢失计数、退出前解绑和资源收尾。",
-          "command": "按 repro/ds-rpc-capture/observe-pod/README.md 和 repro/sampled-api-scheduler/README.md 执行 live fixture",
+          "command": "按 docs/reproduction/observability/capture/pod.md 和 docs/reproduction/observability/sampled-scheduler.md 执行 live fixture",
           "prerequisites": "Linux BPF 工具链、经过校验的挂载权限、匹配 ABI 的二进制及可用内核事件",
           "expected_exit": 0
         }
@@ -569,10 +570,10 @@
         "tests/integration/execution/native_bthread_notify_batch_test.cpp"
       ],
       "docs": [
-        "repro/coro-core-component/README.md",
-        "repro/coro-core-component/parent-dispatch/README.md",
-        "repro/coro-core-component/native-notify/README.md",
-        "repro/bthread-init-order/README.md"
+        "docs/reproduction/diagnostics/coro/README.md",
+        "docs/reproduction/diagnostics/coro/parent-dispatch.md",
+        "docs/reproduction/diagnostics/coro/native-notify/README.md",
+        "docs/reproduction/diagnostics/bthread-init-order.md"
       ],
       "profiles": [
         "shared-vs-per-owner",
@@ -596,7 +597,7 @@
             "repro/coro-core-component/manual_cli_config.py"
           ],
           "purpose": "锁定源码摘要，验证生成的实验变体及命令行边界。",
-          "command": "按 repro/coro-core-component/README.md 的 component validation 命令执行",
+          "command": "按 docs/reproduction/diagnostics/coro/README.md 的组件验证入口执行",
           "prerequisites": "锁定 DataSystem 源码、相关 probe 产物",
           "expected_exit": 0
         },
@@ -608,7 +609,7 @@
             "tests/integration/execution/native_bthread_notify_batch_test.cpp"
           ],
           "purpose": "核对真实 bthread 调度、parent 执行上下文、通知批处理和失败语义。",
-          "command": "按 repro/coro-core-component/README.md 的 parent-dispatch 和 native-notify 测试命令执行",
+          "command": "按 docs/reproduction/diagnostics/coro/README.md 链接的 parent-dispatch 和 native-notify 测试命令执行",
           "prerequisites": "Linux、经校验的 DataSystem/bthread 编译依赖",
           "expected_exit": 0
         }
@@ -627,9 +628,9 @@
         "tools/run_ipc_blocking.py"
       ],
       "docs": [
-        "repro/ipc/README.md",
-        "repro/ipc/BLOCKING.md",
-        "repro/ipc/ADAPTIVE.md"
+        "docs/reproduction/ipc/README.md",
+        "docs/reproduction/ipc/BLOCKING.md",
+        "docs/reproduction/ipc/ADAPTIVE.md"
       ],
       "profiles": [
         "c1-probe",
@@ -669,7 +670,7 @@
         "repro/datasystem-capacity-20261116"
       ],
       "docs": [
-        "repro/datasystem-capacity-20261116/README.md"
+        "docs/reproduction/capacity/datasystem-20261116.md"
       ],
       "profiles": [
         "sdk-capacity-tail-regression"
