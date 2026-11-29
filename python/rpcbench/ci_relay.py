@@ -1,0 +1,53 @@
+"""Wire protocol helpers for the tiantiyun core CI relay."""
+
+import hashlib
+import json
+import re
+import subprocess
+from urllib import request
+
+
+SOURCE_REPO = "CheYulin/RPCBenchmark"
+MAX_BUNDLE_BYTES = 32 * 1024 * 1024
+HEX64 = re.compile(r"[0-9a-f]{64}")
+
+
+class RejectRedirect(request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def valid_hex(value, pattern):
+    return isinstance(value, str) and pattern.fullmatch(value) is not None
+
+
+def validate_receipt(receipt, request_id, sha):
+    keys = {"version", "request_id", "sha", "profile", "status", "exit_code", "offline_tests", "ctest_passed",
+            "evidence_sha256"}
+    if (not isinstance(receipt, dict) or set(receipt) != keys or type(receipt["version"]) is not int or
+            receipt["version"] != 1 or receipt["request_id"] != request_id or receipt["sha"] != sha or
+            receipt["profile"] != "core" or receipt["status"] not in ("passed", "failed") or
+            any(type(receipt[name]) is not int or receipt[name] < 0 for name in ("offline_tests", "ctest_passed")) or
+            type(receipt["exit_code"]) is not int or
+            (receipt["evidence_sha256"] is not None and not valid_hex(receipt["evidence_sha256"], HEX64))):
+        raise ValueError("malformed tiantiyun receipt")
+    if receipt["status"] == "passed":
+        if (receipt["exit_code"] != 0 or receipt["offline_tests"] == 0 or
+                receipt["ctest_passed"] == 0 or receipt["evidence_sha256"] is None):
+            raise ValueError("passing receipt lacks execution evidence")
+    elif receipt["exit_code"] == 0:
+        raise ValueError("failing receipt has a successful exit code")
+    return receipt
+
+
+def send_bundle(ssh_config, request_id, bundle, sha):
+    header = {"version": 1, "request_id": request_id, "sha": sha, "profile": "core",
+              "bundle_bytes": len(bundle), "bundle_sha256": hashlib.sha256(bundle).hexdigest()}
+    payload = json.dumps(header, separators=(",", ":")).encode() + b"\n" + bundle
+    response = subprocess.run(["ssh", "-F", ssh_config, "-T", "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes",
+                               "-o", "StrictHostKeyChecking=yes", "-o", "ForwardAgent=no", "-o", "ConnectTimeout=10",
+                               "rpcbench-tiantiyun-ci"], input=payload, stdout=subprocess.PIPE,
+                              check=True, timeout=1050)
+    if not 0 < len(response.stdout) <= 8192:
+        raise ValueError("missing or oversized tiantiyun receipt")
+    return validate_receipt(json.loads(response.stdout), request_id, sha)
