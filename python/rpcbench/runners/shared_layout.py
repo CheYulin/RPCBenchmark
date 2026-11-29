@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import signal
 import statistics
 import subprocess
 import uuid
@@ -37,7 +38,7 @@ def options():
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--config", type=Path, default=ROOT / "experiments/shared-memory-layouts.json")
     parser.add_argument("--host", default=platform.node())
-    parser.add_argument("--dependencies", type=Path, help="Build/dependency receipt to archive with the run")
+    parser.add_argument("--dependencies", type=Path, help="Matching build receipt to validate and archive with the run")
     return parser.parse_args()
 
 
@@ -82,16 +83,42 @@ def shapes(config):
     return points
 
 
+def validate_build_receipt(data, source_revision, source_status, binary_sha256):
+    receipt = json.loads(data)
+    if receipt["status"] != "passed" or receipt["source_revision"] != source_revision:
+        raise ValueError("Build receipt must describe a successful build of this checkout")
+    if source_status or receipt["source_status"]:
+        raise ValueError("Verified source provenance requires clean build and runner checkouts")
+    binary = receipt["binaries"].get("rpc_shared_layout")
+    if binary is None or binary["sha256"] != binary_sha256:
+        raise ValueError("Build receipt does not match the shared layout binary")
+    return source_revision
+
+
+def run_process(command, stdout, stderr, timeout):
+    with subprocess.Popen(command, stdout=stdout, stderr=stderr, start_new_session=True) as process:
+        try:
+            return subprocess.CompletedProcess(command, process.wait(timeout=timeout))
+        except (subprocess.TimeoutExpired, KeyboardInterrupt):
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            process.wait()
+            raise
+
+
 def run_case(args, folder, layout, rows, payload, operations, image_limit):
     folder.mkdir()
     command = ["taskset", "-c", str(args.cpu), str(args.binary), layout, str(rows), str(payload), str(operations)]
     started = now()
     with (folder / "stdout.json").open("wb") as stdout, (folder / "stderr.log").open("wb") as stderr:
         try:
-            result = subprocess.run(command, stdout=stdout, stderr=stderr, timeout=60, check=False)
-        except subprocess.TimeoutExpired:
+            result = run_process(command, stdout, stderr, timeout=60)
+        except (subprocess.TimeoutExpired, KeyboardInterrupt) as error:
+            status = "timeout" if isinstance(error, subprocess.TimeoutExpired) else "interrupted"
             write(folder / "receipt.json", {"argv": command, "started_utc": started, "finished_utc": now(),
-                                            "status": "timeout"})
+                                            "status": status})
             raise
     write(folder / "receipt.json", {"argv": command, "started_utc": started, "finished_utc": now(),
                                     "exit_code": result.returncode, "stdout_sha256": sha(folder / "stdout.json")})
@@ -122,13 +149,13 @@ def summarize(records):
             row["reopen_ns"] / row["reopen_repeats"] for row in samples
         )
         entry["clock_p50_ns"] = statistics.median(row["clock"]["p50_ns"] for row in samples)
-        for operation in ("first_lookup", "lookup", "update"):
+        for operation in ("initial_lookup", "lookup", "update"):
             for metric in ("p50_ns", "p99_ns", "p999_ns", "minor_faults"):
                 entry[f"{operation}_{metric}"] = statistics.median(row[operation][metric] for row in samples)
             entry[f"{operation}_cpu_ns_per_op"] = statistics.median(
                 row[operation]["cpu_ns"] / row["operations"] for row in samples
             )
-            if operation != "first_lookup":
+            if operation != "initial_lookup":
                 entry[f"{operation}_batch_cpu_ns_per_op"] = statistics.median(
                     row[operation]["batch_cpu_ns"] / row["operations"] for row in samples
                 )
@@ -147,10 +174,18 @@ def main():
         raise ValueError("Requested CPU is not permitted by this process affinity")
     config = load_config(args.config)
     points = shapes(config)
+    source_revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    source_status = subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip()
+    binary_sha256 = sha(args.binary)
+    dependency_data = args.dependencies.read_bytes() if args.dependencies else None
+    binary_source_revision = (
+        validate_build_receipt(dependency_data, source_revision, source_status, binary_sha256)
+        if dependency_data is not None else None
+    )
     args.out.mkdir(parents=True, exist_ok=False)
     write(args.out / "config.json", config)
-    if args.dependencies:
-        (args.out / "dependencies.json").write_bytes(args.dependencies.read_bytes())
+    if dependency_data is not None:
+        (args.out / "dependencies.json").write_bytes(dependency_data)
     manifest = {
         "run_id": uuid.uuid4().hex,
         "status": "running",
@@ -158,10 +193,11 @@ def main():
         "host": args.host,
         "kernel": platform.release(),
         "cpu": args.cpu,
-        "git_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-        "git_status": subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip(),
+        "git_sha": source_revision,
+        "git_status": source_status,
+        "binary_source_revision": binary_source_revision,
         "binary": str(args.binary),
-        "binary_sha256": sha(args.binary),
+        "binary_sha256": binary_sha256,
         "config_sha256": sha(args.out / "config.json"),
         "dependency_receipt_sha256": sha(args.out / "dependencies.json") if args.dependencies else None,
         "cases": [],

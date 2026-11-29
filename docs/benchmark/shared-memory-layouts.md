@@ -22,9 +22,9 @@ Boost.Interprocess 创建和映射同一个共享对象。写入方建好镜像�
 ## 3. 指标与口径
 
 - `image_bytes` 是格式实际占用，包括定义的预留容量、元数据及 padding。`logical_bytes` 只累计两个 64 位字段和原始 payload。两者均不计测试进程的共享控制区和 mmap 的页对齐容量。
-- 打开按各实现的校验路径计时，从镜像已经映射开始。记录新进程首次打开，并在预触页后重复打开同一镜像 256 次，每次读取一个值并释放视图。随机读通过借用视图取 ID、值、长度和 payload 首尾字节。首次读和完整验证每个字节后的热读分别记录 minor page faults。
+- 打开按各实现的校验路径计时，从镜像已经映射开始。记录新进程首次打开，并在预触页后重复打开同一镜像 256 次，每次读取一个值并释放视图。随机读通过借用视图取 ID、值、长度和 payload 首尾字节。`initial_lookup` 是校验打开后的首轮随机读，历史回执使用 `first_lookup`。各格式的打开路径会触页，首轮也包含重复访问。首轮与完整验证每个字节后的热读分别记录 minor page faults。
 - 扫描 64 次 value 列，报告平均每行耗时。完整复制将所有记录和 payload 物化为本地 C++ 对象，含实际分配。
-- 小对象矩阵的首次读、预触页后读和原位写各采样 200,000 次，报告单轮 P50/P99/P999。空操作计时作为分辨率参考。热读和写另有不逐次取时间戳的整批循环，用于估算 CPU ns/操作。三轮按格式轮换顺序，汇总取逐轮中位数。
+- 小对象矩阵的首轮随机读、预触页后读和原位写各采样 200,000 次，报告单轮 P50/P99/P999。空操作计时作为分辨率参考。热读和写另有不逐次取时间戳的整批循环，用于估算 CPU ns/操作。三轮按格式轮换顺序，汇总取逐轮中位数。
 - 变长追加记录耗时、已搬移字节和重写偏移项。Arrow 和 FlatBuffers 的本次实现只测定宽写和等长修改，增长单元格留空。
 
 ## 4. 复现
@@ -42,10 +42,11 @@ Boost.Interprocess 创建和映射同一个共享对象。写入方建好镜像�
 ctest --test-dir build/shared-layout -L '^shared-layout$' --output-on-failure --no-tests=error
 python3 tools/run_shared_layout_matrix.py --binary build/shared-layout/rpc_shared_layout \
   --config experiments/shared-memory-layouts-small.json \
-  --cpu 16 --out results/shared-layout-new
+  --cpu 16 --dependencies build/shared-layout/build-receipt.json \
+  --out results/shared-layout-new
 ```
 
-执行器输出逐条原始 JSON、参数、执行时间、Git 和二进制 SHA、汇总 CSV 及运行 manifest。Tiantiyun 验证可用 GCC 11.5，Arrow C++ ELF 和头文件从同一个官方 PyArrow 21.0.0 manylinux 轮包解包，执行代码为 C++。
+传入构建回执时，执行器先核对成功状态、干净的源码版本和受测二进制 SHA256。省略回执时，输出仅记录 runner 的 Git 版本和实测二进制摘要，二进制源码版本为空。执行器输出逐条原始 JSON、参数、执行时间、Git 和二进制 SHA、汇总 CSV 及运行 manifest。Tiantiyun 验证可用 GCC 11.5，Arrow C++ ELF 和头文件从同一个官方 PyArrow 21.0.0 manylinux 轮包解包，执行代码为 C++。
 
 ## 5. 1 KiB 为主的实测结果
 

@@ -70,7 +70,7 @@ struct alignas(64) Control {
     std::uint32_t operations{};
     std::uint64_t image_bytes{}, logical_bytes{}, producer_address{}, consumer_address{};
     std::uint64_t verify_open_ns{}, reopen_ns{}, scan_ns{}, materialize_ns{}, growth_ns{};
-    Timing clock, first_lookup, lookup, update;
+    Timing clock, initial_lookup, lookup, update;
     Growth growth;
 };
 
@@ -189,7 +189,7 @@ void RunConsumer(Control &control, Bytes image)
         Require(observed == expected, "lookup checksum mismatch");
         return timing;
     };
-    control.first_lookup = lookup();
+    control.initial_lookup = lookup();
     for (std::uint32_t row = 0; row < shape.rows; ++row) {
         const auto record = view->Read(row);
         Require(record.id == IdAt(row) && record.value == ValueAt(row), "wrong initial record");
@@ -357,7 +357,7 @@ void Produce(std::uint32_t engine, Shape shape, std::uint32_t operations)
               << ",\"scan_ns\":" << control.scan_ns << ",\"scan_repeats\":" << kScanRepeats
               << ",\"verified_rows\":" << shape.rows << ",\"independent_mapping\":true";
     PrintTiming("clock", control.clock);
-    PrintTiming("first_lookup", control.first_lookup);
+    PrintTiming("initial_lookup", control.initial_lookup);
     PrintTiming("lookup", control.lookup);
     PrintTiming("update", control.update);
     std::cout << ",\"growth\":";

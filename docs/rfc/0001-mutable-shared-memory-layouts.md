@@ -52,7 +52,7 @@ sequenceDiagram
 
 ## 5. 配置与验证
 
-[小对象矩阵](../../experiments/shared-memory-layouts-small.json) 定义每个输入的 `rows`、`max_payload`、`max_image_bytes`，实跑时检查镜像大小是否超出上限。按相同逻辑数据和 CPU 资源轮换四种布局，首次读、热读和原位写各采样 20 万次，三轮取逐轮分位数的中位数。测量镜像字节数、校验打开与完整复制的耗时、热读和原位写 P99/P999，以及无逐次计时的批量 CPU 开销。构建使用 Linux `core` profile 并启用 `RPC_LAB_BUILD_SHARED_LAYOUT`。[完整构建和运行命令](../benchmark/shared-memory-layouts.md#4-复现)
+[小对象矩阵](../../experiments/shared-memory-layouts-small.json) 定义每个输入的 `rows`、`max_payload`、`max_image_bytes`，实跑时检查镜像大小是否超出上限。按相同逻辑数据和 CPU 资源轮换四种布局，校验打开后的首轮随机读、热读和原位写各采样 20 万次，三轮取逐轮分位数的中位数。测量镜像字节数、校验打开与完整复制的耗时、热读和原位写 P99/P999，以及无逐次计时的批量 CPU 开销。构建使用 Linux `core` profile 并启用 `RPC_LAB_BUILD_SHARED_LAYOUT`。[完整构建和运行命令](../benchmark/shared-memory-layouts.md#4-复现)
 
 `tiantiyun-80c128g` 绑定逻辑 CPU 16 的复验通过 11 项 CTest 和 192 组矩阵，其中 108 组实际镜像在 1 KiB 内，最大镜像为 15,992 B。提交 `520b9b1` 对应的 1 KiB 内热读 P99 为 25–36 ns，P999 为 39–67 ns。该范围用于描述实测数据，比较布局时还要结合计时分辨率和打开开销。[实测报告与首轮图表](https://yche.me/perf/rpcbenchmark-shared-layout-20261129.html) · [复验回执](https://yche.me/perf/assets/rpcbenchmark-shared-layout-20261129/pr-verification.json)
 

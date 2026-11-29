@@ -831,7 +831,18 @@
         "counters",
         "variable-records"
       ],
-      "offline_suites": [],
+      "offline_suites": [
+        {
+          "id": "shared-layout-runner-contracts",
+          "path": "tests/unit/benchmark",
+          "pattern": "test_shared_layout_runner.py",
+          "pythonpath": ["python"],
+          "requires": [],
+          "timeout_seconds": 30,
+          "level": "UT",
+          "purpose": "核对源码与二进制回执绑定、超时后的用例进程回收。"
+        }
+      ],
       "depends_on": [],
       "availability": "main",
       "external_suites": [

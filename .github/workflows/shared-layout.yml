@@ -1,0 +1,64 @@
+name: Shared layout correctness
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/shared-layout.yml'
+      - 'CMakeLists.txt'
+      - 'cmake/**'
+      - 'build.sh'
+      - 'src/shared_layout/**'
+      - 'python/rpcbench/build/**'
+      - 'python/rpcbench/runners/shared_layout.py'
+      - 'experiments/*shared-memory-layouts*.json'
+      - 'experiments/modules.json'
+      - 'tools/run_shared_layout_matrix.py'
+      - 'tests/unit/benchmark/test_shared_layout_runner.py'
+
+permissions:
+  contents: read
+
+jobs:
+  shared-layout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare pinned C++ dependencies
+        shell: bash
+        run: |
+          deps="$RUNNER_TEMP/layout-deps"
+          mkdir -p "$deps"
+          cd "$deps"
+          curl -fsSL --retry 3 -O https://archives.boost.io/release/1.87.0/source/boost_1_87_0.tar.bz2
+          curl -fsSL --retry 3 -o flatbuffers.tar.gz https://codeload.github.com/google/flatbuffers/tar.gz/refs/tags/v25.2.10
+          python3 -m pip download --no-deps --only-binary=:all: --platform manylinux_2_28_x86_64 \
+            --implementation cp --abi cp39 --python-version 39 pyarrow==21.0.0
+          sha256sum -c <<'SUMS'
+          af57be25cb4c4f4b413ed692fe378affb4352ea50fbe294a11ef548f4d527d89  boost_1_87_0.tar.bz2
+          b9c2df49707c57a48fc0923d52b8c73beb72d675f9d44b2211e4569be40a7421  flatbuffers.tar.gz
+          898afce396b80fdda05e3086b4256f8677c671f7b1d27a6976fa011d3fd0a86e  pyarrow-21.0.0-cp39-cp39-manylinux_2_28_x86_64.whl
+          SUMS
+          tar -xf boost_1_87_0.tar.bz2
+          tar -xf flatbuffers.tar.gz
+          python3 -m zipfile -e pyarrow-*.whl arrow
+          cmake -S flatbuffers-25.2.10 -B flatbuffers-build -DCMAKE_BUILD_TYPE=Release -DFLATBUFFERS_BUILD_TESTS=OFF
+          cmake --build flatbuffers-build --target flatc --parallel 2
+      - name: Build and verify cross-process reads and writes
+        shell: bash
+        run: |
+          deps="$RUNNER_TEMP/layout-deps"
+          build="$RUNNER_TEMP/layout-build"
+          ./build.sh --profile core -B "$build" -r -j 2 \
+            --boost-headers "$deps/boost_1_87_0" \
+            --cmake-arg=-DRPC_LAB_BUILD_SHARED_LAYOUT=ON \
+            --cmake-arg=-DRPC_LAB_ARROW_INCLUDE="$deps/arrow/pyarrow/include" \
+            --cmake-arg=-DRPC_LAB_ARROW_LIBRARY="$deps/arrow/pyarrow/libarrow.so.2100" \
+            --cmake-arg=-DRPC_LAB_FLATBUFFERS_INCLUDE="$deps/flatbuffers-25.2.10/include" \
+            --cmake-arg=-DRPC_LAB_FLATC="$deps/flatbuffers-build/flatc"
+          ctest --test-dir "$build" -L '^shared-layout$' --output-on-failure --no-tests=error
+          python3 -B tools/check_modules.py test --suite shared-layout-runner-contracts --out "$RUNNER_TEMP/layout-contracts"
+          cpu=$(python3 -c 'import os; print(min(os.sched_getaffinity(0)))')
+          python3 -B tools/run_shared_layout_matrix.py --binary "$build/rpc_shared_layout" \
+            --config experiments/shared-memory-layouts-small.json --cpu "$cpu" \
+            --dependencies "$build/build-receipt.json" --out "$RUNNER_TEMP/layout-results"
