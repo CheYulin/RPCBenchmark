@@ -4,7 +4,7 @@
 
 ## 环境与入口
 
-- 本地用于编辑、配置检查和离线测试；Linux 构建、真实进程及性能验证使用 `tiantiyun-80c128g`，采用独立构建/结果目录，依赖与工具链按 README 锁定。
+- 本地用于编辑、配置检查和离线测试；Linux 构建、真实进程及性能验证使用 `tiantiyun-80c128g`，采用独立构建/结果目录，依赖与工具链见 [构建说明](docs/BUILDING.md)。
 - 根目录 `build.sh` 构建，`verify.sh` 驱动 UT、ST、benchmark。实验使用 `bench.py plan` 审阅，再 `bench.py run` 执行。专用实验由锁定清单选择。
 - 构建与验收沿用 DataSystem 的 `-B`、`-j`、`-r/-d`、`-u` 习惯，编译任务数、CTest 任务数和 benchmark 并发独立指定。[构建说明](docs/BUILDING.md)
 - 报告发布到 `xqyun-32c32g:/var/www/html` → `yche.me`，沿用已有页面及 workbench 的 `wb-html-publish` skill；站点不执行压测。
