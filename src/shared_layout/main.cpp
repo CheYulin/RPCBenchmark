@@ -14,6 +14,7 @@
 #include <string>
 #include <vector>
 
+#include <sys/resource.h>
 #include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
@@ -56,6 +57,7 @@ std::uint64_t CpuNow()
 
 struct Timing {
     std::uint64_t wall_ns{}, cpu_ns{}, p50_ns{}, p99_ns{}, p999_ns{};
+    std::uint64_t minor_faults{};
 };
 
 struct alignas(64) Control {
@@ -65,7 +67,7 @@ struct alignas(64) Control {
     std::uint32_t operations{};
     std::uint64_t image_bytes{}, logical_bytes{}, producer_address{}, consumer_address{};
     std::uint64_t verify_open_ns{}, scan_ns{}, materialize_ns{}, growth_ns{};
-    Timing clock, lookup, update;
+    Timing clock, first_lookup, lookup, update;
     Growth growth;
 };
 
@@ -98,6 +100,8 @@ template<class Operation>
 Timing Measure(std::size_t iterations, Operation operation)
 {
     std::vector<std::uint64_t> samples(iterations);
+    rusage before{}, after{};
+    Require(getrusage(RUSAGE_SELF, &before) == 0, "getrusage failed");
     const auto cpu = CpuNow();
     const auto wall = Clock::now();
     for (std::size_t index = 0; index < iterations; ++index) {
@@ -107,11 +111,13 @@ Timing Measure(std::size_t iterations, Operation operation)
     }
     const auto wall_ns = Elapsed(wall);
     const auto cpu_ns = CpuNow() - cpu;
+    Require(getrusage(RUSAGE_SELF, &after) == 0, "getrusage failed");
     std::sort(samples.begin(), samples.end());
     const auto rank = [&samples](std::size_t thousandths) {
         return samples[(samples.size() * thousandths + 999) / 1000 - 1];
     };
-    return {wall_ns, cpu_ns, rank(500), rank(990), rank(999)};
+    return {wall_ns, cpu_ns, rank(500), rank(990), rank(999),
+            static_cast<std::uint64_t>(after.ru_minflt - before.ru_minflt)};
 }
 
 std::uint64_t UpdatedValue(std::size_t index) { return (1ULL << 63) | (index + 1); }
@@ -145,17 +151,27 @@ void RunConsumer(Control& control, Bytes image)
     const auto indices = Indices(control.operations, shape.rows);
 
     control.clock = Measure(indices.size(), [](std::size_t) {});
-    std::uint64_t observed = 0;
-    control.lookup = Measure(indices.size(), [&](std::size_t i) { observed += MixRecord(view->Read(indices[i])); });
     std::uint64_t expected = 0;
     for (const auto row : indices) {
         const auto length = PayloadLength(shape, row);
         expected += IdAt(row) + ValueAt(row) + length;
         if (length) expected += PayloadByte(row, 0) + PayloadByte(row, length - 1);
     }
-    Require(observed == expected, "lookup checksum mismatch");
+    const auto lookup = [&] {
+        std::uint64_t observed = 0;
+        auto timing = Measure(indices.size(), [&](std::size_t i) { observed += MixRecord(view->Read(indices[i])); });
+        Require(observed == expected, "lookup checksum mismatch");
+        return timing;
+    };
+    control.first_lookup = lookup();
+    for (std::uint32_t row = 0; row < shape.rows; ++row) {
+        const auto record = view->Read(row);
+        Require(record.id == IdAt(row) && record.value == ValueAt(row), "wrong initial record");
+        CheckPayload(record, shape, row, PayloadByte(row, 0), false);
+    }
+    control.lookup = lookup();
 
-    observed = 0;
+    std::uint64_t observed = 0;
     start = Clock::now();
     for (std::uint32_t i = 0; i < kScanRepeats; ++i) observed += view->Scan();
     control.scan_ns = Elapsed(start);
@@ -246,7 +262,8 @@ void PrintTiming(const char* label, Timing timing)
 {
     std::cout << ",\"" << label << "\":{\"wall_ns\":" << timing.wall_ns
               << ",\"cpu_ns\":" << timing.cpu_ns << ",\"p50_ns\":" << timing.p50_ns
-              << ",\"p99_ns\":" << timing.p99_ns << ",\"p999_ns\":" << timing.p999_ns << '}';
+              << ",\"p99_ns\":" << timing.p99_ns << ",\"p999_ns\":" << timing.p999_ns
+              << ",\"minor_faults\":" << timing.minor_faults << '}';
 }
 
 void Produce(std::uint32_t engine, Shape shape, std::uint32_t operations)
@@ -300,6 +317,7 @@ void Produce(std::uint32_t engine, Shape shape, std::uint32_t operations)
               << ",\"scan_ns\":" << control.scan_ns << ",\"scan_repeats\":" << kScanRepeats
               << ",\"verified_rows\":" << shape.rows << ",\"independent_mapping\":true";
     PrintTiming("clock", control.clock);
+    PrintTiming("first_lookup", control.first_lookup);
     PrintTiming("lookup", control.lookup);
     PrintTiming("update", control.update);
     std::cout << ",\"growth\":";
