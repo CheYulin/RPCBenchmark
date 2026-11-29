@@ -31,18 +31,13 @@ class SourceBundle:
     sources: tuple[Source, ...]
 
     @classmethod
-    def read(cls, paths: dict[str, Path], *, pinned: dict[str, str] | None = None) -> "SourceBundle":
-        pinned = {} if pinned is None else pinned
-        if not set(pinned) <= paths.keys():
-            raise ValueError("pinned files must be present in the bundle")
+    def read(cls, paths: dict[str, Path]) -> "SourceBundle":
         sources = []
         for name, path in paths.items():
             if not name or name == ".." or Path(name).name != name:
                 raise ValueError("expected flat staging name: " + name)
             data = path.read_bytes()
             digest = sha256(data)
-            if name in pinned and digest != pinned[name]:
-                raise ValueError("pinned source mismatch: " + name)
             sources.append(Source(name, path, data, digest))
         return cls(tuple(sources))
 

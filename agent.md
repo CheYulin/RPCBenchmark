@@ -4,16 +4,17 @@
 
 ## 环境与入口
 
-- 本地用于编辑、配置检查和离线测试；Linux 构建、真实进程及性能验证使用 `tiantiyun-80c128g`，采用独立构建/结果目录，依赖与工具链按 README 锁定。
+- 本地用于编辑、配置检查和离线测试；Linux 构建、真实进程及性能验证使用 `tiantiyun-80c128g`，采用独立构建/结果目录，依赖与工具链见 [构建说明](docs/BUILDING.md)。
 - 根目录 `build.sh` 构建，`verify.sh` 驱动 UT、ST、benchmark。实验使用 `bench.py plan` 审阅，再 `bench.py run` 执行。专用实验由锁定清单选择。
 - 构建与验收沿用 DataSystem 的 `-B`、`-j`、`-r/-d`、`-u` 习惯，编译任务数、CTest 任务数和 benchmark 并发独立指定。[构建说明](docs/BUILDING.md)
 - 报告发布到 `xqyun-32c32g:/var/www/html` → `yche.me`，沿用已有页面及 workbench 的 `wb-html-publish` skill；站点不执行压测。
 
 ## 代码与模块
 
+- 仓库内全部维护中的 C/C++（含 BPF C）使用 DataSystem 的 `.clang-format`。格式检查、命名和检视约定见 [代码规范](docs/CODE_STYLE.md)。
 - `src/` 只放 C/C++、BPF C 与 Proto，按功能划分。Python 实现统一放入 `python/rpcbench/`，公共校验由生产模块提供，生产代码独立于 `tests/`。
 - `tests/unit` 测契约，`tests/integration` 测真实协作，`tests/support` 共享夹具；参数化输入，不复制测试或同时注册新旧兼容入口。
-- 冻结输入、补丁、专用脚本和原始证据按闭包归入 `repro/`；复现指南按实验领域放在 [docs/reproduction](docs/reproduction/README.md)。迁移保持锁定字节和旧实验参数，CMake/Bazel 对支持目标同步维护。
+- 专项脚本、补丁和参数按实验归入 `experiments/`，历史结果放在 `docs/benchmark/evidence/`。通过运行记录的 Git 提交复现历史版本。
 - Shell 的共享环境和只读路径使用 `UPPER_SNAKE_CASE`，Shell、Python 的局部变量使用描述性的 `snake_case`，例如 `build_dir`、`test_jobs`。CMake 缓存和环境变量保持原接口拼写。
 - 热路径关注分配、拷贝、锁、系统调用、线程切换和缓存竞争；避免逐请求日志。优化不得破坏数据校验、所有权、超时、排空和退出语义；新增等待策略可配置，保留基线实现。
 

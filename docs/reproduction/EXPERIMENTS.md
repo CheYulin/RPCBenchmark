@@ -21,7 +21,7 @@
 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python3 tests/pipeline_counters_test.py
-PYTHONDONTWRITEBYTECODE=1 python3 repro/native-bulk-io/validator_test.py
+PYTHONDONTWRITEBYTECODE=1 python3 experiments/native-bulk-io/validator_test.py
 ```
 
 C++ 功能和内存检查须使用文档指定的 Linux 编译环境。新增 Bazel pipeline 目标没有完整构建验证，不能以目标存在代替通过记录。

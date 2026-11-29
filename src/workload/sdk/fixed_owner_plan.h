@@ -33,18 +33,18 @@ public:
     std::uint64_t Seed() const noexcept;
     std::uint32_t Modulus() const noexcept;
     std::uint64_t Id(std::uint64_t phase, std::size_t owner, std::uint64_t round) const;
-    std::uint64_t ScheduledNs(std::uint64_t epoch, std::uint64_t phase, std::size_t owner,
-                              std::uint64_t round) const;
+    std::uint64_t ScheduledNs(std::uint64_t epoch, std::uint64_t phase, std::size_t owner, std::uint64_t round) const;
     std::uint64_t EndNs(std::uint64_t epoch, std::uint64_t phase) const;
     bool Selected(std::uint64_t phase, std::uint64_t id) const;
     bool ValidateBegin(std::size_t owner, std::uint64_t phase, std::uint64_t id) const noexcept;
     std::uint64_t SelectedForOwner(std::size_t owner) const;
     std::uint64_t MaxSelectedPerOwner() const noexcept;
     std::uint64_t CaptureBytes() const noexcept;
+
 private:
     FixedOwnerConfig config_;
     std::vector<std::uint64_t> selected_;
     std::uint64_t maximum_selected_ = 0;
     std::uint64_t capture_bytes_ = 0;
 };
-} // namespace benchmark_capture
+}  // namespace benchmark_capture

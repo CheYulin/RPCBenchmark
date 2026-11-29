@@ -1,4 +1,4 @@
-"""Check pinned inputs, unmodified staging and source drift."""
+"""Check flat input names, unmodified staging and source drift."""
 from pathlib import Path
 import sys
 import tempfile
@@ -9,12 +9,12 @@ from rpcbench.build.source_bundle import SourceBundle, file_sha256
 
 
 class SourceBundleTest(unittest.TestCase):
-    def test_refuses_mismatching_pin(self):
+    def test_refuses_parent_path(self):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "input.cpp"
             source.write_bytes(b"original")
-            with self.assertRaisesRegex(ValueError, "pinned source mismatch"):
-                SourceBundle.read({"driver.cpp": source}, pinned={"driver.cpp": "0" * 64})
+            with self.assertRaisesRegex(ValueError, "expected flat staging name"):
+                SourceBundle.read({"../driver.cpp": source})
 
     def test_rejects_mutation_on_either_side_of_staging(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -22,7 +22,7 @@ class SourceBundleTest(unittest.TestCase):
             source = root / "input.cpp"
             source.write_bytes(b"original")
             expected = file_sha256(source)
-            bundle = SourceBundle.read({"driver.cpp": source}, pinned={"driver.cpp": expected})
+            bundle = SourceBundle.read({"driver.cpp": source})
             out = root / "staged"
             out.mkdir()
             bundle.stage(out)

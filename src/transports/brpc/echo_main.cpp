@@ -19,10 +19,12 @@ namespace {
 
 class EchoService final : public rpc_lab_wire::EchoService {
 public:
-    explicit EchoService(lab::microseconds duration) : duration_(duration) {}
+    explicit EchoService(lab::microseconds duration) : duration_(duration)
+    {
+    }
 
-    void Echo(google::protobuf::RpcController*, const rpc_lab_wire::EchoRequest* request,
-              rpc_lab_wire::EchoResponse* response, google::protobuf::Closure* done) override
+    void Echo(google::protobuf::RpcController *, const rpc_lab_wire::EchoRequest *request,
+              rpc_lab_wire::EchoResponse *response, google::protobuf::Closure *done) override
     {
         brpc::ClosureGuard completed(done);
         lab::handlerWork(duration_);
@@ -33,7 +35,7 @@ private:
     const lab::microseconds duration_;
 };
 
-int serve(const lab::Options& options)
+int serve(const lab::Options &options)
 {
     lab::blockShutdownSignals();
     EchoService service(lab::microseconds(options.handler_us));
@@ -59,16 +61,16 @@ int serve(const lab::Options& options)
 struct Lane {
     brpc::Channel channel;
     rpc_lab_wire::EchoRequest request;
-    const std::string* payload;
-    const lab::Phase* phase;
-    lab::Stats* stats;
+    const std::string *payload;
+    const lab::Phase *phase;
+    lab::Stats *stats;
 };
 
-void* runLane(void* argument)
+void *runLane(void *argument)
 {
-    auto& lane = *static_cast<Lane*>(argument);
-    auto& phase = *lane.phase;
-    auto& stats = *lane.stats;
+    auto &lane = *static_cast<Lane *>(argument);
+    auto &phase = *lane.phase;
+    auto &stats = *lane.stats;
     rpc_lab_wire::EchoService_Stub stub(&lane.channel);
     for (auto now = lab::Clock::now(); now < phase.start; now = lab::Clock::now()) {
         bthread_usleep(std::chrono::ceil<lab::microseconds>(phase.start - now).count());
@@ -78,19 +80,20 @@ void* runLane(void* argument)
         brpc::Controller controller;
         rpc_lab_wire::EchoResponse response;
         stub.Echo(&controller, &lane.request, &response, nullptr);
-        const auto result = controller.Failed() ? lab::Result::RpcError
-            : response.payload() == *lane.payload ? lab::Result::Success : lab::Result::Mismatch;
+        const auto result = controller.Failed()                   ? lab::Result::RpcError
+                            : response.payload() == *lane.payload ? lab::Result::Success
+                                                                  : lab::Result::Mismatch;
         stats.record(result, sent, lab::Clock::now(), phase);
     }
     return nullptr;
 }
 
-void runPhase(const std::vector<std::unique_ptr<Lane>>& lanes, const lab::Phase& phase, std::vector<lab::Stats>& stats)
+void runPhase(const std::vector<std::unique_ptr<Lane>> &lanes, const lab::Phase &phase, std::vector<lab::Stats> &stats)
 {
     std::vector<bthread_t> running;
     running.reserve(lanes.size());
     for (std::size_t i = 0; i < lanes.size(); ++i) {
-        auto& lane = *lanes[i];
+        auto &lane = *lanes[i];
         lane.phase = &phase;
         lane.stats = &stats[i];
         bthread_t thread{};
@@ -107,7 +110,7 @@ void runPhase(const std::vector<std::unique_ptr<Lane>>& lanes, const lab::Phase&
     }
 }
 
-int exercise(const lab::Options& options)
+int exercise(const lab::Options &options)
 {
     auto payload = lab::makePayload(options.payload);
     std::vector<std::unique_ptr<Lane>> lanes;
@@ -141,7 +144,7 @@ int exercise(const lab::Options& options)
 
 }  // namespace
 
-int main(int argc, char** argv)
+int main(int argc, char **argv)
 {
     try {
         const auto options = lab::parse(argc, argv);
@@ -155,7 +158,7 @@ int main(int argc, char** argv)
             throw std::invalid_argument("--handler-workers is supported by coro_rpc only");
         }
         return options.server ? serve(options) : exercise(options);
-    } catch (const std::exception& error) {
+    } catch (const std::exception &error) {
         std::cerr << error.what() << '\n';
         return 1;
     }

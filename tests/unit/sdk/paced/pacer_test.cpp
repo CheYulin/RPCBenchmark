@@ -5,12 +5,20 @@
 using namespace arrival;
 constexpr Ns ms = 1000000;
 constexpr Ns second = 1000000000;
-#define CHECK(value) do { if (!(value)) throw std::runtime_error(#value); } while (false)
+#define CHECK(value)                          \
+    do {                                      \
+        if (!(value))                         \
+            throw std::runtime_error(#value); \
+    } while (false)
 
-void rejects(const std::function<void()>& action)
+void rejects(const std::function<void()> &action)
 {
     bool caught = false;
-    try { action(); } catch (const std::exception&) { caught = true; }
+    try {
+        action();
+    } catch (const std::exception &) {
+        caught = true;
+    }
     CHECK(caught);
 }
 
@@ -41,7 +49,8 @@ void lateGenerator()
     }
     ledger.burst(due);
     CHECK(due == 4 && ledger.generatorInvalid && ledger.maximumLateness == fakeNow);
-    for (std::size_t i = 0; i < 4; ++i) CHECK(ledger.records[i].scheduled == Ns(i) * 100 * ms);
+    for (std::size_t i = 0; i < 4; ++i)
+        CHECK(ledger.records[i].scheduled == Ns(i) * 100 * ms);
     CHECK(ledger.counts().conserved() && ledger.counts().unissued == 6);
 }
 
@@ -67,7 +76,8 @@ void boundedQueue()
 void outcomes()
 {
     Ledger ledger(Plan(0, 2 * second, 5, second), 8, 5, second, 10);
-    for (std::size_t i = 0; i < 5; ++i) ledger.observe(i, Ns(i) * 200 * ms, Ns(i) * 200 * ms);
+    for (std::size_t i = 0; i < 5; ++i)
+        ledger.observe(i, Ns(i) * 200 * ms, Ns(i) * 200 * ms);
     std::size_t id;
     CHECK(ledger.reserve(1050 * ms, 0, id) && id == 0);
     CHECK(!ledger.dispatch(id, 1050 * ms));
@@ -82,8 +92,9 @@ void outcomes()
     const auto count = ledger.counts();
     CHECK(count.conserved() && count.expired == 1 && count.timely == 1 && count.late == 1);
     CHECK(count.errors == 1 && count.mismatches == 1 && count.dispatched == 4);
-    for (const auto& record : ledger.records) {
-        if (record.end >= 0) CHECK(record.end - record.scheduled == record.start - record.scheduled + record.end - record.start);
+    for (const auto &record : ledger.records) {
+        if (record.end >= 0)
+            CHECK(record.end - record.scheduled == record.start - record.scheduled + record.end - record.start);
     }
     rejects([&] { ledger.complete(id, 1422 * ms, 1430 * ms, 1431 * ms, Outcome::Success, 0); });
 }
@@ -118,33 +129,50 @@ void dispatchGapAndStats()
     ledger.expireBeforeApi(id, 10);
     CHECK(ledger.counts().expired == 1 && ledger.counts().dispatched == 0 && ledger.counts().conserved());
     Histogram first, secondHistogram;
-    first.add(1000); first.add(2000); secondHistogram.add(3000); secondHistogram.add(4000);
+    first.add(1000);
+    first.add(2000);
+    secondHistogram.add(3000);
+    secondHistogram.add(4000);
     first.merge(secondHistogram);
     CHECK(first.count == 4 && first.sumNs == 10000 && first.percentile(50) == 2 && first.percentile(99) == 4);
     CHECK(first.minimumNs == 1000 && first.maximumNs == 4000);
     Histogram wide;
-    wide.add(std::numeric_limits<Ns>::max()); wide.add(std::numeric_limits<Ns>::max());
+    wide.add(std::numeric_limits<Ns>::max());
+    wide.add(std::numeric_limits<Ns>::max());
     CHECK(decimal(wide.sumNs) == "18446744073709551614");
     const Ns sample = 100000000;
-    Histogram fine; fine.add(sample);
+    Histogram fine;
+    fine.add(sample);
     CHECK(fine.percentile(99) * 1000 >= std::uint64_t(sample));
     CHECK(fine.percentile(99) * 1000 <= std::uint64_t(sample) * 1001 / 1000 + 1000);
     // One API arrival and two external per-method RPC spans are different units.
-    struct Span { std::size_t apiId; int ordinal; };
-    const std::vector<Span> spans{{0, 0}, {0, 1}};
+    struct Span {
+        std::size_t apiId;
+        int ordinal;
+    };
+    const std::vector<Span> spans{ { 0, 0 }, { 0, 1 } };
     CHECK(ledger.plan.count == 1 && spans.size() == 2 && spans[0].apiId == spans[1].apiId);
 }
 
 int main()
 {
-    const std::vector<std::pair<const char*, std::function<void()>>> tests{
-        {"absolute rational schedule/bounds", schedule}, {"late generator/no skips", lateGenerator},
-        {"bounded FIFO/no duplicates", boundedQueue}, {"deadlines/outcomes/conservation", outcomes},
-        {"end/drain/crash conservation", endDrainCrash}, {"dispatch gap/statistics/API-RPC units", dispatchGapAndStats}};
+    const std::vector<std::pair<const char *, std::function<void()>>> tests{
+        { "absolute rational schedule/bounds", schedule },
+        { "late generator/no skips", lateGenerator },
+        { "bounded FIFO/no duplicates", boundedQueue },
+        { "deadlines/outcomes/conservation", outcomes },
+        { "end/drain/crash conservation", endDrainCrash },
+        { "dispatch gap/statistics/API-RPC units", dispatchGapAndStats }
+    };
     int failed = 0;
-    for (const auto& test : tests) {
-        try { test.second(); std::cout << "PASS " << test.first << '\n'; }
-        catch (const std::exception& error) { ++failed; std::cerr << "FAIL " << test.first << ": " << error.what() << '\n'; }
+    for (const auto &test : tests) {
+        try {
+            test.second();
+            std::cout << "PASS " << test.first << '\n';
+        } catch (const std::exception &error) {
+            ++failed;
+            std::cerr << "FAIL " << test.first << ": " << error.what() << '\n';
+        }
     }
     return failed ? 1 : 0;
 }

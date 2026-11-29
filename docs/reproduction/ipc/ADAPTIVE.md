@@ -34,7 +34,7 @@ CPU窗口在JSON flush时截止；PSS为预热后时点。额外统计使用相�
 
 iceoryx2 C128双端退让CPU1.627核、RTT P99/P99935/42µs；未达到20µs。C1双端退让Boost/iox CPU0.915/0.931核，RTT P99 9/12µs。结果不是硬实时或电功耗结论。
 
-[在线报告](https://yche.me/perf/ipc-rpc-blocking-20261111/index.html#adaptive) · [C1/C128 实验与初筛证据](../../../repro/ipc/evidence/adaptive/)
+[在线报告](https://yche.me/perf/ipc-rpc-blocking-20261111/index.html#adaptive) · [C1/C128 实验与初筛证据](../../../docs/benchmark/evidence/ipc/adaptive/)
 
 ## C32 补测
 
@@ -42,4 +42,4 @@ iceoryx2 C128双端退让CPU1.627核、RTT P99/P99935/42µs；未达到20µs。C
 
 1000/s双端退让：Boost CPU1.140核、RTT P99/P9997/14µs，计划至完成10/21µs；iceoryx2 CPU1.242核、RTT19/28µs，计划至完成22/30µs。纯轮询两端均1.994核，RTT分别5/7与17/26µs。CPU节省约43%/38%，但并不代表所有尾延迟不变。满载CPU仍约1.97–1.98核；突发iox双端退让P99 89µs，纯轮询67µs。
 
-并发图可切换 C1/C32/C128。[C32 报告](https://yche.me/perf/ipc-rpc-blocking-20261111/index.html#adaptive-c32) · [C32 实验证据](../../../repro/ipc/evidence/adaptive-c32/)
+并发图可切换 C1/C32/C128。[C32 报告](https://yche.me/perf/ipc-rpc-blocking-20261111/index.html#adaptive-c32) · [C32 实验证据](../../../docs/benchmark/evidence/ipc/adaptive-c32/)

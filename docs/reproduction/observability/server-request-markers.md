@@ -16,11 +16,11 @@ Run from the repository root with a C++20 compiler and thread support. Set `OUTP
 
 ```sh
 c++ -std=c++20 -O2 -pthread -DDS_PRIVATE_CORO_REQUEST_MARKERS=1 \
-  -Isrc/reporting/diagnostics -Irepro/server-request-markers \
+  -Isrc/reporting/diagnostics -Iexperiments/server-request-markers \
   tests/unit/reporting/private_request_marker_test.cpp -o "$OUTPUT/marker-unit-enabled"
 "$OUTPUT/marker-unit-enabled"
 c++ -std=c++20 -O2 -pthread -DDS_PRIVATE_CORO_REQUEST_MARKERS=0 \
-  -Isrc/reporting/diagnostics -Irepro/server-request-markers \
+  -Isrc/reporting/diagnostics -Iexperiments/server-request-markers \
   tests/unit/reporting/private_request_marker_test.cpp -o "$OUTPUT/marker-unit-off"
 "$OUTPUT/marker-unit-off"
 ```

@@ -53,8 +53,8 @@ GNU15/C++17/O2 SDK recipe in a **new** driver output directory with all source h
 overwrite f41. Run from the repository root with absolute SDK paths and an existing absolute `EVIDENCE` directory.
 
 ```sh
-CXX=g++ python3 repro/ds-latency30/run_priming_tests.py --out "$EVIDENCE/priming-contract"
-CXX=g++ python3 repro/ds-latency30/build_sdk_driver.py \
+CXX=g++ python3 experiments/ds-latency30/run_priming_tests.py --out "$EVIDENCE/priming-contract"
+CXX=g++ python3 experiments/ds-latency30/build_sdk_driver.py \
   --sdk-include "$SDK_INCLUDE" --sdk-lib "$B3_SDK_LIBRARY" --out "$EVIDENCE/primed-sdk-build"
 # Functional invocation adds the explicit policy to the previously frozen options:
 "$EVIDENCE/primed-sdk-build/paced_sdk" ... --prime-per-caller 1

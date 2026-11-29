@@ -1,1 +1,0 @@
-../../src/workload/sdk/bounded_callers_sdk.cpp

@@ -17,7 +17,7 @@ The pool patch is an additional patch for the existing dependency tree. A DataSy
 Apply the patch from the repository root. Set `NATIVE_POLL_YLT_INCLUDE` to the `include` directory of a separate include-tree copy.
 
 ```sh
-patch -d "$NATIVE_POLL_YLT_INCLUDE" -p1 < repro/native-server-poll/io_context_pool-native-poll.patch
+patch -d "$NATIVE_POLL_YLT_INCLUDE" -p1 < experiments/native-server-poll/io_context_pool-native-poll.patch
 ```
 
 The resulting pool header has SHA256:
@@ -41,7 +41,7 @@ A definition supplied only to a test, client, or unused object does not prove th
 
 ## Three real-Asio test cases
 
-Build [native_poll_pool_test.cpp](../../../repro/native-server-poll/native_poll_pool_test.cpp) twice against the patched tree, once with each definition above, using the existing YLT consumer's dependency configuration. Name the binaries `pool-zero` and `pool-2000` respectively. This test translation unit defines `DS_CORO_IO_NATIVE_POLL_TEST_PHASE` before including the pool header. The hook observes only the three polling phase edges; leave it undefined in component and runtime builds.
+Build [native_poll_pool_test.cpp](../../../experiments/native-server-poll/native_poll_pool_test.cpp) twice against the patched tree, once with each definition above, using the existing YLT consumer's dependency configuration. Name the binaries `pool-zero` and `pool-2000` respectively. This test translation unit defines `DS_CORO_IO_NATIVE_POLL_TEST_PHASE` before including the pool header. The hook observes only the three polling phase edges; leave it undefined in component and runtime builds.
 
 From the directory containing the binaries, run each case in a fresh process under an external eight-second watchdog.
 
@@ -64,7 +64,7 @@ Case 2 deliberately expects a behavioral failure for the control, whose original
 
 ## Evidence boundary and rollback
 
-The [source and patch](../../../repro/native-server-poll/) define the test inputs and expected outcomes. Any later execution results should be reported separately as aggregates with their own source/build binding.
+The [source and patch](../../../experiments/native-server-poll/) define the test inputs and expected outcomes. Any later execution results should be reported separately as aggregates with their own source/build binding.
 
 The fixed polling window is not a hard CPU cap or a real-time deadline: polling consumes CPU, repeated activity can sustain polling, and an individual callback can run beyond the deadline. The tests establish lifecycle/policy behavior only. They do not qualify observer overhead, a server component, Get/Set performance, causal network or scheduling improvements, or the requested 30% RPC-P99 reduction.
 

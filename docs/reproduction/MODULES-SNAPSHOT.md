@@ -9,7 +9,7 @@
 
 ## 1. 当前混乱在哪里
 
-1. `repro/README.md` 原来主要介绍一个线程探针，`experiments.md` 只索引早期少量实验，无法导航后来增加的 SDK、core 和观察器工作。
+1. `experiments/README.md` 原来主要介绍一个线程探针，`experiments.md` 只索引早期少量实验，无法导航后来增加的 SDK、core 和观察器工作。
 2. 文件按实验历史增长，而不是按职责分层：`ds-latency30` 同时有 pacer、driver、采集 ABI/helper 和单测；`fixed-owner-sdk-rpc` 同时有到达策略、builder、数据校验、观察器及多个子 profile。
 3. `fixed32 strict → bounded → owner8 → queued` 是不同协议，不是后一个完全取代前一个。它们的迟到、排空、样本集合及验收条件不同；统一成几个松散 bool 容易让旧失败被新口径“修正”。
 4. 代码复用隐藏在路径中：`stage_sources.py` 调用 fixed-owner builder；owner8/queued 逐级调用父 builder；native pipeline 使用 `tools/run_matrix.py` 与 `tests` 中的辅助代码；`mixed_entry.cpp` 直接 include `src/coro_pipeline.cpp`。
@@ -28,7 +28,7 @@
 | `capture` | 采集 ABI、纯采集核心、客户端 helper | ds-rpc-capture 核心、ds-latency30 中的 capture 文件 | 不部署服务、不决定性能验收 |
 | `observability` | 离线解析、调度观察、实验埋点 | observe-pod、sampled-api-scheduler、full-sched-get、perf-usercpu、server-request-markers | CPU 栈/调度残差不直接证明 P99 因果 |
 | `core-diagnostics` | DataSystem coro core 内存 Echo 与 bthread 调度诊断 | coro-core-component 及 parent/native-notify、bthread-init-order | 不等同于 SDK Get/Set 或生产优化 |
-| `ipc` | 本地进程间传输、阻塞/轮询/退让策略 | 未提交的 repro/ipc | 不与 RPC 编解码成本直接画等号 |
+| `ipc` | 本地进程间传输、阻塞/轮询/退让策略 | 未提交的 experiments/ipc | 不与 RPC 编解码成本直接画等号 |
 | `evidence` | 保留历史业务实验与拒绝结论 | datasystem-capacity-20261116 | 结果文件不充当可复用 runtime |
 
 `bench.py/benchlib` 属于仓库级编排层：读取配置、选择 runner、留存结果和生成报告；`tools/check_modules.py` 属于开发验证入口。两者不应互相调用以“顺便”启动真实负载。`src/lab.*` 属于基础 benchmark 统计与协议，不能让 SDK profile 的特殊门槛进入默认实现。
@@ -141,7 +141,7 @@ modules/<domain>/<component>/   # 新的可复用实现，不自动把旧 snapsh
   tests/integration/           # 显式依赖环境
 experiments/<profile>/         # 配置、gate、入口与复现说明
 analysis/                      # decoder、validator、统计与报告适配
-repro/...               # 冻结实验、补丁、旧入口与历史证据
+experiments/...               # 冻结实验、补丁、旧入口与历史证据
 ```
 
 不建议先做一个包揽全部传输/SDK/observer 的大基类，也不建议按文件扩展名机械分 cpp/python/json。边界应围绕生命周期、数据契约和证据身份来划分。

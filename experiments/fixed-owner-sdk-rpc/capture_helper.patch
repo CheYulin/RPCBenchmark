@@ -1,0 +1,482 @@
+--- capture_helper.h
++++ capture_helper.h
+@@ -2,6 +2,7 @@
+ #define PRIVATE_PACED_SDK_CAPTURE_HELPER_H
+
+ #include "capture_abi.h"
++#include "fixed_owner_plan.h"
+
+ #include <cstddef>
+ #include <cstdint>
+@@ -26,6 +27,7 @@
+ public:
+     Session(const std::filesystem::path &output, std::size_t callers, std::uint64_t warmApis, std::uint64_t measureApis,
+             bool primingEnabled);
++    Session(const std::filesystem::path &output, FixedOwnerPlan plan, bool primingEnabled);
+     ~Session();
+     Session(const Session &) = delete;
+     Session &operator=(const Session &) = delete;
+--- capture_helper.cpp
++++ capture_helper.cpp
+@@ -18,12 +18,20 @@
+ #include <sys/stat.h>
+ #include <sys/sysmacros.h>
+ #include <vector>
++#include <array>
++#include <thread>
++#include <sys/syscall.h>
++#include <unistd.h>
+
+ namespace benchmark_capture {
+ namespace {
+ constexpr std::uint32_t MaxRpc = 16, ErrorRecords = 256, ErrorEnds = 256;
+ constexpr std::uint64_t Budget = UINT64_C(128) * 1024 * 1024, MaxPlan = 2'000'000;
+ constexpr std::uint64_t MetadataReserve = 1024 * 1024, CoreCapacity = 1024 * 1024;
++static_assert(FixedOwnerPlan::MaxCallers == DS_CAPTURE_MAX_CALLERS);
++static_assert(FixedOwnerPlan::MaxRpcPerApi == MaxRpc && FixedOwnerPlan::ErrorRecords == ErrorRecords
++              && FixedOwnerPlan::ErrorEnds == ErrorEnds);
++static_assert(FixedOwnerPlan::BudgetBytes == Budget && FixedOwnerPlan::MetadataReserveBytes == MetadataReserve);
+
+ struct SdkHandleCloser {
+     void operator()(void *handle) const noexcept
+@@ -63,7 +71,194 @@
+ }
+ }  // namespace
+
++namespace {
++struct FixedOwnerState {
++    enum Registration : std::uint32_t { Empty, Publishing, Ready, Released };
++    struct alignas(64) Owner {
++        std::atomic<std::uint32_t> registration{ Empty };
++        std::thread::id thread;
++        std::uint32_t tid = 0;
++        std::array<std::atomic<std::uint64_t>, 2> ended{};
++        std::atomic<bool> active{ false };
++        std::uint64_t phase = 0, begin = 0;
++    };
++    explicit FixedOwnerState(FixedOwnerPlan value, std::filesystem::path directory)
++        : plan(std::move(value)), output(std::move(directory)), owners(std::make_unique<Owner[]>(plan.Callers()))
++    {
++        if (!std::filesystem::is_directory(output) || std::filesystem::exists(output / "fixed-owner-plan.json"))
++            throw std::invalid_argument("fixed-owner output must be a fresh driver directory");
++        std::ofstream file(output / "fixed-owner-plan.json");
++        file << "{\"owner_stride\":" << plan.Callers() << ",\"warm_per_owner\":" << plan.Calls(1)
++             << ",\"measure_per_owner\":" << plan.Calls(2) << ",\"warm_planned\":" << plan.TotalCalls(1)
++             << ",\"measure_planned\":" << plan.TotalCalls(2) << ",\"rate\":" << plan.Rate()
++             << ",\"seed\":" << plan.Seed() << ",\"modulus\":" << plan.Modulus()
++             << ",\"max_selected_per_owner\":" << plan.MaxSelectedPerOwner()
++             << ",\"lent_array_bound_bytes\":" << plan.CaptureBytes()
++             << ",\"metadata_reserve_bytes\":" << plan.MetadataReserveBytes << "}\n";
++        file.close();
++        if (!file)
++            throw std::runtime_error("fixed-owner plan write failed");
++    }
++    void Fail(int value = DS_CAPTURE_INVALID) noexcept
++    {
++        First(status, value);
++    }
++    bool Register(std::size_t caller, std::uint32_t tid) noexcept
++    {
++        if (caller >= plan.Callers() || started.load() || !tid
++            || tid != static_cast<std::uint32_t>(syscall(SYS_gettid))) {
++            Fail(DS_CAPTURE_OWNER);
++            return false;
++        }
++        auto &owner = owners[caller];
++        std::uint32_t expected = Empty;
++        if (!owner.registration.compare_exchange_strong(expected, Publishing)) {
++            Fail(DS_CAPTURE_OWNER);
++            return false;
++        }
++        owner.thread = std::this_thread::get_id();
++        owner.tid = tid;
++        owner.registration.store(Ready, std::memory_order_release);
++        return true;
++    }
++    bool PrepareArm() noexcept
++    {
++        if (started.exchange(true) || status.load()) {
++            Fail();
++            return false;
++        }
++        for (std::size_t caller = 0; caller < plan.Callers(); ++caller) {
++            if (owners[caller].registration.load(std::memory_order_acquire) != Ready) {
++                Fail();
++                return false;
++            }
++            for (std::size_t other = 0; other < caller; ++other)
++                if (owners[other].tid == owners[caller].tid) {
++                    Fail(DS_CAPTURE_OWNER);
++                    return false;
++                }
++        }
++        return true;
++    }
++    Owner *Current(std::size_t caller) noexcept
++    {
++        if (caller >= plan.Callers()) {
++            Fail(DS_CAPTURE_OWNER);
++            return nullptr;
++        }
++        auto &owner = owners[caller];
++        if (owner.registration.load(std::memory_order_acquire) != Ready || owner.thread != std::this_thread::get_id()) {
++            Fail(DS_CAPTURE_OWNER);
++            return nullptr;
++        }
++        return &owner;
++    }
++    bool Begin(std::size_t caller, std::uint64_t phase, std::uint64_t id, std::uint64_t scheduled,
++               std::uint64_t begin) noexcept
++    {
++        if (!plan.ValidateBegin(caller, phase, id) || !armed.load(std::memory_order_acquire) || !begin
++            || scheduled > begin) {
++            Fail();
++            return false;
++        }
++        auto *owner = Current(caller);
++        if (!owner)
++            return false;
++        const auto warm = owner->ended[0].load();
++        const auto measured = owner->ended[1].load();
++        const auto next = phase == 1 ? warm : measured;
++        if (owner->active.load() || next >= plan.Calls(phase) || id / plan.Callers() != next || (phase == 1 && measured)
++            || (phase == 2 && warm != plan.Calls(1))) {
++            Fail();
++            return false;
++        }
++        owner->phase = phase;
++        owner->begin = begin;
++        owner->active.store(true, std::memory_order_release);
++        return true;
++    }
++    bool End(std::size_t caller, std::uint64_t end, std::uint64_t validated, std::int32_t outcome) noexcept
++    {
++        auto *owner = Current(caller);
++        if (!owner)
++            return false;
++        if (!owner->active.load(std::memory_order_acquire)) {
++            Fail();
++            return false;
++        }
++        if (end < owner->begin || validated < end || outcome)
++            Fail();
++        auto &count = owner->ended[owner->phase - 1];
++        count.store(count.load() + 1, std::memory_order_release);
++        owner->active.store(false, std::memory_order_release);
++        return true;
++    }
++    bool Complete(bool released) const noexcept
++    {
++        for (std::size_t caller = 0; caller < plan.Callers(); ++caller) {
++            const auto &owner = owners[caller];
++            const auto registration = owner.registration.load(std::memory_order_acquire);
++            if ((released ? registration != Released : registration != Ready && registration != Released)
++                || owner.active.load(std::memory_order_acquire) || owner.ended[0].load() != plan.Calls(1)
++                || owner.ended[1].load() != plan.Calls(2))
++                return false;
++        }
++        return true;
++    }
++    void Drained(bool final) noexcept
++    {
++        if (final) {
++            armed.store(false, std::memory_order_release);
++            if (!Complete(false))
++                Fail();
++            sealed.store(true);
++            return;
++        }
++        for (std::size_t caller = 0; caller < plan.Callers(); ++caller) {
++            const auto &owner = owners[caller];
++            if (owner.active.load() || owner.ended[0].load() != plan.Calls(1) || owner.ended[1].load())
++                Fail();
++        }
++    }
++    bool CanRelease(std::size_t caller) noexcept
++    {
++        auto *owner = Current(caller);
++        if (!owner)
++            return false;
++        if (!sealed.load() || owner->active.load()) {
++            Fail();
++            return false;
++        }
++        return true;
++    }
++    void Release(std::size_t caller) noexcept
++    {
++        owners[caller].registration.store(Released, std::memory_order_release);
++    }
++    void Finish()
++    {
++        if (!Complete(true))
++            Fail();
++    }
++    void WriteFinal() const
++    {
++        std::ofstream file(output / "fixed-owner-final.json");
++        file << "{\"closed\":true,\"control_status\":" << status.load()
++             << ",\"all_ids_ended_and_owners_released\":" << (Complete(true) ? "true" : "false") << "}\n";
++        file.close();
++        if (!file)
++            throw std::runtime_error("fixed-owner final write failed");
++    }
++    const FixedOwnerPlan plan;
++    const std::filesystem::path output;
++    std::unique_ptr<Owner[]> owners;
++    std::atomic<int> status{ 0 };
++    std::atomic<bool> started{ false }, armed{ false }, sealed{ false };
++};
++}  // namespace
++
+ struct Session::Impl {
++    std::unique_ptr<FixedOwnerState> fixed;
+     struct Slot {
+         std::vector<DsCaptureSampleV2> records;
+         std::vector<DsCaptureApiSummaryV2> ends;
+@@ -86,15 +281,22 @@
+     bool opened = false, armed = false, sealed = false, closed = false, started = false;
+
+     Impl(const std::filesystem::path &directory, std::size_t count, std::uint64_t warm, std::uint64_t measure,
+-         bool priming, const char *selectedMode)
++         bool priming, const char *selectedMode, const FixedOwnerPlan *ownerPlan = nullptr)
+         : output(directory / "capture"), mode(selectedMode), callers(count)
+     {
+         if (!priming || !callers || callers > DS_CAPTURE_MAX_CALLERS || warm > MaxPlan || measure > MaxPlan - warm)
+             throw std::invalid_argument("capture requires priming and bounded finite warm+measure plan");
++        if (ownerPlan) {
++            fixed = std::make_unique<FixedOwnerState>(*ownerPlan, directory);
++            if (std::strcmp(mode, "off") == 0)
++                return;
++        }
+         std::filesystem::create_directory(output);
+         Resolve();
+-        const auto modulus = Setting("DS_BENCH_RPC_CAPTURE_MODULUS", 1024, 1, UINT32_MAX);
+-        const auto seed = Setting("DS_BENCH_RPC_CAPTURE_SEED", UINT64_C(0x4d595df4d0f33173), 0, UINT64_MAX);
++        const auto modulus =
++            Setting("DS_BENCH_RPC_CAPTURE_MODULUS", ownerPlan ? ownerPlan->Modulus() : 1024, 1, UINT32_MAX);
++        const auto seed = Setting("DS_BENCH_RPC_CAPTURE_SEED",
++                                  ownerPlan ? ownerPlan->Seed() : UINT64_C(0x4d595df4d0f33173), 0, UINT64_MAX);
+         std::uint64_t selected = 0;
+         for (const auto phase : { UINT64_C(1), UINT64_C(2) }) {
+             const auto countApis = phase == 1 ? warm : measure;
+@@ -103,8 +305,9 @@
+         }
+         if (!selected)
+             throw std::invalid_argument("capture finite plan selects no API IDs");
+-        const auto normalRecords = selected * MaxRpc;
+-        const auto recordCount = normalRecords + ErrorRecords, endCount = selected + ErrorEnds;
++        const auto perOwner = ownerPlan ? ownerPlan->MaxSelectedPerOwner() : selected;
++        const auto normalRecords = perOwner * MaxRpc;
++        const auto recordCount = normalRecords + ErrorRecords, endCount = perOwner + ErrorEnds;
+         const __int128 bytes =
+             __int128(callers) * (recordCount * sizeof(DsCaptureSampleV2) + endCount * sizeof(DsCaptureApiSummaryV2));
+         if (recordCount > CoreCapacity || endCount > CoreCapacity || bytes + MetadataReserve > Budget)
+@@ -116,7 +319,7 @@
+                                                                                 : DS_CAPTURE_DISABLED),
+                    static_cast<std::uint32_t>(normalRecords),
+                    ErrorRecords,
+-                   static_cast<std::uint32_t>(selected),
++                   static_cast<std::uint32_t>(perOwner),
+                    ErrorEnds,
+                    MaxRpc,
+                    static_cast<std::uint32_t>(modulus),
+@@ -132,7 +335,7 @@
+              << ",\"callers\":" << callers << ",\"sample_seed\":" << seed << ",\"sample_modulus\":" << modulus
+              << ",\"selected_ids_both_phases\":" << selected << ",\"max_rpc_per_api\":" << MaxRpc
+              << ",\"normal_records_per_caller\":" << normalRecords << ",\"error_records_per_caller\":" << ErrorRecords
+-             << ",\"normal_ends_per_caller\":" << selected << ",\"error_ends_per_caller\":" << ErrorEnds
++             << ",\"normal_ends_per_caller\":" << perOwner << ",\"error_ends_per_caller\":" << ErrorEnds
+              << ",\"lent_array_bytes\":" << static_cast<std::uint64_t>(bytes) << ",\"memory_budget_bytes\":" << Budget
+              << ",\"maximum_planned_apis\":" << MaxPlan << ",\"metadata_reserve_bytes\":" << MetadataReserve
+              << ",\"sample_bytes\":" << sizeof(DsCaptureSampleV2) << ",\"end_bytes\":" << sizeof(DsCaptureApiSummaryV2)
+@@ -387,8 +590,10 @@
+     }
+     bool Good() const noexcept
+     {
+-        if (!closed || !started || controlStatus.load())
+-            return false;
++        if (!closed || !started || controlStatus.load() || (fixed && (fixed->status.load() || !fixed->Complete(true))))
++            return false;
++        if (std::strcmp(mode, "off") == 0)
++            return true;
+         for (std::size_t i = 0; i < callers; ++i)
+             if (slots[i].firstStatus.load())
+                 return false;
+@@ -425,10 +630,27 @@
+         throw std::invalid_argument("DS_BENCH_RPC_CAPTURE_MODE must be off|stock|disabled|enabled");
+     impl_ = std::make_unique<Impl>(output, callers, warm, measure, priming, selected);
+ }
++Session::Session(const std::filesystem::path &output, FixedOwnerPlan plan, bool primingEnabled)
++{
++    if (Setting("DS_BENCH_RPC_CAPTURE_MODULUS", plan.Modulus(), 1, UINT32_MAX) != plan.Modulus()
++        || Setting("DS_BENCH_RPC_CAPTURE_SEED", plan.Seed(), 0, UINT64_MAX) != plan.Seed())
++        throw std::invalid_argument("fixed-owner selector environment mismatch");
++    const char *mode = std::getenv("DS_BENCH_RPC_CAPTURE_MODE");
++    if (!mode)
++        mode = "off";
++    const char *selected = nullptr;
++    for (const char *value : { "off", "stock", "disabled", "enabled" })
++        if (std::strcmp(mode, value) == 0)
++            selected = value;
++    if (!selected)
++        throw std::invalid_argument("DS_BENCH_RPC_CAPTURE_MODE must be off|stock|disabled|enabled");
++    impl_ = std::make_unique<Impl>(output, plan.Callers(), plan.TotalCalls(1), plan.TotalCalls(2), primingEnabled,
++                                   selected, &plan);
++}
+ Session::~Session() = default;
+ bool Session::Active() const noexcept
+ {
+-    return impl_ != nullptr;
++    return impl_ && std::strcmp(impl_->mode, "off") != 0;
+ }
+ const char *Session::Mode() const noexcept
+ {
+@@ -436,6 +658,10 @@
+ }
+ bool Session::Register(std::size_t caller, std::uint32_t tid) noexcept
+ {
++    if (impl_ && impl_->fixed && !impl_->fixed->Register(caller, tid)) {
++        First(impl_->controlStatus, impl_->fixed->status.load());
++        return false;
++    }
+     if (!impl_ || !impl_->api)
+         return true;
+     auto &slot = impl_->slots[caller];
+@@ -444,6 +670,10 @@
+     const int status =
+         impl_->api->register_caller(&impl_->run, static_cast<std::uint32_t>(caller), tid, &buffers, &slot.handle);
+     First(slot.firstStatus, status);
++    if (impl_->fixed && status != DS_CAPTURE_OK) {
++        impl_->fixed->Fail(status);
++        First(impl_->controlStatus, status);
++    }
+     return status == DS_CAPTURE_OK;
+ }
+ bool Session::Arm() noexcept
+@@ -451,18 +681,31 @@
+     if (!impl_)
+         return true;
+     impl_->started = true;
+-    if (!impl_->api)
+-        return true;
++    if (impl_->fixed && !impl_->fixed->PrepareArm()) {
++        First(impl_->controlStatus, impl_->fixed->status.load());
++        return false;
++    }
++    if (!impl_->api) {
++        if (impl_->fixed)
++            impl_->fixed->armed.store(true, std::memory_order_release);
++        return true;
++    }
+     DsCaptureArmV2 arm{ DS_CAPTURE_ABI, sizeof(arm), static_cast<std::uint32_t>(impl_->callers), 0,
+                         impl_->run.generation };
+     const int status = impl_->api->arm(&impl_->run, &arm);
+     First(impl_->controlStatus, status);
+     impl_->armed = status == DS_CAPTURE_OK;
++    if (impl_->fixed)
++        impl_->fixed->armed.store(impl_->armed, std::memory_order_release);
+     return impl_->armed;
+ }
+ void Session::Begin(std::size_t caller, std::uint64_t phase, std::uint64_t arrival, std::uint64_t scheduled,
+                     std::uint64_t begin, std::uint64_t methods) noexcept
+ {
++    if (impl_ && impl_->fixed && !impl_->fixed->Begin(caller, phase, arrival, scheduled, begin)) {
++        First(impl_->controlStatus, impl_->fixed->status.load());
++        return;
++    }
+     if (!impl_ || !impl_->api)
+         return;
+     auto &slot = impl_->slots[caller];
+@@ -474,6 +717,12 @@
+ }
+ void Session::End(std::size_t caller, std::uint64_t end, std::uint64_t validated, std::int32_t outcome) noexcept
+ {
++    if (impl_ && impl_->fixed) {
++        const bool forward = impl_->fixed->End(caller, end, validated, outcome);
++        First(impl_->controlStatus, impl_->fixed->status.load());
++        if (!forward)
++            return;
++    }
+     if (!impl_ || !impl_->api)
+         return;
+     auto &slot = impl_->slots[caller];
+@@ -487,6 +736,10 @@
+ }
+ void Session::Drained(const char *phase, bool final)
+ {
++    if (impl_ && impl_->fixed) {
++        impl_->fixed->Drained(final);
++        First(impl_->controlStatus, impl_->fixed->status.load());
++    }
+     if (!impl_ || !impl_->api)
+         return;
+     impl_->Snapshot(phase);
+@@ -495,6 +748,15 @@
+ }
+ void Session::BeforeStop(bool quiescent)
+ {
++    if (impl_ && impl_->fixed) {
++        if (!quiescent)
++            impl_->RetainAndExit("fixed-owner-unsafe-stop-partial");
++        if (!impl_->fixed->Complete(false))
++            impl_->fixed->Fail();
++        impl_->fixed->armed.store(false);
++        impl_->fixed->sealed.store(true);
++        First(impl_->controlStatus, impl_->fixed->status.load());
++    }
+     if (!impl_ || !impl_->api || !impl_->armed || impl_->sealed)
+         return;
+     First(impl_->controlStatus, DS_CAPTURE_INVALID);
+@@ -505,12 +767,25 @@
+ }
+ void Session::Unregister(std::size_t caller) noexcept
+ {
+-    if (!impl_ || !impl_->api || !impl_->slots[caller].handle)
++    if (impl_ && impl_->fixed && !impl_->fixed->CanRelease(caller)) {
++        First(impl_->controlStatus, impl_->fixed->status.load());
+         return;
++    }
++    if (!impl_ || !impl_->api || !impl_->slots[caller].handle) {
++        if (impl_ && impl_->fixed)
++            impl_->fixed->Release(caller);
++        return;
++    }
+     const int status = impl_->api->unregister_caller(impl_->slots[caller].handle);
+     First(impl_->slots[caller].firstStatus, status);
+-    if (status == DS_CAPTURE_OK)
++    if (status == DS_CAPTURE_OK) {
+         impl_->slots[caller].handle = nullptr;
++        if (impl_->fixed)
++            impl_->fixed->Release(caller);
++    } else if (impl_->fixed) {
++        impl_->fixed->Fail(status);
++        First(impl_->controlStatus, status);
++    }
+ }
+ void Session::Partial(const char *phase) noexcept
+ {
+@@ -521,6 +796,12 @@
+ {
+     if (!impl_)
+         return true;
++    if (impl_->fixed) {
++        if (impl_->closed)
++            return impl_->Good();
++        impl_->fixed->Finish();
++        First(impl_->controlStatus, impl_->fixed->status.load());
++    }
+     if (impl_->api) {
+         const int status = impl_->api->close(&impl_->run);
+         First(impl_->controlStatus, status);
+@@ -528,6 +809,10 @@
+             impl_->RetainAndExit("close-unresolved-partial");
+     }
+     impl_->closed = true;
++    if (impl_->fixed)
++        impl_->fixed->WriteFinal();
++    if (std::strcmp(impl_->mode, "off") == 0)
++        return impl_->Good();
+     std::ofstream output(impl_->output / "final.json");
+     output << "{\"mode\":\"" << impl_->mode << "\",\"control_status\":" << impl_->controlStatus.load()
+            << ",\"resource_sealed\":" << (impl_->sealed ? "true" : "false")

@@ -1,6 +1,6 @@
 # All-RPC POD observer
 
-This diagnostic library observes the private SDK `Observe(RpcObservation const&)` entry before sample selection. It adds no SDK API, changes no capture ABI or selector, and launches no SDK or service. The SDK integration and latency acceptance remain pending. [validation.json](../../../../repro/ds-rpc-capture/observe-pod/validation.json) records a successful standalone Linux fixture; it is not a performance result.
+This diagnostic library observes the private SDK `Observe(RpcObservation const&)` entry before sample selection. It adds no SDK API, changes no capture ABI or selector, and launches no SDK or service. The SDK integration and latency acceptance remain pending. [validation.json](../../../../docs/benchmark/evidence/ds-rpc-capture/observe-pod/validation.json) records a successful standalone Linux fixture; it is not a performance result.
 
 ## Input and lifecycle
 
@@ -32,7 +32,7 @@ The native fixture verified positive-PID coverage of32 listed threads, rejection
 
 ```sh
 g++ -std=gnu++17 -O2 -g1 -Wall -Wextra -Werror -fPIE -pie -fno-plt -pthread \
-  repro/ds-rpc-capture/observe-pod/fixture.cpp -o /tmp/observe-pod-fixture
+  experiments/ds-rpc-capture/observe-pod/fixture.cpp -o /tmp/observe-pod-fixture
 ```
 
 It prints33 persistent TIDs, accepts `emit`, `null` and `exit` on stdin, and does not attach probes itself. The native witness used the same C++ body and header bytes with a private bounded controller. Its host wrapper and raw process/maps logs are not published here. Real saturation/loss injection, complete SDK collection, observer overhead controls and the30% RPC target remain unverified.

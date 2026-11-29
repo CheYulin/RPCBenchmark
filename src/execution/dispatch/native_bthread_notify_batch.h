@@ -61,12 +61,15 @@ public:
             auto attr = BTHREAD_ATTR_NORMAL;
             attr.flags |= BTHREAD_NOSIGNAL;
             bthread_t placeholder{};
-            const int code = hooks_.start(tid ? tid : &placeholder, &attr, [](void *argument) -> void * {
-                auto *call = static_cast<Function *>(argument);
-                (*call)();
-                delete call;
-                return nullptr;
-            }, function.get());
+            const int code = hooks_.start(
+                tid ? tid : &placeholder, &attr,
+                [](void *argument) -> void * {
+                    auto *call = static_cast<Function *>(argument);
+                    (*call)();
+                    delete call;
+                    return nullptr;
+                },
+                function.get());
             if (code != 0) {
                 FlushPrior();
                 return code;

@@ -16,9 +16,9 @@ cpp-ipc 在小消息闭环下每端接近占用 1 个核。其 4 KiB、64 KiB �
 
 最终 GCC 11 产物另通过 Boost 15 组功能检查（含空消息）；两种 IPC 的空闲服务端 SIGKILL 检查均在约 238 ms 内失败退出，显式清理后同 namespace 重建成功。结束后检查没有遗留本轮 `rpc_ipc_*` 共享内存名称或 cgroup。
 
-原始证据：[48 组逐请求直方图与指标](../../../repro/ipc/evidence/cases.jsonl)、[主机环境与二进制 SHA256](../../../repro/ipc/evidence/environment.json)、[版本和源码清单](../../../repro/ipc/evidence/manifest.json)、[功能检查](../../../repro/ipc/evidence/boost-functional.jsonl)、[故障检查](../../../repro/ipc/evidence/failures.jsonl)。详细进程日志在本仓 `results/ipc-tiantiyun-20261111/`；远端保留于 `/opt/rpc-ipc-validation-20261111/`。GCC 15 探索轮和最初时钟错误轮未进入上述结果。
+原始证据：[48 组逐请求直方图与指标](../../../docs/benchmark/evidence/ipc/cases.jsonl)、[主机环境与二进制 SHA256](../../../docs/benchmark/evidence/ipc/environment.json)、[版本和源码清单](../../../docs/benchmark/evidence/ipc/manifest.json)、[功能检查](../../../docs/benchmark/evidence/ipc/boost-functional.jsonl)、[故障检查](../../../docs/benchmark/evidence/ipc/failures.jsonl)。详细进程日志在本仓 `results/ipc-tiantiyun-20261111/`；远端保留于 `/opt/rpc-ipc-validation-20261111/`。GCC 15 探索轮和最初时钟错误轮未进入上述结果。
 
-在仓库根目录复算报告：`python3 repro/ipc/summarize.py repro/ipc/evidence/cases.jsonl /tmp/ipc-summary.md`。
+在仓库根目录复算报告：`python3 experiments/ipc/summarize.py docs/benchmark/evidence/ipc/cases.jsonl /tmp/ipc-summary.md`。
 
 ## 开源候选
 
@@ -54,7 +54,7 @@ cpp-ipc 在小消息闭环下每端接近占用 1 个核。其 4 KiB、64 KiB �
 
 ## 可复现探针
 
-探针适配器位于 [src/transports/ipc](../../../src/transports/ipc)，专用脚本和历史证据位于 [repro/ipc](../../../repro/ipc)。后续矩阵使用更细的公共直方图，根 CMake 提供直方图检查。历史主矩阵数据不回写。
+探针适配器位于 [src/transports/ipc](../../../src/transports/ipc)，专用脚本和历史证据位于 [experiments/ipc](../../../experiments/ipc)。后续矩阵使用更细的公共直方图，根 CMake 提供直方图检查。历史主矩阵数据不回写。
 
 | 依赖 | 固定版本 | 源码包 SHA256 |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ curl -fL https://codeload.github.com/mutouyun/cpp-ipc/tar.gz/2e28547cd32b22c2e1f
 printf '%s  %s\n' af57be25cb4c4f4b413ed692fe378affb4352ea50fbe294a11ef548f4d527d89 build-ipc/deps/boost_1_87_0.tar.bz2 23e9d01096294d1510f6d42fba05079612d63e041edf39004743ec9881c99c3a build-ipc/deps/cpp-ipc.tar.gz | sha256sum -c -
 tar -xjf build-ipc/deps/boost_1_87_0.tar.bz2 -C build-ipc/deps boost_1_87_0/boost boost_1_87_0/LICENSE_1_0.txt
 tar -xzf build-ipc/deps/cpp-ipc.tar.gz -C build-ipc/deps
-CXX=g++ bash repro/ipc/build.sh build-ipc/deps build-ipc
+CXX=g++ bash experiments/ipc/build.sh build-ipc/deps build-ipc
 PYTHONPATH=python python3 -m rpcbench.runners.ipc.probe build-ipc/bin/boost-mq results/boost-functional
 ```
 
@@ -91,8 +91,8 @@ PYTHONPATH=python python3 -m rpcbench.runners.ipc.linux --rpc-bin /path/to/rpc/b
 CPU 列表是 tiantiyun-80c128g 的布局，其他机器须重新检查。脚本轮换引擎顺序，每 case 预热 1 s、测量 3 s，4 种 payload、3 次重复。每个 case 留存 JSON 和进程日志，环境记录含二进制 SHA256。cgroup CPU 采样窗口从 `WARMUP_DONE` 到 client 退出，包含 30 ms lead-in、排空和结果输出，CPU/request 是近似诊断值。CPU 预算通过 taskset 限定，不是独占 CPU 预留。
 
 ```bash
-python3 repro/ipc/check_failure.py build-ipc/bin/boost-mq build-ipc/bin/cpp-ipc-probe
-python3 repro/ipc/summarize.py results/ipc-c1 results/ipc-summary.md
+python3 experiments/ipc/check_failure.py build-ipc/bin/boost-mq build-ipc/bin/cpp-ipc-probe
+python3 experiments/ipc/summarize.py results/ipc-c1 results/ipc-summary.md
 ```
 
 故障探针只覆盖空闲服务端 SIGKILL、客户端有界失败、显式 cleanup 后同 namespace 重建。cpp-ipc 的幂等清理可能记录 `shm_unlink[2]`（资源已不存在），清理日志与请求错误分开保留；不能据此推断数据传输失败或自动故障恢复。

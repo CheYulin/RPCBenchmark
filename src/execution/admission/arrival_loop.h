@@ -5,7 +5,14 @@
 #include <span>
 namespace fixed_arrival {
 enum class State : std::uint8_t {
-    Planned, InFlight, Returned, RejectedEarly, RejectedLate, Cancelled, Exception, InvalidTime
+    Planned,
+    InFlight,
+    Returned,
+    RejectedEarly,
+    RejectedLate,
+    Cancelled,
+    Exception,
+    InvalidTime
 };
 inline constexpr auto CallbackFailure = std::numeric_limits<std::int32_t>::min();
 struct Row {
@@ -15,9 +22,8 @@ struct Row {
     bool mismatch = false;
     State state = State::Planned;
 };
-template<class Clock, class Call>
-void Execute(std::span<Row> rows, std::atomic<bool> &abort, Clock &clock,
-             std::uint64_t lateness_limit_ns, Call &&call)
+template <class Clock, class Call>
+void Execute(std::span<Row> rows, std::atomic<bool> &abort, Clock &clock, std::uint64_t lateness_limit_ns, Call &&call)
 {
     static_assert(noexcept(clock.NowNs()));
     for (auto &row : rows) {
@@ -44,8 +50,8 @@ void Execute(std::span<Row> rows, std::atomic<bool> &abort, Clock &clock,
             }
             row.state = State::InFlight;
             call(row);
-            const bool ordered = row.begin_ns <= row.end_ns && row.end_ns <= row.validation_ns
-                                 && row.validation_ns <= row.observer_ns;
+            const bool ordered =
+                row.begin_ns <= row.end_ns && row.end_ns <= row.validation_ns && row.validation_ns <= row.observer_ns;
             row.state = ordered ? State::Returned : State::InvalidTime;
             if (!ordered || row.status != 0 || row.mismatch) {
                 abort.store(true, std::memory_order_release);
@@ -60,4 +66,4 @@ void Execute(std::span<Row> rows, std::atomic<bool> &abort, Clock &clock,
         }
     }
 }
-} // namespace fixed_arrival
+}  // namespace fixed_arrival

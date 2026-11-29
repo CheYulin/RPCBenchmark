@@ -3,8 +3,9 @@
 #include <chrono>
 #include <cstdint>
 
-int main() {
-    const lab::Phase phase{lab::Clock::time_point{}, lab::Clock::time_point{} + lab::seconds(100)};
+int main()
+{
+    const lab::Phase phase{ lab::Clock::time_point{}, lab::Clock::time_point{} + lab::seconds(100) };
     for (std::uint64_t us = 1; us < 2000000; us += us < 3000 ? 1 : 137) {
         lab::Stats stats;
         stats.record(lab::Result::Success, phase.start, phase.start + lab::microseconds(us), phase);
@@ -13,7 +14,8 @@ int main() {
         assert(bound >= us);
         assert(us <= 1024 ? bound == us : (bound - us) * 64 <= us);
         std::uint64_t count{};
-        for (auto n : stats.histogram) count += n;
+        for (auto n : stats.histogram)
+            count += n;
         assert(count == 2 && stats.successes == 2);
     }
     lab::Stats tail;

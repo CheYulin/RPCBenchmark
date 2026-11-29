@@ -10,7 +10,7 @@ The key trace remains global-ID based: Get uses `(id/32 + id%32)%64`, Set uses `
 
 ## Build and READY/GO
 
-On Linux, start at the repository root and change to `repro/fixed-owner-sdk-rpc/owner8/queued/` for the commands on this page. Set the SDK DSO, public header, compiler, dependency and fresh output paths before running the build.
+On Linux, start at the repository root and change to `experiments/fixed-owner-sdk-rpc/owner8/queued/` for the commands on this page. Set the SDK DSO, public header, compiler, dependency and fresh output paths before running the build.
 
 ```sh
 python3 build_queued.py --sdk-dso "$SDK_DSO" --sdk-include "$SDK_HEADERS" \
@@ -23,11 +23,11 @@ The binary accepts `get|set WORKER_PORT LOG_DIR NEW_CASE_DIR`. Before starting, 
 
 ## Synthetic tests and complete data
 
-Set `NEW_STAGE_DIR` to a path that does not exist yet.
+Run from the repository root. Set `NEW_STAGE_DIR` to a path that does not exist yet.
 
 ```sh
-PYTHONPATH=../..:../../../../python python3 -B -m unittest -v test_owner8_queued_validation test_build_queued test_queued_refs
-python3 build_queued.py --stage-only --output "$NEW_STAGE_DIR"
+python3 -B tools/check_modules.py test --suite queued-contracts --out results/sdk-queued-contracts-new
+python3 experiments/fixed-owner-sdk-rpc/owner8/queued/build_queued.py --stage-only --output "$NEW_STAGE_DIR"
 c++ -std=c++20 -O2 -pthread -Wall -Wextra -Werror -I"$NEW_STAGE_DIR" \
   "$NEW_STAGE_DIR/owner8_queued_admission_test.cpp" -o "$NEW_STAGE_DIR/unit-green"
 c++ -std=c++20 -O2 -pthread -Wall -Wextra -Werror -I"$NEW_STAGE_DIR" \
@@ -36,7 +36,7 @@ c++ -std=c++20 -O2 -pthread -Wall -Wextra -Werror -I"$NEW_STAGE_DIR" \
 
 Run each pure unit binary under an 8-second watchdog: GREEN expects all eight PASS/exit0; semantic RED restores the period rejection and observer-debt abort, expecting five PASS/three FAIL/exit1. The C++ wake-delay fixture is the wholly synthetic 17,000,000ns value. Python populations and ABI2 containers are generated synthetically; their fake SDK identity is not an executable SDK. Unit sources, fake fixtures and RED code are never linked into production driver binaries.
 
-Use `validate_owner8_queued_case.validate_case` with explicit expected SDK path/hash, with `PYTHONPATH=../..` for the unchanged shared POD decoder. Preserve every planned ID and full successful cohort. The added `head_enter_ns` and `kv_call_begin_ns` distinguish FIFO backlog, pacing, pre-call work, SDK call, validation and observer tail. Full CDFs include zeros, ties, late calls and drain. Incomplete cohorts cannot provide successful-subset performance ranks. Existing 0.70 RPC-P99 and rank-sensitivity numerical gates remain descriptive; they do not establish observer overhead or identical actual send patterns.
+Use `validate_owner8_queued_case.validate_case` with explicit expected SDK path/hash. Preserve every planned ID and full successful cohort. The added `head_enter_ns` and `kv_call_begin_ns` distinguish FIFO backlog, pacing, pre-call work, SDK call, validation and observer tail. Full CDFs include zeros, ties, late calls and drain. Incomplete cohorts cannot provide successful-subset performance ranks. Existing 0.70 RPC-P99 and rank-sensitivity numerical gates remain descriptive; they do not establish observer overhead or identical actual send patterns.
 
 `rpcbench.validation.sdk.queued_refs` stores complete case qualifications behind immutable path/SHA references. Loading requires an explicit `expected_sdk_sha256` from the caller's frozen per-arm SDK selection. `rpcbench.workload.queued_campaign` supplies `planned_rows()` for the row identity check, the case ordering and the result callbacks. The nine `test_queued_refs` cases use invented SDK hashes and metadata, including different baseline/candidate identities, and establish no runtime or SDK performance result.
 
@@ -44,4 +44,4 @@ Use `validate_owner8_queued_case.validate_case` with explicit expected SDK path/
 
 A complete queued dataset can guide a later optimization; it cannot qualify an old strict failure or prove a production benefit. Capture overhead has not been qualified for this protocol. A campaign must predeclare all windows and report both Get and Set, including negative results, without replacement: smoke correctness failure prevents formal work; formal data failures remain explicit; source, identity or cleanup failures stop execution. Numerical Get rejection does not justify skipping Set.
 
-Selecting the parent strict entry restores the original profile. This directory changes neither DataSystem code nor wire format, bRPC defaults, the shared capture ABI, resource admission, or the old validators. See [source-identities.json](../../../../../repro/fixed-owner-sdk-rpc/owner8/queued/source-identities.json) for source pins and [design-evidence.json](../../../../../repro/fixed-owner-sdk-rpc/owner8/queued/design-evidence.json) for the evidence boundary.
+Selecting the parent strict entry restores the original profile. This directory changes neither DataSystem code nor wire format, bRPC defaults, the shared capture ABI, resource admission, or the old validators. See [source-identities.json](https://github.com/CheYulin/RPCBenchmark/blob/6b615b542b83397eb25548c844fe7eb5f270fec4/repro/fixed-owner-sdk-rpc/owner8/queued/source-identities.json) for source pins and [design-evidence.json](../../../../../docs/benchmark/evidence/fixed-owner-sdk-rpc/owner8/queued/design-evidence.json) for the evidence boundary.

@@ -1,6 +1,6 @@
 # bthread initialization order: source checkpoint
 
-The [experiment directory](../../../repro/bthread-init-order/) holds the private opt-in Factory patch for the standalone Linux diagnostic. It does not add a benchmark runner, product flag, production default, or SDK performance result. The [accompanying report](https://yche.me/design/yalanting-coro-rpc-adaptation-20261111.html#native500-wall-spans-init-order) separates the observed initialization-order behavior from the existing SDK comparison, whose performance target remains unmet.
+The [experiment directory](../../../experiments/bthread-init-order/) holds the private opt-in Factory patch for the standalone Linux diagnostic. It does not add a benchmark runner, product flag, production default, or SDK performance result. The [accompanying report](https://yche.me/design/yalanting-coro-rpc-adaptation-20261111.html#native500-wall-spans-init-order) separates the observed initialization-order behavior from the existing SDK comparison, whose performance target remains unmet.
 
 The files do not certify SDK/Worker smoke results. The historical Factory producer inside earlier binary archives is unknown, so the patch also does not establish an exact historical source delta or a causal old/new scheduler improvement.
 
@@ -48,7 +48,7 @@ The destination must not already exist. The program requests exclusive creation,
 
 ## Private Factory hook
 
-The [private Factory patch](../../../repro/bthread-init-order/private-bthread8-cold-hook.patch) targets the DataSystem Factory shape shown in the diff. Check that it applies to your exact source before using it. `DS_PRIVATE_BTHREAD_CONCURRENCY` defaults to zero, accepts only zero/eight, and is a private compile-time choice rather than a product configuration flag.
+The [private Factory patch](../../../experiments/bthread-init-order/private-bthread8-cold-hook.patch) targets the DataSystem Factory shape shown in the diff. Check that it applies to your exact source before using it. `DS_PRIVATE_BTHREAD_CONCURRENCY` defaults to zero, accepts only zero/eight, and is a private compile-time choice rather than a product configuration flag.
 
 At eight, the existing `EnsureGlobalInitialized()` once-body calls getter/setter/getter before its authentication registration, event-dispatch setup, and local `Channel::Init`. Setter failure or a getter other than eight fails closed through `CHECK_EQ`; this is not a live scheduler-shrink mechanism. The private stderr marker records the scalar request and configuration result, not a measured carrier total. At zero, the added calls and marker are compiled out.
 

@@ -2,16 +2,7 @@
 
 ## 1. Scope and verified state
 
-The SHA-pinned SDK builders stage the frozen client and ABI files from [the paced SDK reproduction sources](../../../../repro/ds-latency30/).
-The maintained implementation lives in [src/capture](../../../../src/capture/README.md).
-The historical evidence below retains its original source and artifact identities.
-
-This opt-in driver integrates the unchanged ABI2 collector with an actual measurement `libdatasystem.so`.
-It preserves the existing fixed-arrival planner, producer, public SDK options, queue/deadline accounting and
-three API begin/end/validation clock statements. The collector/provider and its sole TLS live in the SDK;
-the executable links no `capture.cpp`, fake SDK, Observe implementation or second provider. The copied
-`capture_abi.h` and selector-test `capture_observe.h` are byte-identical declarations from
-[the capture reproduction sources](../../../../repro/ds-rpc-capture/). The ten code inputs retain their frozen identities.
+The SDK builders stage the client and ABI from the current [capture module](../../../../src/capture/). The executable links the client helper and obtains its provider table from the loaded SDK. Keep one capture core per SDK image.
 
 GNU15.2.1 C++17/O2 with `-Wall -Wextra -Werror -fPIE -pie -fno-plt` compiled and linked this exact driver
 against stock C1 SDK headers/library. Driver SHA256:
@@ -87,19 +78,19 @@ detached. Partial output exports immutable prefixes and null unavailable counter
 Use an authorized non-timing build slot and GNU15. Run both blocks from the repository root. Set absolute paths for the compiler, SDK inputs and output directories. Choose a fresh `FRESH_BUILD` and an existing `OUT`. The build script records exact commands, sources, compiler, SDK hash and result, including failed builds.
 
 ```sh
-CXX="$GNU15_CXX" python3 repro/ds-latency30/build_sdk_driver.py \
+CXX="$GNU15_CXX" python3 experiments/ds-latency30/build_sdk_driver.py \
   --sdk-include "$SDK_INCLUDE" --sdk-lib "$STOCK_SDK_LIBRARY" --out "$FRESH_BUILD"
 
 "$GNU15_CXX" -std=c++17 -O2 -pthread -Wall -Wextra -Werror \
-  -I repro/ds-latency30 -I repro/ds-rpc-capture \
-  -DDS_TEST_BAD_DRIVER_SELECTION repro/ds-latency30/selection_test.cpp \
-  repro/ds-rpc-capture/capture.cpp -o "$OUT/selection-red"
+  -I src/capture/client -I src/capture/abi \
+  -DDS_TEST_BAD_DRIVER_SELECTION experiments/ds-latency30/selection_test.cpp \
+  src/capture/core/capture.cpp -o "$OUT/selection-red"
 # Require actual exit1 at the final selector comparison, not arbitrary failure.
 
 "$GNU15_CXX" -std=c++17 -O2 -pthread -Wall -Wextra -Werror \
-  -I repro/ds-latency30 -I repro/ds-rpc-capture \
-  repro/ds-latency30/selection_test.cpp \
-  repro/ds-rpc-capture/capture.cpp -o "$OUT/selection-green"
+  -I src/capture/client -I src/capture/abi \
+  experiments/ds-latency30/selection_test.cpp \
+  src/capture/core/capture.cpp -o "$OUT/selection-green"
 # Require exit0 and all34 frozen goldens. Compiler/loader failures are not semantic RED.
 ```
 

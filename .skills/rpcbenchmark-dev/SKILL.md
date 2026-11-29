@@ -1,6 +1,6 @@
 ---
 name: rpcbenchmark-dev
-description: 用于 RPCBenchmark 的功能开发、重构、Linux 构建与实验验证、yche.me 报告发布和 GitHub PR。先定位源码与实验契约，再按改动范围留存可追溯证据。
+description: 用于 RPCBenchmark 的功能开发、重构、代码风格检查、Linux 构建与实验验证、yche.me 报告发布和 GitHub PR。先定位源码与实验契约，再按改动范围留存可追溯证据。
 ---
 
 # RPCBenchmark 开发
@@ -11,10 +11,14 @@ description: 用于 RPCBenchmark 的功能开发、重构、Linux 构建与实�
 2. 找到受影响的 C++ 或 Python 模块、调用方和 UT/ST。复用现有 runner、校验和测试夹具。涉及热路径时写清改变的是拷贝、编解码、I/O、调度还是等待策略，以及保持可比的输入与资源。涉及复现闭包时核对材料和哈希。
 3. 完成后审阅本次 diff，核对受影响的调用与重放入口。按实际结果记录已执行的命令、版本和验证范围。
 
+## 代码风格
+
+修改或检视代码时读 [代码规范](../../docs/CODE_STYLE.md)，使用仓库的 [`.clang-format`](../../.clang-format)。用 `bash tools/check_cpp_format.sh` 检查整个仓库内由 Git 跟踪的 C/C++ 和 BPF 普通文件。沿用模块命名和现有 ABI、CLI、配置字段。批量格式化独立提交，复验受影响的构建和测试，通过历史报告的 Git 提交定位旧版源码。
+
 ## 构建与实验验证
 
 - 本地编辑和执行离线检查。Linux 构建、原生 UT/ST、SDK/BPF 专项及 benchmark 在 `tiantiyun-80c128g` 跑。以待验证提交创建独立 checkout 和输出目录，按 [环境预设](../../experiments/environments/tiantiyun.json) 绑定已有依赖。需要传输本地未公开提交时可用 Git bundle。在 SSH 断开后先依据远端目录和进程状态找回本次运行，再决定是否重试。
-- 根据改动选验证层级。目录与归档变更检查链接、离线契约及冻结身份。可独立运行 `python3 -B tools/check_modules.py check --require-workspace` 和 `PYTHONPATH=python python3 -B -m rpcbench.build.check_reproduction`。
+- 目录迁移后执行 `python3 -B tools/check_modules.py check --require-workspace`、离线契约和受影响的专项入口。通过 Git 版本重放历史实验。
 - 核心逻辑用相应 UT/ST。构建、验收编排或真实运行链路改变时用 `./verify.sh --profile smoke --preset tiantiyun`，正式 RPC/IPC 矩阵用 `./verify.sh --preset tiantiyun`。Bazel 或专项依赖按 [构建说明](../../docs/BUILDING.md) 和 [复现指南](../../docs/reproduction/README.md) 验证。
 - 性能对照先用 `bench.py plan` 核对 YAML/JSON 输入、并发和 CPU 布局。隔离计时窗口，按相同资源与统计口径比较 P99/P999、吞吐及 CPU/内存。证据保留源码与产物身份、命令/退出码、UTC 时间、`run_id` 和原始结果。按 [Benchmark 工具约定](../../docs/benchmark/README.md) 生成报告及排行榜。
 
