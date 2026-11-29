@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "layouts": ["boost-rows", "boost-columns", "arrow", "flatbuffers"],
+  "rows": [256, 8192, 131072],
+  "max_payloads": [0, 128],
+  "operations": 50000,
+  "repeats": 3
+}

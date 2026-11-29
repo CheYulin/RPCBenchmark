@@ -1,0 +1,20 @@
+namespace rpcbench.shared_layout.fbs;
+
+struct Counter {
+  id:ulong;
+  value:ulong;
+}
+
+table Event {
+  id:ulong;
+  value:ulong;
+  payload:[ubyte] (required);
+}
+
+table Image {
+  counters:[Counter];
+  events:[Event];
+}
+
+root_type Image;
+file_identifier "RLYT";

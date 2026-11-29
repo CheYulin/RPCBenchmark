@@ -229,14 +229,17 @@ def attest(directory, receipt):
     config_keys = ("CMAKE_GENERATOR", "CMAKE_BUILD_TYPE", "CMAKE_CXX_COMPILER", "CMAKE_C_COMPILER",
                    "CMAKE_CXX_FLAGS", *build_type_flags, "CMAKE_PREFIX_PATH", "CMAKE_LIBRARY_PATH",
                    "CMAKE_BUILD_RPATH", "Protobuf_LIBRARY_RELEASE", "Protobuf_PROTOC_EXECUTABLE",
-                   "iceoryx2-cxx_DIR", *PROFILE_VARIABLES, *OPTIONS.values())
+                   "iceoryx2-cxx_DIR", "RPC_LAB_BUILD_SHARED_LAYOUT", "RPC_LAB_ARROW_INCLUDE",
+                   "RPC_LAB_ARROW_LIBRARY", "RPC_LAB_FLATBUFFERS_INCLUDE", "RPC_LAB_FLATC",
+                   *PROFILE_VARIABLES, *OPTIONS.values())
     receipt["configured_values"] = {name: values[name] for name in config_keys if name in values}
     receipt["compiler"] = (command_stdout([values["CMAKE_CXX_COMPILER"], "--version"])
                            if values.get("CMAKE_CXX_COMPILER") else None)
     dependency_files = [
         Path(values.get(name, ""))
         for name in ("RPC_LAB_BRPC_ARCHIVE", "RPC_LAB_YLT_ARCHIVE", "CPP_IPC_LIBRARY",
-                     "RPC_LAB_BRPC_SHARED", "Protobuf_LIBRARY_RELEASE", "Protobuf_PROTOC_EXECUTABLE")
+                     "RPC_LAB_BRPC_SHARED", "Protobuf_LIBRARY_RELEASE", "Protobuf_PROTOC_EXECUTABLE",
+                     "RPC_LAB_ARROW_LIBRARY", "RPC_LAB_FLATC")
         if values.get(name)
     ]
     if values.get("BOOST_HEADERS"):
@@ -298,6 +301,10 @@ def main(argv=None):
                 names += NATIVE_BINARIES
             if args.profile == "full":
                 names += IPC_BINARIES
+            if cache_values(build_dir / "CMakeCache.txt").get("RPC_LAB_BUILD_SHARED_LAYOUT", "").upper() in (
+                "1", "ON", "YES", "TRUE", "Y",
+            ):
+                names += ("rpc_shared_layout", "rpc_shared_layout_workload")
             missing = [name for name in names if not (build_dir / name).is_file()]
             if missing:
                 receipt["error"] = f"Expected binaries missing from {build_dir}: {', '.join(missing)}"
