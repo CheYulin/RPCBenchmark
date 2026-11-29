@@ -38,7 +38,13 @@ iceoryx2 使用相同参数，替换二进制为 `ipc-iox-blocking`；不要与�
 
 每个 worker 扫描自己的 lane 集合，每端至多 4 个 worker，避免每 lane 一个阻塞线程。
 
-Boost：每 lane 两个原数据队列；每 worker 每方向另有一个 1 B / 容量 1 的通知队列。数据发送成功后 `try_send` 通知；通知队列已满意味着已有唤醒令牌，合并后续通知。worker 先清一个旧令牌，再扫描所有数据队列，无进展时 `timed_receive` 阻塞。先清再扫，使扫描后到达的通知留给等待调用。
+Boost 的 blocking 和 adaptive 适配器在结果中标记为 `boost_mq_handoff`。每个 lane 仍用两个容量为一的 MQ 传输 payload，另用一个映射的跨进程原子状态交接访问权。客户端写完请求后发布 Request，服务端写完响应后发布 Reply，客户端收完响应后恢复 Idle。双方只在取得访问权后进入 MQ。对端暂停期间，等待响应的 worker 可以继续检查单调时钟上的请求截止时间。每个 worker 每个方向使用一个命名信号量，先清理已有通知，再扫描自己的 lane，最后等待通知或截止时间。两端须使用同一协议版本。
+
+历史报告中的 `boost_mq_notification` 使用 MQ 承载通知，worker 也会扫描尚无请求的队列。复测旧协议可检出该报告记录的提交。
+
+**从旧版 Boost 升级。** 停止使用该 namespace 的两端后，使用新版二进制和原来的 lane 数执行 `ipc-boost-blocking NAME LANES cleanup`（自适应目标使用 `ipc-boost-adaptive`）。该命令按名称清理新旧协议的请求、响应和通知对象，可重复执行。清理成功后即可在原 namespace 启动新版两端。
+
+**超时。** Linux 上的 Boost 阻塞和 hybrid 模式使用 `sem_clockwait(CLOCK_MONOTONIC)` 等待同一个请求截止时间（glibc 2.30 及以上提供此接口）。系统实时时钟回拨时，等待仍按单调时钟到期。线程重新获得 CPU 的调度延迟会计入最终报告时间。
 
 iceoryx2：原 C++ request-response 数据通道不变；每 worker 每方向另有 Event service。Listener `try_wait` 清旧事件，扫描全部 lane，无进展时 `timed_wait` 等通知。数据先于通知发布；事件计数不作为消息计数。单 worker 一个 Listener，不需要额外 WaitSet。固定版本 recommended Ipc Event 为 UnixDatagramShmCountingBitSet；唤醒走 UDS、事件状态与数据走共享内存。当前每轮先清通知再扫描，未做额外通知批处理优化。
 

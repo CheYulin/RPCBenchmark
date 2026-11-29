@@ -21,17 +21,47 @@ static Poll compare(const void *data, std::size_t size, const std::string &expec
 }
 
 #if defined(IPC_BOOST)
+#include <boost/atomic/ipc_atomic.hpp>
 #include <boost/interprocess/ipc/message_queue.hpp>
+#include <boost/interprocess/mapped_region.hpp>
+#include <boost/interprocess/shared_memory_object.hpp>
+#include <cerrno>
+#include <fcntl.h>
+#include <semaphore.h>
+#include <sys/mman.h>
+#include <system_error>
+#include <new>
 namespace bip = boost::interprocess;
-constexpr auto engine = "boost_mq_notification";
+constexpr auto engine = "boost_mq_handoff";
+
+static void removeShm(const std::string &name)
+{
+    if (::shm_unlink(("/" + name).c_str()) == -1 && errno != ENOENT)
+        throw std::system_error(errno, std::generic_category(), "shm_unlink " + name);
+}
 class Transport {
+    // One client, one server and at most one outstanding request per lane.
+    // Only the owner enters Boost MQ, whose try operations also take a shared mutex.
+    enum class Turn : unsigned char { Idle, Request, Reply };
+    using SharedTurn = boost::ipc_atomic<Turn>;
+    static_assert(SharedTurn::is_always_lock_free);
+    bip::mapped_region control_;
+    SharedTurn *turn_;
     std::unique_ptr<bip::message_queue> in_, out_;
     std::string buffer_ = std::string(maxBytes, '\0');
 
 public:
     Transport(const std::string &name, bool server)
     {
-        const auto req = name + "_req", rep = name + "_rep";
+        const auto ctl = name + "_turn", req = name + "_req_v2", rep = name + "_rep_v2";
+        auto object = server ? bip::shared_memory_object(bip::create_only, ctl.c_str(), bip::read_write)
+                             : bip::shared_memory_object(bip::open_only, ctl.c_str(), bip::read_write);
+        if (server)
+            object.truncate(sizeof(SharedTurn));
+        control_ = bip::mapped_region(object, bip::read_write);
+        turn_ = static_cast<SharedTurn *>(control_.get_address());
+        if (server)
+            ::new (turn_) SharedTurn(Turn::Idle);
         if (server) {
             in_ = std::make_unique<bip::message_queue>(bip::create_only, req.c_str(), 1, maxBytes);
             out_ = std::make_unique<bip::message_queue>(bip::create_only, rep.c_str(), 1, maxBytes);
@@ -42,29 +72,35 @@ public:
     }
     static void cleanup(const std::string &n)
     {
-        bip::message_queue::remove((n + "_req").c_str());
-        bip::message_queue::remove((n + "_rep").c_str());
+        for (const auto *suffix : { "_turn", "_req_v2", "_rep_v2", "_req", "_rep" })
+            removeShm(n + suffix);
     }
     void send(const std::string &p)
     {
+        check(turn_->load(boost::memory_order_acquire) == Turn::Idle, "Boost lane has an outstanding request");
         check(out_->try_send(p.data(), p.size(), 0), "Boost queue full");
+        turn_->store(Turn::Request, boost::memory_order_release);
     }
     Poll poll(const std::string &p)
     {
+        if (turn_->load(boost::memory_order_acquire) != Turn::Reply)
+            return Poll::Pending;
         bip::message_queue::size_type size{};
         unsigned priority{};
-        if (!in_->try_receive(buffer_.data(), buffer_.size(), size, priority))
-            return Poll::Pending;
+        check(in_->try_receive(buffer_.data(), buffer_.size(), size, priority), "Boost reply missing");
+        turn_->store(Turn::Idle, boost::memory_order_release);
         return compare(buffer_.data(), size, p);
     }
     bool echo(lab::microseconds work)
     {
+        if (turn_->load(boost::memory_order_acquire) != Turn::Request)
+            return false;
         bip::message_queue::size_type size{};
         unsigned priority{};
-        if (!in_->try_receive(buffer_.data(), buffer_.size(), size, priority))
-            return false;
+        check(in_->try_receive(buffer_.data(), buffer_.size(), size, priority), "Boost request missing");
         lab::handlerWork(work);
         check(out_->try_send(buffer_.data(), size, 0), "Boost response queue full");
+        turn_->store(Turn::Reply, boost::memory_order_release);
         return true;
     }
 };
@@ -156,52 +192,72 @@ public:
 // notify(). Notification counts are hints, never treated as message counts.
 #if defined(IPC_BOOST)
 class Wakeup {
-    std::unique_ptr<bip::message_queue> incoming_, outgoing_;
+    struct CloseSemaphore {
+        void operator()(sem_t *semaphore) const noexcept
+        {
+            ::sem_close(semaphore);
+        }
+    };
+    using Semaphore = std::unique_ptr<sem_t, CloseSemaphore>;
+    Semaphore incoming_, outgoing_;
+
+    static Semaphore Open(const std::string &name, bool server)
+    {
+        auto *sem = server ? ::sem_open(name.c_str(), O_CREAT | O_EXCL, 0644, 0) : ::sem_open(name.c_str(), 0);
+        if (sem == SEM_FAILED)
+            throw std::system_error(errno, std::generic_category(), "sem_open " + name);
+        return Semaphore(sem);
+    }
+
+    static void Post(sem_t *sem)
+    {
+        if (::sem_post(sem) == -1)
+            throw std::system_error(errno, std::generic_category(), "sem_post");
+    }
 
 public:
     Wakeup(const std::string &name, bool server)
+        : incoming_(Open("/" + name + (server ? "_wake_req" : "_wake_rep"), server)),
+          outgoing_(Open("/" + name + (server ? "_wake_rep" : "_wake_req"), server))
     {
-        const auto a = name + "_wake_req", b = name + "_wake_rep";
-        if (server) {
-            incoming_ = std::make_unique<bip::message_queue>(bip::create_only, a.c_str(), 1, 1);
-            outgoing_ = std::make_unique<bip::message_queue>(bip::create_only, b.c_str(), 1, 1);
-        } else {
-            incoming_ = std::make_unique<bip::message_queue>(bip::open_only, b.c_str());
-            outgoing_ = std::make_unique<bip::message_queue>(bip::open_only, a.c_str());
-        }
     }
     static void cleanup(const std::string &name)
     {
-        bip::message_queue::remove((name + "_wake_req").c_str());
-        bip::message_queue::remove((name + "_wake_rep").c_str());
+        for (const auto *suffix : { "_wake_req", "_wake_rep" }) {
+            const auto key = name + suffix;
+            removeShm(key);  // The original Boost notification was a message queue.
+            if (::sem_unlink(("/" + key).c_str()) == -1 && errno != ENOENT)
+                throw std::system_error(errno, std::generic_category(), "sem_unlink " + key);
+        }
     }
     void clear()
     {
-        char token;
-        bip::message_queue::size_type n;
-        unsigned priority;
-        incoming_->try_receive(&token, 1, n, priority);
+        while (::sem_trywait(incoming_.get()) == 0 || errno == EINTR) {
+        }
+        if (errno != EAGAIN)
+            throw std::system_error(errno, std::generic_category(), "sem_trywait");
     }
     void notify_peer()
     {
-        const char token = 1;
-        outgoing_->try_send(&token, 1, 0);
+        Post(outgoing_.get());
     }
     void wake_self()
     {
-        const char token = 1;
-        incoming_->try_send(&token, 1, 0);
+        Post(incoming_.get());
     }
     void wait(lab::Clock::time_point until)
     {
-        const auto remaining = until - lab::Clock::now();
-        if (remaining <= lab::Clock::duration::zero())
-            return;
-        char token;
-        bip::message_queue::size_type n;
-        unsigned priority;
-        // Boost POSIX conditions use an absolute system-clock deadline.
-        incoming_->timed_receive(&token, 1, n, priority, std::chrono::system_clock::now() + remaining);
+        // On Linux steady_clock and CLOCK_MONOTONIC share the same epoch.
+        const auto sinceEpoch = until.time_since_epoch();
+        const auto sec = std::chrono::duration_cast<std::chrono::seconds>(sinceEpoch);
+        const timespec deadline{ sec.count(),
+                                 std::chrono::duration_cast<std::chrono::nanoseconds>(sinceEpoch - sec).count() };
+        while (::sem_clockwait(incoming_.get(), CLOCK_MONOTONIC, &deadline) == -1) {
+            if (errno == ETIMEDOUT)
+                return;
+            if (errno != EINTR)
+                throw std::system_error(errno, std::generic_category(), "sem_clockwait");
+        }
     }
 };
 #elif defined(IPC_IOX)

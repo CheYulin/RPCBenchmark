@@ -633,6 +633,7 @@
         "experiments/ipc",
         "src/transports/ipc",
         "tests/integration/ipc",
+        "tests/unit/ipc",
         "tools/summarize_ipc_campaign.py",
         "python/rpcbench/runners/ipc",
         "tools/run_ipc_adaptive.py",
@@ -656,13 +657,22 @@
       "availability": "main",
       "external_suites": [
         {
+          "id": "ipc-wait-clock",
+          "level": "UT",
+          "sources": ["tests/unit/ipc/boost_wait_clock_test.cpp"],
+          "purpose": "检查 Boost 等待使用单调时钟，中断重试沿用原截止时间。",
+          "command": "ctest --test-dir BUILD -R ^ipc_boost_wait_clock$ --output-on-failure",
+          "prerequisites": "Linux full 构建及 Boost 1.87",
+          "expected_exit": 0
+        },
+        {
           "id": "ipc-wait-lifecycle",
           "level": "ST",
           "sources": [
             "tests/integration/ipc/wait_lifecycle.py"
           ],
           "purpose": "核对等待与唤醒、退出时延、名称复用及对端暂停后的请求超时。",
-          "command": "python3 tests/integration/ipc/wait_lifecycle.py BUILD NEW_EVIDENCE --strategy blocking 或 adaptive",
+          "command": "python3 tests/integration/ipc/wait_lifecycle.py BUILD NEW_EVIDENCE --strategy blocking、adaptive 或 hybrid",
           "prerequisites": "Linux 与对应的 Boost MQ、iceoryx2 产物",
           "expected_exit": 0,
           "negative_cases": [

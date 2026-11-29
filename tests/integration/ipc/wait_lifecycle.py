@@ -57,19 +57,44 @@ def require(condition, message):
         raise RuntimeError(message)
 
 
+def check_legacy_cleanup(binary):
+    name = "rpc_ipc_" + uuid.uuid4().hex
+    shm = Path("/dev/shm")
+    # Unlinking Linux Boost MQ objects depends only on their POSIX names.
+    queue_names = [f"{i}_{kind}" for i in range(2) for kind in ("req", "rep")]
+    queue_names += ["w0_wake_req", "w0_wake_rep"]
+    queues = [shm / f"{name}_{suffix}" for suffix in queue_names]
+    neighbor = shm / f"{name}0_0_req"
+    try:
+        for path in [*queues, neighbor]:
+            path.touch(exist_ok=False)
+        for _ in range(2):
+            subprocess.run([binary, name, "2", "cleanup"], check=True, timeout=5)
+            require(not any(path.exists() for path in queues), "legacy cleanup left queue names behind")
+            require(neighbor.exists(), "legacy cleanup removed a neighboring namespace")
+    finally:
+        for path in [*queues, neighbor]:
+            path.unlink(missing_ok=True)
+
+
 def check(bin_dir, output, strategy):
     output.mkdir(parents=True, exist_ok=False)
     rows = []
     env = dict(os.environ, IPC_WAIT_MODE="block", IPC_PROFILE="paced", IPC_RATE="1000",
                IPC_NOTIFY_DELAY_US="0")
     workers = "4"
-    if strategy == "adaptive":
-        env.update(IPC_WAIT_MODE="poll", IPC_BACKOFF="sleep", IPC_SPIN_US="20",
+    binary_strategy = strategy
+    if strategy in ("adaptive", "hybrid"):
+        binary_strategy = "adaptive"
+        backoff = "hybrid" if strategy == "hybrid" else "sleep"
+        env.update(IPC_WAIT_MODE="poll", IPC_BACKOFF=backoff, IPC_SPIN_US="20",
                    IPC_SLEEP_NS="1000", IPC_TIMER_SLACK_NS="1")
         workers = "1"
     for family in ("boost", "iox"):
-        binary = (bin_dir / f"ipc-{family}-{strategy}").resolve()
+        binary = (bin_dir / f"ipc-{family}-{binary_strategy}").resolve()
         prefix = [str(binary), "rpc_ipc_" + uuid.uuid4().hex, "128"]
+        if family == "boost":
+            check_legacy_cleanup(binary)
         for attempt in range(2):
             with server(prefix, workers, env, output, f"{family}-{attempt}") as (proc, log):
                 time.sleep(0.2)
@@ -103,8 +128,11 @@ def check(bin_dir, output, strategy):
                 (output / f"{family}-timeout.client.json").write_bytes(raw)
                 client.communicate(timeout=6)
                 stats = json.loads(raw)
-                require(client.returncode == 2 and stats["rpc_errors"] > 0 and report_s < 1,
+                require(client.returncode == 2 and report_s < 1,
                         f"{family}: timeout or exit contract failed")
+                require(stats["rpc_errors"] == stats["active_lanes"] == int(prefix[2])
+                        and stats["mismatches"] == 0 and stats["attempts"] == stats["success"] + stats["rpc_errors"],
+                        f"{family}: incomplete per-lane timeout accounting: {stats}")
                 rows.append({"engine": family, "test": "idle stopped-peer request timeout", "exit": client.returncode,
                              "result_s": report_s, "exit_s": time.monotonic()-started, "rpc_errors": stats["rpc_errors"]})
             finally:
@@ -117,7 +145,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("bin_dir", type=Path)
     parser.add_argument("output", nargs="?", type=Path)
-    parser.add_argument("--strategy", choices=["blocking", "adaptive"], default="blocking")
+    parser.add_argument("--strategy", choices=["blocking", "adaptive", "hybrid"], default="blocking")
     args = parser.parse_args()
     output = args.output or (Path.cwd() / "st-results" / f"{args.strategy}-{uuid.uuid4().hex}")
     check(args.bin_dir, output, args.strategy)
