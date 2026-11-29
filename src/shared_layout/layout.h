@@ -12,11 +12,18 @@ struct Shape {
     std::uint32_t max_payload;
 };
 
-inline std::uint64_t IdAt(std::uint32_t row) { return static_cast<std::uint64_t>(row) + 1; }
-inline std::uint64_t ValueAt(std::uint32_t row) { return IdAt(row) * 3; }
+inline std::uint64_t IdAt(std::uint32_t row)
+{
+    return static_cast<std::uint64_t>(row) + 1;
+}
+inline std::uint64_t ValueAt(std::uint32_t row)
+{
+    return IdAt(row) * 3;
+}
 inline std::uint32_t PayloadLength(Shape shape, std::uint32_t row)
 {
-    if (shape.max_payload == 0 || shape.rows == 1) return shape.max_payload;
+    if (shape.max_payload == 0 || shape.rows == 1)
+        return shape.max_payload;
     return 1 + (row * 13u) % shape.max_payload;
 }
 inline std::uint8_t PayloadByte(std::uint32_t row, std::uint32_t offset)
@@ -45,7 +52,10 @@ public:
     virtual Record Read(std::uint32_t row) const = 0;
     virtual std::uint64_t Scan() const = 0;
     virtual void Update(std::uint32_t row, std::uint64_t value, std::uint8_t first_byte) = 0;
-    virtual Growth Grow(std::uint32_t) { return {}; }
+    virtual Growth Grow(std::uint32_t)
+    {
+        return {};
+    }
 };
 
 using Build = std::size_t (*)(std::span<std::uint8_t>, Shape);
@@ -60,4 +70,4 @@ std::unique_ptr<View> OpenArrow(std::span<std::uint8_t>, Shape);
 std::size_t BuildFlatbuffers(std::span<std::uint8_t>, Shape);
 std::unique_ptr<View> OpenFlatbuffers(std::span<std::uint8_t>, Shape);
 
-} // namespace rpcbench::shared_layout
+}  // namespace rpcbench::shared_layout

@@ -35,7 +35,9 @@ struct PayloadRow {
 
 class Image {
 public:
-    explicit Image(std::span<std::uint8_t> bytes) : bytes_(bytes) {}
+    explicit Image(std::span<std::uint8_t> bytes) : bytes_(bytes)
+    {
+    }
 
     template <typename T>
     std::span<T> Take(std::size_t count)
@@ -43,15 +45,18 @@ public:
         if (count > (bytes_.size() - position_) / sizeof(T)) {
             throw std::runtime_error("Boost layout exceeds the image extent");
         }
-        auto* start = bytes_.data() + position_;
+        auto *start = bytes_.data() + position_;
         if (reinterpret_cast<std::uintptr_t>(start) % alignof(T) != 0) {
             throw std::runtime_error("Boost layout image is misaligned");
         }
         position_ += count * sizeof(T);
-        return {reinterpret_cast<T*>(start), count};
+        return { reinterpret_cast<T *>(start), count };
     }
 
-    std::size_t Used() const { return position_; }
+    std::size_t Used() const
+    {
+        return position_;
+    }
 
 private:
     std::span<std::uint8_t> bytes_;
@@ -65,12 +70,11 @@ void CheckShape(Shape shape)
     }
 }
 
-void OpenHeader(Image& image, Shape shape, Layout layout)
+void OpenHeader(Image &image, Shape shape, Layout layout)
 {
     CheckShape(shape);
-    const auto& header = image.Take<Header>(1).front();
-    if (header.shape.rows != shape.rows || header.shape.max_payload != shape.max_payload ||
-        header.layout != layout) {
+    const auto &header = image.Take<Header>(1).front();
+    if (header.shape.rows != shape.rows || header.shape.max_payload != shape.max_payload || header.layout != layout) {
         throw std::runtime_error("unexpected Boost layout shape or encoding");
     }
 }
@@ -85,21 +89,23 @@ void FillPayload(std::span<char> payload, std::uint32_t row)
 template <typename Row>
 class RowsView final : public View {
 public:
-    explicit RowsView(std::span<Row> rows) : rows_(rows) {}
+    explicit RowsView(std::span<Row> rows) : rows_(rows)
+    {
+    }
 
     Record Read(std::uint32_t index) const override
     {
-        const auto& row = rows_[index];
+        const auto &row = rows_[index];
         if constexpr (std::is_same_v<Row, PayloadRow>) {
-            return {row.id, row.value, {row.payload.get(), row.length}};
+            return { row.id, row.value, { row.payload.get(), row.length } };
         }
-        return {row.id, row.value, {}};
+        return { row.id, row.value, {} };
     }
 
     std::uint64_t Scan() const override
     {
         std::uint64_t sum = 0;
-        for (const auto& row : rows_) {
+        for (const auto &row : rows_) {
             sum += row.value;
         }
         return sum;
@@ -107,7 +113,7 @@ public:
 
     void Update(std::uint32_t index, std::uint64_t value, std::uint8_t first_byte) override
     {
-        auto& row = rows_[index];
+        auto &row = rows_[index];
         row.value = value;
         if constexpr (std::is_same_v<Row, PayloadRow>) {
             *row.payload = static_cast<char>(first_byte);
@@ -117,11 +123,11 @@ public:
     Growth Grow(std::uint32_t index) override
     {
         if constexpr (std::is_same_v<Row, PayloadRow>) {
-            auto& row = rows_[index];
+            auto &row = rows_[index];
             if (row.capacity - row.length >= kGrowthBytes) {
                 std::memset(row.payload.get() + row.length, kGrowthByte, kGrowthBytes);
                 row.length += kGrowthBytes;
-                return {true, 0, 0};
+                return { true, 0, 0 };
             }
         }
         return {};
@@ -133,8 +139,8 @@ private:
 
 class ColumnsView final : public View {
 public:
-    ColumnsView(std::span<std::uint64_t> ids, std::span<std::uint64_t> values,
-                std::span<std::uint32_t> offsets, std::span<char> payload)
+    ColumnsView(std::span<std::uint64_t> ids, std::span<std::uint64_t> values, std::span<std::uint32_t> offsets,
+                std::span<char> payload)
         : ids_(ids), values_(values), offsets_(offsets), payload_(payload)
     {
     }
@@ -143,14 +149,14 @@ public:
     {
         std::string_view bytes;
         if (!offsets_.empty()) {
-            bytes = {payload_.data() + offsets_[row], offsets_[row + 1] - offsets_[row]};
+            bytes = { payload_.data() + offsets_[row], offsets_[row + 1] - offsets_[row] };
         }
-        return {ids_[row], values_[row], bytes};
+        return { ids_[row], values_[row], bytes };
     }
 
     std::uint64_t Scan() const override
     {
-        return std::accumulate(values_.begin(), values_.end(), std::uint64_t{0});
+        return std::accumulate(values_.begin(), values_.end(), std::uint64_t{ 0 });
     }
 
     void Update(std::uint32_t row, std::uint64_t value, std::uint8_t first_byte) override
@@ -168,13 +174,13 @@ public:
         }
         const auto end = offsets_[row + 1];
         const auto tail_bytes = offsets_.back() - end;
-        auto* tail = payload_.data() + end;
+        auto *tail = payload_.data() + end;
         std::memmove(tail + kGrowthBytes, tail, tail_bytes);
         std::memset(tail, kGrowthByte, kGrowthBytes);
-        for (auto& offset : offsets_.subspan(row + 1)) {
+        for (auto &offset : offsets_.subspan(row + 1)) {
             offset += kGrowthBytes;
         }
-        return {true, tail_bytes, static_cast<std::uint32_t>(ids_.size()) - row};
+        return { true, tail_bytes, static_cast<std::uint32_t>(ids_.size()) - row };
     }
 
 private:
@@ -198,17 +204,17 @@ std::size_t OffsetCount(Shape shape)
     return shape.max_payload == 0 ? 0 : static_cast<std::size_t>(shape.rows) + 1;
 }
 
-} // namespace
+}  // namespace
 
 std::size_t BuildBoostRows(std::span<std::uint8_t> bytes, Shape shape)
 {
     CheckShape(shape);
     Image image(bytes);
-    new (image.Take<Header>(1).data()) Header{shape, Layout::rows};
+    new (image.Take<Header>(1).data()) Header{ shape, Layout::rows };
     if (shape.max_payload == 0) {
         auto rows = image.Take<CounterRow>(shape.rows);
         for (std::uint32_t row = 0; row < shape.rows; ++row) {
-            new (&rows[row]) CounterRow{IdAt(row), ValueAt(row)};
+            new (&rows[row]) CounterRow{ IdAt(row), ValueAt(row) };
         }
     } else {
         auto rows = image.Take<PayloadRow>(shape.rows);
@@ -217,9 +223,8 @@ std::size_t BuildBoostRows(std::span<std::uint8_t> bytes, Shape shape)
             auto slot = image.Take<char>(length + kGrowthBytes);
             FillPayload(slot.first(length), row);
             std::memset(slot.data() + length, 0, kGrowthBytes);
-            new (&rows[row]) PayloadRow{IdAt(row), ValueAt(row),
-                                        boost::interprocess::offset_ptr<char>(slot.data()),
-                                        length, length + kGrowthBytes};
+            new (&rows[row]) PayloadRow{ IdAt(row), ValueAt(row), boost::interprocess::offset_ptr<char>(slot.data()),
+                                         length, length + kGrowthBytes };
         }
     }
     return image.Used();
@@ -240,9 +245,9 @@ std::unique_ptr<View> OpenBoostRows(std::span<std::uint8_t> bytes, Shape shape)
     for (std::uint32_t row = 0; row < shape.rows; ++row) {
         const auto length = PayloadLength(shape, row);
         const auto slot = image.Take<char>(length + kGrowthBytes);
-        const auto& stored = rows[row];
-        if (stored.payload.get() != slot.data() || stored.capacity != slot.size() ||
-            (stored.length != length && stored.length != slot.size())) {
+        const auto &stored = rows[row];
+        if (stored.payload.get() != slot.data() || stored.capacity != slot.size()
+            || (stored.length != length && stored.length != slot.size())) {
             throw std::runtime_error("invalid Boost row payload slot");
         }
     }
@@ -256,22 +261,22 @@ std::size_t BuildBoostColumns(std::span<std::uint8_t> bytes, Shape shape)
 {
     CheckShape(shape);
     Image image(bytes);
-    new (image.Take<Header>(1).data()) Header{shape, Layout::columns};
+    new (image.Take<Header>(1).data()) Header{ shape, Layout::columns };
     auto ids = image.Take<std::uint64_t>(shape.rows);
     auto values = image.Take<std::uint64_t>(shape.rows);
     auto offsets = image.Take<std::uint32_t>(OffsetCount(shape));
     for (std::uint32_t row = 0; row < shape.rows; ++row) {
-        new (&ids[row]) std::uint64_t{IdAt(row)};
-        new (&values[row]) std::uint64_t{ValueAt(row)};
+        new (&ids[row]) std::uint64_t{ IdAt(row) };
+        new (&values[row]) std::uint64_t{ ValueAt(row) };
     }
     if (!offsets.empty()) {
         std::uint32_t offset = 0;
-        new (&offsets.front()) std::uint32_t{offset};
+        new (&offsets.front()) std::uint32_t{ offset };
         for (std::uint32_t row = 0; row < shape.rows; ++row) {
             const auto length = PayloadLength(shape, row);
             offset = AddLength(offset, length);
             FillPayload(image.Take<char>(length), row);
-            new (&offsets[row + 1]) std::uint32_t{offset};
+            new (&offsets[row + 1]) std::uint32_t{ offset };
         }
         auto tail = image.Take<char>(kGrowthBytes);
         std::memset(tail.data(), 0, tail.size());
@@ -311,4 +316,4 @@ std::unique_ptr<View> OpenBoostColumns(std::span<std::uint8_t> bytes, Shape shap
     return std::make_unique<ColumnsView>(ids, values, offsets, payload);
 }
 
-} // namespace rpcbench::shared_layout
+}  // namespace rpcbench::shared_layout

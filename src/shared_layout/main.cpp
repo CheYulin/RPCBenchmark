@@ -26,22 +26,23 @@ using Clock = std::chrono::steady_clock;
 using Bytes = std::span<std::uint8_t>;
 namespace bip = boost::interprocess;
 
-constexpr std::array<std::string_view, 4> kNames{"boost-rows", "boost-columns", "arrow", "flatbuffers"};
-constexpr std::array<Build, 4> kBuild{BuildBoostRows, BuildBoostColumns, BuildArrow, BuildFlatbuffers};
-constexpr std::array<Open, 4> kOpen{OpenBoostRows, OpenBoostColumns, OpenArrow, OpenFlatbuffers};
+constexpr std::array<std::string_view, 4> kNames{ "boost-rows", "boost-columns", "arrow", "flatbuffers" };
+constexpr std::array<Build, 4> kBuild{ BuildBoostRows, BuildBoostColumns, BuildArrow, BuildFlatbuffers };
+constexpr std::array<Open, 4> kOpen{ OpenBoostRows, OpenBoostColumns, OpenArrow, OpenFlatbuffers };
 constexpr std::uint64_t kControlMagic = 0x5250434c41594f55;
 constexpr std::uint32_t kScanRepeats = 64;
 constexpr std::uint32_t kReopenRepeats = 256;
 
-void Require(bool valid, const char* message)
+void Require(bool valid, const char *message)
 {
-    if (!valid) throw std::runtime_error(message);
+    if (!valid)
+        throw std::runtime_error(message);
 }
 
 bool ValidSize(Shape shape, std::uint32_t operations)
 {
-    return shape.rows > 0 && shape.rows <= 131072 && shape.max_payload <= 1024 &&
-           operations > 0 && operations <= 1'000'000;
+    return shape.rows > 0 && shape.rows <= 131072 && shape.max_payload <= 1024 && operations > 0
+           && operations <= 1'000'000;
 }
 
 std::uint64_t Elapsed(Clock::time_point start)
@@ -63,7 +64,7 @@ struct Timing {
 };
 
 struct alignas(64) Control {
-    std::uint64_t magic{kControlMagic};
+    std::uint64_t magic{ kControlMagic };
     Shape shape{};
     std::uint32_t engine{};
     std::uint32_t operations{};
@@ -75,21 +76,25 @@ struct alignas(64) Control {
 
 struct SharedName {
     std::string name;
-    ~SharedName() { bip::shared_memory_object::remove(name.c_str()); }
+    ~SharedName()
+    {
+        bip::shared_memory_object::remove(name.c_str());
+    }
 };
 
 std::uint64_t MixRecord(Record record)
 {
-    return record.id + record.value + record.payload.size() +
-        (record.payload.empty() ? 0 : static_cast<unsigned char>(record.payload.front()) +
-                                       static_cast<unsigned char>(record.payload.back()));
+    return record.id + record.value + record.payload.size()
+           + (record.payload.empty() ? 0
+                                     : static_cast<unsigned char>(record.payload.front())
+                                           + static_cast<unsigned char>(record.payload.back()));
 }
 
 std::vector<std::uint32_t> Indices(std::uint32_t size, std::uint32_t rows)
 {
     std::uint64_t seed = 0x5eeedab17ULL;
     std::vector<std::uint32_t> result(size);
-    for (auto& index : result) {
+    for (auto &index : result) {
         seed ^= seed << 13;
         seed ^= seed >> 7;
         seed ^= seed << 17;
@@ -98,7 +103,7 @@ std::vector<std::uint32_t> Indices(std::uint32_t size, std::uint32_t rows)
     return result;
 }
 
-template<class Operation>
+template <class Operation>
 Timing Measure(std::size_t iterations, Operation operation)
 {
     std::vector<std::uint64_t> samples(iterations);
@@ -118,22 +123,29 @@ Timing Measure(std::size_t iterations, Operation operation)
     const auto rank = [&samples](std::size_t thousandths) {
         return samples[(samples.size() * thousandths + 999) / 1000 - 1];
     };
-    return {wall_ns, cpu_ns, rank(500), rank(990), rank(999),
-            static_cast<std::uint64_t>(after.ru_minflt - before.ru_minflt)};
+    return { wall_ns,   cpu_ns,    rank(500),
+             rank(990), rank(999), static_cast<std::uint64_t>(after.ru_minflt - before.ru_minflt) };
 }
 
-template<class Operation>
-void MeasureBatch(Timing& timing, std::size_t iterations, Operation operation)
+template <class Operation>
+void MeasureBatch(Timing &timing, std::size_t iterations, Operation operation)
 {
     const auto cpu = CpuNow();
     const auto wall = Clock::now();
-    for (std::size_t index = 0; index < iterations; ++index) operation(index);
+    for (std::size_t index = 0; index < iterations; ++index)
+        operation(index);
     timing.batch_wall_ns = Elapsed(wall);
     timing.batch_cpu_ns = CpuNow() - cpu;
 }
 
-std::uint64_t UpdatedValue(std::size_t index) { return (1ULL << 63) | (index + 1); }
-std::uint8_t UpdatedByte(std::size_t index) { return static_cast<std::uint8_t>('A' + index % 26); }
+std::uint64_t UpdatedValue(std::size_t index)
+{
+    return (1ULL << 63) | (index + 1);
+}
+std::uint8_t UpdatedByte(std::size_t index)
+{
+    return static_cast<std::uint8_t>('A' + index % 26);
+}
 
 void CheckPayload(Record record, Shape shape, std::uint32_t row, std::uint8_t first_byte, bool grew)
 {
@@ -145,7 +157,8 @@ void CheckPayload(Record record, Shape shape, std::uint32_t row, std::uint8_t fi
     }
     if (grew) {
         Require(std::all_of(record.payload.begin() + base, record.payload.end(),
-                            [](char byte) { return byte == kGrowthByte; }), "wrong appended data");
+                            [](char byte) { return byte == kGrowthByte; }),
+                "wrong appended data");
     }
 }
 
@@ -154,7 +167,7 @@ struct OwnedRecord {
     std::string payload;
 };
 
-void RunConsumer(Control& control, Bytes image)
+void RunConsumer(Control &control, Bytes image)
 {
     const auto shape = control.shape;
     auto start = Clock::now();
@@ -167,7 +180,8 @@ void RunConsumer(Control& control, Bytes image)
     for (const auto row : indices) {
         const auto length = PayloadLength(shape, row);
         expected += IdAt(row) + ValueAt(row) + length;
-        if (length) expected += PayloadByte(row, 0) + PayloadByte(row, length - 1);
+        if (length)
+            expected += PayloadByte(row, 0) + PayloadByte(row, length - 1);
     }
     const auto lookup = [&] {
         std::uint64_t observed = 0;
@@ -183,9 +197,8 @@ void RunConsumer(Control& control, Bytes image)
     }
     control.lookup = lookup();
     std::uint64_t batch_observed = 0;
-    MeasureBatch(control.lookup, indices.size(), [&](std::size_t i) {
-        batch_observed += MixRecord(view->Read(indices[i]));
-    });
+    MeasureBatch(control.lookup, indices.size(),
+                 [&](std::size_t i) { batch_observed += MixRecord(view->Read(indices[i])); });
     Require(batch_observed == expected, "batch lookup checksum mismatch");
 
     std::uint64_t reopened = 0;
@@ -198,7 +211,8 @@ void RunConsumer(Control& control, Bytes image)
 
     std::uint64_t observed = 0;
     start = Clock::now();
-    for (std::uint32_t i = 0; i < kScanRepeats; ++i) observed += view->Scan();
+    for (std::uint32_t i = 0; i < kScanRepeats; ++i)
+        observed += view->Scan();
     control.scan_ns = Elapsed(start);
     Require(observed == kScanRepeats * (3ULL * shape.rows * (shape.rows + 1) / 2), "scan checksum mismatch");
 
@@ -207,18 +221,16 @@ void RunConsumer(Control& control, Bytes image)
     decoded.reserve(shape.rows);
     for (std::uint32_t row = 0; row < shape.rows; ++row) {
         const auto record = view->Read(row);
-        decoded.push_back({record.id, record.value, std::string(record.payload)});
+        decoded.push_back({ record.id, record.value, std::string(record.payload) });
     }
     control.materialize_ns = Elapsed(start);
     for (std::uint32_t row = 0; row < shape.rows; ++row) {
-        const auto& record = decoded[row];
+        const auto &record = decoded[row];
         Require(record.id == IdAt(row) && record.value == ValueAt(row), "wrong decoded record");
-        CheckPayload({record.id, record.value, record.payload}, shape, row, PayloadByte(row, 0), false);
+        CheckPayload({ record.id, record.value, record.payload }, shape, row, PayloadByte(row, 0), false);
     }
 
-    const auto update = [&](std::size_t i) {
-        view->Update(indices[i], UpdatedValue(i), UpdatedByte(i));
-    };
+    const auto update = [&](std::size_t i) { view->Update(indices[i], UpdatedValue(i), UpdatedByte(i)); };
     control.update = Measure(indices.size(), update);
     MeasureBatch(control.update, indices.size(), update);
     if (shape.max_payload != 0) {
@@ -228,33 +240,32 @@ void RunConsumer(Control& control, Bytes image)
     }
 }
 
-Control& Header(bip::mapped_region& region)
+Control &Header(bip::mapped_region &region)
 {
     Require(region.get_size() >= sizeof(Control), "missing shared control header");
-    return *static_cast<Control*>(region.get_address());
+    return *static_cast<Control *>(region.get_address());
 }
 
-Bytes Image(bip::mapped_region& region)
+Bytes Image(bip::mapped_region &region)
 {
-    return {static_cast<std::uint8_t*>(region.get_address()) + sizeof(Control),
-            region.get_size() - sizeof(Control)};
+    return { static_cast<std::uint8_t *>(region.get_address()) + sizeof(Control), region.get_size() - sizeof(Control) };
 }
 
-void Consume(const char* name)
+void Consume(const char *name)
 {
     Require(std::string_view(name).starts_with("rpcbench_layout_"), "unexpected shared memory name");
     bip::shared_memory_object object(bip::open_only, name, bip::read_write);
     bip::mapped_region first(object, bip::read_write);
     bip::mapped_region alternate;
-    auto* region = &first;
+    auto *region = &first;
     if (reinterpret_cast<std::uintptr_t>(first.get_address()) == Header(first).producer_address) {
         alternate = bip::mapped_region(object, bip::read_write);
         region = &alternate;
     }
-    auto& control = Header(*region);
+    auto &control = Header(*region);
     auto image = Image(*region);
-    Require(control.magic == kControlMagic && control.engine < kOpen.size() &&
-                ValidSize(control.shape, control.operations) && control.image_bytes <= image.size(),
+    Require(control.magic == kControlMagic && control.engine < kOpen.size()
+                && ValidSize(control.shape, control.operations) && control.image_bytes <= image.size(),
             "invalid shared control header");
     control.consumer_address = reinterpret_cast<std::uintptr_t>(region->get_address());
     Require(control.consumer_address != control.producer_address, "same virtual address in both processes");
@@ -263,7 +274,7 @@ void Consume(const char* name)
     RunConsumer(control, image.first(control.image_bytes));
 }
 
-void CheckPeerWrites(const Control& control, Bytes image)
+void CheckPeerWrites(const Control &control, Bytes image)
 {
     const auto shape = control.shape;
     auto view = kOpen.at(control.engine)(image, shape);
@@ -285,13 +296,11 @@ void CheckPeerWrites(const Control& control, Bytes image)
     }
 }
 
-void PrintTiming(const char* label, Timing timing)
+void PrintTiming(const char *label, Timing timing)
 {
-    std::cout << ",\"" << label << "\":{\"wall_ns\":" << timing.wall_ns
-              << ",\"cpu_ns\":" << timing.cpu_ns << ",\"p50_ns\":" << timing.p50_ns
-              << ",\"p99_ns\":" << timing.p99_ns << ",\"p999_ns\":" << timing.p999_ns
-              << ",\"minor_faults\":" << timing.minor_faults
-              << ",\"batch_wall_ns\":" << timing.batch_wall_ns
+    std::cout << ",\"" << label << "\":{\"wall_ns\":" << timing.wall_ns << ",\"cpu_ns\":" << timing.cpu_ns
+              << ",\"p50_ns\":" << timing.p50_ns << ",\"p99_ns\":" << timing.p99_ns << ",\"p999_ns\":" << timing.p999_ns
+              << ",\"minor_faults\":" << timing.minor_faults << ",\"batch_wall_ns\":" << timing.batch_wall_ns
               << ",\"batch_cpu_ns\":" << timing.batch_cpu_ns << '}';
 }
 
@@ -302,11 +311,11 @@ void Produce(std::uint32_t engine, Shape shape, std::uint32_t operations)
     bip::permissions permissions;
     permissions.set_permissions(0600);
     bip::shared_memory_object object(bip::create_only, name.c_str(), bip::read_write, permissions);
-    const SharedName cleanup{std::move(name)};
+    const SharedName cleanup{ std::move(name) };
     const std::size_t capacity = 4096 + static_cast<std::size_t>(shape.rows) * (128 + shape.max_payload);
     object.truncate(sizeof(Control) + capacity);
     bip::mapped_region region(object, bip::read_write);
-    auto& control = *new (region.get_address()) Control{};
+    auto &control = *new (region.get_address()) Control{};
     control.shape = shape;
     control.engine = engine;
     control.operations = operations;
@@ -318,12 +327,13 @@ void Produce(std::uint32_t engine, Shape shape, std::uint32_t operations)
     const auto build_ns = Elapsed(start);
     Require(control.image_bytes > 0 && control.image_bytes <= image.size(), "invalid image extent");
     control.logical_bytes = 16ULL * shape.rows;
-    for (std::uint32_t row = 0; row < shape.rows; ++row) control.logical_bytes += PayloadLength(shape, row);
+    for (std::uint32_t row = 0; row < shape.rows; ++row)
+        control.logical_bytes += PayloadLength(shape, row);
 
     const auto child = fork();
     Require(child >= 0, "fork failed");
     if (child == 0) {
-        execl("/proc/self/exe", "rpc_shared_layout", "--worker", cleanup.name.c_str(), static_cast<char*>(nullptr));
+        execl("/proc/self/exe", "rpc_shared_layout", "--worker", cleanup.name.c_str(), static_cast<char *>(nullptr));
         _exit(127);
     }
     int status = 0;
@@ -342,9 +352,8 @@ void Produce(std::uint32_t engine, Shape shape, std::uint32_t operations)
               << ",\"max_payload\":" << shape.max_payload << ",\"operations\":" << operations
               << ",\"logical_bytes\":" << control.logical_bytes << ",\"image_bytes\":" << control.image_bytes
               << ",\"mapped_capacity_bytes\":" << capacity << ",\"build_ns\":" << build_ns
-              << ",\"checked_open_ns\":" << control.verify_open_ns
-              << ",\"reopen_ns\":" << control.reopen_ns << ",\"reopen_repeats\":" << kReopenRepeats
-              << ",\"materialize_ns\":" << control.materialize_ns
+              << ",\"checked_open_ns\":" << control.verify_open_ns << ",\"reopen_ns\":" << control.reopen_ns
+              << ",\"reopen_repeats\":" << kReopenRepeats << ",\"materialize_ns\":" << control.materialize_ns
               << ",\"scan_ns\":" << control.scan_ns << ",\"scan_repeats\":" << kScanRepeats
               << ",\"verified_rows\":" << shape.rows << ",\"independent_mapping\":true";
     PrintTiming("clock", control.clock);
@@ -371,7 +380,7 @@ std::uint32_t Parse(std::string_view text)
     return value;
 }
 
-void Run(int argc, char** argv)
+void Run(int argc, char **argv)
 {
     if (argc == 3 && std::string_view(argv[1]) == "--worker") {
         Consume(argv[2]);
@@ -380,21 +389,21 @@ void Run(int argc, char** argv)
     Require(argc == 5, "usage: rpc_shared_layout LAYOUT ROWS MAX_PAYLOAD OPERATIONS");
     const auto selected = std::find(kNames.begin(), kNames.end(), argv[1]);
     Require(selected != kNames.end(), "expected boost-rows, boost-columns, arrow or flatbuffers");
-    const Shape shape{Parse(argv[2]), Parse(argv[3])};
+    const Shape shape{ Parse(argv[2]), Parse(argv[3]) };
     const auto operations = Parse(argv[4]);
     Require(ValidSize(shape, operations), "invalid benchmark size");
     Produce(selected - kNames.begin(), shape, operations);
 }
 
-} // namespace
-} // namespace rpcbench::shared_layout
+}  // namespace
+}  // namespace rpcbench::shared_layout
 
-int main(int argc, char** argv)
+int main(int argc, char **argv)
 {
     try {
         rpcbench::shared_layout::Run(argc, argv);
         return 0;
-    } catch (const std::exception& error) {
+    } catch (const std::exception &error) {
         std::cerr << error.what() << '\n';
         return 1;
     }

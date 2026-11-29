@@ -26,6 +26,12 @@ tiantiyun-80c128g，64 B、C32、TCP 回环、每端配置 4 workers。每种实
 
 Boost MQ 在这组满载测试中吞吐最高、尾延迟最低。Boost 阻塞比轮询少用约 **14% 的双端 CPU**，吞吐低约 **18%**，P99 从 22 µs 升到 26 µs。历史 C32、1,000 请求/s 的节拍实验中，Boost 双端退让将 CPU 从 **1.99 核降到 1.14 核**，RTT P99/P999 从 **5/7 µs 升到 7/14 µs**。[C32 复测](docs/benchmark/repro-layout-20261125/c32-replay.md) · [阻塞与退让报告](https://yche.me/perf/ipc-rpc-blocking-20261111/index.html) · [含 cpp-ipc 的五库对比](https://yche.me/perf/ipc-rpc-comparison-20261111/index.html)
 
+## 可写共享内存布局
+
+四种布局使用相同小对象，在独立进程跨地址映射后读写并回读校验。1 KiB 以内的镜像在预触页后的热读 P99 为 25–36 ns、P999 为 39–52 ns。Boost 紧凑列式适合频繁打开和等长更新，Boost 行式可用预留空间增长 payload，避免搬移后续记录。
+
+启用可选 CMake 目标 `rpc_shared_layout`，通过专用矩阵对比 Boost 行式与列式、Arrow IPC 和 FlatBuffers。[构建与复现](docs/benchmark/shared-memory-layouts.md#4-复现) · [性能对比图](https://yche.me/perf/rpcbenchmark-shared-layout-20261129.html)
+
 ## 验证覆盖
 
 | 验证层级 | 覆盖内容 |
