@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 def check(repo):
+    repo = repo.resolve()
     manifest = json.loads((repo / "repro/relocation.json").read_text())
     if manifest["schema_version"] != 1:
         raise ValueError("Unsupported reproduction manifest schema")
@@ -55,7 +56,7 @@ def main():
     parser.add_argument("--repo", type=Path, default=ROOT)
     parser.add_argument("--check-alias-bytes", action="store_true", help="Require active link targets to match the migration baseline")
     args = parser.parse_args()
-    result = check(args.repo.resolve())
+    result = check(args.repo)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return int(bool(result["missing"] or result["modified"]
                     or (args.check_alias_bytes and result["alias_drift_since_migration"])))
