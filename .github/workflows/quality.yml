@@ -1,0 +1,24 @@
+name: PR quality
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  clang-format:
+    name: C/C++ format
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Install clang-format 23.1.5
+        run: |
+          python3 -m venv "$RUNNER_TEMP/format-venv"
+          "$RUNNER_TEMP/format-venv/bin/python" -m pip install --only-binary=:all: clang-format==23.1.5
+      - name: Check tracked C/C++ formatting
+        shell: bash
+        run: CLANG_FORMAT="$RUNNER_TEMP/format-venv/bin/clang-format" bash tools/check_cpp_format.sh

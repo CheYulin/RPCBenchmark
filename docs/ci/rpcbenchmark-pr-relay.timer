@@ -1,0 +1,10 @@
+[Unit]
+Description=Poll RPCBenchmark PR approvals every three minutes
+
+[Timer]
+OnActiveSec=3min
+OnUnitInactiveSec=3min
+Unit=rpcbenchmark-pr-relay.service
+
+[Install]
+WantedBy=timers.target

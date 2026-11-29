@@ -1,6 +1,6 @@
 ---
 name: rpcbenchmark-dev
-description: 用于 RPCBenchmark 的功能开发、重构、代码风格检查、Linux 构建与实验验证、yche.me 报告发布和 GitHub PR。先定位源码与实验契约，再按改动范围留存可追溯证据。
+description: 用于 RPCBenchmark 的开发、代码风格检查、RFC 设计、GitHub Issue、Linux 实验验证、yche.me 报告和 GitHub PR。先定位源码与实验契约，再按改动范围留存可追溯证据。
 ---
 
 # RPCBenchmark 开发
@@ -13,7 +13,7 @@ description: 用于 RPCBenchmark 的功能开发、重构、代码风格检查�
 
 ## 代码风格
 
-修改或检视代码时读 [代码规范](../../docs/CODE_STYLE.md)，使用仓库的 [`.clang-format`](../../.clang-format)。用 `bash tools/check_cpp_format.sh` 检查整个仓库内由 Git 跟踪的 C/C++ 和 BPF 普通文件。沿用模块命名和现有 ABI、CLI、配置字段。批量格式化独立提交，复验受影响的构建和测试，通过历史报告的 Git 提交定位旧版源码。
+修改或检视代码时读 [代码规范](../../docs/CODE_STYLE.md)，使用仓库的 [`.clang-format`](../../.clang-format)。用 `bash tools/check_cpp_format.sh` 检查整个仓库内由 Git 跟踪的 C/C++ 和 BPF 普通文件，GitHub CI 按同一退出码判定。沿用模块命名和现有 ABI、CLI、配置字段。批量格式化独立提交，复验受影响的构建和测试，通过历史报告的 Git 提交定位旧版源码。
 
 ## 构建与实验验证
 
@@ -28,6 +28,25 @@ description: 用于 RPCBenchmark 的功能开发、重构、代码风格检查�
 
 发布已确认的结论、图表和可公开引用的证据。设计方案按用户约定控制在六个正文主章节以内。按站点规则注册入口与索引，保留既有页面和站点改动，通过线上地址检查桌面和移动导航、关键交互与证据链接。回报 URL 和对应证据。
 
-## GitHub PR
+## RFC、Issue 与 GitHub PR
 
-准备、创建或复核 PR 时，读取 [GitHub PR 流程](references/github-pr.md)。使用项目的 GitHub `master` 作为默认 base，并按请求确认目标。提交、推送、创建 PR 和合并分别按当前授权执行。
+- 起草或更新 GitHub Issue 时，按 [网页表单与 Markdown 正文指南](references/github-issues.md) 使用 RFC 或缺陷格式，优先复用范围匹配的 Issue。
+- 编写设计时使用 [RFC 文档模板](references/rfc-template.md)，文档放在 `docs/rfc/`。Issue 与设计文档互相链接。
+- 准备、创建或复核 PR 时使用 [PR 模板](../../.github/pull_request_template.md) 和 [GitHub PR 流程](references/github-pr.md)。每个 PR 关联本仓 RFC 或 Bugfix Issue，默认 base 为 `master`。按实际交付范围选择关闭关键词或交叉引用。
+- 审查改动、敏感信息或发布行内评论时，使用 [PR 审查技能](../rpcbenchmark-pr-review/SKILL.md)。
+- 创建 Issue、提交、推送、创建 PR 和合并分别按当前授权执行。
+
+## 触发 PR CI
+
+PR 创建、重新打开或推送新提交时，GitHub Actions 自动运行 `PR quality / C/C++ format`。
+
+触发 tiantiyun Core 时，确认 PR 来自本仓、已开放、非草稿且目标为 `master`。由仓库所有者在 PR 的 **Conversation** 新发一条顶层评论，正文仅一行 `/tiantiyun core <当前 PR head 的完整 40 位小写 SHA>`。推送或 rebase 改变 head 后，按新 SHA 另发评论；中继会跳过编辑过的评论。
+
+已用所有者账号登录 GitHub CLI 时，将 `pr_url` 设为目标 PR 地址，执行以下命令。
+
+```bash
+head_sha=$(gh pr view "$pr_url" --json headRefOid --jq '.headRefOid') &&
+  gh pr comment "$pr_url" --body "/tiantiyun core $head_sha"
+```
+
+保存评论链接。`xqyun-32c32g` 轮询批准并派发至 `tiantiyun-80c128g`。在受测提交上核对 `tiantiyun/core` 的状态和详情链接是否指向本次评论；在 Actions 的 `tiantiyun Core results` 中看 **Build** 和 **Verify**。Core 覆盖构建、离线测试和核心 CTest，完整 smoke 使用上文的 `verify.sh` 入口。等待超时或状态缺失时，按评论 ID 核对中继和接收端回执。[后端验收手册](../../docs/ci/xqyun-relay.md)

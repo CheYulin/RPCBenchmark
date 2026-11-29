@@ -11,7 +11,8 @@ bash tools/check_cpp_format.sh
 bash tools/check_cpp_format.sh --fix
 ```
 
-通过 `CLANG_FORMAT` 选择可执行文件。检查模式使用 `--dry-run --Werror`，格式不合规时返回非零。
+用 `CLANG_FORMAT` 选择可执行文件。GitHub CI 调用同一脚本，`clang-format --dry-run --Werror` 的非零退出码会令格式检查失败。批量格式调整单独提交，便于检视功能差异。[GitHub workflow](../.github/workflows/quality.yml)
+
 
 ## 编写与检视
 

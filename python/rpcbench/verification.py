@@ -13,6 +13,7 @@ import time
 import uuid
 
 from rpcbench.build.entry import args_parser as build_args_parser
+from rpcbench.ci_relay import validate_build_receipt
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -120,6 +121,23 @@ class Verification:
     def flush(self):
         write_json(self.manifest_path, self.manifest)
 
+    def archive_build_receipt(self, build_dir, validated_profile=None):
+        receipt_path = build_dir / "build-receipt.json"
+        if not receipt_path.is_file():
+            raise RuntimeError(f"Missing build receipt: {receipt_path}")
+        receipt_data = receipt_path.read_bytes()
+        (self.out / receipt_path.name).write_bytes(receipt_data)
+        receipt = json.loads(receipt_data)
+        if not isinstance(receipt, dict) or receipt["status"] != "passed":
+            raise RuntimeError("Build receipt not marked passed")
+        if validated_profile is not None:
+            validate_build_receipt(receipt, validated_profile, self.manifest["source"]["commit"])
+        self.manifest["build_receipt"] = {
+            "path": receipt_path.name,
+            "sha256": hashlib.sha256(receipt_data).hexdigest(),
+        }
+        return receipt
+
     def step(self, name, purpose, argv):
         log = self.out / f"{name}.log"
         record = {
@@ -169,6 +187,7 @@ def verify(args, build_args):
     build_dir = (args.build_dir or output_dir / "build").resolve()
     output_dir.mkdir(parents=True, exist_ok=False)
     run = Verification(output_dir, args.profile, build_dir)
+    build_first = run.environment.get("RPCBENCH_VERIFY_BUILD_FIRST") == "1"
     core = args.profile == "core"
     build_profile = "full" if args.profile == "smoke" else args.profile
     python_executable = sys.executable
@@ -187,24 +206,17 @@ def verify(args, build_args):
         built = run.step("build", "Configure and compile the selected native targets",
                          [ROOT / "build.sh", "--profile", build_profile, "--build-dir", build_dir,
                           "--python", python_executable, *build_args])
-        offline = run.step("ut-python", "Run isolated Python contracts and expected failure controls",
-                           [python_executable, "-B", module_checker, "test", "--out", output_dir / "ut-python"])
+        offline_step = ("ut-python", "Run isolated Python contracts and expected failure controls",
+                        [python_executable, "-B", module_checker, "test", "--out", output_dir / "ut-python"])
+        if not build_first:
+            offline = run.step(*offline_step)
         if not built:
             run.finish("failed", "Native build failed. Native tests and benchmarks require a successful build.")
             return 1
 
-        receipt_path = build_dir / "build-receipt.json"
-        if not receipt_path.is_file():
-            raise RuntimeError(f"Missing build receipt: {receipt_path}")
-        archived_receipt_path = output_dir / receipt_path.name
-        archived_receipt_path.write_bytes(receipt_path.read_bytes())
-        run.manifest["build_receipt"] = {
-            "path": archived_receipt_path.name,
-            "sha256": hashlib.sha256(archived_receipt_path.read_bytes()).hexdigest(),
-        }
-        build_receipt = json.loads(archived_receipt_path.read_text())
-        if build_receipt["status"] != "passed":
-            raise RuntimeError("Build receipt not marked passed")
+        build_receipt = run.archive_build_receipt(build_dir, build_profile if build_first else None)
+        if build_first:
+            offline = run.step(*offline_step)
         run.environment.update(build_receipt["runtime_environment"])
         native_ut = run.step("ut-cpp", "Check native contracts, histograms and negative controls",
                              [*ctest_command, "-L", "^UT$", "--output-junit", output_dir / "ut-cpp.xml"])

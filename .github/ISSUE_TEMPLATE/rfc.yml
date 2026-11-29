@@ -1,0 +1,38 @@
+name: RFC 提案
+description: 讨论新能力、模块设计或对外接口变化
+title: "[RFC]: "
+body:
+  - type: markdown
+    attributes:
+      value: 提交前请搜索已有 Issue 和 RFC，并移除配置、日志中的敏感信息。
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景与目标
+      description: 说明使用场景、现有问题和可观察的目标。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+      description: 概括关键机制、涉及模块和选择理由。
+    validations:
+      required: true
+  - type: textarea
+    id: interfaces
+    attributes:
+      label: 对外接口与兼容性
+      description: 如涉及 API、CLI、配置或结果格式变化，简述影响及迁移方式。
+  - type: textarea
+    id: validation
+    attributes:
+      label: 测试验证
+      description: 写清构建、UT/ST 或 benchmark 的验收条件。性能对照说明基线、共同输入、资源预算和指标口径。
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: 关联与反馈
+      description: 按需链接设计、相关 Issue 或证据，并注明待讨论问题和反馈时间。
