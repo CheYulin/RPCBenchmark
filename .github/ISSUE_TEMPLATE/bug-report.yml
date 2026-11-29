@@ -1,0 +1,54 @@
+name: 缺陷报告
+description: 报告可复现的异常或性能回归
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: 提交前请搜索已有 Issue，并移除配置、日志中的敏感信息。
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 提供提交 SHA。涉及回归时可补充最后正常与首次异常的版本。
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 列出操作系统、CPU 架构，以及相关工具链、依赖和运行预设。
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题现象
+      description: 说明触发场景、实际结果和发生频率。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 最小复现
+      description: 按执行顺序提供命令、配置和输入。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+      description: 说明相同步骤应得到的结果，以及可用于确认修复的检查。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 日志与证据
+      description: 可附脱敏的错误码、关键日志、运行回执或报告链接。
+  - type: textarea
+    id: related
+    attributes:
+      label: 关联与补充信息
+      description: 可关联 Issue、PR、受影响范围或临时规避方式。

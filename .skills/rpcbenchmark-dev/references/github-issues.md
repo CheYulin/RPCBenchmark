@@ -1,49 +1,65 @@
 # RPCBenchmark GitHub Issue
 
-先搜索本仓现有 Issue，范围一致时继续用原 Issue。新能力和设计变更用 RFC，现有行为偏离预期时用缺陷报告。标题写清模块、场景和待解决的问题。发布前移除凭据、内网地址和业务数据。仓库已有对应标签时可用 `RFC` 或 `bug`。[DataSystem RFC Issue](https://gitcode.com/openeuler/yuanrong-datasystem/blob/691515644560a7f09e491acd3828e146cc4f656c/.gitee/ISSUE_TEMPLATE/004-RFC.yml) · [DataSystem 缺陷 Issue](https://gitcode.com/openeuler/yuanrong-datasystem/blob/691515644560a7f09e491acd3828e146cc4f656c/.gitee/ISSUE_TEMPLATE/001-bug-report.yml)
+先搜索本仓现有 Issue，范围一致时继续用原 Issue。新能力和设计变更用 RFC，现有行为偏离预期时用缺陷报告。标题写清模块、场景和问题。发布前移除凭据、内网地址和业务数据。[DataSystem RFC Issue](https://gitcode.com/openeuler/yuanrong-datasystem/blob/691515644560a7f09e491acd3828e146cc4f656c/.gitee/ISSUE_TEMPLATE/004-RFC.yml) · [DataSystem 缺陷 Issue](https://gitcode.com/openeuler/yuanrong-datasystem/blob/691515644560a7f09e491acd3828e146cc4f656c/.gitee/ISSUE_TEMPLATE/001-bug-report.yml)
+
+网页创建时选择仓库的 [RFC 表单](../../../.github/ISSUE_TEMPLATE/rfc.yml) 或 [缺陷表单](../../../.github/ISSUE_TEMPLATE/bug-report.yml)。通过 CLI 或 GitHub 连接器起草正文时，使用下面同名字段。已有设计文档时，与对应 Issue 互相链接。PR 的关联与关闭方式见 [GitHub PR 流程](github-pr.md#提交前)。
 
 ## RFC 提案
 
-标题格式为 `[RFC] 模块与提案目标`。有设计文档时，在 Issue 和 [RFC 文档](rfc-template.md) 中互相链接。需要讨论的取舍、反馈时间和相关方可写在关联部分。
+标题使用 `[RFC]: 模块与提案目标`。背景与目标、建议方案和测试验证是主要字段。按需补充接口影响和反馈事项。
 
 ```markdown
 ## 背景与目标
 
 说明现状、使用场景与可观察的预期收益，给出相关代码或已有测量。
 
-## 建议方案与接口影响
+## 建议方案
 
-说明关键机制和选择理由，列出受影响的模块、API、CLI 或配置字段。注明新增、变更和兼容方式。
+说明关键机制、考虑过的方案和取舍。
 
-## 测试与验收
+## 对外接口与兼容性
 
-列出验证入口和通过条件。涉及性能时记录基线和共同输入、资源预算、统计口径与目标。
+列出受影响的 API、CLI、配置或数据格式，以及兼容和迁移方式。
 
-## 关联与待讨论事项
+## 测试验证
 
-按需附设计文档、现有 Issue、实验报告和希望获得反馈的决策。
+列出验证入口和通过条件。涉及性能时记录基线、共同输入、资源预算和统计口径。
+
+## 关联与反馈
+
+按需附设计文档、关联 Issue/PR、实验报告和希望获得反馈的决策。
 ```
 
 ## 缺陷报告
 
-标题格式为 `[Bug] 模块在触发场景下的异常`。涉及回归时尽量给出最后正常版本和首次异常版本。
+标题使用 `[Bug] 模块在触发场景下的异常`，可使用仓库的 `bug` 标签。回归问题尽量给出最后正常版本和首次异常版本。日志与证据、关联与补充信息按需填写。
 
 ```markdown
-## 版本与运行环境
+## 版本
 
-记录提交 SHA、操作系统和 CPU 架构，以及相关构建模式、依赖版本和运行预设。
+记录提交 SHA 或版本号。
 
-## 问题现象与最小复现
+## 运行环境
 
-按执行顺序给出命令、配置、输入和实际输出。标明触发频率，有证据时附脱敏的错误码、关键日志或运行回执。
+记录操作系统和 CPU 架构，以及相关构建模式、依赖版本和运行预设。
 
-## 期望结果与修复验收
+## 问题现象
 
-写明相同步骤应得到的结果，以及能覆盖该场景的回归检查。
+描述触发条件、实际行为、影响范围和出现频率。
+
+## 最小复现
+
+按顺序列出可以执行的命令、配置、输入和步骤。
+
+## 期望结果
+
+写明相同步骤下的正确结果和修复验收条件。
+
+## 日志与证据
+
+附脱敏的错误码、关键日志、测试结果或运行回执。
 
 ## 关联与补充信息
 
-按需附正常版本、相关 Issue、PR、已有证据或临时规避方法。
+按需附相关 Issue、PR、版本回归范围或临时规避方法。
 ```
-
-PR 关联和关闭方式见 [GitHub PR 流程](github-pr.md#提交前)。

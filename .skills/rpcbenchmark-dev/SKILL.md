@@ -30,7 +30,7 @@ description: 用于 RPCBenchmark 的开发、代码风格检查、RFC 设计、G
 
 ## RFC、Issue 与 GitHub PR
 
-- 起草 GitHub Issue 时使用 [RFC 与缺陷 Issue 模板](references/github-issues.md)，优先复用范围匹配的 Issue。
+- 起草或更新 GitHub Issue 时，按 [网页表单与 Markdown 正文指南](references/github-issues.md) 使用 RFC 或缺陷格式，优先复用范围匹配的 Issue。
 - 编写设计时使用 [RFC 文档模板](references/rfc-template.md)，文档放在 `docs/rfc/`。Issue 与设计文档互相链接。
 - 准备、创建或复核 PR 时使用 [PR 模板](../../.github/pull_request_template.md) 和 [GitHub PR 流程](references/github-pr.md)。每个 PR 关联本仓 RFC 或 Bugfix Issue，默认 base 为 `master`。按实际交付范围选择关闭关键词或交叉引用。
 - PR 验证的格式检查在 GitHub Actions 运行。需要 tiantiyun Core 验收时，按 [后端验收手册](../../docs/ci/xqyun-relay.md) 使用当前完整 SHA 触发并核对回执。
