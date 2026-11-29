@@ -4,12 +4,13 @@
 #endif
 
 extern "C" __attribute__((visibility("default"))) void DsBenchTestObserveFromSlotV2(
-    const ds_bench_capture::RpcObservation* observation, const void* slot) noexcept
+    const ds_bench_capture::RpcObservation *observation, const void *slot) noexcept
 {
-    if (observation) ds_bench_capture::ObserveFromSlotForTest(*observation, slot);
+    if (observation)
+        ds_bench_capture::ObserveFromSlotForTest(*observation, slot);
 }
-extern "C" __attribute__((visibility("default"))) void DsBenchTestInstallHookV2(
-    ds_bench_capture::TestHook hook, void* context) noexcept
+extern "C" __attribute__((visibility("default"))) void DsBenchTestInstallHookV2(ds_bench_capture::TestHook hook,
+                                                                                void *context) noexcept
 {
     ds_bench_capture::InstallTestHook(hook, context);
 }

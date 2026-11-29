@@ -14,7 +14,7 @@ sigset_t shutdownSignals()
     return set;
 }
 
-}
+}  // namespace
 
 void blockShutdownSignals()
 {
@@ -32,6 +32,5 @@ void waitForShutdown()
         throw std::runtime_error("sigwait failed");
     }
 }
-
 
 }  // namespace lab

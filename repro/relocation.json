@@ -71,7 +71,8 @@
     {
       "previous": "supplemental/coro-core-component/native-notify/native_bthread_notify_batch_red.cpp",
       "path": "repro/coro-core-component/native-notify/native_bthread_notify_batch_red.cpp",
-      "sha256": "f6f21f041b4a82b06445ac6ef6f3613667a26de715bbe98b8a012742ff45d5ab"
+      "sha256": "f6f21f041b4a82b06445ac6ef6f3613667a26de715bbe98b8a012742ff45d5ab",
+      "archive": "repro/frozen-sources/f6f21f041b4a82b06445ac6ef6f3613667a26de715bbe98b8a012742ff45d5ab.source"
     },
     {
       "previous": "supplemental/coro-core-component/native-notify/source-identities.json",
@@ -111,22 +112,26 @@
     {
       "previous": "supplemental/ds-latency30/capture_abi.h",
       "path": "repro/ds-latency30/capture_abi.h",
-      "sha256": "d8a60b80a6cfbe4b2055a0ac8c1848a25ead7057556a73f3489bd4c378ca1a2c"
+      "sha256": "d8a60b80a6cfbe4b2055a0ac8c1848a25ead7057556a73f3489bd4c378ca1a2c",
+      "archive": "repro/frozen-sources/d8a60b80a6cfbe4b2055a0ac8c1848a25ead7057556a73f3489bd4c378ca1a2c.source"
     },
     {
       "previous": "supplemental/ds-latency30/capture_helper.cpp",
       "path": "repro/ds-latency30/capture_helper.cpp",
-      "sha256": "17d2eb3838ae9072fb14a8efc415fdd1f2603abf70642a6dabb6c565dccecd63"
+      "sha256": "17d2eb3838ae9072fb14a8efc415fdd1f2603abf70642a6dabb6c565dccecd63",
+      "archive": "repro/frozen-sources/17d2eb3838ae9072fb14a8efc415fdd1f2603abf70642a6dabb6c565dccecd63.source"
     },
     {
       "previous": "supplemental/ds-latency30/capture_helper.h",
       "path": "repro/ds-latency30/capture_helper.h",
-      "sha256": "7ebb1c47d967af8ae250fea081f1469e9573c1badf98cf76691dc4f71303b35a"
+      "sha256": "7ebb1c47d967af8ae250fea081f1469e9573c1badf98cf76691dc4f71303b35a",
+      "archive": "repro/frozen-sources/7ebb1c47d967af8ae250fea081f1469e9573c1badf98cf76691dc4f71303b35a.source"
     },
     {
       "previous": "supplemental/ds-latency30/capture_observe.h",
       "path": "repro/ds-latency30/capture_observe.h",
-      "sha256": "a9b2208e937dcea650443755759744eecbd355e0f7cb8b668209fe3a8cb0fc3a"
+      "sha256": "a9b2208e937dcea650443755759744eecbd355e0f7cb8b668209fe3a8cb0fc3a",
+      "archive": "repro/frozen-sources/a9b2208e937dcea650443755759744eecbd355e0f7cb8b668209fe3a8cb0fc3a.source"
     },
     {
       "previous": "supplemental/ds-latency30/selection-goldens.json",
@@ -136,7 +141,8 @@
     {
       "previous": "supplemental/ds-rpc-capture/observe-pod/fixture.cpp",
       "path": "repro/ds-rpc-capture/observe-pod/fixture.cpp",
-      "sha256": "1c945985a0ab0aef5b1f233ef5db23e5d931fb3c2dff350595f32063224c44ad"
+      "sha256": "1c945985a0ab0aef5b1f233ef5db23e5d931fb3c2dff350595f32063224c44ad",
+      "archive": "repro/frozen-sources/1c945985a0ab0aef5b1f233ef5db23e5d931fb3c2dff350595f32063224c44ad.source"
     },
     {
       "previous": "supplemental/ds-rpc-capture/observe-pod/validation.json",
@@ -281,47 +287,56 @@
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/tests/unit/arrival_loop_test.cpp",
       "path": "repro/fixed-owner-sdk-rpc/tests/unit/arrival_loop_test.cpp",
-      "sha256": "d10a1f0b87ea42dc0d01b2829f3611c6633826b5d28c7fa4ca492c10ec8ad29e"
+      "sha256": "d10a1f0b87ea42dc0d01b2829f3611c6633826b5d28c7fa4ca492c10ec8ad29e",
+      "archive": "repro/frozen-sources/d10a1f0b87ea42dc0d01b2829f3611c6633826b5d28c7fa4ca492c10ec8ad29e.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/tests/unit/end_boundary_test.cpp",
       "path": "repro/fixed-owner-sdk-rpc/tests/unit/end_boundary_test.cpp",
-      "sha256": "e33dd85b0d7ccd51ed053074e1d04605c70063a755e391ea0969ee9f385344ef"
+      "sha256": "e33dd85b0d7ccd51ed053074e1d04605c70063a755e391ea0969ee9f385344ef",
+      "archive": "repro/frozen-sources/e33dd85b0d7ccd51ed053074e1d04605c70063a755e391ea0969ee9f385344ef.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/tests/unit/mode_snapshot_test.cpp",
       "path": "repro/fixed-owner-sdk-rpc/tests/unit/mode_snapshot_test.cpp",
-      "sha256": "8f36398e0377b9e7e311c0b06f66a4d6371648edd76c94362aa10e696ad91166"
+      "sha256": "8f36398e0377b9e7e311c0b06f66a4d6371648edd76c94362aa10e696ad91166",
+      "archive": "repro/frozen-sources/8f36398e0377b9e7e311c0b06f66a4d6371648edd76c94362aa10e696ad91166.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/tests/unit/plan_test.cpp",
       "path": "repro/fixed-owner-sdk-rpc/tests/unit/plan_test.cpp",
-      "sha256": "d1dbf0f64c0a0751c770289a33aacff07564a88384e3fe9db10c686ab430ebd0"
+      "sha256": "d1dbf0f64c0a0751c770289a33aacff07564a88384e3fe9db10c686ab430ebd0",
+      "archive": "repro/frozen-sources/d1dbf0f64c0a0751c770289a33aacff07564a88384e3fe9db10c686ab430ebd0.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/tests/unit/provider/anchor.cpp",
       "path": "repro/fixed-owner-sdk-rpc/tests/unit/provider/anchor.cpp",
-      "sha256": "49abe4bc937b303aa971745d79aa853adc18769f9946097d821235a2969c241e"
+      "sha256": "49abe4bc937b303aa971745d79aa853adc18769f9946097d821235a2969c241e",
+      "archive": "repro/frozen-sources/49abe4bc937b303aa971745d79aa853adc18769f9946097d821235a2969c241e.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/tests/unit/provider/capture.cpp",
       "path": "repro/fixed-owner-sdk-rpc/tests/unit/provider/capture.cpp",
-      "sha256": "928d655464f043c27b132427346b3f88c286ffbf6922627d0b066eefede7acea"
+      "sha256": "928d655464f043c27b132427346b3f88c286ffbf6922627d0b066eefede7acea",
+      "archive": "repro/frozen-sources/928d655464f043c27b132427346b3f88c286ffbf6922627d0b066eefede7acea.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/tests/unit/provider/capture_abi.h",
       "path": "repro/fixed-owner-sdk-rpc/tests/unit/provider/capture_abi.h",
-      "sha256": "d8a60b80a6cfbe4b2055a0ac8c1848a25ead7057556a73f3489bd4c378ca1a2c"
+      "sha256": "d8a60b80a6cfbe4b2055a0ac8c1848a25ead7057556a73f3489bd4c378ca1a2c",
+      "archive": "repro/frozen-sources/d8a60b80a6cfbe4b2055a0ac8c1848a25ead7057556a73f3489bd4c378ca1a2c.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/tests/unit/provider/capture_observe.h",
       "path": "repro/fixed-owner-sdk-rpc/tests/unit/provider/capture_observe.h",
-      "sha256": "a9b2208e937dcea650443755759744eecbd355e0f7cb8b668209fe3a8cb0fc3a"
+      "sha256": "a9b2208e937dcea650443755759744eecbd355e0f7cb8b668209fe3a8cb0fc3a",
+      "archive": "repro/frozen-sources/a9b2208e937dcea650443755759744eecbd355e0f7cb8b668209fe3a8cb0fc3a.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/tests/unit/provider/core_bridge.cpp",
       "path": "repro/fixed-owner-sdk-rpc/tests/unit/provider/core_bridge.cpp",
-      "sha256": "a3faa02b070984961434d184dec7b2364ffd5719bb75c08076b2e9d673000404"
+      "sha256": "a3faa02b070984961434d184dec7b2364ffd5719bb75c08076b2e9d673000404",
+      "archive": "repro/frozen-sources/a3faa02b070984961434d184dec7b2364ffd5719bb75c08076b2e9d673000404.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/tests/unit/provider/exports-anchor.map",
@@ -331,12 +346,14 @@
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/tests/unit/provider/fake_sdk.cpp",
       "path": "repro/fixed-owner-sdk-rpc/tests/unit/provider/fake_sdk.cpp",
-      "sha256": "149c54e91f759f0dbd87bce35050e6a7a64268c521281b6e0504485e64eb5ec0"
+      "sha256": "149c54e91f759f0dbd87bce35050e6a7a64268c521281b6e0504485e64eb5ec0",
+      "archive": "repro/frozen-sources/149c54e91f759f0dbd87bce35050e6a7a64268c521281b6e0504485e64eb5ec0.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/tests/unit/session_test.cpp",
       "path": "repro/fixed-owner-sdk-rpc/tests/unit/session_test.cpp",
-      "sha256": "a7ed5585b4e70a62d5a98a78a2c7c67f57c3991f955cebcde191e589ce0288e5"
+      "sha256": "a7ed5585b4e70a62d5a98a78a2c7c67f57c3991f955cebcde191e589ce0288e5",
+      "archive": "repro/frozen-sources/a7ed5585b4e70a62d5a98a78a2c7c67f57c3991f955cebcde191e589ce0288e5.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/tests/unit/source-bindings.json",
@@ -633,142 +650,170 @@
     {
       "previous": "supplemental/coro-core-component/core_closed_probe.cpp",
       "path": "repro/coro-core-component/core_closed_probe.cpp",
-      "sha256": "1e8b45ca7b90e7cfee1cd33267f7a63f3581717fb798c4fdae878c2a9dc8cf11"
+      "sha256": "1e8b45ca7b90e7cfee1cd33267f7a63f3581717fb798c4fdae878c2a9dc8cf11",
+      "archive": "repro/frozen-sources/1e8b45ca7b90e7cfee1cd33267f7a63f3581717fb798c4fdae878c2a9dc8cf11.source"
     },
     {
       "previous": "supplemental/coro-core-component/core_shared_owner_probe.cpp",
       "path": "repro/coro-core-component/core_shared_owner_probe.cpp",
-      "sha256": "a306ee69d08db3a0d86ffdda6485ff16d765808bad90cae1a10217fc0e123dd8"
+      "sha256": "a306ee69d08db3a0d86ffdda6485ff16d765808bad90cae1a10217fc0e123dd8",
+      "archive": "repro/frozen-sources/a306ee69d08db3a0d86ffdda6485ff16d765808bad90cae1a10217fc0e123dd8.source"
     },
     {
       "previous": "supplemental/coro-core-component/echo_server_only.cpp",
       "path": "repro/coro-core-component/echo_server_only.cpp",
-      "sha256": "261da19853436e114fe84f7c87d29b7b8205da4788d333f0cbd3d4c3ec9b78c3"
+      "sha256": "261da19853436e114fe84f7c87d29b7b8205da4788d333f0cbd3d4c3ec9b78c3",
+      "archive": "repro/frozen-sources/261da19853436e114fe84f7c87d29b7b8205da4788d333f0cbd3d4c3ec9b78c3.source"
     },
     {
       "previous": "supplemental/coro-core-component/native-notify/component/core_native_notify_probe.cpp",
       "path": "repro/coro-core-component/native-notify/component/core_native_notify_probe.cpp",
-      "sha256": "3374ef83434e19b5c7f93aff57575e7702a3afda76b7ba45e418724b11e079cc"
+      "sha256": "3374ef83434e19b5c7f93aff57575e7702a3afda76b7ba45e418724b11e079cc",
+      "archive": "repro/frozen-sources/3374ef83434e19b5c7f93aff57575e7702a3afda76b7ba45e418724b11e079cc.source"
     },
     {
       "previous": "supplemental/coro-core-component/native-notify/component/native_bthread_notify_batch_diagnostic.cpp",
       "path": "repro/coro-core-component/native-notify/component/native_bthread_notify_batch_diagnostic.cpp",
-      "sha256": "76ac9898c290bced59a5fbb2949387263333cd9bc308a9a6e86d5972ce02446a"
+      "sha256": "76ac9898c290bced59a5fbb2949387263333cd9bc308a9a6e86d5972ce02446a",
+      "archive": "repro/frozen-sources/76ac9898c290bced59a5fbb2949387263333cd9bc308a9a6e86d5972ce02446a.source"
     },
     {
       "previous": "supplemental/coro-core-component/native-notify/component/native_notify_diagnostics.cpp",
       "path": "repro/coro-core-component/native-notify/component/native_notify_diagnostics.cpp",
-      "sha256": "8be8364fb95745c64fdca2ef09b06429e81114b6ade1faa5d53e8336170cb299"
+      "sha256": "8be8364fb95745c64fdca2ef09b06429e81114b6ade1faa5d53e8336170cb299",
+      "archive": "repro/frozen-sources/8be8364fb95745c64fdca2ef09b06429e81114b6ade1faa5d53e8336170cb299.source"
     },
     {
       "previous": "supplemental/coro-core-component/native-notify/component/native_notify_diagnostics.h",
       "path": "repro/coro-core-component/native-notify/component/native_notify_diagnostics.h",
-      "sha256": "63a81325628a887f01c6fcdfbdc351532fa297357f8e5db39d148d42871dcee1"
+      "sha256": "63a81325628a887f01c6fcdfbdc351532fa297357f8e5db39d148d42871dcee1",
+      "archive": "repro/frozen-sources/63a81325628a887f01c6fcdfbdc351532fa297357f8e5db39d148d42871dcee1.source"
     },
     {
       "previous": "supplemental/coro-core-component/native-notify/component/notify_echo_server_only.cpp",
       "path": "repro/coro-core-component/native-notify/component/notify_echo_server_only.cpp",
-      "sha256": "5a7198611c538be094f1bd2fcb4dce751f8f5e9af47186919602395863b0b971"
+      "sha256": "5a7198611c538be094f1bd2fcb4dce751f8f5e9af47186919602395863b0b971",
+      "archive": "repro/frozen-sources/5a7198611c538be094f1bd2fcb4dce751f8f5e9af47186919602395863b0b971.source"
     },
     {
       "previous": "supplemental/coro-core-component/native-notify/native_bthread_notify_batch.cpp",
       "path": "repro/coro-core-component/native-notify/native_bthread_notify_batch.cpp",
-      "sha256": "670eb9e4acb5b03e8b5a27e70113ff212e45cbaec7aa23a00f36c58b3dbee9d1"
+      "sha256": "670eb9e4acb5b03e8b5a27e70113ff212e45cbaec7aa23a00f36c58b3dbee9d1",
+      "archive": "repro/frozen-sources/670eb9e4acb5b03e8b5a27e70113ff212e45cbaec7aa23a00f36c58b3dbee9d1.source"
     },
     {
       "previous": "supplemental/coro-core-component/native-notify/native_bthread_notify_batch.h",
       "path": "repro/coro-core-component/native-notify/native_bthread_notify_batch.h",
-      "sha256": "6e61c75fc413f911d75785cbf32feb7ea672fab711d11add86cb3001a202ae7d"
+      "sha256": "6e61c75fc413f911d75785cbf32feb7ea672fab711d11add86cb3001a202ae7d",
+      "archive": "repro/frozen-sources/6e61c75fc413f911d75785cbf32feb7ea672fab711d11add86cb3001a202ae7d.source"
     },
     {
       "previous": "supplemental/coro-core-component/native-notify/native_bthread_notify_batch_test.cpp",
       "path": "repro/coro-core-component/native-notify/native_bthread_notify_batch_test.cpp",
-      "sha256": "3a8acbffdf431d1cd36b2b31171a9da408bd41461321a31388495b74201b5e1e"
+      "sha256": "3a8acbffdf431d1cd36b2b31171a9da408bd41461321a31388495b74201b5e1e",
+      "archive": "repro/frozen-sources/3a8acbffdf431d1cd36b2b31171a9da408bd41461321a31388495b74201b5e1e.source"
     },
     {
       "previous": "supplemental/coro-core-component/parent-dispatch/core_parent_probe.cpp",
       "path": "repro/coro-core-component/parent-dispatch/core_parent_probe.cpp",
-      "sha256": "8a2c72f6caf6ac67f783e585a8d6cb8681336a27d7eb9e62966e7527bae26706"
+      "sha256": "8a2c72f6caf6ac67f783e585a8d6cb8681336a27d7eb9e62966e7527bae26706",
+      "archive": "repro/frozen-sources/8a2c72f6caf6ac67f783e585a8d6cb8681336a27d7eb9e62966e7527bae26706.source"
     },
     {
       "previous": "supplemental/coro-core-component/parent-dispatch/parent_bthread_dispatcher.cpp",
       "path": "repro/coro-core-component/parent-dispatch/parent_bthread_dispatcher.cpp",
-      "sha256": "54225f966cb93f31630a540f271fe90bd81d57e3bd271728f74489723093e312"
+      "sha256": "54225f966cb93f31630a540f271fe90bd81d57e3bd271728f74489723093e312",
+      "archive": "repro/frozen-sources/54225f966cb93f31630a540f271fe90bd81d57e3bd271728f74489723093e312.source"
     },
     {
       "previous": "supplemental/coro-core-component/parent-dispatch/parent_bthread_dispatcher.h",
       "path": "repro/coro-core-component/parent-dispatch/parent_bthread_dispatcher.h",
-      "sha256": "9b0ba7ff04f9f6d7c80e6d48e89b0b2a580637eedc15f440d6386ffe66599622"
+      "sha256": "9b0ba7ff04f9f6d7c80e6d48e89b0b2a580637eedc15f440d6386ffe66599622",
+      "archive": "repro/frozen-sources/9b0ba7ff04f9f6d7c80e6d48e89b0b2a580637eedc15f440d6386ffe66599622.source"
     },
     {
       "previous": "supplemental/coro-core-component/parent-dispatch/parent_bthread_dispatcher_test.cpp",
       "path": "repro/coro-core-component/parent-dispatch/parent_bthread_dispatcher_test.cpp",
-      "sha256": "077de531fd9df05b6bbc29ab8739f989c2bea1bedf84c9832f431a5b8ccf9522"
+      "sha256": "077de531fd9df05b6bbc29ab8739f989c2bea1bedf84c9832f431a5b8ccf9522",
+      "archive": "repro/frozen-sources/077de531fd9df05b6bbc29ab8739f989c2bea1bedf84c9832f431a5b8ccf9522.source"
     },
     {
       "previous": "supplemental/ds-latency30/pacer.h",
       "path": "repro/ds-latency30/pacer.h",
-      "sha256": "627eb465b2029b2cbadf95134f3f5ab7d30bcce9b101c173aaf9829c91f16722"
+      "sha256": "627eb465b2029b2cbadf95134f3f5ab7d30bcce9b101c173aaf9829c91f16722",
+      "archive": "repro/frozen-sources/627eb465b2029b2cbadf95134f3f5ab7d30bcce9b101c173aaf9829c91f16722.source"
     },
     {
       "previous": "supplemental/ds-latency30/pacer_test.cpp",
       "path": "repro/ds-latency30/pacer_test.cpp",
-      "sha256": "5be5f7aa7afddde85bf2e260c28f6910408b6d13dd8db6b8da53d0b2addef90d"
+      "sha256": "5be5f7aa7afddde85bf2e260c28f6910408b6d13dd8db6b8da53d0b2addef90d",
+      "archive": "repro/frozen-sources/5be5f7aa7afddde85bf2e260c28f6910408b6d13dd8db6b8da53d0b2addef90d.source"
     },
     {
       "previous": "supplemental/ds-latency30/planner_contract_test.cpp",
       "path": "repro/ds-latency30/planner_contract_test.cpp",
-      "sha256": "6848bbb5c51c52dd7abca7f1536ca936d3072829323c706f1f197f0016fa5533"
+      "sha256": "6848bbb5c51c52dd7abca7f1536ca936d3072829323c706f1f197f0016fa5533",
+      "archive": "repro/frozen-sources/6848bbb5c51c52dd7abca7f1536ca936d3072829323c706f1f197f0016fa5533.source"
     },
     {
       "previous": "supplemental/ds-latency30/priming_gate.h",
       "path": "repro/ds-latency30/priming_gate.h",
-      "sha256": "a19dd7bb39e9b8355586f1e19ceff4bbd1b18f26050c04f596dfd28db95df752"
+      "sha256": "a19dd7bb39e9b8355586f1e19ceff4bbd1b18f26050c04f596dfd28db95df752",
+      "archive": "repro/frozen-sources/a19dd7bb39e9b8355586f1e19ceff4bbd1b18f26050c04f596dfd28db95df752.source"
     },
     {
       "previous": "supplemental/ds-latency30/priming_gate_test.cpp",
       "path": "repro/ds-latency30/priming_gate_test.cpp",
-      "sha256": "4cf97eddf710e5843dccf9ecaa38193ff33d6a9bb8806c480d4199ae89ef5fa5"
+      "sha256": "4cf97eddf710e5843dccf9ecaa38193ff33d6a9bb8806c480d4199ae89ef5fa5",
+      "archive": "repro/frozen-sources/4cf97eddf710e5843dccf9ecaa38193ff33d6a9bb8806c480d4199ae89ef5fa5.source"
     },
     {
       "previous": "supplemental/ds-rpc-capture/capture_abi.h",
       "path": "repro/ds-rpc-capture/capture_abi.h",
-      "sha256": "d8a60b80a6cfbe4b2055a0ac8c1848a25ead7057556a73f3489bd4c378ca1a2c"
+      "sha256": "d8a60b80a6cfbe4b2055a0ac8c1848a25ead7057556a73f3489bd4c378ca1a2c",
+      "archive": "repro/frozen-sources/d8a60b80a6cfbe4b2055a0ac8c1848a25ead7057556a73f3489bd4c378ca1a2c.source"
     },
     {
       "previous": "supplemental/ds-rpc-capture/capture_observe.h",
       "path": "repro/ds-rpc-capture/capture_observe.h",
-      "sha256": "a9b2208e937dcea650443755759744eecbd355e0f7cb8b668209fe3a8cb0fc3a"
+      "sha256": "a9b2208e937dcea650443755759744eecbd355e0f7cb8b668209fe3a8cb0fc3a",
+      "archive": "repro/frozen-sources/a9b2208e937dcea650443755759744eecbd355e0f7cb8b668209fe3a8cb0fc3a.source"
     },
     {
       "previous": "supplemental/ds-rpc-capture/observe-pod/observe.bpf.c",
       "path": "repro/ds-rpc-capture/observe-pod/observe.bpf.c",
-      "sha256": "8641e4355d225a6a7090559ae62dff0f006de581b3aa3065b77f2a5e4168933f"
+      "sha256": "8641e4355d225a6a7090559ae62dff0f006de581b3aa3065b77f2a5e4168933f",
+      "archive": "repro/frozen-sources/8641e4355d225a6a7090559ae62dff0f006de581b3aa3065b77f2a5e4168933f.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/arrival_loop.h",
       "path": "repro/fixed-owner-sdk-rpc/arrival_loop.h",
-      "sha256": "9ab8b4fcb4be173bf46556ff4f513735d3e500365de19e02a8af783dd755a3dd"
+      "sha256": "9ab8b4fcb4be173bf46556ff4f513735d3e500365de19e02a8af783dd755a3dd",
+      "archive": "repro/frozen-sources/9ab8b4fcb4be173bf46556ff4f513735d3e500365de19e02a8af783dd755a3dd.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/bounded_admission.h",
       "path": "repro/fixed-owner-sdk-rpc/bounded_admission.h",
-      "sha256": "5a9ad8423b9a510245a61341ea6715084ac0f275820e4bb43160b4538fa3ed45"
+      "sha256": "5a9ad8423b9a510245a61341ea6715084ac0f275820e4bb43160b4538fa3ed45",
+      "archive": "repro/frozen-sources/5a9ad8423b9a510245a61341ea6715084ac0f275820e4bb43160b4538fa3ed45.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/bounded_admission_test.cpp",
       "path": "repro/fixed-owner-sdk-rpc/bounded_admission_test.cpp",
-      "sha256": "0eb0af076d7cb8ddf7f333aae4321eab4b372382e31b8ae3a53757679412f6ee"
+      "sha256": "0eb0af076d7cb8ddf7f333aae4321eab4b372382e31b8ae3a53757679412f6ee",
+      "archive": "repro/frozen-sources/0eb0af076d7cb8ddf7f333aae4321eab4b372382e31b8ae3a53757679412f6ee.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/bounded_callers_sdk.cpp",
       "path": "repro/fixed-owner-sdk-rpc/bounded_callers_sdk.cpp",
-      "sha256": "41cf09f1fd96f78c85905fadea69ec30e6a34493805a435d9a802d502f822e64"
+      "sha256": "41cf09f1fd96f78c85905fadea69ec30e6a34493805a435d9a802d502f822e64",
+      "archive": "repro/frozen-sources/41cf09f1fd96f78c85905fadea69ec30e6a34493805a435d9a802d502f822e64.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/closed_loop_plan.h",
       "path": "repro/fixed-owner-sdk-rpc/closed_loop_plan.h",
-      "sha256": "14f40725eabf048816b6b92aa3b6ac604aab3d274588c77acee2f496978dc22d"
+      "sha256": "14f40725eabf048816b6b92aa3b6ac604aab3d274588c77acee2f496978dc22d",
+      "archive": "repro/frozen-sources/14f40725eabf048816b6b92aa3b6ac604aab3d274588c77acee2f496978dc22d.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/fixed_case_pod.py",
@@ -778,67 +823,80 @@
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/fixed_owner_plan.cpp",
       "path": "repro/fixed-owner-sdk-rpc/fixed_owner_plan.cpp",
-      "sha256": "64ef183f73dc7d79e096b66a28be5bc568c1ae2a441083def4a521a51df71962"
+      "sha256": "64ef183f73dc7d79e096b66a28be5bc568c1ae2a441083def4a521a51df71962",
+      "archive": "repro/frozen-sources/64ef183f73dc7d79e096b66a28be5bc568c1ae2a441083def4a521a51df71962.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/fixed_owner_plan.h",
       "path": "repro/fixed-owner-sdk-rpc/fixed_owner_plan.h",
-      "sha256": "56c6cd83d3c840976da517977d79979204044d639bdfa479059baf12340eae2d"
+      "sha256": "56c6cd83d3c840976da517977d79979204044d639bdfa479059baf12340eae2d",
+      "archive": "repro/frozen-sources/56c6cd83d3c840976da517977d79979204044d639bdfa479059baf12340eae2d.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/full-sched-get/owned_sched8.bpf.c",
       "path": "repro/fixed-owner-sdk-rpc/full-sched-get/owned_sched8.bpf.c",
-      "sha256": "637c048f275203c44278d2b10ae51c65a78366ac1eb207fe3b137a3ebe4800e7"
+      "sha256": "637c048f275203c44278d2b10ae51c65a78366ac1eb207fe3b137a3ebe4800e7",
+      "archive": "repro/frozen-sources/637c048f275203c44278d2b10ae51c65a78366ac1eb207fe3b137a3ebe4800e7.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/owner8/owner8_admission.h",
       "path": "repro/fixed-owner-sdk-rpc/owner8/owner8_admission.h",
-      "sha256": "4fe9ad84b1ed07d3740855df163cb2611317f35031437e89a083a68e52e177a2"
+      "sha256": "4fe9ad84b1ed07d3740855df163cb2611317f35031437e89a083a68e52e177a2",
+      "archive": "repro/frozen-sources/4fe9ad84b1ed07d3740855df163cb2611317f35031437e89a083a68e52e177a2.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/owner8/owner8_callers_sdk.cpp",
       "path": "repro/fixed-owner-sdk-rpc/owner8/owner8_callers_sdk.cpp",
-      "sha256": "50efed0f5386508cf5bcf4c3147905fb8472bbe0a4293f7d97b240927954a197"
+      "sha256": "50efed0f5386508cf5bcf4c3147905fb8472bbe0a4293f7d97b240927954a197",
+      "archive": "repro/frozen-sources/50efed0f5386508cf5bcf4c3147905fb8472bbe0a4293f7d97b240927954a197.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/owner8/owner8_profile.h",
       "path": "repro/fixed-owner-sdk-rpc/owner8/owner8_profile.h",
-      "sha256": "ac570078bc76e0f14cc1983b67172e3db8303844d1200dd0793c09c587bce206"
+      "sha256": "ac570078bc76e0f14cc1983b67172e3db8303844d1200dd0793c09c587bce206",
+      "archive": "repro/frozen-sources/ac570078bc76e0f14cc1983b67172e3db8303844d1200dd0793c09c587bce206.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/owner8/owner8_profile_test.cpp",
       "path": "repro/fixed-owner-sdk-rpc/owner8/owner8_profile_test.cpp",
-      "sha256": "52bacdfb55c9542e3be2652acce1f9c3f173cfd96aa532ad8c35d6c1ea1c6cf7"
+      "sha256": "52bacdfb55c9542e3be2652acce1f9c3f173cfd96aa532ad8c35d6c1ea1c6cf7",
+      "archive": "repro/frozen-sources/52bacdfb55c9542e3be2652acce1f9c3f173cfd96aa532ad8c35d6c1ea1c6cf7.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/owner8/queued/owner8_queued_admission.h",
       "path": "repro/fixed-owner-sdk-rpc/owner8/queued/owner8_queued_admission.h",
-      "sha256": "60bb692fdaa60a740fb437440dbc12121673b48403027b1936fe4b7a223a6145"
+      "sha256": "60bb692fdaa60a740fb437440dbc12121673b48403027b1936fe4b7a223a6145",
+      "archive": "repro/frozen-sources/60bb692fdaa60a740fb437440dbc12121673b48403027b1936fe4b7a223a6145.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/owner8/queued/owner8_queued_admission_test.cpp",
       "path": "repro/fixed-owner-sdk-rpc/owner8/queued/owner8_queued_admission_test.cpp",
-      "sha256": "32a9f2882d7c5a3738fe0773808001782afc3c6c9396a092f8c3a56d17ab2357"
+      "sha256": "32a9f2882d7c5a3738fe0773808001782afc3c6c9396a092f8c3a56d17ab2357",
+      "archive": "repro/frozen-sources/32a9f2882d7c5a3738fe0773808001782afc3c6c9396a092f8c3a56d17ab2357.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/owner8/queued/owner8_queued_callers_sdk.cpp",
       "path": "repro/fixed-owner-sdk-rpc/owner8/queued/owner8_queued_callers_sdk.cpp",
-      "sha256": "6a2cab7f48f5c3846c26aaa16102f622a510e6309e4a5138be3a5f4e79ee8161"
+      "sha256": "6a2cab7f48f5c3846c26aaa16102f622a510e6309e4a5138be3a5f4e79ee8161",
+      "archive": "repro/frozen-sources/6a2cab7f48f5c3846c26aaa16102f622a510e6309e4a5138be3a5f4e79ee8161.source"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/paced_callers_sdk.cpp",
       "path": "repro/fixed-owner-sdk-rpc/paced_callers_sdk.cpp",
-      "sha256": "09d995be2b38e1b0c6a09194d1abd5b0c0a0f7eab178e99f276f914e1414f78f"
+      "sha256": "09d995be2b38e1b0c6a09194d1abd5b0c0a0f7eab178e99f276f914e1414f78f",
+      "archive": "repro/frozen-sources/09d995be2b38e1b0c6a09194d1abd5b0c0a0f7eab178e99f276f914e1414f78f.source"
     },
     {
       "previous": "supplemental/sampled-api-scheduler/intervals.bpf.c",
       "path": "repro/sampled-api-scheduler/intervals.bpf.c",
-      "sha256": "0ffdec65332741d0a8fe5d5749a8548d9a5053917eebe93fd925c23336fd4796"
+      "sha256": "0ffdec65332741d0a8fe5d5749a8548d9a5053917eebe93fd925c23336fd4796",
+      "archive": "repro/frozen-sources/0ffdec65332741d0a8fe5d5749a8548d9a5053917eebe93fd925c23336fd4796.source"
     },
     {
       "previous": "supplemental/server-request-markers/private_request_marker.h",
       "path": "repro/server-request-markers/private_request_marker.h",
-      "sha256": "83bb0bb70b16ec82f7358ac47a8be3dfc7f2f6cc1ae35e4286b2b2b6d373ec2e"
+      "sha256": "83bb0bb70b16ec82f7358ac47a8be3dfc7f2f6cc1ae35e4286b2b2b6d373ec2e",
+      "archive": "repro/frozen-sources/83bb0bb70b16ec82f7358ac47a8be3dfc7f2f6cc1ae35e4286b2b2b6d373ec2e.source"
     }
   ],
   "documentation_paths": {

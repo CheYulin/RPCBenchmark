@@ -17,16 +17,28 @@ using namespace std::chrono_literals;
 using Client = coro_rpc::coro_rpc_client;
 using Protocol = coro_rpc::protocol::coro_rpc_protocol;
 using async_simple::coro::Lazy;
-std::string_view Echo(std::string_view value) { return value; }
-std::string EchoOwned(std::string_view value) { return std::string(value); }
-void EchoVoid(std::string_view) {}
+std::string_view Echo(std::string_view value)
+{
+    return value;
+}
+std::string EchoOwned(std::string_view value)
+{
+    return std::string(value);
+}
+void EchoVoid(std::string_view)
+{
+}
 struct ReplyLike {
     uint32_t code;
     std::string message;
     std::string protobuf;
 };
-ReplyLike EchoLike(std::string_view value) { return {0, "ok", std::string(value)}; }
-void require(bool ok, const char *text) {
+ReplyLike EchoLike(std::string_view value)
+{
+    return { 0, "ok", std::string(value) };
+}
+void require(bool ok, const char *text)
+{
     if (!ok)
         throw std::runtime_error(text);
 }
@@ -34,11 +46,12 @@ struct Server {
     int listener = -1;
     int port = 0;
     std::thread thread;
-    std::atomic<bool> stop{false};
-    std::atomic<int> requests{0};
+    std::atomic<bool> stop{ false };
+    std::atomic<int> requests{ 0 };
     std::string mode;
     std::string failure;
-    explicit Server(std::string selected) : mode(std::move(selected)) {
+    explicit Server(std::string selected) : mode(std::move(selected))
+    {
         listener = socket(AF_INET, SOCK_STREAM | SOCK_NONBLOCK | SOCK_CLOEXEC, 0);
         require(listener >= 0, "socket");
         sockaddr_in addr{};
@@ -51,15 +64,17 @@ struct Server {
         require(listen(listener, 8) == 0, "listen");
         thread = std::thread([this] { serve(); });
     }
-    ~Server() {
+    ~Server()
+    {
         stop = true;
         if (thread.joinable())
             thread.join();
         if (listener >= 0)
             ::close(listener);
     }
-    bool wait(int fd, short events) {
-        pollfd p{fd, events, 0};
+    bool wait(int fd, short events)
+    {
+        pollfd p{ fd, events, 0 };
         while (!stop) {
             int n = poll(&p, 1, 5);
             if (n > 0)
@@ -69,7 +84,8 @@ struct Server {
         }
         return false;
     }
-    bool read(int fd, char *buf, size_t size) {
+    bool read(int fd, char *buf, size_t size)
+    {
         while (size && !stop) {
             if (!wait(fd, POLLIN))
                 return false;
@@ -86,7 +102,8 @@ struct Server {
         }
         return size == 0;
     }
-    bool write(int fd, const char *buf, size_t size) {
+    bool write(int fd, const char *buf, size_t size)
+    {
         while (size && !stop) {
             if (!wait(fd, POLLOUT))
                 return false;
@@ -101,11 +118,13 @@ struct Server {
         }
         return size == 0;
     }
-    void pause(int ms) {
+    void pause(int ms)
+    {
         for (int n = 0; n < ms && !stop; n++)
             std::this_thread::sleep_for(1ms);
     }
-    void serve() noexcept {
+    void serve() noexcept
+    {
         try {
             int accepted = 0;
             while (!stop) {
@@ -127,8 +146,7 @@ struct Server {
                     require(!e && head.magic == Protocol::magic_number, "request header oracle");
                     require(head.length <= 32 * 1024 * 1024 && head.attach_length <= 8192, "request cap");
                     std::string bytes(head.length, '\0'), attachment(head.attach_length, '\0');
-                    if (!read(fd, bytes.data(), bytes.size()) ||
-                        !read(fd, attachment.data(), attachment.size()))
+                    if (!read(fd, bytes.data(), bytes.size()) || !read(fd, attachment.data(), attachment.size()))
                         break;
                     std::string payload;
                     require(!struct_pack::deserialize_to(payload, bytes), "request payload oracle");
@@ -143,15 +161,14 @@ struct Server {
                         body.assign(v.data(), v.size());
                     }
                     if (mode == "structured") {
-                        auto v = struct_pack::serialize(ReplyLike{0, "ok", payload});
+                        auto v = struct_pack::serialize(ReplyLike{ 0, "ok", payload });
                         body.assign(v.data(), v.size());
                     }
                     if (mode == "application_error" && requests == 1) {
                         auto v = Protocol::prepare_response(body, head, attachment.size(),
-                                                            static_cast<coro_rpc::errc>(10000),
-                                                            "application error");
-                        if (!write(fd, v.data(), v.size()) || !write(fd, body.data(), body.size()) ||
-                            !write(fd, attachment.data(), attachment.size()))
+                                                            static_cast<coro_rpc::errc>(10000), "application error");
+                        if (!write(fd, v.data(), v.size()) || !write(fd, body.data(), body.size())
+                            || !write(fd, attachment.data(), attachment.size()))
                             break;
                         continue;
                     }
@@ -187,8 +204,7 @@ struct Server {
                         reply.length = body.size();
                         reply.err_code = 1;
                     }
-                    auto header =
-                        struct_pack::serialize<struct_pack::sp_config::DISABLE_ALL_META_INFO>(reply);
+                    auto header = struct_pack::serialize<struct_pack::sp_config::DISABLE_ALL_META_INFO>(reply);
                     require(header.size() == Protocol::RESP_HEAD_LEN, "response header size");
                     if (mode == "short_header") {
                         write(fd, header.data(), 5);
@@ -227,18 +243,20 @@ struct Server {
         }
     }
 };
-template <class T> struct State {
+template <class T>
+struct State {
     bool done = false;
     std::optional<T> result;
     std::exception_ptr error;
 };
 struct Owner {
     asio::io_context context;
-    coro_io::ExecutorWrapper<> executor{context.get_executor()};
+    coro_io::ExecutorWrapper<> executor{ context.get_executor() };
     std::unique_ptr<Client> client;
     int active = 0;
     bool deadline = false;
-    explicit Owner(bool single, bool bounded = true) {
+    explicit Owner(bool single, bool bounded = true)
+    {
         Client::config conf;
         conf.max_response_body_bytes = bounded ? 8192 : 0;
         conf.max_response_attachment_bytes = bounded ? 4096 : 0;
@@ -247,7 +265,8 @@ struct Owner {
         else
             client = std::make_unique<Client>(&executor, conf);
     }
-    ~Owner() {
+    ~Owner()
+    {
         try {
             client->close();
             auto limit = std::chrono::steady_clock::now() + 2s;
@@ -264,7 +283,9 @@ struct Owner {
             std::_Exit(91);
         }
     }
-    template <class T> std::shared_ptr<State<T>> start(Lazy<T> task) {
+    template <class T>
+    std::shared_ptr<State<T>> start(Lazy<T> task)
+    {
         auto state = std::make_shared<State<T>>();
         if (context.stopped())
             context.restart();
@@ -280,7 +301,9 @@ struct Owner {
         });
         return state;
     }
-    template <class T> T finish(std::shared_ptr<State<T>> state, std::chrono::milliseconds budget = 500ms) {
+    template <class T>
+    T finish(std::shared_ptr<State<T>> state, std::chrono::milliseconds budget = 500ms)
+    {
         auto end = std::chrono::steady_clock::now() + budget;
         while (!state->done && std::chrono::steady_clock::now() < end)
             context.run_one_until(end);
@@ -296,36 +319,42 @@ struct Owner {
             std::rethrow_exception(state->error);
         return std::move(*state->result);
     }
-    template <class T> T run(Lazy<T> task, std::chrono::milliseconds budget = 500ms) {
+    template <class T>
+    T run(Lazy<T> task, std::chrono::milliseconds budget = 500ms)
+    {
         return finish(start(std::move(task)), budget);
     }
-    void connect(int port) {
-        std::vector<asio::ip::tcp::endpoint> addresses{
-            {asio::ip::make_address("127.0.0.1"), static_cast<unsigned short>(port)}};
+    void connect(int port)
+    {
+        std::vector<asio::ip::tcp::endpoint> addresses{ { asio::ip::make_address("127.0.0.1"),
+                                                          static_cast<unsigned short>(port) } };
         auto result = run(client->connect("127.0.0.1", std::to_string(port), 200ms, &addresses));
         require(!result, "connect failed");
     }
-    coro_rpc::request_config_t config() {
+    coro_rpc::request_config_t config()
+    {
         coro_rpc::request_config_t value{};
         value.request_timeout_duration = -1ms;
         return value;
     }
     template <auto Fn>
-    Lazy<coro_rpc::async_rpc_result<decltype(coro_rpc::get_return_type<Fn>())>>
-    typed(coro_rpc::request_config_t conf, std::string_view data) {
+    Lazy<coro_rpc::async_rpc_result<decltype(coro_rpc::get_return_type<Fn>())>> typed(coro_rpc::request_config_t conf,
+                                                                                      std::string_view data)
+    {
         co_return co_await client->call_singleflight<Fn>(conf, data);
     }
-    Lazy<coro_rpc::async_rpc_result<std::string_view>> pipeline(coro_rpc::request_config_t conf,
-                                                                std::string_view data) {
+    Lazy<coro_rpc::async_rpc_result<std::string_view>> pipeline(coro_rpc::request_config_t conf, std::string_view data)
+    {
         auto pending = co_await client->send_request<&Echo>(conf, data);
         co_return co_await std::move(pending);
     }
-    Lazy<coro_rpc::async_rpc_result<std::string_view>> single(coro_rpc::request_config_t conf,
-                                                              std::string_view data) {
+    Lazy<coro_rpc::async_rpc_result<std::string_view>> single(coro_rpc::request_config_t conf, std::string_view data)
+    {
         co_return co_await client->call_singleflight<&Echo>(conf, data);
     }
 };
-int fds() {
+int fds()
+{
     int count = 0;
     DIR *dir = opendir("/proc/self/fd");
     require(dir, "fd directory");
@@ -335,7 +364,8 @@ int fds() {
     closedir(dir);
     return count;
 }
-int main() {
+int main()
+{
     try {
         {
             Server server("ok");
@@ -366,7 +396,7 @@ int main() {
                     "retained views after close");
             ++tests;
         }
-        for (bool single : {false, true}) {
+        for (bool single : { false, true }) {
             Server server("ok");
             Owner owner(single);
             owner.connect(server.port);
@@ -399,8 +429,8 @@ int main() {
             ++tests;
         }
         for (const char *mode :
-             {"magic", "version", "sequence", "type", "body_limit", "attachment_limit", "short_header",
-              "short_body", "short_attachment", "bad_body", "empty_body", "remote_error"}) {
+             { "magic", "version", "sequence", "type", "body_limit", "attachment_limit", "short_header", "short_body",
+               "short_attachment", "bad_body", "empty_body", "remote_error" }) {
             Server server(mode);
             Owner owner(true);
             owner.connect(server.port);
@@ -425,15 +455,13 @@ int main() {
                     "reuse after overlap rejection");
             ++tests;
         }
-        for (const char *mode : {"partial_body", "slowread"}) {
+        for (const char *mode : { "partial_body", "slowread" }) {
             Server server(mode);
             Owner owner(true);
             owner.connect(server.port);
-            std::string input =
-                std::string(mode) == "slowread" ? std::string(16 * 1024 * 1024, 'z') : payload;
+            std::string input = std::string(mode) == "slowread" ? std::string(16 * 1024 * 1024, 'z') : payload;
             auto result = owner.run(owner.single(owner.config(), input), 3ms);
-            require(!result && owner.deadline && owner.active == 0,
-                    "external read or write deadline and drain");
+            require(!result && owner.deadline && owner.active == 0, "external read or write deadline and drain");
             ++tests;
         }
         {
@@ -474,7 +502,7 @@ int main() {
                     "tiny view remains valid after owner destruction");
             ++tests;
         }
-        for (int external_size : {2, 4096}) {
+        for (int external_size : { 2, 4096 }) {
             Server server("ok");
             std::vector<char> external(external_size);
             std::string attachment(16, 'f');
@@ -486,8 +514,7 @@ int main() {
                 conf.request_attachment = attachment;
                 conf.resp_attachment_buf = external;
                 retained.emplace(owner.run(owner.single(conf, "small")));
-                require(*retained && ((*retained)->get_attachment().data() == external.data()) ==
-                                         (external_size >= 16),
+                require(*retained && ((*retained)->get_attachment().data() == external.data()) == (external_size >= 16),
                         "external attachment or owned fallback");
             }
             require((*retained)->result() == "small" && (*retained)->get_attachment() == attachment,
@@ -526,8 +553,8 @@ int main() {
             Owner owner(true);
             owner.connect(server.port);
             auto value = owner.run(owner.typed<&EchoLike>(owner.config(), payload));
-            require(value && value->result().code == 0 && value->result().message == "ok" &&
-                        value->result().protobuf == payload,
+            require(value && value->result().code == 0 && value->result().message == "ok"
+                        && value->result().protobuf == payload,
                     "structured reply");
             ++tests;
         }

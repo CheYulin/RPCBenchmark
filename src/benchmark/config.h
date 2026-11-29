@@ -15,6 +15,6 @@ struct Options {
     int handler_workers = 0;
 };
 
-Options parse(int argc, char** argv);
+Options parse(int argc, char **argv);
 
 }  // namespace lab

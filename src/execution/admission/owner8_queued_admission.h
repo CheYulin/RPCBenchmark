@@ -22,7 +22,7 @@ inline bool ObserverWithinPeriod(const Row &row) noexcept
     return row.observer_ns >= row.scheduled_ns && row.observer_ns - row.scheduled_ns < OwnerPeriodNs;
 }
 
-template<class Clock, class Call>
+template <class Clock, class Call>
 void Execute(std::span<Row> rows, std::atomic<bool> &abort, Clock &clock, Call &&call)
 {
     static_assert(noexcept(clock.NowNs()));
@@ -68,4 +68,4 @@ void Execute(std::span<Row> rows, std::atomic<bool> &abort, Clock &clock, Call &
         }
     }
 }
-} // namespace owner8_queued
+}  // namespace owner8_queued

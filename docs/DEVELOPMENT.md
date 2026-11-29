@@ -31,6 +31,8 @@ C++ 热路径独立运行。Python 通过明确的 argv、进程信号、stdout/
 
 ## 开发入口与验证
 
+本仓 C/C++ 与 BPF C 使用 DataSystem 的 `.clang-format`。格式化命令、范围和命名约定见 [代码规范](CODE_STYLE.md)。
+
 构建入口 `./build.sh` 管理 CMake 配置及构建。CMake 和 Bazel 直接引用 `src/`、`tests/` 及 Python 包。验收入口 `./verify.sh` 先检查归档身份与链接，再执行构建、UT、ST 和正式矩阵。快速路径用 `./verify.sh --profile smoke`，核心构建与单元契约用 `--profile core`。[归档材料与复现指南](reproduction/README.md)
 
 | 层级 | 验证内容 | 结果解释 |

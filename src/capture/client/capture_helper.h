@@ -24,22 +24,22 @@ constexpr std::uint64_t WriteMethods = UINT64_C(1) << DS_METHOD_PUBLISH;
 
 class Session {
 public:
-    Session(const std::filesystem::path& output, std::size_t callers,
-            std::uint64_t warmApis, std::uint64_t measureApis, bool primingEnabled);
+    Session(const std::filesystem::path &output, std::size_t callers, std::uint64_t warmApis, std::uint64_t measureApis,
+            bool primingEnabled);
     ~Session();
-    Session(const Session&) = delete;
-    Session& operator=(const Session&) = delete;
+    Session(const Session &) = delete;
+    Session &operator=(const Session &) = delete;
     bool Active() const noexcept;
-    const char* Mode() const noexcept;
+    const char *Mode() const noexcept;
     bool Register(std::size_t caller, std::uint32_t tid) noexcept;
     bool Arm() noexcept;
-    void Begin(std::size_t caller, std::uint64_t phase, std::uint64_t arrival,
-               std::uint64_t scheduled, std::uint64_t begin, std::uint64_t requiredMethods) noexcept;
+    void Begin(std::size_t caller, std::uint64_t phase, std::uint64_t arrival, std::uint64_t scheduled,
+               std::uint64_t begin, std::uint64_t requiredMethods) noexcept;
     void End(std::size_t caller, std::uint64_t end, std::uint64_t validated, std::int32_t outcome) noexcept;
-    void Drained(const char* phase, bool final);
+    void Drained(const char *phase, bool final);
     void BeforeStop(bool quiescent);
     void Unregister(std::size_t caller) noexcept;
-    void Partial(const char* label) noexcept;
+    void Partial(const char *label) noexcept;
     bool Close();
     bool Good() const noexcept;
     bool RpcAvailable() const noexcept;
@@ -48,5 +48,5 @@ private:
     struct Impl;
     std::unique_ptr<Impl> impl_;
 };
-} // namespace benchmark_capture
+}  // namespace benchmark_capture
 #endif

@@ -31,16 +31,16 @@ struct Control {
     std::vector<bthread_t> ids;
     std::vector<unsigned> batches;
     std::vector<Batch::NativeId> origins;
-    std::atomic<unsigned> ran{0}, postCalls{0}, tailCalls{0}, bad{0}, childDtors{0}, nativeDtors{0};
+    std::atomic<unsigned> ran{ 0 }, postCalls{ 0 }, tailCalls{ 0 }, bad{ 0 }, childDtors{ 0 }, nativeDtors{ 0 };
     Batch::NativeId expectedNative;
-    std::atomic<bool> failStart{false}, failPost{false}, released{false};
-    bthread::CountdownEvent gate{1};
+    std::atomic<bool> failStart{ false }, failPost{ false }, released{ false };
+    bthread::CountdownEvent gate{ 1 };
     bthread_key_t key = INVALID_BTHREAD_KEY;
     bool hasKey = false;
     struct KeyValue {
         Control *control;
         bool heap;
-    } nativeValue{this, false};
+    } nativeValue{ this, false };
     Control()
     {
         ids.reserve(256);
@@ -54,7 +54,7 @@ struct Control {
         }
     }
 };
-std::atomic<Control *> current{nullptr};
+std::atomic<Control *> current{ nullptr };
 
 void DestroyKey(void *pointer)
 {
@@ -70,8 +70,9 @@ void DestroyKey(void *pointer)
 int StartProbe(bthread_t *tid, const bthread_attr_t *attr, void *(*fn)(void *), void *arg)
 {
     auto &state = *current.load();
-    Check(tid && attr && attr->stack_type == BTHREAD_STACKTYPE_NORMAL
-          && attr->flags == BTHREAD_NOSIGNAL && attr->keytable_pool == nullptr, "fresh normal NOSIGNAL attributes lost");
+    Check(tid && attr && attr->stack_type == BTHREAD_STACKTYPE_NORMAL && attr->flags == BTHREAD_NOSIGNAL
+              && attr->keytable_pool == nullptr,
+          "fresh normal NOSIGNAL attributes lost");
     if (state.failStart.exchange(false)) {
         return ENOMEM;
     }
@@ -119,7 +120,7 @@ Batch::Hooks Hooks()
 class Fixture {
 public:
     Control control;
-    coro_io::io_context_pool pool{1};
+    coro_io::io_context_pool pool{ 1 };
     std::thread runner;
 
     Fixture() : runner([this] { pool.run(); })
@@ -193,15 +194,18 @@ void FreshChildTlsAndFallback()
     fixture.Do([&] {
         Check(bthread_setspecific(state.key, &state.nativeValue) == 0, "native key set failed");
         Batch attempt(Hooks());
-        Check(attempt.Start(fixture.Context(), nullptr, [&state] {
-            if (bthread_self() == INVALID_BTHREAD || bthread_getspecific(state.key) != nullptr) {
-                ++state.bad;
-            }
-            if (bthread_setspecific(state.key, new Control::KeyValue{ &state, true }) != 0) {
-                ++state.bad;
-            }
-            ++state.ran;
-        }) == 0, "native start failed");
+        Check(attempt.Start(fixture.Context(), nullptr,
+                            [&state] {
+                                if (bthread_self() == INVALID_BTHREAD || bthread_getspecific(state.key) != nullptr) {
+                                    ++state.bad;
+                                }
+                                if (bthread_setspecific(state.key, new Control::KeyValue{ &state, true }) != 0) {
+                                    ++state.bad;
+                                }
+                                ++state.ran;
+                            })
+                  == 0,
+              "native start failed");
         Check(bthread_getspecific(state.key) == &state.nativeValue, "native TLS changed");
     });
     fixture.Join();
@@ -211,22 +215,30 @@ void FreshChildTlsAndFallback()
     Check(bthread_join(fallback, nullptr) == 0, "fallback join failed");
     bthread_t outer = 0;
     auto *target = fixture.Context();
-    Check(datasystem::StartBackgroundTask(&outer, [&state, target] {
-        const auto parent = bthread_self();
-        bthread_t child = 0;
-        Batch nested(Hooks());
-        if (nested.Start(target, &child, [&state, parent] {
-                if (bthread_self() == INVALID_BTHREAD || bthread_self() == parent) {
-                    ++state.bad;
-                }
-                ++state.ran;
-            }) != 0 || bthread_join(child, nullptr) != 0) {
-            ++state.bad;
-        }
-    }) == 0, "bthread fallback parent failed");
+    Check(datasystem::StartBackgroundTask(&outer,
+                                          [&state, target] {
+                                              const auto parent = bthread_self();
+                                              bthread_t child = 0;
+                                              Batch nested(Hooks());
+                                              if (nested.Start(target, &child,
+                                                               [&state, parent] {
+                                                                   if (bthread_self() == INVALID_BTHREAD
+                                                                       || bthread_self() == parent) {
+                                                                       ++state.bad;
+                                                                   }
+                                                                   ++state.ran;
+                                                               })
+                                                      != 0
+                                                  || bthread_join(child, nullptr) != 0) {
+                                                  ++state.bad;
+                                              }
+                                          })
+              == 0,
+          "bthread fallback parent failed");
     Check(bthread_join(outer, nullptr) == 0, "bthread fallback parent join failed");
     fixture.Stop();
-    Check(state.ran == 3 && state.childDtors == 1 && state.nativeDtors == 1 && state.bad == 0, "fresh child TLS teardown failed");
+    Check(state.ran == 3 && state.childDtors == 1 && state.nativeDtors == 1 && state.bad == 0,
+          "fresh child TLS teardown failed");
 }
 
 void Capacity64Reject()
@@ -242,7 +254,13 @@ void Capacity64Reject()
         fixture.Join();
         for (unsigned i = 0; i < 64; ++i) {
             Batch attempt(Hooks());
-            Check(attempt.Start(fixture.Context(), nullptr, [&state] { state.gate.wait(); ++state.ran; }) == 0, "held start failed");
+            Check(attempt.Start(fixture.Context(), nullptr,
+                                [&state] {
+                                    state.gate.wait();
+                                    ++state.ran;
+                                })
+                      == 0,
+                  "held start failed");
         }
         {
             Batch rejected(Hooks());
@@ -271,13 +289,19 @@ void SparseTailAndThreshold()
     });
     fixture.Stop();
     fixture.Join();
-    Check(state.ran == 17 && state.tailCalls == 1 && state.batches.size() == 2 && state.batches[1] == 1, "sparse tail not flushed");
+    Check(state.ran == 17 && state.tailCalls == 1 && state.batches.size() == 2 && state.batches[1] == 1,
+          "sparse tail not flushed");
 }
 
 struct ThrowOnCopy {
     ThrowOnCopy() = default;
-    ThrowOnCopy(const ThrowOnCopy &) { throw std::bad_alloc(); }
-    void operator()() const {}
+    ThrowOnCopy(const ThrowOnCopy &)
+    {
+        throw std::bad_alloc();
+    }
+    void operator()() const
+    {
+    }
 };
 
 void FactoryAndStartFailure()
@@ -297,7 +321,8 @@ void FactoryAndStartFailure()
         Check(Batch::InspectCurrent().pending == 0, "factory failure did not flush prior");
         {
             Batch beforeExpression(Hooks());
-            Check(beforeExpression.Start(fixture.Context(), nullptr, [&state] { ++state.ran; }) == 0, "prior expression task failed");
+            Check(beforeExpression.Start(fixture.Context(), nullptr, [&state] { ++state.ran; }) == 0,
+                  "prior expression task failed");
         }
         try {
             Batch failed(Hooks());
@@ -313,7 +338,8 @@ void FactoryAndStartFailure()
         state.failStart = true;
         {
             Batch failed(Hooks());
-            Check(failed.Start(fixture.Context(), nullptr, [owner = std::move(owned)] { (void)owner; }) == ENOMEM, "start failure lost errno");
+            Check(failed.Start(fixture.Context(), nullptr, [owner = std::move(owned)] { (void)owner; }) == ENOMEM,
+                  "start failure lost errno");
         }
         Check(observer.expired() && Batch::InspectCurrent().pending == 0, "failed callable or prior work leaked");
     });
@@ -329,7 +355,8 @@ void PostFailureAccepted()
     fixture.Do([&] {
         state.failPost = true;
         Batch attempt(Hooks());
-        Check(attempt.Start(fixture.Context(), nullptr, [&state] { ++state.ran; }) == 0, "post failure misreported accepted task");
+        Check(attempt.Start(fixture.Context(), nullptr, [&state] { ++state.ran; }) == 0,
+              "post failure misreported accepted task");
         const auto snapshot = Batch::InspectCurrent();
         Check(state.postCalls == 1 && snapshot.pending == 0 && !snapshot.queued, "post failure did not flush/reset");
     });
@@ -347,7 +374,8 @@ void ZeroJobsPendingCallbackStop()
         Check(attempt.Start(fixture.Context(), nullptr, [&state] { ++state.ran; }) == 0, "start failed");
         Batch::FlushPrior();
         fixture.Join();
-        Check(state.ran == 1 && Batch::InspectCurrent().queued && state.tailCalls == 0, "zero jobs with callback not represented");
+        Check(state.ran == 1 && Batch::InspectCurrent().queued && state.tailCalls == 0,
+              "zero jobs with callback not represented");
     });
     fixture.Stop();
     Check(state.tailCalls == 1 && state.bad == 0, "normal pool stop discarded queued tail");
@@ -356,7 +384,7 @@ void ZeroJobsPendingCallbackStop()
 void StartupAndForeignContextFallback()
 {
     {
-        coro_io::io_context_pool neverRun{1};
+        coro_io::io_context_pool neverRun{ 1 };
         auto *executor = neverRun.get_executor();
         asio::post(executor->get_asio_executor(), [&] {
             bthread_t id = 0;
