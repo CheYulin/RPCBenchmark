@@ -10,7 +10,7 @@ import stat
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
-from urllib import request
+from urllib import error, request
 
 if __package__:
     from .ci_relay import MAX_BUNDLE_BYTES, SOURCE_REPO, RejectRedirect, send_bundle, validate_receipt
@@ -23,19 +23,26 @@ API_REPO = f"https://api.github.com/repos/{SOURCE_REPO}"
 GIT_REPO = f"https://github.com/{SOURCE_REPO}.git"
 TARGET_REF = "refs/heads/ci-approved"
 APPROVAL = re.compile(r"/tiantiyun core ([0-9a-f]{40})")
+STATUS_CONTEXT = "tiantiyun/core"
 
 
-def github(path):
+def github(path, *, token=None, body=None):
     headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+    if token is not None:
+        headers["Authorization"] = f"Bearer {token}"
+    payload = None
+    if body is not None:
+        headers["Content-Type"] = "application/json"
+        payload = json.dumps(body).encode()
     opener = request.build_opener(RejectRedirect())
-    with opener.open(request.Request(API_REPO + path, headers=headers), timeout=15) as response:
+    with opener.open(request.Request(API_REPO + path, data=payload, headers=headers), timeout=15) as response:
         content = response.read(1024 * 1024 + 1)
     if len(content) > 1024 * 1024:
         raise ValueError("oversized GitHub response")
     return json.loads(content)
 
 
-def approved_sha(pr_number, comment_id):
+def owner_approval_sha(pr_number, comment_id):
     comment = github(f"/issues/comments/{comment_id}")
     if (comment["id"] != comment_id or comment["user"]["id"] != OWNER_ID or
             comment["author_association"] != "OWNER" or
@@ -45,7 +52,11 @@ def approved_sha(pr_number, comment_id):
     approval = APPROVAL.fullmatch(comment["body"])
     if approval is None:
         raise ValueError("comment must be exactly /tiantiyun core <full lowercase SHA>")
-    sha = approval.group(1)
+    return approval.group(1)
+
+
+def approved_sha(pr_number, comment_id):
+    sha = owner_approval_sha(pr_number, comment_id)
     pr = github(f"/pulls/{pr_number}")
     head, base = pr["head"], pr["base"]
     if (pr["number"] != pr_number or pr["state"] != "open" or pr["draft"] is not False or
@@ -89,16 +100,66 @@ def durable_write(path, payload):
         os.close(directory_fd)
 
 
+def read_status_token(path):
+    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(descriptor, "rb") as stream:
+        metadata = os.fstat(stream.fileno())
+        if (not stat.S_ISREG(metadata.st_mode) or metadata.st_uid not in (0, os.geteuid()) or
+                metadata.st_mode & 0o077):
+            raise ValueError("status token must be a private file owned by root or the relay account")
+        token = stream.read(4097)
+    if len(token) > 4096 or re.fullmatch(rb"[A-Za-z0-9_-]+", token.strip()) is None:
+        raise ValueError("invalid status token file")
+    return token.strip().decode("ascii")
+
+
+def publish_status(token_file, pr_number, receipt, marker):
+    if marker.exists():
+        return
+    request_id, sha = receipt["request_id"], receipt["sha"]
+    approval_url = f"https://github.com/{SOURCE_REPO}/pull/{pr_number}#issuecomment-{request_id}"
+    passed = receipt["status"] == "passed"
+    description = (f"Core passed: {receipt['offline_tests']} offline, {receipt['ctest_passed']} CTest" if passed
+                   else f"Core failed (exit {receipt['exit_code']})")
+    status = {"context": STATUS_CONTEXT, "state": "success" if passed else "failure",
+              "description": description, "target_url": approval_url}
+    try:
+        token = read_status_token(token_file)
+    except OSError:
+        raise ValueError("status token file could not be read") from None
+    try:
+        view = github(f"/commits/{sha}/status", token=token)
+        if view["sha"] != sha:
+            raise ValueError("unexpected status SHA")
+        current = next((item for item in view["statuses"] if item["context"] == STATUS_CONTEXT), {})
+        match = re.fullmatch(rf"https://github\.com/{re.escape(SOURCE_REPO)}/pull/[1-9][0-9]*"
+                             r"#issuecomment-([1-9][0-9]{0,19})", current.get("target_url") or "")
+        if match is not None and int(match.group(1)) > int(request_id):
+            durable_write(marker, (json.dumps({"superseded": match.group(1)}) + "\n").encode())
+            return
+        if any(current.get(key) != value for key, value in status.items()):
+            response = github(f"/statuses/{sha}", token=token, body=status)
+            if any(response.get(key) != value for key, value in status.items()):
+                raise ValueError("unconfirmed status")
+    except error.HTTPError as failure:
+        raise ValueError(f"GitHub status API returned HTTP {failure.code}") from None
+    except (AttributeError, KeyError, OSError, TypeError, ValueError):
+        raise ValueError("GitHub status connection or response unavailable") from None
+    durable_write(marker, (json.dumps(status, indent=2) + "\n").encode())
+
+
 def relay(args):
-    sha = approved_sha(args.pr_number, args.comment_id)
     request_id = str(args.comment_id)
     result_path = args.state_dir / f"{request_id}.json"
     bundle_path = args.state_dir / f"{request_id}.bundle"
     sent_path = args.state_dir / f"{request_id}.sent"
 
     if result_path.exists():
+        approval = owner_approval_sha if args.status_token_file is not None else approved_sha
+        sha = approval(args.pr_number, args.comment_id)
         receipt = validate_receipt(json.loads(result_path.read_text()), request_id, sha)
     else:
+        sha = approved_sha(args.pr_number, args.comment_id)
         if sent_path.exists():
             raise ValueError("request may already have run. Inspect the receiver receipt before another approval")
         with TemporaryDirectory(prefix="pr.", dir=args.state_dir) as work:
@@ -111,6 +172,11 @@ def relay(args):
         durable_write(result_path, (json.dumps(receipt, indent=2) + "\n").encode())
 
     print(json.dumps(receipt))
+    if args.status_token_file is not None:
+        try:
+            publish_status(args.status_token_file, args.pr_number, receipt, args.state_dir / f"{request_id}.status.json")
+        except (OSError, ValueError) as failure:
+            raise ValueError(f"{failure}. Saved receipt: {result_path}. Retry this PR and comment ID.") from None
     return 0 if receipt["status"] == "passed" else 1
 
 
@@ -120,6 +186,7 @@ def main():
     parser.add_argument("--comment-id", type=int, required=True)
     parser.add_argument("--state-dir", type=Path, required=True)
     parser.add_argument("--ssh-config", type=Path, required=True)
+    parser.add_argument("--status-token-file", type=Path)
     args = parser.parse_args()
     if os.geteuid() == 0 or not (0 < args.pr_number < 10 ** 20 and 0 < args.comment_id < 10 ** 20):
         parser.error("use a non-root account and positive PR and comment IDs")

@@ -27,4 +27,6 @@ PR #1 的 `c4d45812762cf3f1a16368c639032d4330783953` 在 tiantiyun Core 验收�
 
 ## 4. GitHub 状态回写
 
-当前后端结果可在两台主机查询。接入 GitHub 提交状态时，为单独的 GitHub App 授予该仓 `Commit statuses: write`，以验收回执中的实际 SHA 写入固定状态名称，连接中断或缺少合格证据都按失败处理。完成成功、失败、过期 SHA 和权限边界验证后，再评估是否设为合并门禁。[GitHub 提交状态 API](https://docs.github.com/en/rest/commits/statuses#create-a-commit-status)
+回执和证据可按评论 ID 查询。xqyun 从 systemd 凭据读取仅授权本仓 `Commit statuses: write` 的 PAT，按回执中的实际 SHA 回写 `tiantiyun/core`。成功和测试失败分别登记为 `success` 与 `failure`。连接错误或证据不全时，保留日志供排查。回写失败可按同一评论 ID 使用已有回执补发。[GitHub 提交状态 API](https://docs.github.com/en/rest/commits/statuses#create-a-commit-status)
+
+确认真实成功、失败及过期 SHA 的状态行为后，再将后端结果设为合并所需检查。

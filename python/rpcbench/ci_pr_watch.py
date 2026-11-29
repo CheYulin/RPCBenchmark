@@ -56,8 +56,11 @@ def poll(args):
     durable_write(marker, (json.dumps({"pr": pr, "state": "dispatching"}) + "\n").encode())
     print(f"Dispatching PR #{pr} owner approval {comment_id}", flush=True)
     relay = Path(__file__).with_name("ci_pr_relay.py")
-    result = subprocess.run([sys.executable, str(relay), "--pr-number", str(pr), "--comment-id", str(comment_id),
-                             "--state-dir", args.state_dir, "--ssh-config", args.ssh_config], timeout=1400)
+    command = [sys.executable, str(relay), "--pr-number", str(pr), "--comment-id", str(comment_id),
+               "--state-dir", args.state_dir, "--ssh-config", args.ssh_config]
+    if args.status_token_file is not None:
+        command.extend(["--status-token-file", args.status_token_file])
+    result = subprocess.run(command, timeout=1400)
     durable_write(marker, (json.dumps({"pr": pr, "exit_code": result.returncode}) + "\n").encode())
     return result.returncode
 
@@ -67,6 +70,7 @@ def main():
     parser.add_argument("--since", required=True, help="earliest acceptable GitHub UTC timestamp")
     parser.add_argument("--state-dir", type=Path, required=True)
     parser.add_argument("--ssh-config", type=Path, required=True)
+    parser.add_argument("--status-token-file", type=Path)
     parser.add_argument("--pr-number", type=int)
     parser.add_argument("--wait-seconds", type=int, default=0)
     args = parser.parse_args()

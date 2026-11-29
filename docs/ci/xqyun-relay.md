@@ -30,20 +30,13 @@ sudo install -D -m 0755 python/rpcbench/ci_relay_receiver.py \
   /usr/local/libexec/rpcbenchmark-ci/ci_relay_receiver.py
 ```
 
-管理员在 `/etc/ssh/authorized_keys/rpcbench-ingest` 配置中继专用的 `restrict ssh-ed25519 …` 公钥。结合现有 sshd 配置包含规则配置该账号。
+在 root 管理的 `/var/empty/rpcbench-ingest/.ssh/authorized_keys` 安装一条专用公钥，使用以下单行格式。把公钥替换成 xqyun 的中继公钥。
 
-```sshdconfig
-Match User rpcbench-ingest
-    AuthorizedKeysFile /etc/ssh/authorized_keys/%u
-    AuthenticationMethods publickey
-    PasswordAuthentication no
-    KbdInteractiveAuthentication no
-    DisableForwarding yes
-    PermitTTY no
-    ForceCommand /usr/bin/python3 /usr/local/libexec/rpcbenchmark-ci/ci_relay_receiver.py --state-dir /home/ci/rpcbench-ingest --source-ref refs/heads/ci-approved
+```text
+restrict,command="/usr/bin/python3 /usr/local/libexec/rpcbenchmark-ci/ci_relay_receiver.py --state-dir /home/ci/rpcbench-ingest --source-ref refs/heads/ci-approved" ssh-ed25519 <public-key>
 ```
 
-保留管理连接，用 `sshd -t` 和 `sshd -T -C` 核对配置和该账号的生效规则，再由管理员 reload sshd。[OpenSSH 授权公钥](https://man.openbsd.org/sshd.8#AUTHORIZED_KEYS_FILE_FORMAT)
+按主机当前 SELinux 策略标记该账号的 `.ssh` 路径。验证专用身份能通过 SSH 认证，并由接收端拒绝自定义命令。[OpenSSH 授权公钥](https://man.openbsd.org/sshd.8#AUTHORIZED_KEYS_FILE_FORMAT)
 
 ## 配置 xqyun
 
@@ -55,7 +48,10 @@ Host rpcbench-tiantiyun-ci
     User rpcbench-ingest
     IdentityFile /var/lib/rpcbench-dispatch/tiantiyun_ed25519
     HostKeyAlias rpcbench-tiantiyun-ci
-    UserKnownHostsFile /var/lib/rpcbench-dispatch/known_hosts
+    UserKnownHostsFile /usr/local/libexec/rpcbenchmark-ci/known_hosts
+    StrictHostKeyChecking yes
+    IdentitiesOnly yes
+    ForwardAgent no
 ```
 
 在仓库根目录安装三个发送端模块和 systemd 单元。在管理员持有的 `/etc/rpcbenchmark-ci/relay.env` 中设置 `RPCBENCH_RELAY_SINCE`，值为允许接收评论的起始 UTC 时间，格式为 `YYYY-MM-DDTHH:MM:SSZ`。首次启用取当前时间。已有部署保留原值和状态文件。
@@ -70,3 +66,25 @@ sudo systemctl enable --now rpcbenchmark-pr-relay.timer
 ```
 
 通过 `systemctl list-timers rpcbenchmark-pr-relay.timer` 核对计划时间，再用真实 PR 的批准评论核对两端回执 SHA 和证据摘要。暂停后续轮询使用 `sudo systemctl disable --now rpcbenchmark-pr-relay.timer`。已经启动的服务可按原 ID 查结果。
+
+## 回写 GitHub 状态
+
+仅为 `CheYulin/RPCBenchmark` 签发带 `Commit statuses: write` 的细粒度 PAT，由管理员以 `root:root`、`0600` 放到 xqyun 的 `/etc/rpcbenchmark-ci/github-status-token`。在 `/etc/systemd/system/rpcbenchmark-pr-relay.service.d/status.conf` 安装以下配置，执行 `systemctl daemon-reload`。下一轮轮询会加载凭据。[GitHub 提交状态](https://docs.github.com/en/rest/commits/statuses#create-a-commit-status) · [systemd 凭据](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#LoadCredential=ID:PATH)
+
+```ini
+[Service]
+LoadCredential=github-status-token:/etc/rpcbenchmark-ci/github-status-token
+Environment=RPCBENCH_STATUS_FLAGS=--status-token-file=%d/github-status-token
+```
+
+中继保存回执后，才按其中的精确 SHA 写入 `tiantiyun/core`，状态为 `success` 或 `failure`，详情指向批准评论。若日志显示已保存回执且回写失败，管理员可用同一 PR 和评论 ID 重试回写。已有回执会复用，接收端无须重跑。
+
+```bash
+sudo systemd-run --wait --pipe --collect --uid=rpcbench-dispatch \
+  --property=LoadCredential=github-status-token:/etc/rpcbenchmark-ci/github-status-token \
+  /usr/bin/python3 /usr/local/libexec/rpcbenchmark-ci/ci_pr_relay.py \
+  --pr-number "$pr_number" --comment-id "$comment_id" \
+  --state-dir /var/lib/rpcbench-dispatch/state \
+  --ssh-config /usr/local/libexec/rpcbenchmark-ci/ssh_config \
+  --status-token-file=%d/github-status-token
+```
