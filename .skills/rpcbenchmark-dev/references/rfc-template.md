@@ -1,6 +1,6 @@
 # RFC 模板
 
-按 `docs/rfc/NNNN-topic.md` 命名，将下方骨架用于新设计。有已存在的 RFC Issue 时在文档头部链接，并在 Issue 中记录文档入口。小改动可合并相关章节。先写可验收目标，再用模块边界和接口说明设计。[RFC 0001 示例](../../../docs/rfc/0001-mutable-shared-memory-layouts.md) · [DataSystem 概要设计来源](https://gitcode.com/openeuler/yuanrong-datasystem/blob/691515644560a7f09e491acd3828e146cc4f656c/.skills/ds-design/templates/overview-design.md)
+按 `docs/rfc/NNNN-topic.md` 命名，将下方骨架用于新设计。有已存在的 RFC Issue 时在文档头部链接，并在 Issue 中记录文档入口。小改动可合并相关章节。先写可验收目标，再用模块边界和接口说明设计。[本仓 RFC](../../../docs/rfc/) · [DataSystem 概要设计来源](https://gitcode.com/openeuler/yuanrong-datasystem/blob/691515644560a7f09e491acd3828e146cc4f656c/.skills/ds-design/templates/overview-design.md)
 
 ---
 
