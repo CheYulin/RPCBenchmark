@@ -39,7 +39,7 @@ void Require(bool valid, const char* message)
 
 bool ValidSize(Shape shape, std::uint32_t operations)
 {
-    return shape.rows > 0 && shape.rows <= 131072 && shape.max_payload <= 256 &&
+    return shape.rows > 0 && shape.rows <= 131072 && shape.max_payload <= 1024 &&
            operations > 0 && operations <= 1'000'000;
 }
 
@@ -58,6 +58,7 @@ std::uint64_t CpuNow()
 struct Timing {
     std::uint64_t wall_ns{}, cpu_ns{}, p50_ns{}, p99_ns{}, p999_ns{};
     std::uint64_t minor_faults{};
+    std::uint64_t batch_wall_ns{}, batch_cpu_ns{};
 };
 
 struct alignas(64) Control {
@@ -120,6 +121,16 @@ Timing Measure(std::size_t iterations, Operation operation)
             static_cast<std::uint64_t>(after.ru_minflt - before.ru_minflt)};
 }
 
+template<class Operation>
+void MeasureBatch(Timing& timing, std::size_t iterations, Operation operation)
+{
+    const auto cpu = CpuNow();
+    const auto wall = Clock::now();
+    for (std::size_t index = 0; index < iterations; ++index) operation(index);
+    timing.batch_wall_ns = Elapsed(wall);
+    timing.batch_cpu_ns = CpuNow() - cpu;
+}
+
 std::uint64_t UpdatedValue(std::size_t index) { return (1ULL << 63) | (index + 1); }
 std::uint8_t UpdatedByte(std::size_t index) { return static_cast<std::uint8_t>('A' + index % 26); }
 
@@ -170,6 +181,11 @@ void RunConsumer(Control& control, Bytes image)
         CheckPayload(record, shape, row, PayloadByte(row, 0), false);
     }
     control.lookup = lookup();
+    std::uint64_t batch_observed = 0;
+    MeasureBatch(control.lookup, indices.size(), [&](std::size_t i) {
+        batch_observed += MixRecord(view->Read(indices[i]));
+    });
+    Require(batch_observed == expected, "batch lookup checksum mismatch");
 
     std::uint64_t observed = 0;
     start = Clock::now();
@@ -191,9 +207,11 @@ void RunConsumer(Control& control, Bytes image)
         CheckPayload({record.id, record.value, record.payload}, shape, row, PayloadByte(row, 0), false);
     }
 
-    control.update = Measure(indices.size(), [&](std::size_t i) {
+    const auto update = [&](std::size_t i) {
         view->Update(indices[i], UpdatedValue(i), UpdatedByte(i));
-    });
+    };
+    control.update = Measure(indices.size(), update);
+    MeasureBatch(control.update, indices.size(), update);
     if (shape.max_payload != 0) {
         start = Clock::now();
         control.growth = view->Grow(shape.rows / 2);
@@ -263,7 +281,9 @@ void PrintTiming(const char* label, Timing timing)
     std::cout << ",\"" << label << "\":{\"wall_ns\":" << timing.wall_ns
               << ",\"cpu_ns\":" << timing.cpu_ns << ",\"p50_ns\":" << timing.p50_ns
               << ",\"p99_ns\":" << timing.p99_ns << ",\"p999_ns\":" << timing.p999_ns
-              << ",\"minor_faults\":" << timing.minor_faults << '}';
+              << ",\"minor_faults\":" << timing.minor_faults
+              << ",\"batch_wall_ns\":" << timing.batch_wall_ns
+              << ",\"batch_cpu_ns\":" << timing.batch_cpu_ns << '}';
 }
 
 void Produce(std::uint32_t engine, Shape shape, std::uint32_t operations)

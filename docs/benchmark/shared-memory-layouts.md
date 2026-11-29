@@ -2,7 +2,7 @@
 
 ## 1. 数据结构与选型
 
-目标是让进程映射同一份数据后直接读字段，并能受控更新。选用两种逻辑结构。计数器包含两个 64 位字段，变长记录再加一段 1–128 B 的 payload。按行号定位，ID 保持稳定。
+目标是让进程映射同一份数据后直接读字段，并能受控更新。计数器包含两个 64 位字段，变长记录再加一段 payload。小对象矩阵覆盖单条记录、多个短记录和计数器数组。多行记录的 payload 在 1 B 至配置上限间变化，单条记录取指定长度。按行号定位，ID 保持稳定。
 
 | 方案 | 访问方式与更新边界 |
 |---|---|
@@ -24,12 +24,12 @@ Boost.Interprocess 创建和映射同一个共享对象。写入方建好镜像�
 - `image_bytes` 是格式实际占用，包括定义的预留容量、元数据及 padding。`logical_bytes` 只累计两个 64 位字段和原始 payload，不含共享控制区和 mmap 上界。
 - 校验打开分别走各格式的校验器，记录的是打开及校验合计。随机读取 ID、值、长度和 payload 首尾字节，读取使用借用视图。校验打开后量一轮首次访问，再完整读验证每行和每个字节，量一轮预触页后的随机读。两段分别记录 minor page faults。
 - 扫描 64 次 value 列，报告平均每行耗时。完整复制将所有记录和 payload 物化为本地 C++ 对象，含实际分配。
-- 首次读、预触页后读和原位写各 50,000 次，报告单轮 P50/P99/P999 及整段 CPU ns/操作。计时和循环开销计入 CPU，空操作计时作为分辨率参考。三轮按格式轮换顺序，汇总取逐轮中位数。
+- 小对象矩阵的首次读、预触页后读和原位写各采样 200,000 次，报告单轮 P50/P99/P999。空操作计时作为分辨率参考。热读和写另有不逐次取时间戳的整批循环，用于估算 CPU ns/操作。三轮按格式轮换顺序，汇总取逐轮中位数。
 - 变长追加记录耗时、已搬移字节和重写偏移项。Arrow 和 FlatBuffers 的本次实现只测定宽写和等长修改，增长单元格留空。
 
 ## 4. 复现
 
-使用仓库目录中的 `experiments/shared-memory-layouts.json`。可选目标 `rpc_shared_layout` 使用 Linux、C++20、Boost 1.87.0、Arrow C++ 21.0.0、FlatBuffers 25.2.10 和匹配的 `flatc`。
+小对象配置 `experiments/shared-memory-layouts-small.json` 为每组约定实际镜像字节上限，其中九组要求四种格式均在 1 KiB 内。大规模对照保留在 `experiments/shared-memory-layouts.json`。可选目标 `rpc_shared_layout` 使用 Linux、C++20、Boost 1.87.0、Arrow C++ 21.0.0、FlatBuffers 25.2.10 和匹配的 `flatc`。
 
 ```bash
 ./build.sh --profile core -B build/shared-layout -r -j 6 \
@@ -41,6 +41,7 @@ Boost.Interprocess 创建和映射同一个共享对象。写入方建好镜像�
   --cmake-arg=-DRPC_LAB_FLATC=/deps/flatc
 ctest --test-dir build/shared-layout -L '^shared-layout$' --output-on-failure --no-tests=error
 python3 tools/run_shared_layout_matrix.py --binary build/shared-layout/rpc_shared_layout \
+  --config experiments/shared-memory-layouts-small.json \
   --cpu 16 --out results/shared-layout-new
 ```
 
