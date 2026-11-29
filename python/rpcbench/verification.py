@@ -106,7 +106,7 @@ class Verification:
         self.started = time.monotonic()
         self.environment = os.environ.copy()
         self.manifest = {
-            "schema_version": 1,
+            "schema_version": 2,
             "run_id": out.name,
             "profile": profile,
             "status": "running",

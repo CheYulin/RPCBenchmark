@@ -57,15 +57,14 @@ Omitting the new option retains the original strict sources and image names.
 
 ## Validate and reproduce scoped tests
 
+Run from the repository root and choose fresh output paths.
+
 ```sh
-PYTHONPATH=../../python python3 -B -m unittest -v test_build_bounded_profile \
-  test_validate_bounded_arrival test_bounded_case_ready
-python3 -B -m unittest -v test_build_local test_validate_fixed_arrival \
-  test_validate_fixed_case test_fixed_case_cli
-c++ -std=c++20 -O2 -pthread -Wall -Wextra -Werror \
-  bounded_admission_test.cpp -o /path/to/new-bounded-unit-test
+python3 -B tools/check_modules.py test --suite fixed32-contracts --out results/sdk-bounded-new
+c++ -std=c++20 -O2 -pthread -Wall -Wextra -Werror -Isrc/execution/admission \
+  tests/unit/sdk/fixed/bounded_admission_test.cpp -o /path/to/new-bounded-unit-test
 timeout 8s /path/to/new-bounded-unit-test
-PYTHONPATH=../../python python3 -B -m rpcbench.validation.sdk.bounded_case \
+PYTHONPATH=python python3 -B -m rpcbench.validation.sdk.bounded_case \
   --case /path/to/driver-output \
   --operation get --backend brpc --smoke \
   --expected-sdk-path /path/to/sdk/libdatasystem.so \

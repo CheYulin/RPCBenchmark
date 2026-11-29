@@ -122,6 +122,7 @@ class VerificationTest(unittest.TestCase):
                                          [sys.executable, "-c", "print('failed check'); raise SystemExit(19)"]))
             verify.finish("failed")
             receipt = json.loads((out / "verification.json").read_text())
+            self.assertEqual(receipt["schema_version"], 2)
             self.assertEqual(receipt["status"], "failed")
             self.assertEqual(receipt["steps"][0]["exit_code"], 19)
             self.assertEqual((out / "bad.log").read_text(), "failed check\n")

@@ -56,12 +56,13 @@ deployment, CPU isolation, network namespace setup or backend route attestation.
 
 ## Validation and comparison cohorts
 
+From the repository root, use a fresh directory for each result.
+
 ```sh
-python3 -m unittest -v test_build_local test_validate_fixed_arrival \
-  test_validate_fixed_case test_fixed_case_cli
-python3 build_unit.py --sdk-include /path/to/sdk/include \
+python3 -B tools/check_modules.py test --suite fixed32-contracts --out results/sdk-fixed32-new
+python3 experiments/fixed-owner-sdk-rpc/build_unit.py --sdk-include /path/to/sdk/include \
   --output /path/to/new-unit-build --compiler c++
-python3 validate_fixed_case.py --case /path/to/driver-output --operation get \
+python3 experiments/fixed-owner-sdk-rpc/validate_fixed_case.py --case /path/to/driver-output --operation get \
   --backend brpc --smoke --expected-sdk-path /path/to/sdk/libdatasystem.so \
   --expected-sdk-sha256 EXPECTED_SHA256 --output /path/to/new-validation.json
 ```

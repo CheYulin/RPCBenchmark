@@ -69,7 +69,11 @@ def compile_arguments(database, command_record):
 def stage(args):
     source = args.datasystem_source.resolve(strict=True)
     core = source / 'src/datasystem/common/rpc/coro_unary.cpp'
-    header = source / 'src/datasystem/common/rpc/coro_unary.h'
+    header = (source / 'src/datasystem/common/rpc/coro_unary.h').read_bytes()
+    header_digest = sha(header)
+    design = json.loads((HERE / 'design.json').read_text())
+    if header_digest != design['required_core_header_sha256']:
+        raise ValueError('DataSystem core header SHA256 mismatch')
     variants(core.read_bytes())
     component = {name: path.read_bytes() for name, path in SOURCES.items()}
     flags = compile_arguments(args.compile_commands, args.core_compile_command)
@@ -83,14 +87,14 @@ def stage(args):
         raise ValueError('output must be new, with an existing parent')
     output.mkdir()
     closure = builder.stage_sources(output, args.helper_base)
-    for name, data in {**component, 'coro_unary.h': header.read_bytes()}.items():
+    for name, data in {**component, 'coro_unary.h': header}.items():
         with (output / name).open('xb') as stream:
             stream.write(data)
     generated = write_variants(core, output)
     (output / 'compile-flags.json').write_text(json.dumps(flags, indent=2) + '\n')
     report = dict(status='SOURCES_STAGED_NOT_COMPILED_OR_RUN', fixed_owner_closure=closure,
         fixed_owner_stage_invocations=1, component_source_sha256={name: sha(data) for name, data in component.items()}, generated_core_sha256=generated,
-        DataSystem_header_sha256=sha(header.read_bytes()), matching_core_flags_reused=bool(flags),
+        DataSystem_header_sha256=header_digest, matching_core_flags_reused=bool(flags),
         compiler_arguments=flags, runtime_executed=False, supplied_sdk_qualified=False,
         RPC30_accepted=False)
     (output / 'component-stage-result.json').write_text(json.dumps(report, indent=2) + '\n')

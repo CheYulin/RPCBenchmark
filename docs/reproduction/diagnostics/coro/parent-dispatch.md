@@ -11,9 +11,10 @@ retires Dispatcher admission. Business never runs on Asio or a reused parent.
 Stop closes admission, waits for reserved factories and joins parents without a
 Dispatcher data lock. Child-start failure responds with an error and retires once.
 
-The helper, header, eleven-case unit source and long client are exact tested
-private bytes. The small patch transforms the existing generated base core into
-the tested adapter; no full additional core is stored. This experiment keeps a
+The historical evidence uses the helper, header, eleven-case unit source and long client
+identified in the original source manifest. The recipe below stages those four inputs
+from the current checkout and produces a new build. The small patch transforms the
+existing generated base core into the adapter; no full additional core is stored. This experiment keeps a
 64-job admission limit, allocates a Job, signals a parent, creates a fresh child
 and joins it. Neither lower overhead nor a safe production optimization follows
 from using urgent start. The production candidate is not promoted.

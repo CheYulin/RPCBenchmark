@@ -23,11 +23,11 @@ The binary takes `get|set WORKER_PORT LOG_DIR NEW_CASE_DIR`. Set `DS_BENCH_RPC_C
 
 ## Tests and raw validation
 
-Set `NEW_STAGE_DIR` to a path that does not exist yet.
+Run from the repository root. Set `NEW_STAGE_DIR` to a path that does not exist yet.
 
 ```sh
-PYTHONPATH=.. python3 -B -m unittest -v test_owner8_validation test_build_owner8
-python3 build_owner8.py --stage-only --output "$NEW_STAGE_DIR"
+python3 -B tools/check_modules.py test --suite owner8-contracts --out results/sdk-owner8-contracts-new
+python3 experiments/fixed-owner-sdk-rpc/owner8/build_owner8.py --stage-only --output "$NEW_STAGE_DIR"
 c++ -std=c++20 -O2 -pthread -Wall -Wextra -Werror -I"$NEW_STAGE_DIR" \
   "$NEW_STAGE_DIR/owner8_profile_test.cpp" -o "$NEW_STAGE_DIR/unit-green"
 c++ -std=c++20 -O2 -pthread -Wall -Wextra -Werror -I"$NEW_STAGE_DIR" \
@@ -36,7 +36,7 @@ c++ -std=c++20 -O2 -pthread -Wall -Wextra -Werror -I"$NEW_STAGE_DIR" \
 
 Run each pure unit binary with an8s watchdog: GREEN expects exit0/all8 PASS; semantic RED expects exit1 with3 PASS/5 FAIL. RED changes only direct sleep and the64ms admission period, preserving compilable types and fixture source. It is never linked into an SDK binary. Python fixtures are synthetic ABI2 data and perform no SDK/network workload.
 
-Use `validate_owner8_case.validate_case` with the same explicit SDK path/hash arguments as the parent adapter. Set `PYTHONPATH=..` so the unchanged parent `fixed_case_pod` decoder is used. Keep the complete arrival IDs, raw prefix containers, dispatch CDF/bursts, scheduled E2E, API/RPC timestamps and actual completion rates. Observer/backend decision functions retain all existing gates, including rank sensitivity; no quantile subtraction or sample filtering is used.
+Use `validate_owner8_case.validate_case` with the same explicit SDK path/hash arguments as the parent adapter. Keep the complete arrival IDs, raw prefix containers, dispatch CDF/bursts, scheduled E2E, API/RPC timestamps and actual completion rates. Observer/backend decision functions retain all existing gates, including rank sensitivity; no quantile subtraction or sample filtering is used.
 
 ## Limits and rollback
 
