@@ -55,14 +55,14 @@ def owner_approval_sha(pr_number, comment_id):
     return approval.group(1)
 
 
-def approved_sha(pr_number, comment_id):
+def approved_sha(pr_number, comment_id, *, base_branch="master"):
     sha = owner_approval_sha(pr_number, comment_id)
     pr = github(f"/pulls/{pr_number}")
     head, base = pr["head"], pr["base"]
     if (pr["number"] != pr_number or pr["state"] != "open" or pr["draft"] is not False or
             any((side["repo"] or {}).get("full_name", "").lower() != SOURCE_REPO.lower() for side in (head, base)) or
-            base["ref"] != "master" or head["sha"] != sha):
-        raise ValueError("approval does not match the head of an open same-repository PR against master")
+            base["ref"] != base_branch or head["sha"] != sha):
+        raise ValueError(f"approval does not match the head of an open same-repository PR against {base_branch}")
     return sha
 
 
@@ -113,16 +113,24 @@ def read_status_token(path):
     return token.strip().decode("ascii")
 
 
+def status_description(receipt):
+    if receipt["version"] == 2:
+        phases = receipt["phases"]
+        return (f"v2 build={phases['build']['status']} verify={phases['verify']['status']} "
+                f"offline={receipt['offline_tests']} ctest={receipt['ctest_passed']}")
+    if receipt["status"] == "passed":
+        return f"Core passed: {receipt['offline_tests']} offline, {receipt['ctest_passed']} CTest"
+    return f"Core failed (exit {receipt['exit_code']})"
+
+
 def publish_status(token_file, pr_number, receipt, marker):
     if marker.exists():
         return
     request_id, sha = receipt["request_id"], receipt["sha"]
     approval_url = f"https://github.com/{SOURCE_REPO}/pull/{pr_number}#issuecomment-{request_id}"
     passed = receipt["status"] == "passed"
-    description = (f"Core passed: {receipt['offline_tests']} offline, {receipt['ctest_passed']} CTest" if passed
-                   else f"Core failed (exit {receipt['exit_code']})")
     status = {"context": STATUS_CONTEXT, "state": "success" if passed else "failure",
-              "description": description, "target_url": approval_url}
+              "description": status_description(receipt), "target_url": approval_url}
     try:
         token = read_status_token(token_file)
     except OSError:
@@ -137,10 +145,13 @@ def publish_status(token_file, pr_number, receipt, marker):
         if match is not None and int(match.group(1)) > int(request_id):
             durable_write(marker, (json.dumps({"superseded": match.group(1)}) + "\n").encode())
             return
-        if any(current.get(key) != value for key, value in status.items()):
+        trusted = receipt["version"] == 1 or (current.get("creator") or {}).get("id") == OWNER_ID
+        if not trusted or any(current.get(key) != value for key, value in status.items()):
             response = github(f"/statuses/{sha}", token=token, body=status)
             if any(response.get(key) != value for key, value in status.items()):
                 raise ValueError("unconfirmed status")
+            if receipt["version"] == 2 and (response.get("creator") or {}).get("id") != OWNER_ID:
+                raise ValueError("unexpected status publisher")
     except error.HTTPError as failure:
         raise ValueError(f"GitHub status API returned HTTP {failure.code}") from None
     except (AttributeError, KeyError, OSError, TypeError, ValueError):
@@ -148,23 +159,25 @@ def publish_status(token_file, pr_number, receipt, marker):
     durable_write(marker, (json.dumps(status, indent=2) + "\n").encode())
 
 
-def relay(args):
+def relay(args, *, base_branch="master"):
     request_id = str(args.comment_id)
     result_path = args.state_dir / f"{request_id}.json"
     bundle_path = args.state_dir / f"{request_id}.bundle"
     sent_path = args.state_dir / f"{request_id}.sent"
 
     if result_path.exists():
-        approval = owner_approval_sha if args.status_token_file is not None else approved_sha
-        sha = approval(args.pr_number, args.comment_id)
+        if args.status_token_file is not None:
+            sha = owner_approval_sha(args.pr_number, args.comment_id)
+        else:
+            sha = approved_sha(args.pr_number, args.comment_id, base_branch=base_branch)
         receipt = validate_receipt(json.loads(result_path.read_text()), request_id, sha)
     else:
-        sha = approved_sha(args.pr_number, args.comment_id)
+        sha = approved_sha(args.pr_number, args.comment_id, base_branch=base_branch)
         if sent_path.exists():
             raise ValueError("request may already have run. Inspect the receiver receipt before another approval")
         with TemporaryDirectory(prefix="pr.", dir=args.state_dir) as work:
             bundle = make_bundle(Path(work), args.pr_number, sha)
-        if approved_sha(args.pr_number, args.comment_id) != sha:
+        if approved_sha(args.pr_number, args.comment_id, base_branch=base_branch) != sha:
             raise ValueError("approval SHA changed during bundle preparation")
         durable_write(bundle_path, bundle)
         durable_write(sent_path, (sha + "\n").encode())
@@ -187,6 +200,7 @@ def main():
     parser.add_argument("--state-dir", type=Path, required=True)
     parser.add_argument("--ssh-config", type=Path, required=True)
     parser.add_argument("--status-token-file", type=Path)
+    parser.add_argument("--base-branch", default="master", help="Exact approved base for a one-shot relay")
     args = parser.parse_args()
     if os.geteuid() == 0 or not (0 < args.pr_number < 10 ** 20 and 0 < args.comment_id < 10 ** 20):
         parser.error("use a non-root account and positive PR and comment IDs")
@@ -199,7 +213,7 @@ def main():
             raise ValueError("state directory must be private to the relay account")
         with (args.state_dir / "relay.lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            return relay(args)
+            return relay(args, base_branch=args.base_branch)
     except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as error:
         print(f"PR CI relay: {error}", file=sys.stderr)
         return 1

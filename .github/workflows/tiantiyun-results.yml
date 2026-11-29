@@ -1,0 +1,60 @@
+name: tiantiyun Core results
+run-name: tiantiyun Core ${{ github.event.sha || github.event.pull_request.head.sha }} (${{ github.event.id || github.event.pull_request.number }})
+
+on:
+  status:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - .github/workflows/tiantiyun-results.yml
+      - tools/report_tiantiyun_status.py
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    if: >-
+      github.repository == 'CheYulin/RPCBenchmark' &&
+      ((github.event_name == 'status' &&
+        github.event.sender.id == 11263398 &&
+        github.event.context == 'tiantiyun/core' &&
+        (github.event.state == 'success' || github.event.state == 'failure' || github.event.state == 'error') &&
+        startsWith(github.event.description, 'v2 ')) ||
+       (github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.user.id == 11263398 &&
+        github.event.pull_request.draft == false))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    permissions:
+      contents: read
+      statuses: read
+    outputs:
+      result: ${{ steps.report.outputs.result }}
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Report tiantiyun build
+        id: report
+        env:
+          GITHUB_TOKEN: ${{ github.event_name == 'pull_request' && github.token || '' }}
+        run: python3 -B tools/report_tiantiyun_status.py build
+
+  verify:
+    name: Verify
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Report tiantiyun verification
+        env:
+          TIANTIYUN_RESULT: ${{ needs.build.outputs.result }}
+        run: python3 -B tools/report_tiantiyun_status.py verify

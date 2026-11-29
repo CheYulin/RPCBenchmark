@@ -11,8 +11,11 @@ flowchart LR
     PR[GitHub PR] --> Format[GitHub Actions 格式检查]
     PR --> Approval[所有者批准当前 head SHA]
     Approval -->|公开 API| Watch[xqyun systemd 定时轮询]
-    Watch -->|锁定 SHA 的 Git bundle · SSH| Core[tiantiyun Core 验收]
-    Core -->|按评论 ID 查阅| Receipt[回执与证据]
+    Watch -->|锁定 SHA 的 Git bundle · SSH| Build[tiantiyun 构建]
+    Build -->|构建回执校验通过| Verify[tiantiyun 验证]
+    Build -->|失败或证据缺失| Receipt[两阶段回执与证据]
+    Verify --> Receipt
+    Receipt -->|回写受测 SHA 的状态| Actions[GitHub Actions Build 与 Verify]
 ```
 
 ## 2. 执行边界
@@ -27,6 +30,8 @@ PR #1 的 `c4d45812762cf3f1a16368c639032d4330783953` 在 tiantiyun Core 验收�
 
 ## 4. GitHub 状态回写
 
-回执和证据可按评论 ID 查询。xqyun 从 systemd 凭据读取仅授权本仓 `Commit statuses: write` 的 PAT，按回执中的实际 SHA 回写 `tiantiyun/core`。成功和测试失败分别登记为 `success` 与 `failure`。连接错误或证据不全时，保留日志供排查。回写失败可按同一评论 ID 使用已有回执补发。[GitHub 提交状态 API](https://docs.github.com/en/rest/commits/statuses#create-a-commit-status)
+回执和证据可按评论 ID 查询。xqyun 从 systemd 凭据读取仅授权本仓 `Commit statuses: write` 的 PAT，按受测 SHA 回写 `tiantiyun/core`。新版回执含 Build 与 Verify 的终态与测试数。构建失败时 Verify 跳过。回写失败可按同一评论 ID 使用已有回执补发。[GitHub 提交状态 API](https://docs.github.com/en/rest/commits/statuses#create-a-commit-status)
+
+GitHub Actions 的 [Core 结果工作流](../../.github/workflows/tiantiyun-results.yml) 读取仓库所有者发布的新版终态。Build 与 Verify 记录同一受测 SHA 和批准评论。构建失败或缺少可信构建证据时，Build 失败且 Verify 跳过。测试失败时，Build 保留成功结果，Verify 单独报告失败。[GitHub status 事件](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#status)
 
 确认真实成功、失败及过期 SHA 的状态行为后，再将后端结果设为合并所需检查。

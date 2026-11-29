@@ -1,13 +1,16 @@
 import argparse
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from rpcbench import ci_pr_relay, ci_pr_watch, ci_relay
+from rpcbench import ci_pr_relay, ci_pr_watch, ci_relay, ci_relay_receiver
 
 
 class PrRelayTests(unittest.TestCase):
@@ -80,6 +83,15 @@ class PrRelayTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 self.approved_sha(self.comment, {**self.pr, **change})
 
+    def test_one_shot_can_check_an_explicit_same_repository_base(self):
+        base_branch = "codex/clang-format-baseline"
+        pr = {**self.pr, "base": {**self.pr["base"], "ref": base_branch}}
+        with patch.object(ci_pr_relay, "github", side_effect=[self.comment, pr, self.comment, pr]):
+            with self.assertRaises(ValueError):
+                ci_pr_relay.approved_sha(self.pr_number, self.comment_id)
+            self.assertEqual(ci_pr_relay.approved_sha(self.pr_number, self.comment_id, base_branch=base_branch),
+                             self.sha)
+
     def test_watcher_dispatches_a_comment_once(self):
         with tempfile.TemporaryDirectory() as directory:
             state_dir = Path(directory)
@@ -125,6 +137,78 @@ class PrRelayTests(unittest.TestCase):
         for change in changes:
             with self.subTest(change=change), self.assertRaises(ValueError):
                 ci_relay.validate_receipt({**self.receipt, **change}, request_id, self.sha)
+
+    def test_v2_phase_receipts_require_consistent_outcomes(self):
+        passed = {"status": "passed", "exit_code": 0}
+        failed = {"status": "failed", "exit_code": 1}
+        skipped = {"status": "skipped", "exit_code": None}
+        receipt = {**self.receipt, "version": 2, "phases": {"build": passed, "verify": passed}}
+        self.assertEqual(ci_relay.validate_receipt(receipt, str(self.comment_id), self.sha), receipt)
+        bad = {**receipt, "status": "failed", "exit_code": 1, "offline_tests": 0, "ctest_passed": 0}
+        for phases in ({"build": failed, "verify": skipped}, {"build": passed, "verify": failed}):
+            self.assertEqual(ci_relay.validate_receipt({**bad, "phases": phases}, str(self.comment_id), self.sha),
+                             {**bad, "phases": phases})
+        for phases in ({"build": failed, "verify": passed}, {"build": passed, "verify": skipped}):
+            with self.assertRaises(ValueError):
+                ci_relay.validate_receipt({**bad, "phases": phases}, str(self.comment_id), self.sha)
+
+    def test_receiver_reports_observed_failure_in_the_correct_phase(self):
+        passed = {"status": "passed", "exit_code": 0}
+        failed = {"status": "failed", "exit_code": 1}
+        skipped = {"status": "skipped", "exit_code": None}
+        receipt = json.dumps({"status": "passed", "profile": "core", "source_revision": self.sha}).encode()
+        manifest = {
+            "profile": "core", "source": {"commit": self.sha, "worktree": ""},
+            "status": "failed", "build_receipt": {"sha256": ci_relay_receiver.sha256(receipt)},
+        }
+        for stages, build, verify in (
+            ({"catalog": passed, "reproduction": passed, "build": failed}, failed, skipped),
+            ({"catalog": passed, "reproduction": passed, "build": passed, "ut-python": failed}, passed, failed),
+        ):
+            record = {**manifest, "steps": [{"id": name, **values} for name, values in stages.items()]}
+            files = {"verification.json": json.dumps(record).encode(), "build-receipt.json": receipt}
+            with self.subTest(stages=stages):
+                self.assertEqual(ci_relay_receiver.phase_outcomes(files, self.sha, 1), (build, verify, 0, 0))
+                self.assertEqual(ci_relay_receiver.phase_outcomes(files, "b" * 40, 1),
+                                 ({"status": "error", "exit_code": 1}, skipped, 0, 0))
+
+    def test_phase_status_description_identifies_build_and_verification(self):
+        description = ci_pr_relay.status_description({
+            **self.receipt, "version": 2, "offline_tests": 0, "ctest_passed": 0,
+            "phases": {"build": {"status": "failed", "exit_code": 2},
+                       "verify": {"status": "skipped", "exit_code": None}},
+        })
+        self.assertEqual(description, "v2 build=failed verify=skipped offline=0 ctest=0")
+
+    def test_workflow_reports_both_phases_from_one_status(self):
+        publisher = {"id": ci_pr_relay.OWNER_ID}
+        approval = f"https://github.com/{ci_relay.SOURCE_REPO}/pull/{self.pr_number}#issuecomment-{self.comment_id}"
+        event = {
+            "repository": {"full_name": ci_relay.SOURCE_REPO}, "sender": publisher, "sha": self.sha,
+            "context": "tiantiyun/core", "state": "success", "target_url": approval,
+            "description": "v2 build=passed verify=passed offline=5 ctest=2",
+        }
+        script = Path(ci_pr_relay.__file__).parents[2] / "tools/report_tiantiyun_status.py"
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            event_path, output, summary = (path / name for name in ("event.json", "output", "summary"))
+            event_path.write_text(json.dumps(event))
+            env = dict(os.environ, GITHUB_EVENT_PATH=str(event_path), GITHUB_EVENT_NAME="status",
+                       GITHUB_OUTPUT=str(output), GITHUB_STEP_SUMMARY=str(summary))
+            for stage in ("build", "verify"):
+                result = subprocess.run([sys.executable, "-B", script, stage], env=env, capture_output=True,
+                                        text=True, timeout=10)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                if stage == "build":
+                    env["TIANTIYUN_RESULT"] = output.read_text().strip().removeprefix("result=")
+            self.assertEqual(summary.read_text().count(approval), 2)
+            self.assertIn("Offline tests | 5", summary.read_text())
+
+            event_path.write_text(json.dumps({**event, "sender": {"id": ci_pr_relay.OWNER_ID + 1}}))
+            result = subprocess.run([sys.executable, "-B", script, "build"], env=env, capture_output=True,
+                                    text=True, timeout=10)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertIn("unexpected status publisher", result.stderr)
 
     def test_writeback_posts_terminal_status_on_receipt_sha(self):
         with tempfile.TemporaryDirectory() as directory:

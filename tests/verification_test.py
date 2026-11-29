@@ -1,6 +1,7 @@
 """Guard the selectors and failure evidence of the root verification entry."""
 
 from contextlib import redirect_stderr, redirect_stdout
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -90,6 +91,7 @@ class VerificationTest(unittest.TestCase):
                 if jobs is not None:
                     argv.extend(["-u", str(jobs)])
                 with patch.object(Verification, "step", side_effect=run_step) as step, \
+                     patch.dict(verification.os.environ, {"RPCBENCH_VERIFY_BUILD_FIRST": "0"}), \
                      patch.object(verification, "benchmark_config", return_value={}), redirect_stdout(io.StringIO()):
                     self.assertEqual(verification.main([*argv, "--", "-j2"]), 0)
                 commands = {name: command for name, _, command in (call.args for call in step.call_args_list)}
@@ -101,6 +103,92 @@ class VerificationTest(unittest.TestCase):
                         self.assertEqual(command[command.index("--parallel") + 1], str(jobs))
                     else:
                         self.assertNotIn("--parallel", command)
+
+    def test_build_first_archives_receipt_before_offline_tests(self):
+        revision = "a" * 40
+        receipt = json.dumps({"schema_version": 1, "status": "passed", "profile": "core",
+                              "source_revision": revision, "runtime_environment": {}}).encode()
+        for option in ("0", "1"):
+            with self.subTest(option=option), tempfile.TemporaryDirectory() as folder:
+                out, build_dir = Path(folder) / "out", Path(folder) / "build"
+                archived = out / "build-receipt.json"
+
+                def run_step(_run, name, _purpose, _argv):
+                    if name == "build":
+                        build_dir.mkdir()
+                        (build_dir / archived.name).write_bytes(receipt)
+                    elif name == "ut-python":
+                        self.assertEqual(archived.is_file(), option == "1")
+                        if option == "1":
+                            self.assertEqual(archived.read_bytes(), receipt)
+                    return True
+
+                with patch.dict(verification.os.environ, {"RPCBENCH_VERIFY_BUILD_FIRST": option}), \
+                     patch.object(verification, "source_identity", return_value={"commit": revision}), \
+                     patch.object(Verification, "step", autospec=True, side_effect=run_step) as step, \
+                     redirect_stdout(io.StringIO()):
+                    self.assertEqual(verification.main(["--profile", "core", "--out", str(out),
+                                                        "-B", str(build_dir)]), 0)
+                self.assertEqual([call.args[1] for call in step.call_args_list],
+                                 ["catalog", "reproduction", "build", "ut-python", "ut-cpp"])
+                manifest = json.loads((out / "verification.json").read_text())
+                self.assertEqual(manifest["build_receipt"], {
+                    "path": archived.name, "sha256": hashlib.sha256(receipt).hexdigest(),
+                })
+
+    def test_build_first_skips_tests_on_preflight_build_or_receipt_failure(self):
+        revision = "a" * 40
+        receipt = {"schema_version": 1, "status": "passed", "profile": "full",
+                   "source_revision": revision, "runtime_environment": {}}
+        cases = (
+            ("catalog", None, "Source layout or reproduction identities failed validation."),
+            ("reproduction", None, "Source layout or reproduction identities failed validation."),
+            ("build", None, "Native build failed."),
+            (None, None, "Missing build receipt"),
+            (None, "{", "Expecting property name"),
+            (None, "[]", "Build receipt not marked passed"),
+            (None, json.dumps({**receipt, "status": "failed"}), "Build receipt not marked passed"),
+            (None, json.dumps({**receipt, "profile": "core"}), "requested build and source revision"),
+            (None, json.dumps({**receipt, "source_revision": "b" * 40}), "requested build and source revision"),
+            (None, json.dumps({**receipt, "runtime_environment": {"LD_LIBRARY_PATH": 42}}),
+             "invalid runtime environment"),
+        )
+        for failed_step, payload, diagnostic in cases:
+            with self.subTest(failed_step=failed_step, payload=payload), tempfile.TemporaryDirectory() as folder:
+                out, build_dir = Path(folder) / "out", Path(folder) / "build"
+
+                def run_step(name, _purpose, _argv):
+                    if name == "build" and payload is not None:
+                        build_dir.mkdir()
+                        (build_dir / "build-receipt.json").write_text(payload)
+                    return name != failed_step
+
+                with patch.dict(verification.os.environ, {"RPCBENCH_VERIFY_BUILD_FIRST": "1"}), \
+                     patch.object(verification, "source_identity", return_value={"commit": revision}), \
+                     patch.object(Verification, "step", side_effect=run_step) as step, \
+                     redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                    self.assertEqual(verification.main(["--profile", "smoke", "--out", str(out),
+                                                        "-B", str(build_dir)]), 1)
+                expected = ["catalog", "reproduction"]
+                if failed_step not in expected:
+                    expected.append("build")
+                self.assertEqual([call.args[0] for call in step.call_args_list], expected)
+                manifest = json.loads((out / "verification.json").read_text())
+                self.assertEqual(manifest["status"], "failed")
+                self.assertIn(diagnostic, manifest["error"])
+
+    def test_default_mode_keeps_offline_diagnostics_when_build_fails(self):
+        with tempfile.TemporaryDirectory() as folder, \
+             patch.dict(verification.os.environ, {"RPCBENCH_VERIFY_BUILD_FIRST": "0"}), \
+             patch.object(Verification, "step", side_effect=lambda name, *_: name != "build") as step, \
+             redirect_stdout(io.StringIO()):
+            out = Path(folder) / "out"
+            self.assertEqual(verification.main(["--profile", "core", "--out", str(out)]), 1)
+            self.assertEqual([call.args[0] for call in step.call_args_list],
+                             ["catalog", "reproduction", "build", "ut-python"])
+            manifest = json.loads((out / "verification.json").read_text())
+            self.assertEqual(manifest["error"],
+                             "Native build failed. Native tests and benchmarks require a successful build.")
 
     def test_standard_matrix_uses_this_build(self):
         with tempfile.TemporaryDirectory() as folder:

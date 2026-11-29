@@ -120,6 +120,21 @@ class Verification:
     def flush(self):
         write_json(self.manifest_path, self.manifest)
 
+    def archive_build_receipt(self, build_dir):
+        receipt_path = build_dir / "build-receipt.json"
+        if not receipt_path.is_file():
+            raise RuntimeError(f"Missing build receipt: {receipt_path}")
+        receipt_data = receipt_path.read_bytes()
+        (self.out / receipt_path.name).write_bytes(receipt_data)
+        self.manifest["build_receipt"] = {
+            "path": receipt_path.name,
+            "sha256": hashlib.sha256(receipt_data).hexdigest(),
+        }
+        receipt = json.loads(receipt_data)
+        if not isinstance(receipt, dict) or receipt["status"] != "passed":
+            raise RuntimeError("Build receipt not marked passed")
+        return receipt
+
     def step(self, name, purpose, argv):
         log = self.out / f"{name}.log"
         record = {
@@ -169,6 +184,7 @@ def verify(args, build_args):
     build_dir = (args.build_dir or output_dir / "build").resolve()
     output_dir.mkdir(parents=True, exist_ok=False)
     run = Verification(output_dir, args.profile, build_dir)
+    build_first = run.environment.get("RPCBENCH_VERIFY_BUILD_FIRST") == "1"
     core = args.profile == "core"
     build_profile = "full" if args.profile == "smoke" else args.profile
     python_executable = sys.executable
@@ -187,25 +203,25 @@ def verify(args, build_args):
         built = run.step("build", "Configure and compile the selected native targets",
                          [ROOT / "build.sh", "--profile", build_profile, "--build-dir", build_dir,
                           "--python", python_executable, *build_args])
-        offline = run.step("ut-python", "Run isolated Python contracts and expected failure controls",
-                           [python_executable, "-B", module_checker, "test", "--out", output_dir / "ut-python"])
+        offline_step = ("ut-python", "Run isolated Python contracts and expected failure controls",
+                        [python_executable, "-B", module_checker, "test", "--out", output_dir / "ut-python"])
+        if not build_first:
+            offline = run.step(*offline_step)
         if not built:
             run.finish("failed", "Native build failed. Native tests and benchmarks require a successful build.")
             return 1
 
-        receipt_path = build_dir / "build-receipt.json"
-        if not receipt_path.is_file():
-            raise RuntimeError(f"Missing build receipt: {receipt_path}")
-        archived_receipt_path = output_dir / receipt_path.name
-        archived_receipt_path.write_bytes(receipt_path.read_bytes())
-        run.manifest["build_receipt"] = {
-            "path": archived_receipt_path.name,
-            "sha256": hashlib.sha256(archived_receipt_path.read_bytes()).hexdigest(),
-        }
-        build_receipt = json.loads(archived_receipt_path.read_text())
-        if build_receipt["status"] != "passed":
-            raise RuntimeError("Build receipt not marked passed")
-        run.environment.update(build_receipt["runtime_environment"])
+        build_receipt = run.archive_build_receipt(build_dir)
+        runtime_environment = build_receipt["runtime_environment"]
+        if build_first:
+            if (build_receipt.get("schema_version") != 1 or build_receipt.get("profile") != build_profile
+                    or build_receipt.get("source_revision") != run.manifest["source"]["commit"]):
+                raise RuntimeError("Build receipt does not match the requested build and source revision")
+            if not isinstance(runtime_environment, dict) or any(
+                    not isinstance(value, str) for value in runtime_environment.values()):
+                raise RuntimeError("Build receipt contains an invalid runtime environment")
+            offline = run.step(*offline_step)
+        run.environment.update(runtime_environment)
         native_ut = run.step("ut-cpp", "Check native contracts, histograms and negative controls",
                              [*ctest_command, "-L", "^UT$", "--output-junit", output_dir / "ut-cpp.xml"])
         native_st = core or run.step("st", "Exercise real RPC/IPC endpoints and lifecycle under CTest",

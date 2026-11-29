@@ -19,15 +19,18 @@ comment_id=7252686559
 sudo cat "/var/lib/rpcbench-dispatch/state/$comment_id.json"
 ```
 
-xqyun 保存按评论 ID 命名的调度记录和回执。tiantiyun 在 `/home/ci/rpcbench-ingest/<comment-id>/` 保存 `receipt.json`、`verify.log` 和通过后生成的 `evidence.tar.gz`。如果 xqyun 已有 `.sent` 标记且缺少 JSON 回执，先查 tiantiyun 同一 ID 的状态，确认结果后再用新评论发起再次验收。
+xqyun 保存按评论 ID 命名的调度记录和回执。tiantiyun 在 `/home/ci/rpcbench-ingest/<comment-id>/` 保存 `receipt.json`、`verify.log` 和核对后的 `evidence.tar.gz`。失败时保留可用的阶段证据和限长日志。如果 xqyun 已有 `.sent` 标记且缺少 JSON 回执，先查 tiantiyun 同一 ID 的状态，确认结果后再用新评论发起再次验收。
+
+新版回执分别记录 Build 与 Verify。Build 覆盖源码预检、编译和构建回执校验。构建成功后执行 Verify 的离线 UT 与 CTest。构建失败时 Verify 为 `skipped`，证据不完整时对应阶段为 `error`。旧的一阶段回执可原样查询或补报。
 
 ## 配置 tiantiyun
 
 准备专用非 root 账号 `rpcbench-ingest`，使用可执行登录 shell、root 所有的 home `/var/empty/rpcbench-ingest` 和仅该账号可写的 `0700` 状态目录 `/home/ci/rpcbench-ingest`。确认账号可访问仓库 [tiantiyun 预设](../../experiments/environments/tiantiyun.json) 的工具链和依赖。由管理员安装接收端脚本。下方安装命令在仓库根目录执行。
 
 ```bash
-sudo install -D -m 0755 python/rpcbench/ci_relay_receiver.py \
-  /usr/local/libexec/rpcbenchmark-ci/ci_relay_receiver.py
+sudo install -d -m 0755 /usr/local/libexec/rpcbenchmark-ci
+sudo install -m 0644 python/rpcbench/ci_relay.py python/rpcbench/ci_relay_receiver.py \
+  /usr/local/libexec/rpcbenchmark-ci/
 ```
 
 在 root 管理的 `/var/empty/rpcbench-ingest/.ssh/authorized_keys` 安装一条专用公钥，使用以下单行格式。把公钥替换成 xqyun 的中继公钥。
@@ -54,7 +57,7 @@ Host rpcbench-tiantiyun-ci
     ForwardAgent no
 ```
 
-在仓库根目录安装三个发送端模块和 systemd 单元。在管理员持有的 `/etc/rpcbenchmark-ci/relay.env` 中设置 `RPCBENCH_RELAY_SINCE`，值为允许接收评论的起始 UTC 时间，格式为 `YYYY-MM-DDTHH:MM:SSZ`。首次启用取当前时间。已有部署保留原值和状态文件。
+在仓库根目录安装三个发送端模块和 systemd 单元。升级已有部署时先更新 xqyun 读取端，再更新 tiantiyun 接收端。在管理员持有的 `/etc/rpcbenchmark-ci/relay.env` 中设置 `RPCBENCH_RELAY_SINCE`，值为允许接收评论的起始 UTC 时间，格式为 `YYYY-MM-DDTHH:MM:SSZ`。首次启用取当前时间。已有部署保留原值和状态文件。
 
 ```bash
 sudo install -d -m 0755 /usr/local/libexec/rpcbenchmark-ci /etc/rpcbenchmark-ci
@@ -69,7 +72,7 @@ sudo systemctl enable --now rpcbenchmark-pr-relay.timer
 
 ## 回写 GitHub 状态
 
-仅为 `CheYulin/RPCBenchmark` 签发带 `Commit statuses: write` 的细粒度 PAT，由管理员以 `root:root`、`0600` 放到 xqyun 的 `/etc/rpcbenchmark-ci/github-status-token`。在 `/etc/systemd/system/rpcbenchmark-pr-relay.service.d/status.conf` 安装以下配置，执行 `systemctl daemon-reload`。下一轮轮询会加载凭据。[GitHub 提交状态](https://docs.github.com/en/rest/commits/statuses#create-a-commit-status) · [systemd 凭据](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#LoadCredential=ID:PATH)
+由仓库所有者仅为 `CheYulin/RPCBenchmark` 签发带 `Commit statuses: write` 的细粒度 PAT，由管理员以 `root:root`、`0600` 放到 xqyun 的 `/etc/rpcbenchmark-ci/github-status-token`。在 `/etc/systemd/system/rpcbenchmark-pr-relay.service.d/status.conf` 安装以下配置，执行 `systemctl daemon-reload`。下一轮轮询会加载凭据。[GitHub 提交状态](https://docs.github.com/en/rest/commits/statuses#create-a-commit-status) · [systemd 凭据](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#LoadCredential=ID:PATH)
 
 ```ini
 [Service]
@@ -78,6 +81,10 @@ Environment=RPCBENCH_STATUS_FLAGS=--status-token-file=%d/github-status-token
 ```
 
 中继保存回执后，才按其中的精确 SHA 写入 `tiantiyun/core`，状态为 `success` 或 `failure`，详情指向批准评论。若日志显示已保存回执且回写失败，管理员可用同一 PR 和评论 ID 重试回写。已有回执会复用，接收端无须重跑。
+
+[`tiantiyun Core results`](../../.github/workflows/tiantiyun-results.yml) 接收新版终态，显示 Build 和 Verify 两个 job。摘要附受测 SHA、批准评论及测试数，构建失败时 Verify 在 Actions 中跳过。状态事件从默认分支加载工作流。[GitHub status 事件](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#status)
+
+改动工作流本身的同仓 PR 可以在合入前预览。Build 等待当前 head SHA 的回执，Verify 使用同一份结果。若预览 PR 还叠在前置分支上，管理员可在下方单次命令附 `--base-branch <实际目标分支>`，保留仓库所有者、完整 SHA 和同仓校验。日常定时轮询仍使用 `master`。
 
 ```bash
 sudo systemd-run --unit=rpcbenchmark-pr-status-retry --wait --pipe --collect --uid=rpcbench-dispatch \

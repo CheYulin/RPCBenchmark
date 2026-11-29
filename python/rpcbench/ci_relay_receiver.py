@@ -17,16 +17,22 @@ import tarfile
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree
 
+if __package__:
+    from .ci_relay import validate_receipt
+else:
+    from ci_relay import validate_receipt
+
 
 MAX_HEADER = 1024
 MAX_BUNDLE = 32 * 1024 * 1024
 MAX_EVIDENCE_FILE = 4 * 1024 * 1024
+MAX_FAILURE_LOG = 128 * 1024
 MAX_ARCHIVE = 17 * 1024 * 1024
 APPROVED_PR_REF = "refs/heads/ci-approved"
 REQUEST_FIELDS = {"version", "request_id", "sha", "profile", "bundle_bytes", "bundle_sha256"}
-RECEIPT_FIELDS = {"version", "request_id", "sha", "profile", "status", "exit_code",
-                  "offline_tests", "ctest_passed", "evidence_sha256"}
 EVIDENCE_FILES = ("verification.json", "build-receipt.json", "ut-python/summary.json", "ut-cpp.xml")
+BUILD_STEPS = ("catalog", "reproduction", "build")
+VERIFY_STEPS = ("ut-python", "ut-cpp")
 
 
 class Busy(Exception):
@@ -143,44 +149,99 @@ def reuse_receipt(job, request):
         raise ValueError("request id already used with different inputs")
     if not (job / "receipt.json").is_file():
         raise Busy("request has no final receipt")
-    result = json.loads(read_file(job / "receipt.json"))
-    if (not isinstance(result, dict) or result.keys() != RECEIPT_FIELDS
-            or any(result[key] != request[key] for key in ("version", "request_id", "sha", "profile"))
-            or result["status"] not in ("passed", "failed")
-            or any(type(result[key]) is not int or result[key] < 0
-                   for key in ("exit_code", "offline_tests", "ctest_passed"))
-            or (result["evidence_sha256"] is not None and not matches(result["evidence_sha256"], r"[0-9a-f]{64}"))):
+    result = validate_receipt(json.loads(read_file(job / "receipt.json")), request["request_id"], request["sha"])
+    if result["exit_code"] < 0:
         raise ValueError("invalid saved receipt")
-    if result["status"] == "passed":
-        if (result["exit_code"] != 0 or not result["offline_tests"] or not result["ctest_passed"]
-                or sha256(read_file(job / "evidence.tar.gz", MAX_ARCHIVE)) != result["evidence_sha256"]):
-            raise ValueError("saved pass lacks matching evidence")
-    elif not result["exit_code"]:
-        raise ValueError("invalid saved failure")
+    digest = result["evidence_sha256"]
+    if (result["status"] == "passed" or result["version"] == 2 and digest is not None):
+        if sha256(read_file(job / "evidence.tar.gz", MAX_ARCHIVE)) != digest:
+            raise ValueError("saved receipt lacks matching evidence")
     return result
 
 
-def collect_evidence(job, sha):
-    evidence = job / "evidence"
-    if evidence.is_symlink() or (evidence / "ut-python").is_symlink():
-        raise ValueError("unexpected evidence directory")
-    files = {name: read_file(evidence / name) for name in EVIDENCE_FILES}
+def phase(status, exit_code):
+    return {"status": status, "exit_code": exit_code}
+
+
+def passed_step(step):
+    return step.get("status") == "passed" and type(step.get("exit_code")) is int and step["exit_code"] == 0
+
+
+def failed_step_code(steps, names):
+    for name in names:
+        step = steps.get(name, {})
+        code = step.get("exit_code")
+        if step.get("status") == "failed" and type(code) is int and code:
+            return code if code > 0 else 128 - code
+    return None
+
+
+def core_manifest(files, sha):
     verification = json.loads(files["verification.json"])
-    build = json.loads(files["build-receipt.json"])
+    if (verification["profile"] != "core" or verification["source"]["commit"] != sha
+            or verification["source"]["worktree"] != ""):
+        raise ValueError("verification source or profile mismatch")
+    steps = {step["id"]: step for step in verification["steps"]}
+    if len(steps) != len(verification["steps"]) or steps.keys() - set(BUILD_STEPS + VERIFY_STEPS):
+        raise ValueError("unexpected core verification steps")
+    return verification, steps
+
+
+def test_counts(files):
     offline = json.loads(files["ut-python/summary.json"])
     cases = list(ElementTree.fromstring(files["ut-cpp.xml"]).iter("testcase"))
-    phases = {step["id"] for step in verification["steps"]
-              if step["status"] == "passed" and step["exit_code"] == 0}
-    if (verification["status"] != "passed" or verification["profile"] != "core"
-            or verification["source"]["commit"] != sha or verification["source"]["worktree"] != ""
-            or {"catalog", "reproduction", "build", "ut-python", "ut-cpp"} - phases
-            or build["status"] != "passed" or build["profile"] != "core" or build["source_revision"] != sha
-            or verification["build_receipt"]["sha256"] != sha256(files["build-receipt.json"])
-            or offline["status"] != "passed" or type(offline["tests"]) is not int or offline["tests"] <= 0
+    if (offline["status"] != "passed" or type(offline["tests"]) is not int or offline["tests"] <= 0
             or not cases or any(case.get("status", "run") != "run"
                                or any(case.find(tag) is not None for tag in ("failure", "error", "skipped"))
                                for case in cases)):
-        raise ValueError("core verification evidence did not establish a pass")
+        raise ValueError("core test evidence did not establish a pass")
+    return offline["tests"], len(cases)
+
+
+def phase_outcomes(files, sha, exit_code):
+    error = phase("error", exit_code or 1)
+    skipped = phase("skipped", None)
+    passed = phase("passed", 0)
+    try:
+        verification, steps = core_manifest(files, sha)
+        if exit_code and verification["status"] == "failed":
+            failure = failed_step_code(steps, BUILD_STEPS)
+            if failure is not None:
+                return phase("failed", failure), skipped, 0, 0
+        build = json.loads(files["build-receipt.json"])
+        if (not all(passed_step(steps.get(name, {})) for name in BUILD_STEPS)
+                or build["status"] != "passed" or build["profile"] != "core" or build["source_revision"] != sha
+                or verification["build_receipt"]["sha256"] != sha256(files["build-receipt.json"])):
+            raise ValueError("core build evidence did not establish a pass")
+    except (AttributeError, ValueError, KeyError, TypeError):
+        return error, skipped, 0, 0
+    try:
+        if exit_code and verification["status"] == "failed":
+            failure = failed_step_code(steps, VERIFY_STEPS)
+            if failure is not None:
+                return passed, phase("failed", failure), 0, 0
+        if (exit_code or verification["status"] != "passed"
+                or not all(passed_step(steps.get(name, {})) for name in VERIFY_STEPS)):
+            raise ValueError("core verification did not establish a pass")
+        offline, ctest = test_counts(files)
+    except (AttributeError, ValueError, KeyError, TypeError, ElementTree.ParseError):
+        return passed, error, 0, 0
+    return passed, passed, offline, ctest
+
+
+def read_evidence(evidence, files, names, limit):
+    for name in names:
+        try:
+            files[name] = read_file(evidence / name, limit)
+        except FileNotFoundError:
+            continue
+        except (OSError, ValueError):
+            print(f"could not retain bounded evidence {name}", file=sys.stderr)
+
+
+def archive_evidence(job, files):
+    if not files:
+        return None
     archive = job / "evidence.tar.gz"
     with tarfile.open(archive, "x:gz") as stream:
         for name, data in files.items():
@@ -190,8 +251,20 @@ def collect_evidence(job, sha):
             stream.addfile(info, io.BytesIO(data))
     with archive.open("rb+") as stream:
         os.fsync(stream.fileno())
-        digest = sha256(stream.read(MAX_ARCHIVE + 1))
-    return offline["tests"], len(cases), digest
+    return sha256(read_file(archive, MAX_ARCHIVE))
+
+
+def collect_evidence(job, sha, exit_code):
+    evidence = job / "evidence"
+    if evidence.is_symlink() or (evidence / "ut-python").is_symlink():
+        raise ValueError("unexpected evidence directory")
+    files = {}
+    read_evidence(evidence, files, EVIDENCE_FILES, MAX_EVIDENCE_FILE)
+    build, verify, offline, ctest = phase_outcomes(files, sha, exit_code)
+    if verify["status"] != "passed":
+        read_evidence(evidence, files, (f"{name}.log" for name in BUILD_STEPS + VERIFY_STEPS), MAX_FAILURE_LOG)
+        read_evidence(job, files, ("verify.log",), MAX_FAILURE_LOG)
+    return build, verify, offline, ctest, archive_evidence(job, files)
 
 
 def verify(source, scratch, job, lock):
@@ -200,7 +273,7 @@ def verify(source, scratch, job, lock):
             ["bash", "./verify.sh", "--profile", "core", "--preset", "tiantiyun",
              "-B", str(scratch / "build"), "--out", str(job / "evidence"), "-u", "3", "--", "-j", "4", "-r"],
             cwd=source, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, start_new_session=True,
-            pass_fds=(lock.fileno(),),
+            pass_fds=(lock.fileno(),), env=dict(os.environ, RPCBENCH_VERIFY_BUILD_FIRST="1"),
         )
         try:
             code = process.wait(timeout=600)
@@ -241,23 +314,22 @@ def run(state_dir, source_ref=APPROVED_PR_REF):
         checkout(source, bundle, request["sha"], source_ref)
         job.mkdir(mode=0o700)
         store_json(job / "request.json", request)
-        result = {key: request[key] for key in ("version", "request_id", "sha", "profile")}
-        result.update(status="failed", exit_code=1, offline_tests=0, ctest_passed=0, evidence_sha256=None)
+        result = {key: request[key] for key in ("request_id", "sha", "profile")}
         try:
             code = verify(source, scratch, job, lock)
         except OSError:
             print("could not start core verification", file=sys.stderr)
             code = 127
-        if code:
-            result["exit_code"] = code
-        else:
-            try:
-                offline, ctest, digest = collect_evidence(job, request["sha"])
-            except (ValueError, OSError, KeyError, TypeError, ElementTree.ParseError):
-                print("core result lacked valid evidence", file=sys.stderr)
-            else:
-                result.update(status="passed", exit_code=0, offline_tests=offline,
-                              ctest_passed=ctest, evidence_sha256=digest)
+        try:
+            build, verification, offline, ctest, digest = collect_evidence(job, request["sha"], code)
+        except (ValueError, OSError):
+            print("could not archive core evidence", file=sys.stderr)
+            build, verification = phase("error", code or 1), phase("skipped", None)
+            offline, ctest, digest = 0, 0, None
+        passed = build["status"] == verification["status"] == "passed"
+        result.update(version=2, status="passed" if passed else "failed", exit_code=0 if passed else code or 1,
+                      offline_tests=offline, ctest_passed=ctest, evidence_sha256=digest,
+                      phases={"build": build, "verify": verification})
         store_json(job / "receipt.json", result)
         return result
 
