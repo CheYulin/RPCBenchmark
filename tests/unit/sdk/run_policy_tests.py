@@ -10,8 +10,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 UNIT = ROOT / "tests/unit/sdk"
-PACED = ROOT / "repro/ds-latency30"
-FIXED = ROOT / "repro/fixed-owner-sdk-rpc"
+PACED = ROOT / "experiments/ds-latency30"
+FIXED = ROOT / "experiments/fixed-owner-sdk-rpc"
 
 
 def run(out, label, argv, timeout):

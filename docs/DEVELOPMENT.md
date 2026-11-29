@@ -20,9 +20,9 @@ python/rpcbench/
   validation/    结果与配置契约
   analysis/      离线解析、关联和视图
   observe/       观察器控制、生命周期和内核适配
-  build/         已锁定的源码与构建输入绑定
-experiments/     运行配置、环境预设、套件映射
-repro/           冻结实验闭包、绑定材料、历史结果
+  build/         构建入口、源码选择与 staging
+experiments/     运行配置、专项实验、环境预设与套件映射
+docs/benchmark/evidence/  历史实验的原始记录与汇总
 docs/reproduction/  按实验领域组织的复现指南
 tests/           unit、integration、support
 ```
@@ -33,7 +33,7 @@ C++ 热路径独立运行。Python 通过明确的 argv、进程信号、stdout/
 
 本仓 C/C++ 与 BPF C 使用 DataSystem 的 `.clang-format`。格式化命令、范围和命名约定见 [代码规范](CODE_STYLE.md)。
 
-构建入口 `./build.sh` 管理 CMake 配置及构建。CMake 和 Bazel 直接引用 `src/`、`tests/` 及 Python 包。验收入口 `./verify.sh` 先检查归档身份与链接，再执行构建、UT、ST 和正式矩阵。快速路径用 `./verify.sh --profile smoke`，核心构建与单元契约用 `--profile core`。[归档材料与复现指南](reproduction/README.md)
+构建入口 `./build.sh` 管理 CMake 配置及构建。CMake 和 Bazel 直接引用 `src/`、`tests/` 及 Python 包。验收入口 `./verify.sh` 先检查模块清单与测试注册，再执行构建、UT、ST 和正式矩阵。快速路径用 `./verify.sh --profile smoke`，核心构建与单元契约用 `--profile core`。[归档材料与复现指南](reproduction/README.md)
 
 | 层级 | 验证内容 | 结果解释 |
 |---|---|---|

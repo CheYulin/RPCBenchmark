@@ -29,8 +29,8 @@ def inventory(repo):
             module = '/'.join(path.relative_to(repo).parts[:2]); disposition = 'canonical-review-required'
         elif name.startswith('tests/'):
             module = 'tests'; disposition = 'test-purpose-and-registration-review-required'
-        elif name.startswith('repro/'):
-            module = domain or 'UNOWNED'; disposition = 'migrate-or-document-frozen-identity'
+        elif name.startswith('experiments/'):
+            module = domain or 'UNOWNED'; disposition = 'experiment-input-or-entry'
         elif name.startswith(('python/', 'tools/')):
             module = name.split('/')[0]; disposition = 'orchestration-review-required'
         else:

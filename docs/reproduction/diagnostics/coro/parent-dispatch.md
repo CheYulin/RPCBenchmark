@@ -25,7 +25,7 @@ Use the Linux dependencies and matching O2/C++20/PIC command from the
 a new directory:
 
 ```sh
-MODULE=$PWD/repro/coro-core-component
+MODULE=$PWD/experiments/coro-core-component
 EXPERIMENT=$MODULE/parent-dispatch
 DS_SOURCE=/path/to/matching-datasystem-source
 BUILD=/path/to/new-parent-experiment-build
@@ -33,18 +33,15 @@ python3 -B "$MODULE/stage_sources.py" --datasystem-source "$DS_SOURCE" \
   --core-compile-command /path/to/core-command.json --output "$BUILD"
 python3 -B - "$EXPERIMENT" "$BUILD" <<'PY'
 from pathlib import Path
-import hashlib,json,subprocess,sys
+import subprocess,sys
 experiment,build=map(Path,sys.argv[1:])
-ids=json.loads((experiment/'source-identities.json').read_text())
-def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
-if sha(build/'base-private-core.cpp') != ids['generated_base_core_sha256']:
-    raise SystemExit('generated base core mismatch')
-if sha(build/'coro_unary.h') != ids['external_DataSystem_header_sha256']:
-    raise SystemExit('DataSystem header mismatch')
-sources={name:(experiment/name).read_bytes() for name in ids['source_sha256']}
-if any(hashlib.sha256(data).hexdigest()!=ids['source_sha256'][name]
-       for name,data in sources.items()):
-    raise SystemExit('experiment source mismatch')
+root = experiment.parents[2]
+paths = [root/'src/execution/dispatch/parent_bthread_dispatcher.h',
+         root/'src/execution/dispatch/parent_bthread_dispatcher.cpp',
+         root/'src/transports/coro/diagnostics/core_parent_probe.cpp',
+         root/'tests/integration/execution/parent_bthread_dispatcher_test.cpp',
+         experiment/'base-to-parent-adapter.patch']
+sources = {path.name: path.read_bytes() for path in paths}
 destinations=[build/name for name in sources]+[build/'parent-adapter-core.cpp']
 if any(path.exists() or path.is_symlink() for path in destinations):
     raise SystemExit('experiment output already exists')
@@ -55,8 +52,6 @@ with target.open('xb') as stream:
     stream.write((build/'base-private-core.cpp').read_bytes())
 subprocess.run(['patch','--fuzz=0',str(target),'--input',
                 str(build/'base-to-parent-adapter.patch')],check=True)
-if sha(target) != ids['patched_parent_core_sha256']:
-    raise SystemExit('parent adapter mismatch')
 print('parent experiment staged; no compilation or runtime qualification')
 PY
 ```
@@ -121,7 +116,7 @@ last observer end; it does not establish equal offered load.
 
 ## Evidence and no-promotion decision
 
-[Source identities](../../../../repro/coro-core-component/parent-dispatch/source-identities.json)
+[Source identities](https://github.com/CheYulin/RPCBenchmark/blob/6b615b542b83397eb25548c844fe7eb5f270fec4/repro/coro-core-component/parent-dispatch/source-identities.json)
 records the exact source and private image hashes. The
 private helper's eleven intentional semantic RED cases and eleven GREEN cases
 are retained in archive `2b63d15d99eb9e3fd514feb63b628b0a445620026f5d6ab094c0929067a18cc3`.

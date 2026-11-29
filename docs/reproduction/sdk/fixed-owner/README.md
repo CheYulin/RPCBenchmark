@@ -18,16 +18,11 @@ never skipped, debt is never hidden by resetting the epoch, and every planned ID
 remains in the ledger even after a controlled abort. The full-capture profile uses
 ABI2, modulus 1, seed 17 and at most 16 sequential RPC spans per API.
 
-The shared `ds-latency30` helper remains unchanged. `build_local.py` verifies its
-three original source hashes, copies them into a new build directory, applies
-`capture_helper.patch` with system `patch` and requires exact resulting helper
-hashes. The C ABI is unchanged. `closed_loop_plan.h` is an exact snapshot of the
-finite diagnostic's histogram implementation; existing builders and targets are
-unaffected. [source-identities.json](../../../../repro/fixed-owner-sdk-rpc/source-identities.json) records the preserved source bytes.
+The builder copies the current capture client, ABI, workload and admission sources into a new directory and applies the fixed-owner patch there. The inputs and resulting binaries are recorded in the build receipt.
 
 ## Build and READY/GO
 
-From the repository root, change to `repro/fixed-owner-sdk-rpc/` for the build and validation commands on this page.
+From the repository root, change to `experiments/fixed-owner-sdk-rpc/` for the build and validation commands on this page.
 
 Linux, Python 3, a C++20 compiler, system `patch`, the real SDK DSO and its public
 headers are required. This builder creates formal and smoke binaries with
@@ -40,9 +35,7 @@ python3 build_local.py --sdk-dso /path/to/sdk/libdatasystem.so \
   --compiler c++ --library-dir /path/to/dependency/lib
 ```
 
-Repeat `--library-dir` for dependencies. The default helper base is the sibling
-`ds-latency30` directory; `--helper-base` accepts another directory only when its
-original hashes match. The output directory must be new. `build-result.json`
+Repeat `--library-dir` for dependencies. The default helper and ABI come from `src/capture/`. Use `--helper-base` to supply all three files from a custom directory with a compatible patch context. The output directory must be new. `build-result.json`
 records inputs, patch application, exact command arguments and binary hashes.
 
 The driver takes `get|set WORKER_PORT LOG_DIR OUTPUT_DIR`; its output directory

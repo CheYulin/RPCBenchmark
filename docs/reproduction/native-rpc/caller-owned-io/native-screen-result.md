@@ -4,7 +4,7 @@
 
 On 2026-11-11, C (shared-pool coroutine), S (shared-pool sync caller), and O (caller-owned io_context) used the same GNU11.5/C++20/O2/NDEBUG strict build, unchanged native Echo server, four server IO workers, four physical client cores and four physical server cores. Each fresh window used localhost TCP, 4 KiB payload, depth1, 1 s warmup and 3 s measurement. At c1 then c32, the fixed order was C/S/O/O/S/C, 12 windows total. Physical TCP connections equalled concurrency; full bytes and cohort/histogram accounting passed.
 
-There were **4,225,950 measured and 1,416,681 warmup successes**, 0 RPC errors and 0 mismatches. Frozen binary, seven-script package and private raw-archive hashes are in [native-screen-result.json](../../../../repro/caller-owned-io/native-screen-result.json). Raw private paths/PIDs/source packages are not published. C1 is diagnostic only. The distinct author/reviewer recomputation identities are recorded under `verification_provenance` in the JSON, with their respective SHA256 values; neither role overwrites the other artifact.
+There were **4,225,950 measured and 1,416,681 warmup successes**, 0 RPC errors and 0 mismatches. Frozen binary, seven-script package and private raw-archive hashes are in [native-screen-result.json](../../../../docs/benchmark/evidence/caller-owned-io/native-screen-result.json). Raw private paths/PIDs/source packages are not published. C1 is diagnostic only. The distinct author/reviewer recomputation identities are recorded under `verification_provenance` in the JSON, with their respective SHA256 values; neither role overwrites the other artifact.
 
 ## 2. Whole-client CPU and quality contract
 

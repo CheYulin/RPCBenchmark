@@ -7,7 +7,7 @@
 将对应源码解压后，在仓库根目录运行。工具链需支持 Linux C++20。
 
 ```bash
-CXX=g++-13 bash repro/run-coro-thread-probe.sh /path/to/yalantinglibs
+CXX=g++-13 bash tools/run-coro-thread-probe.sh /path/to/yalantinglibs
 ```
 
 每次运行启动一个独立进程，服务端在 loopback 上监听临时端口。服务端只有一个 I/O 线程，客户端有两条分别预热的 TCP 连接。慢 handler 通知控制线程自己已进入，然后等待信号量。另一条连接发出 fast 请求，控制线程观察最多 100 ms，再放行慢 handler。五组试验交替运行两种模式。

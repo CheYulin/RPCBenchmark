@@ -19,12 +19,12 @@
 在 Linux GCC 11 环境下，从仓库根目录执行。第一步创建新的构建目录，后两步复用该目录。
 
 ```bash
-python3 repro/native-write256/run_preflight.py --stage unit \
+python3 experiments/native-write256/run_preflight.py --stage unit \
   --archive /opt/rpc-framework-lab-tiantiyun-20261108/upstream/ylt-45c6463.tar.gz \
   --build-dir build-write256
-python3 repro/native-write256/run_preflight.py --stage native \
-  --build-dir build-write256 --entry repro/native-bulk-io/mixed_entry.cpp
-python3 repro/native-write256/mixed_smoke.py \
+python3 experiments/native-write256/run_preflight.py --stage native \
+  --build-dir build-write256 --entry experiments/native-bulk-io/mixed_entry.cpp
+python3 experiments/native-write256/mixed_smoke.py \
   --frozen build-write256/frozen --out build-write256/mixed-preflight
 ```
 
@@ -70,7 +70,7 @@ Mixed tiny 四个窗口的 reported P99 都是 4096 us 粗桶，不能据相同�
 不按 mixed 类别虚构 CPU 归属。原生 echo 的大 payload 双向传输和 inline handler 不能直接外推 DataSystem Get。
 
 工具与预声明方案保存在 stage 1 提交 `985b7aa4da7e73efc816b0cfdfa80f464ef24b89`。十个 frozen 源码输入
-逐个匹配该提交 blob；具体结果、逐窗数据摘要、预声明检查和 receipt/source-binding 见 [gate-result.json](../../../repro/native-write256/gate-result.json)。
+逐个匹配该提交 blob；具体结果、逐窗数据摘要、预声明检查和 receipt/source-binding 见 [gate-result.json](../../../docs/benchmark/evidence/native-write256/gate-result.json)。
 
 - 64K binary SHA256：`d06b135fd5e26e7b62f0823ecca2673d2c95b3a315daeacb2c64a1c1925bf42f`
 - 256K binary SHA256：`c2e4f49880e6486063e6a03e360bc4971ed704b819e938aed03bb4621c4ddb7d`

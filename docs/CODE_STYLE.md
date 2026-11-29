@@ -2,7 +2,7 @@
 
 ## C/C++ 格式
 
-仓库根目录的 [`.clang-format`](../.clang-format) 与 DataSystem 配置逐字一致。使用 4 空格缩进、120 列上限，函数定义的左花括号另起一行，指针和引用符号靠变量名。配置保留 `#include` 顺序。命令检查整个仓库内由 Git 跟踪的 C/C++ 普通文件，包含 `repro/` 中未冻结的源码、头文件、`.inc` 和 BPF C。历史实验锁定的原始字节另存为归档输入，沿用既有复现路径和 SHA-256。[复现材料](reproduction/README.md#源码与复现材料)
+仓库使用 DataSystem 的 [clang-format 配置](../.clang-format)，覆盖 Git 跟踪的 C/C++、头文件、包含片段和 BPF C。
 
 在仓库根目录执行。用 `clang-format` 23.1.5 验证过这套配置，命令通过 `PATH` 选择格式化工具。
 
@@ -11,7 +11,7 @@ bash tools/check_cpp_format.sh
 bash tools/check_cpp_format.sh --fix
 ```
 
-可用 `CLANG_FORMAT` 指定 `clang-format` 可执行文件。检查模式通过 `clang-format --dry-run --Werror` 报告格式问题并返回非零退出码。批量调整格式时单独提交，便于核对功能差异。复核冻结材料及锁定源码字节时，运行 `PYTHONPATH=python python3 -B -m rpcbench.build.check_reproduction --check-alias-bytes`。
+通过 `CLANG_FORMAT` 选择可执行文件。检查模式使用 `--dry-run --Werror`，格式不合规时返回非零。
 
 ## 编写与检视
 

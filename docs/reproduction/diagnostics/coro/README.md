@@ -1,13 +1,13 @@
 # DataSystem coro core 诊断
 
-这组实验使用内存 Echo 核对 DataSystem coro unary 的 owner、调度和生命周期。当前入口在 `repro/coro-core-component/`，原始说明、编译命令和结果保留在 [冻结记录](frozen/README.md)。
+这组实验使用内存 Echo 核对 DataSystem coro unary 的 owner、调度和生命周期。当前入口在 `experiments/coro-core-component/`，原始说明、编译命令和结果保留在 [冻结记录](frozen/README.md)。
 
 ## 按当前路径准备
 
-在 Linux 上从仓库根目录执行。使用匹配的 DataSystem 源码和实际编译命令记录，输出目录须是一个父目录已存在的新路径。依赖和输入哈希见 [实验设计](../../../../repro/coro-core-component/design.json) 与 [源码身份](../../../../repro/coro-core-component/source-identities.json)。
+在 Linux 上从仓库根目录执行。使用匹配的 DataSystem 源码和实际编译命令记录，输出目录须是一个父目录已存在的新路径。依赖和输入哈希见 [实验设计](../../../../experiments/coro-core-component/design.json) 与 [源码身份](https://github.com/CheYulin/RPCBenchmark/blob/6b615b542b83397eb25548c844fe7eb5f270fec4/repro/coro-core-component/source-identities.json)。
 
 ```sh
-MODULE="$PWD/repro/coro-core-component"
+MODULE="$PWD/experiments/coro-core-component"
 DS_SOURCE=/path/to/matching-datasystem-source
 BUILD=/path/to/new-component-build
 python3 -B "$MODULE/stage_sources.py" --datasystem-source "$DS_SOURCE" \

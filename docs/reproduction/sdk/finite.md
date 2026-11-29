@@ -10,7 +10,7 @@ There are 32 persistent caller threads and 64 keys, with 4 KiB values. Each call
 
 Every Get verifies all 4 KiB; every Set checks status. Set uses distinct seed, warmup and measurement values. Final reads check both written and untouched keys after capture disarm. This verifies final writes, not each individual overwrite. All API attempts, errors, byte mismatches and histogram counts remain explicit. Latencies have one-microsecond upper-bound bins through 8,192 microseconds and power-of-two upper bounds thereafter.
 
-IDs are `ordinal * 32 + caller`, unique within each phase. The unchanged helper in [the paced SDK sources](../../../repro/ds-latency30/) selects IDs with seed 17/modulus 512: 527 warmup and 3,065 measured APIs. The driver independently records all preselected APIs and errors into preallocated caller-owned ledgers. The decoder checks the complete selected set, actual Linux TIDs, timestamps, RPC ordinals, method counts, final seal and cumulative prefixes. Optional server metadata does not filter the main RPC population. Full API counts and sampled RPC counts have separate denominators. About 31 sampled points lie in each window's upper one percent; sampled RPC quantiles are diagnostic empirical estimates.
+IDs are `ordinal * 32 + caller`, unique within each phase. The unchanged helper in [the capture client](../../../src/capture/client/) selects IDs with seed 17/modulus 512: 527 warmup and 3,065 measured APIs. The driver independently records all preselected APIs and errors into preallocated caller-owned ledgers. The decoder checks the complete selected set, actual Linux TIDs, timestamps, RPC ordinals, method counts, final seal and cumulative prefixes. Optional server metadata does not filter the main RPC population. Full API counts and sampled RPC counts have separate denominators. About 31 sampled points lie in each window's upper one percent; sampled RPC quantiles are diagnostic empirical estimates.
 
 API service time includes capture Begin and ends when the SDK returns. Validation and End are excluded from that span; a separate observer-inclusive histogram includes both. QPS includes all work between the first API begin and last caller completion. CPU uses SDK plus Worker process ticks bracketing each complete phase, including barriers and background work, excluding between-phase dumps, final readback and shutdown. It is not pure RPC CPU. Caller first/last finish timestamps disclose taper.
 
@@ -18,7 +18,7 @@ The RPC boundary wraps the generated synchronous channel call. For coro_rpc it i
 
 ## Reproduction and safety checks
 
-From the repository root, change to `repro/finite-sdk-rpc-diagnostic/` for the commands and relative source names below. Set the SDK and output paths before running the build.
+From the repository root, change to `experiments/finite-sdk-rpc-diagnostic/` for the commands and relative source names below. Set the SDK and output paths before running the build.
 
 ```sh
 python3 build_local.py --sdk-dso "$MEASUREMENT_SDK" \
@@ -41,6 +41,6 @@ All four smoke cases and eight formal windows passed data-quality checks, includ
 
 The predeclared observer gate failed. Get off P99 was 1,051/754 microseconds, on 807/810; control drift was 28.26%, and the reverse directional pair regressed 7.43%. Set off P99 was 1,501/1,482, on 1,641/1,496; the first pair regressed 9.33%, CPU/success increased 3.54%, and QPS decreased 4.15%. Positive medians cannot waive individual pairs or drift. No BPF follow-up was entered under that plan.
 
-Uncalibrated sampled observations show Get server execution P99 about 15 microseconds versus RPC sample P99 799–1,005 microseconds; per-call mixed residual P99 was 786–987 microseconds. Set execution P99 was 441–465 microseconds, with mixed residual P99 1,260–1,491 microseconds. These identify a diagnostic direction outside the measured business span; they do not establish causality or a reliable overhead budget. [result.json](../../../repro/finite-sdk-rpc-diagnostic/result.json) retains all windows, denominators, failures and limitations. Numeric fractions are rounded to six decimals; full precision remains in the archive.
+Uncalibrated sampled observations show Get server execution P99 about 15 microseconds versus RPC sample P99 799–1,005 microseconds; per-call mixed residual P99 was 786–987 microseconds. Set execution P99 was 441–465 microseconds, with mixed residual P99 1,260–1,491 microseconds. These identify a diagnostic direction outside the measured business span; they do not establish causality or a reliable overhead budget. [result.json](../../../docs/benchmark/evidence/finite-sdk-rpc-diagnostic/result.json) retains all windows, denominators, failures and limitations. Numeric fractions are rounded to six decimals; full precision remains in the archive.
 
 There is no bRPC counterpart in this matrix. RPC P99 reduction of 30%, scheduled-arrival SDK E2E, mixed/peak/fault-memory behavior and full default/OFF build/CI gates remain unachieved or unverified. No new optimization is promoted into DataSystem.

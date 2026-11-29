@@ -58,4 +58,4 @@ bazel test --test_output=errors //:all
 
 tiantiyun 的编译器路径如果经过 ccache，可用 `--repo_env=CC=/usr/bin/gcc --repo_env=CXX=/usr/bin/g++ --action_env=CCACHE_DISABLE=1` 选择系统编译器。第二轮 Bazel 复验使用该设置。
 
-独立 IPC 构建仍可使用 `cmake -S repro/ipc -B build/ipc`。它与根目录 CMake 共享目标定义，接收 `BOOST_HEADERS`、`CPP_IPC_SOURCE`、`CPP_IPC_LIBRARY` 和 `CMAKE_PREFIX_PATH`。
+独立 IPC 构建仍可使用 `cmake -S experiments/ipc -B build/ipc`。它与根目录 CMake 共享目标定义，接收 `BOOST_HEADERS`、`CPP_IPC_SOURCE`、`CPP_IPC_LIBRARY` 和 `CMAKE_PREFIX_PATH`。

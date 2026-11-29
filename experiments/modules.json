@@ -6,9 +6,7 @@
     "docs/reproduction/README.md",
     "docs/reproduction/EXPERIMENTS.md",
     "docs/reproduction/MODULES-SNAPSHOT.md",
-    "experiments/modules.json",
-    "repro/README.md",
-    "repro/relocation.json"
+    "experiments/modules.json"
   ],
   "modules": [
     {
@@ -17,15 +15,14 @@
       "paths": [
         "docs/reproduction/native-rpc/pipeline.md",
         "tools/run_native_pipeline.py",
-        "repro/coro-thread-probe.cpp",
-        "repro/run-coro-thread-probe.sh",
-        "repro/caller-owned-io",
-        "repro/native-bulk-io",
-        "repro/native-write256",
-        "repro/native-singleflight",
-        "repro/native-buffered-singleflight",
-        "repro/native-idle-coalescing",
-        "repro/native-server-poll",
+        "src/runtime/diagnostics/coro-thread-probe.cpp",
+        "tools/run-coro-thread-probe.sh",
+        "experiments/native-bulk-io",
+        "experiments/native-write256",
+        "experiments/native-singleflight",
+        "experiments/native-buffered-singleflight",
+        "experiments/native-idle-coalescing",
+        "experiments/native-server-poll",
         "src",
         "src/benchmark",
         "src/execution",
@@ -42,7 +39,8 @@
         "tools/profile_one.sh",
         "tools/run-host.sh",
         "tools/run_matrix.py",
-        "tools/summarize.py"
+        "tools/summarize.py",
+        "docs/benchmark/evidence/caller-owned-io"
       ],
       "docs": [
         "docs/reproduction/native-rpc/pipeline.md",
@@ -74,7 +72,7 @@
         },
         {
           "id": "bulk-validator",
-          "path": "repro/native-bulk-io",
+          "path": "experiments/native-bulk-io",
           "pattern": "validator_test.py",
           "pythonpath": [],
           "requires": [],
@@ -200,10 +198,10 @@
           "level": "UT",
           "sources": [
             "tests/coro_write_chunk_test.cpp",
-            "repro/native-singleflight/singleflight_test.cpp",
-            "repro/native-buffered-singleflight/singleflight_test.cpp",
-            "repro/native-idle-coalescing/idle_timer_test.cpp",
-            "repro/native-server-poll/native_poll_pool_test.cpp"
+            "experiments/native-singleflight/singleflight_test.cpp",
+            "experiments/native-buffered-singleflight/singleflight_test.cpp",
+            "experiments/native-idle-coalescing/idle_timer_test.cpp",
+            "experiments/native-server-poll/native_poll_pool_test.cpp"
           ],
           "purpose": "验证冻结写分块、单飞、idle 定时器及轮询归属实验的组件契约。",
           "command": "按各实验 README 的构建命令使用相应冻结 patch 和 include tree",
@@ -214,7 +212,7 @@
           "id": "native-idle-close",
           "level": "ST",
           "sources": [
-            "repro/native-idle-coalescing/rpc_lifecycle_test.cpp"
+            "experiments/native-idle-coalescing/rpc_lifecycle_test.cpp"
           ],
           "purpose": "验证冻结的 idle coalescing 在真实回环请求、连接 churn、handler 与关闭时序下的行为。",
           "command": "按 docs/reproduction/native-rpc/idle-coalescing.md 执行",
@@ -227,15 +225,16 @@
       "id": "sdk-workloads",
       "title": "SDK 负载、到达策略与数据验收",
       "paths": [
-        "repro/ds-latency30",
-        "repro/finite-sdk-rpc-diagnostic",
-        "repro/fixed-owner-sdk-rpc",
+        "experiments/ds-latency30",
+        "experiments/finite-sdk-rpc-diagnostic",
+        "experiments/fixed-owner-sdk-rpc",
         "src/workload/sdk",
         "src/execution/admission",
         "python/rpcbench/validation/sdk",
         "python/rpcbench/build",
         "python/rpcbench/workload",
-        "tests/unit/sdk"
+        "tests/unit/sdk",
+        "tests/unit/sdk/provider-contracts"
       ],
       "docs": [
         "docs/reproduction/sdk/paced/README.md",
@@ -256,10 +255,11 @@
       "offline_suites": [
         {
           "id": "finite-contracts",
-          "path": "repro/finite-sdk-rpc-diagnostic",
+          "path": "tests/unit/sdk/finite",
           "pattern": "test_*.py",
           "pythonpath": [
-            "python"
+            "python",
+            "experiments/finite-sdk-rpc-diagnostic"
           ],
           "requires": [],
           "timeout_seconds": 180,
@@ -268,10 +268,12 @@
         },
         {
           "id": "fixed32-contracts",
-          "path": "repro/fixed-owner-sdk-rpc",
+          "path": "tests/unit/sdk/fixed",
           "pattern": "test_*.py",
           "pythonpath": [
-            "python"
+            "python",
+            "experiments/fixed-owner-sdk-rpc",
+            "tests/support/sdk/fixed"
           ],
           "requires": [
             "patch"
@@ -282,10 +284,14 @@
         },
         {
           "id": "owner8-contracts",
-          "path": "repro/fixed-owner-sdk-rpc/owner8",
+          "path": "tests/unit/sdk/owner8",
           "pattern": "test_*.py",
           "pythonpath": [
-            "repro/fixed-owner-sdk-rpc"
+            "experiments/fixed-owner-sdk-rpc",
+            "experiments/fixed-owner-sdk-rpc/owner8",
+            "tests/unit/sdk/fixed",
+            "tests/support/sdk/owner8",
+            "tests/support/sdk/fixed"
           ],
           "requires": [
             "patch"
@@ -296,11 +302,15 @@
         },
         {
           "id": "queued-contracts",
-          "path": "repro/fixed-owner-sdk-rpc/owner8/queued",
+          "path": "tests/unit/sdk/queued",
           "pattern": "test_*.py",
           "pythonpath": [
             "python",
-            "repro/fixed-owner-sdk-rpc"
+            "experiments/fixed-owner-sdk-rpc",
+            "experiments/fixed-owner-sdk-rpc/owner8/queued",
+            "tests/unit/sdk/fixed",
+            "tests/support/sdk/queued",
+            "tests/support/sdk/fixed"
           ],
           "requires": [
             "patch"
@@ -317,7 +327,7 @@
           "requires": [],
           "timeout_seconds": 180,
           "level": "UT",
-          "purpose": "验证源码摘要不匹配和 staging 期间的源码变化会被拒绝。"
+          "purpose": "验证 staging 接受当前源码、拒绝路径越界，并检测构建期间的输入变化。"
         }
       ],
       "depends_on": [
@@ -365,12 +375,13 @@
           "id": "sdk-legacy-guards",
           "level": "UT",
           "sources": [
-            "repro/ds-latency30/selection_test.cpp",
-            "repro/fixed-owner-sdk-rpc/tests/unit/arrival_loop_test.cpp",
-            "repro/fixed-owner-sdk-rpc/tests/unit/end_boundary_test.cpp",
-            "repro/fixed-owner-sdk-rpc/tests/unit/mode_snapshot_test.cpp",
-            "repro/fixed-owner-sdk-rpc/tests/unit/plan_test.cpp",
-            "repro/fixed-owner-sdk-rpc/tests/unit/session_test.cpp"
+            "experiments/ds-latency30/selection_test.cpp",
+            "tests/unit/sdk/provider-contracts/arrival_loop_test.cpp",
+            "tests/unit/sdk/provider-contracts/end_boundary_test.cpp",
+            "tests/unit/sdk/provider-contracts/mode_snapshot_test.cpp",
+            "tests/unit/sdk/provider-contracts/plan_test.cpp",
+            "tests/unit/sdk/provider-contracts/session_test.cpp",
+            "tests/unit/sdk/provider-contracts/provider/anchor.cpp"
           ],
           "purpose": "验证冻结 selection 与 fixed-owner 的 deadline、mode、plan 和 session 契约。",
           "command": "按 docs/reproduction/observability/capture/paced-sdk.md 和 docs/reproduction/sdk/fixed-owner/unit-tests.md 分别构建执行",
@@ -392,11 +403,7 @@
       "id": "capture",
       "title": "采集 ABI、核心和客户端 helper",
       "paths": [
-        "repro/ds-rpc-capture",
-        "repro/ds-latency30/capture_abi.h",
-        "repro/ds-latency30/capture_helper.cpp",
-        "repro/ds-latency30/capture_helper.h",
-        "repro/ds-latency30/capture_observe.h",
+        "experiments/ds-rpc-capture",
         "docs/reproduction/observability/capture/paced-sdk.md",
         "src/capture",
         "tests/unit/capture",
@@ -452,10 +459,10 @@
       "id": "observability",
       "title": "离线分析、调度观察与实验埋点",
       "paths": [
-        "repro/ds-rpc-capture/observe-pod",
-        "repro/sampled-api-scheduler",
-        "repro/fixed-owner-sdk-rpc/full-sched-get",
-        "repro/server-request-markers",
+        "experiments/ds-rpc-capture/observe-pod",
+        "experiments/sampled-api-scheduler",
+        "experiments/fixed-owner-sdk-rpc/full-sched-get",
+        "experiments/server-request-markers",
         "python/rpcbench/analysis",
         "python/rpcbench/observe",
         "src/reporting/diagnostics",
@@ -552,7 +559,7 @@
           "id": "pod-and-scheduler-live",
           "level": "ST",
           "sources": [
-            "repro/ds-rpc-capture/observe-pod/fixture.cpp"
+            "experiments/ds-rpc-capture/observe-pod/fixture.cpp"
           ],
           "purpose": "真实挂载 POD 与调度观察器，核对符号绑定、选样、丢失计数、退出前解绑和资源收尾。",
           "command": "按 docs/reproduction/observability/capture/pod.md 和 docs/reproduction/observability/sampled-scheduler.md 执行 live fixture",
@@ -565,8 +572,8 @@
       "id": "core-diagnostics",
       "title": "DataSystem coro core 与 bthread 诊断",
       "paths": [
-        "repro/coro-core-component",
-        "repro/bthread-init-order",
+        "experiments/coro-core-component",
+        "experiments/bthread-init-order",
         "src/transports/coro/diagnostics",
         "src/runtime/diagnostics",
         "src/execution/dispatch",
@@ -597,8 +604,8 @@
           "id": "frozen-core-input",
           "level": "UT",
           "sources": [
-            "repro/coro-core-component/test_generate_core_variants.py",
-            "repro/coro-core-component/manual_cli_config.py"
+            "experiments/coro-core-component/test_generate_core_variants.py",
+            "experiments/coro-core-component/manual_cli_config.py"
           ],
           "purpose": "锁定源码摘要，验证生成的实验变体及命令行边界。",
           "command": "按 docs/reproduction/diagnostics/coro/README.md 的组件验证入口执行",
@@ -623,7 +630,7 @@
       "id": "ipc",
       "title": "本地 IPC 传输、等待策略和历史报告",
       "paths": [
-        "repro/ipc",
+        "experiments/ipc",
         "src/transports/ipc",
         "tests/integration/ipc",
         "tools/summarize_ipc_campaign.py",
@@ -671,7 +678,7 @@
       "id": "evidence",
       "title": "历史业务性能实验记录",
       "paths": [
-        "repro/datasystem-capacity-20261116"
+        "docs/benchmark/evidence/datasystem-capacity-20261116"
       ],
       "docs": [
         "docs/reproduction/capacity/datasystem-20261116.md"
@@ -688,7 +695,6 @@
       "title": "配置、验证编排与报告",
       "paths": [
         "bench.py",
-        "repro/frozen-sources",
         "python/rpcbench/benchmark",
         "experiments",
         "tests",
@@ -782,8 +788,8 @@
     }
   ],
   "manual_python_tests": [
-    "repro/coro-core-component/test_generate_core_variants.py",
-    "repro/coro-core-component/manual_cli_config.py"
+    "experiments/coro-core-component/test_generate_core_variants.py",
+    "experiments/coro-core-component/manual_cli_config.py"
   ],
   "manual_policy": "Offline runs schedule only offline_suites. C++ UT, actual endpoints, BPF, SDK/Worker and performance remain explicit external validation. Entries are test intent and never constitute successful execution.",
   "compatibility_tests": {
@@ -794,14 +800,6 @@
     "tests/pipeline_counters_test.py": "tests/unit/validation/pipeline_counters_test.py",
     "tests/pipeline_lifecycle.py": "tests/integration/rpc/pipeline_lifecycle.py",
     "tests/pipeline_smoke.py": "tests/integration/rpc/pipeline_smoke.py",
-    "tests/smoke.py": "tests/integration/rpc/smoke.py",
-    "repro/ds-latency30/pacer_test.cpp": "tests/unit/sdk/paced/pacer_test.cpp",
-    "repro/ds-latency30/planner_contract_test.cpp": "tests/unit/sdk/paced/planner_contract_test.cpp",
-    "repro/ds-latency30/priming_gate_test.cpp": "tests/unit/sdk/paced/priming_gate_test.cpp",
-    "repro/fixed-owner-sdk-rpc/bounded_admission_test.cpp": "tests/unit/sdk/fixed/bounded_admission_test.cpp",
-    "repro/fixed-owner-sdk-rpc/owner8/owner8_profile_test.cpp": "tests/unit/sdk/owner8/owner8_profile_test.cpp",
-    "repro/fixed-owner-sdk-rpc/owner8/queued/owner8_queued_admission_test.cpp": "tests/unit/sdk/queued/owner8_queued_admission_test.cpp",
-    "repro/coro-core-component/parent-dispatch/parent_bthread_dispatcher_test.cpp": "tests/integration/execution/parent_bthread_dispatcher_test.cpp",
-    "repro/coro-core-component/native-notify/native_bthread_notify_batch_test.cpp": "tests/integration/execution/native_bthread_notify_batch_test.cpp"
+    "tests/smoke.py": "tests/integration/rpc/smoke.py"
   }
 }

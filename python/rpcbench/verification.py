@@ -179,10 +179,8 @@ def verify(args, build_args):
     try:
         catalog = run.step("catalog", "Check source layout and registered suite paths",
                            [python_executable, "-B", module_checker, "check", "--require-workspace"])
-        reproduction = run.step("reproduction", "Verify archived source, patch and link identities",
-                                [python_executable, "-B", "-m", "rpcbench.build.check_reproduction"])
-        if not (catalog and reproduction):
-            run.finish("failed", "Source layout or reproduction identities failed validation.")
+        if not catalog:
+            run.finish("failed", "Module catalog validation failed.")
             return 1
         if args.preset:
             build_args = ["--preset", args.preset, *build_args]

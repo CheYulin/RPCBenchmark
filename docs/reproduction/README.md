@@ -13,18 +13,19 @@
 | 组件诊断 | coro core、bthread 通知与线程位置 | [coro core](diagnostics/coro/README.md) · [parent dispatch](diagnostics/coro/parent-dispatch.md) · [native notify](diagnostics/coro/native-notify/README.md) · [通知组件回环](diagnostics/coro/native-notify/component.md) · [bthread 初始化](diagnostics/bthread-init-order.md) · [线程位置探针](diagnostics/coro-thread-probe.md) |
 | 业务容量 | 实际 DataSystem Get/Set 的容量与尾延迟 | [2026-11-16 容量实验](capacity/datasystem-20261116.md) |
 
-## 源码与复现材料
+## 源码、用例与历史记录
 
-根 CMake 和 Bazel 直接引用 `src/` 的实现和 `tests/` 的用例。冻结输入、补丁、专用脚本和原始证据保存在 `repro/`。历史实验锁定的 C/C++ 字节保存在 `repro/frozen-sources/`，文件名为 SHA-256。旧路径链接到对应的归档对象，SDK staging 和组件构建可以继续通过旧文件名读取原始字节。维护中的 C/C++ 使用 [统一格式检查](../CODE_STYLE.md)，`verify.sh` 在构建前另外校验归档字节和链接目标。[模块归属与验证](../DEVELOPMENT.md) · [源码及文档迁移映射](../../repro/relocation.json)
-
-运行旧实验时，先用迁移映射定位输入，再按指南指定的目录运行命令。旧路径 `supplemental/<实验>/<文件>` 通常先映射到 `repro/<实验>/<文件>`。文档的新路径见 `documentation_paths`，特殊执行入口见 `active_entrypoints`，已移除的转发路径在 `retired_paths` 指向规范源码。需要原路径和字节时，按历史回执的源版本检出；本次清理前的完整目录在提交 `d84f09f`。
-
-| 旧入口 | 当前入口 |
+| 用途 | 位置 |
 |---|---|
-| `supplemental/modules.json` | `experiments/modules.json` |
-| `supplemental/run-native-pipeline.py` | `tools/run_native_pipeline.py` |
-| `supplemental/ipc/CMakeLists.txt` | 根 `build.sh` 或独立 `cmake -S repro/ipc -B build/ipc` |
-| `supplemental/ipc/build.sh` | `repro/ipc/build.sh` |
-| `supplemental/ipc/build-rpc-v2.sh` | `repro/ipc/build-rpc-v2.sh` |
+| RPC/IPC、SDK 实现与采集 ABI | [src](../../src/) |
+| 单元契约、SDK 策略与真实进程验证 | [tests](../../tests/) |
+| 公共配置与专项实验的脚本、输入和补丁 | [experiments](../../experiments/) |
+| 历史测量、失败样本和图表汇总 | [按实验分组的证据](../benchmark/evidence/) |
 
-重新运行时，为构建、运行和图表各自保存新回执。只复算历史数据时选用对应的解析器和归档结果。[验收与性能报告](../benchmark/repro-layout-20261125/REPORT.md) · [早期实验索引](EXPERIMENTS.md) · [第一轮模块审阅快照](MODULES-SNAPSHOT.md)
+从当前 checkout 运行时，SDK 构建器读取当前源码。通用验收使用 `./verify.sh --profile smoke --preset tiantiyun`。历史报告中的路径、参数和命令对应各自的 Git 提交。需要旧目录完整布局时，可从仓库根目录创建独立工作树。
+
+```bash
+git worktree add --detach ../rpcbenchmark-historical 6b615b5
+```
+
+[早期实验索引](EXPERIMENTS.md) · [验收与性能报告](../benchmark/repro-layout-20261125/REPORT.md)

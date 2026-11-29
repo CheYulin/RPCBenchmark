@@ -2,7 +2,7 @@
 import hashlib
 from pathlib import Path
 
-SOURCE_ROOTS = ('src', 'python', 'tests', 'tools', 'experiments', 'repro', 'cmake')
+SOURCE_ROOTS = ('src', 'python', 'tests', 'tools', 'experiments', 'cmake')
 
 
 def source_snapshot(repo):

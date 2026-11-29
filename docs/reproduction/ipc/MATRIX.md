@@ -1,6 +1,6 @@
 # 五库完整 Echo：payload、并发与开销
 
-正式结果见 [在线交互报告](https://yche.me/perf/ipc-rpc-comparison-20261111/index.html) 和 [聚合证据](../../../repro/ipc/evidence/matrix-v3/summary.json)。
+正式结果见 [在线交互报告](https://yche.me/perf/ipc-rpc-comparison-20261111/index.html) 和 [聚合证据](../../../docs/benchmark/evidence/ipc/matrix-v3/summary.json)。
 
 最终 v3：**300 轮、265,321,137 次成功回显、0 请求错误及数据不一致**。远端聚合与本地重新聚合逐字节一致；结束后本轮 namespace 的 cgroup 与共享内存名称均为 0。
 
@@ -28,9 +28,9 @@
 在实验机的仓库根目录复现。依赖绝对路径沿用实验机布局：
 
 ```bash
-bash repro/ipc/build-iceoryx2.sh
-bash repro/ipc/build-rpc-v2.sh "$PWD/build-rpc-v2"
-cmake -S repro/ipc -B build-concurrent -DCMAKE_BUILD_TYPE=Release \
+bash experiments/ipc/build-iceoryx2.sh
+bash experiments/ipc/build-rpc-v2.sh "$PWD/build-rpc-v2"
+cmake -S experiments/ipc -B build-concurrent -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_PREFIX_PATH=/home/cache/rpc-ipc-iceoryx2-20261111/install \
   -DBOOST_HEADERS=/opt/rpc-ipc-validation-20261111/deps/boost_1_87_0 \
   -DCPP_IPC_SOURCE=/opt/rpc-ipc-validation-20261111/deps/cpp-ipc-2e28547cd32b22c2e1f2c85d22d0882810838503 \
@@ -38,8 +38,8 @@ cmake -S repro/ipc -B build-concurrent -DCMAKE_BUILD_TYPE=Release \
 cmake --build build-concurrent -j4
 PYTHONPATH=python python3 -m rpcbench.runners.ipc.concurrency --rpc-bin "$PWD/build-rpc-v2" \
   --ipc-bin "$PWD/build-concurrent" --output results/new-matrix --seconds 2 --repeats 3
-python3 repro/ipc/aggregate_matrix.py results/new-matrix summary.json
-python3 repro/ipc/plot_matrix.py summary.json exported-plots
+python3 experiments/ipc/aggregate_matrix.py results/new-matrix summary.json
+python3 experiments/ipc/plot_matrix.py summary.json exported-plots
 ```
 
 默认路径可用 `RPCBENCH_LEGACY_RPC_ROOT` 和 `RPCBENCH_LEGACY_RPC_HEADERS` 指向内容相同的已准备闭包。输出目录必须新建。RPC 构建脚本复用 `/opt/rpc-framework-lab-tiantiyun-20261108` 的固定 libbrpc/protobuf 和 `/home/cache/rpc-ipc-iceoryx2-20261111/rpc-deps` 的固定源码头文件；不是独立下载器。Boost/cpp-ipc 依赖准备见 [IPC 指南](README.md)。实验机 cgroup v2 需可创建子组；其他机器必须重选核列表。输出目录须不存在，避免覆盖原始证据。

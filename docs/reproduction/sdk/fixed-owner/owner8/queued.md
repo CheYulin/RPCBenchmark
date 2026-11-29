@@ -10,7 +10,7 @@ The key trace remains global-ID based: Get uses `(id/32 + id%32)%64`, Set uses `
 
 ## Build and READY/GO
 
-On Linux, start at the repository root and change to `repro/fixed-owner-sdk-rpc/owner8/queued/` for the commands on this page. Set the SDK DSO, public header, compiler, dependency and fresh output paths before running the build.
+On Linux, start at the repository root and change to `experiments/fixed-owner-sdk-rpc/owner8/queued/` for the commands on this page. Set the SDK DSO, public header, compiler, dependency and fresh output paths before running the build.
 
 ```sh
 python3 build_queued.py --sdk-dso "$SDK_DSO" --sdk-include "$SDK_HEADERS" \
@@ -44,4 +44,4 @@ Use `validate_owner8_queued_case.validate_case` with explicit expected SDK path/
 
 A complete queued dataset can guide a later optimization; it cannot qualify an old strict failure or prove a production benefit. Capture overhead has not been qualified for this protocol. A campaign must predeclare all windows and report both Get and Set, including negative results, without replacement: smoke correctness failure prevents formal work; formal data failures remain explicit; source, identity or cleanup failures stop execution. Numerical Get rejection does not justify skipping Set.
 
-Selecting the parent strict entry restores the original profile. This directory changes neither DataSystem code nor wire format, bRPC defaults, the shared capture ABI, resource admission, or the old validators. See [source-identities.json](../../../../../repro/fixed-owner-sdk-rpc/owner8/queued/source-identities.json) for source pins and [design-evidence.json](../../../../../repro/fixed-owner-sdk-rpc/owner8/queued/design-evidence.json) for the evidence boundary.
+Selecting the parent strict entry restores the original profile. This directory changes neither DataSystem code nor wire format, bRPC defaults, the shared capture ABI, resource admission, or the old validators. See [source-identities.json](https://github.com/CheYulin/RPCBenchmark/blob/6b615b542b83397eb25548c844fe7eb5f270fec4/repro/fixed-owner-sdk-rpc/owner8/queued/source-identities.json) for source pins and [design-evidence.json](../../../../../docs/benchmark/evidence/fixed-owner-sdk-rpc/owner8/queued/design-evidence.json) for the evidence boundary.

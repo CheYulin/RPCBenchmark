@@ -33,7 +33,7 @@ directional, median and control-drift gates remain required.
 
 ## Build the separate drivers
 
-From the repository root, change to `repro/fixed-owner-sdk-rpc/` for the build and validation commands. Supply the real SDK, its public headers and dependency directories.
+From the repository root, change to `experiments/fixed-owner-sdk-rpc/` for the build and validation commands. Supply the real SDK, its public headers and dependency directories.
 
 ```sh
 python3 build_local.py --admission-profile bounded-v1 \
@@ -43,7 +43,7 @@ python3 build_local.py --admission-profile bounded-v1 \
 ```
 
 Repeat `--library-dir` when needed. Output must be new. The builder reuses the
-same pinned capture-helper patch, ABI2, fixed-owner plan and arrival loop. It
+same capture-helper patch, ABI2, fixed-owner plan and arrival loop. It
 links only the chosen driver, plan and patched capture helper against the supplied
 SDK; no unit anchor, fake SDK or provider is linked. Formal and smoke images are
 `bounded-owner-sdk` and `bounded-owner-sdk-smoke`. C++20, O2, PIC and PIE settings,
@@ -77,7 +77,7 @@ cases without an SDK. Python builder tests stage sources and mock compiler outpu
 they never compile C++ or run an SDK. The 20 numeric and five READY tests use
 synthetic records, including the existing public strict fixtures; they contain
 no private archive dependency. Their two fixture adaptations are recorded in
-[bounded-source-identities.json](../../../../repro/fixed-owner-sdk-rpc/bounded-source-identities.json).
+[bounded-source-identities.json](https://github.com/CheYulin/RPCBenchmark/blob/6b615b542b83397eb25548c844fe7eb5f270fec4/repro/fixed-owner-sdk-rpc/bounded-source-identities.json).
 
 Actual drivers use the existing [READY/GO launch contract](README.md#build-and-readygo):
 configure the SDK/Worker, backend and capture environment, verify the owned cold

@@ -10,7 +10,7 @@
 
 ```bash
 # 沿用已配置依赖的 CMake cache
-cmake -S repro/ipc -B build-concurrent
+cmake -S experiments/ipc -B build-concurrent
 cmake --build build-concurrent --target ipc-boost-blocking ipc-iox-blocking -j4
 ```
 
@@ -66,7 +66,7 @@ python3 tools/run_ipc_blocking.py --ipc-bin "$PWD/build-concurrent" \
   --output results/blocking-paced --profile paced --payloads 64 --concurrencies 1,128 --repeats 3 --seconds 10
 python3 tools/run_ipc_blocking.py --ipc-bin "$PWD/build-concurrent" \
   --output results/blocking-burst --profile burst --payloads 64 --concurrencies 128 --repeats 3 --seconds 3
-python3 repro/ipc/aggregate_blocking.py results results/blocking-summary.json
+python3 experiments/ipc/aggregate_blocking.py results results/blocking-summary.json
 ```
 
 独立正确性检查覆盖空闲 server SIGTERM、worker 唤醒、完整退出和同 namespace 清理重建。预热排空后 SIGSTOP server，验证 300 ms 请求超时并恢复 server 正常清理。历史通知竞态验证另用 200 µs 数据到通知延迟运行两库 C1/C128 四轮。故意延迟和故障轮不进入性能曲线。
@@ -81,7 +81,7 @@ RTT 从实际发送到全量校验，不包含发送前的节拍调度延误。P
 
 这是新增、可复现的等待适配器，不是生产 RPC 完整性声明。仍为单 client/server 进程、每 lane 独立服务；未验证多进程共享服务路由、动态扩缩容、长时负载、慢消费者/满队列、持非 robust 锁时进程死亡、任意时刻崩溃恢复和混合自旋策略。Boost 的绝对等待依赖 system_clock，系统时钟跳变另待验证。iceoryx2 128 lane 的端点析构可能明显长于 worker 唤醒。
 
-最终证据目录：实验机 `/opt/rpc-ipc-validation-20261111/blocking-v2/`。此前根目录 `blocking-idle`、`blocking-paced` 等为定时修正前探索，不进入新报告。[正式聚合、版本和功能检查](../../../repro/ipc/evidence/blocking/)
+最终证据目录：实验机 `/opt/rpc-ipc-validation-20261111/blocking-v2/`。此前根目录 `blocking-idle`、`blocking-paced` 等为定时修正前探索，不进入新报告。[正式聚合、版本和功能检查](../../../docs/benchmark/evidence/ipc/blocking/)
 
 ## 已确认结果（2026-11-11）
 
@@ -101,6 +101,6 @@ python3 tools/run_ipc_blocking.py --ipc-bin "$PWD/build-concurrent" \
 
 每端 1 个 worker 是双方合计 2 个忙轮询线程，另有各 1 个控制主线程。CPU 亲和范围沿用原测试，线程可在允许的同 NUMA CPU 上调度；没有声称物理核独占。新增 120 轮使用相同二进制，旧 240 轮数据独立保留。
 
-单线程正式结果：120 轮、73,366,899 次正确回显、0 错误。64 B、C128、1000 Echo/s，Boost P99/P999 11/17 µs、CPU 1.994 核；iceoryx2 30/38 µs、1.993 核（三轮中位数）。C128 突发场景单线程 P99 62/286 µs，比4T阻塞的53/222 µs更高，吞吐也更低；不能把低请求率结果推广到所有负载。另有 `--workers 2` 两库功能检查。网页原9图已扩展为6组系列，原始240轮summary及旧图保留。[单线程证据](../../../repro/ipc/evidence/single-poll/)
+单线程正式结果：120 轮、73,366,899 次正确回显、0 错误。64 B、C128、1000 Echo/s，Boost P99/P999 11/17 µs、CPU 1.994 核；iceoryx2 30/38 µs、1.993 核（三轮中位数）。C128 突发场景单线程 P99 62/286 µs，比4T阻塞的53/222 µs更高，吞吐也更低；不能把低请求率结果推广到所有负载。另有 `--workers 2` 两库功能检查。网页原9图已扩展为6组系列，原始240轮summary及旧图保留。[单线程证据](../../../docs/benchmark/evidence/ipc/single-poll/)
 
 新增空转退让试验见 [ADAPTIVE.md](ADAPTIVE.md)：可配置短休眠与timer slack，并补测包含发送迟到的尾延迟，原默认不变。

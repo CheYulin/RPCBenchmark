@@ -137,8 +137,8 @@ expiry/errors/late success, drain/pending conservation and pooled statistics wit
 Use the repository root as the working directory for both blocks. Set the SDK paths and `EVIDENCE` to absolute paths, with an existing evidence parent. Use the authorized non-timing build slot.
 
 ```sh
-CXX=g++ python3 repro/ds-latency30/run_fake_clock_tests.py --out "$EVIDENCE/pacer-tests"
-CXX=g++ python3 repro/ds-latency30/build_sdk_driver.py \
+CXX=g++ python3 experiments/ds-latency30/run_fake_clock_tests.py --out "$EVIDENCE/pacer-tests"
+CXX=g++ python3 experiments/ds-latency30/build_sdk_driver.py \
   --sdk-include "$SDK_INCLUDE" --sdk-lib "$SDK_LIBRARY" --out "$EVIDENCE/paced-sdk-build"
 ```
 

@@ -21,12 +21,12 @@ class ModuleCatalogTest(unittest.TestCase):
         self.data = {'schema_version': 1, 'index_files': [], 'manual_python_tests': [], 'modules': []}
 
     def module(self, name, source='import unittest\nclass Test(unittest.TestCase):\n def test_ok(self): self.assertTrue(True)\n'):
-        folder = self.repo / 'repro' / name
+        folder = self.repo / 'experiments' / name
         folder.mkdir(parents=True)
         (folder / 'test_contract.py').write_text(source)
-        module = {'id': name, 'title': name, 'availability': 'main', 'paths': [f'repro/{name}'],
+        module = {'id': name, 'title': name, 'availability': 'main', 'paths': [f'experiments/{name}'],
                   'docs': [], 'profiles': [], 'depends_on': [], 'offline_suites': [
-                      {'id': name, 'path': f'repro/{name}', 'pattern': 'test_*.py',
+                      {'id': name, 'path': f'experiments/{name}', 'pattern': 'test_*.py',
                        'pythonpath': [], 'requires': [], 'timeout_seconds': 5}]}
         self.data['modules'].append(module)
         return module
@@ -40,12 +40,12 @@ class ModuleCatalogTest(unittest.TestCase):
     def test_nested_ownership_and_coverage(self):
         parent = self.module('parent')
         nested = self.module('parent/nested')
-        self.assertEqual(owner(self.data, 'repro/parent/nested/impl.py'), nested['id'])
-        self.assertEqual(owner(self.data, 'repro/parent/impl.py'), parent['id'])
-        (self.repo / 'repro/unknown.cpp').write_text('')
-        self.assertEqual(inventory(self.data, self.repo)['unowned_files'], ['repro/unknown.cpp'])
+        self.assertEqual(owner(self.data, 'experiments/parent/nested/impl.py'), nested['id'])
+        self.assertEqual(owner(self.data, 'experiments/parent/impl.py'), parent['id'])
+        (self.repo / 'experiments/unknown.cpp').write_text('')
+        self.assertEqual(inventory(self.data, self.repo)['unowned_files'], ['experiments/unknown.cpp'])
         parent['offline_suites'] = []
-        self.assertEqual(inventory(self.data, self.repo)['unregistered_python_tests'], ['repro/parent/test_contract.py'])
+        self.assertEqual(inventory(self.data, self.repo)['unregistered_python_tests'], ['experiments/parent/test_contract.py'])
 
     def test_invalid_graph_and_paths(self):
         module = self.module('one')
@@ -64,7 +64,7 @@ class ModuleCatalogTest(unittest.TestCase):
     def test_process_isolation_for_same_module_names(self):
         for name, value in [('first', 1), ('second', 2)]:
             self.module(name, f'import unittest, helper\nclass T(unittest.TestCase):\n def test_value(self): self.assertEqual(helper.VALUE, {value})\n')
-            (self.repo / 'repro' / name / 'helper.py').write_text(f'VALUE = {value}\n')
+            (self.repo / 'experiments' / name / 'helper.py').write_text(f'VALUE = {value}\n')
         code, result = self.execute()
         self.assertEqual(code, 0)
         self.assertEqual(result['tests'], 2)
@@ -121,7 +121,7 @@ class ModuleCatalogTest(unittest.TestCase):
         first['offline_suites'][0]['purpose'] = 'Exercise explicit selection and report metadata.'
         first['external_suites'] = [{
             'id': 'real-st', 'level': 'ST', 'command': 'prepared_binary check',
-            'sources': ['repro/first/test_contract.py'], 'purpose': 'Real binary behavior.',
+            'sources': ['experiments/first/test_contract.py'], 'purpose': 'Real binary behavior.',
             'prerequisites': 'Linux binary', 'expected_exit': 0,
             'negative_cases': [{'case': 'stalled peer', 'expected_exit': 2}],
         }]
@@ -145,10 +145,10 @@ class ModuleCatalogTest(unittest.TestCase):
 
     def test_compatibility_alias_must_not_be_discovered(self):
         module = self.module('single')
-        alias = self.repo / 'repro/single/test_old.py'
+        alias = self.repo / 'experiments/single/test_old.py'
         alias.write_text('# legacy alias\n')
         self.data['compatibility_tests'] = {
-            alias.relative_to(self.repo).as_posix(): 'repro/single/test_contract.py',
+            alias.relative_to(self.repo).as_posix(): 'experiments/single/test_contract.py',
         }
         result = inventory(self.data, self.repo)
         self.assertEqual(result['duplicate_offline_tests'],

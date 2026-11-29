@@ -9,7 +9,7 @@
 
 Compile the core once into the capture-enabled SDK provider. Include `src/capture/abi` for the ABI and `src/capture/client` for the optional SDK client. The client's build also requires the DataSystem SDK headers and `libdl`. The SDK executable uses the provider table through its loaded SDK image. Linking another core into that executable changes TLS ownership.
 
-Legacy capture core paths forward to this module. The `repro/ds-latency30` copies remain fixed because finite/fixed/owner8 SDK staging checks their SHA256 before patching. The copied client source and ABI match those staged bytes at migration.
+SDK staging reads the client and ABI from this module. The fixed-owner experiment applies its helper patch in the output directory.
 
 Run the capture suite on Linux with GNU11:
 
