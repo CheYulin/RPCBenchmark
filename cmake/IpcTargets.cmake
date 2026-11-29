@@ -54,6 +54,11 @@ rpc_lab_ipc_binary(cpp-ipc-probe cpp_probe_main.cpp cpp OFF)
 
 if(BUILD_TESTING)
   find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  add_executable(ipc_boost_wait_clock_test "${rpcbench_root}/tests/unit/ipc/boost_wait_clock_test.cpp")
+  target_link_libraries(ipc_boost_wait_clock_test PRIVATE rpc_lab_common Threads::Threads rpc_ipc_boost)
+  target_link_options(ipc_boost_wait_clock_test PRIVATE "LINKER:--wrap=sem_clockwait")
+  add_test(NAME ipc_boost_wait_clock COMMAND ipc_boost_wait_clock_test)
+  set_tests_properties(ipc_boost_wait_clock PROPERTIES LABELS UT TIMEOUT 5)
   foreach(strategy blocking adaptive)
     add_test(NAME "ipc_${strategy}_lifecycle"
       COMMAND "${Python3_EXECUTABLE}" "${rpcbench_root}/tests/integration/ipc/wait_lifecycle.py"

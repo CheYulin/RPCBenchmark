@@ -25,10 +25,20 @@ static Poll compare(const void *data, std::size_t size, const std::string &expec
 #include <boost/interprocess/ipc/message_queue.hpp>
 #include <boost/interprocess/mapped_region.hpp>
 #include <boost/interprocess/shared_memory_object.hpp>
-#include <boost/interprocess/sync/named_semaphore.hpp>
+#include <cerrno>
+#include <fcntl.h>
+#include <semaphore.h>
+#include <sys/mman.h>
+#include <system_error>
 #include <new>
 namespace bip = boost::interprocess;
 constexpr auto engine = "boost_mq_handoff";
+
+static void removeShm(const std::string &name)
+{
+    if (::shm_unlink(("/" + name).c_str()) == -1 && errno != ENOENT)
+        throw std::system_error(errno, std::generic_category(), "shm_unlink " + name);
+}
 class Transport {
     // One client, one server and at most one outstanding request per lane.
     // Only the owner enters Boost MQ, whose try operations also take a shared mutex.
@@ -62,9 +72,8 @@ public:
     }
     static void cleanup(const std::string &n)
     {
-        bip::shared_memory_object::remove((n + "_turn").c_str());
-        bip::message_queue::remove((n + "_req_v2").c_str());
-        bip::message_queue::remove((n + "_rep_v2").c_str());
+        for (const auto *suffix : { "_turn", "_req_v2", "_rep_v2", "_req", "_rep" })
+            removeShm(n + suffix);
     }
     void send(const std::string &p)
     {
@@ -183,43 +192,66 @@ public:
 // notify(). Notification counts are hints, never treated as message counts.
 #if defined(IPC_BOOST)
 class Wakeup {
-    std::unique_ptr<bip::named_semaphore> incoming_, outgoing_;
+    using Semaphore = std::unique_ptr<sem_t, decltype(&::sem_close)>;
+    Semaphore incoming_, outgoing_;
+
+    static Semaphore Open(const std::string &name, bool server)
+    {
+        auto *sem = server ? ::sem_open(name.c_str(), O_CREAT | O_EXCL, 0644, 0) : ::sem_open(name.c_str(), 0);
+        if (sem == SEM_FAILED)
+            throw std::system_error(errno, std::generic_category(), "sem_open " + name);
+        return Semaphore(sem, ::sem_close);
+    }
+
+    static void Post(sem_t *sem)
+    {
+        if (::sem_post(sem) == -1)
+            throw std::system_error(errno, std::generic_category(), "sem_post");
+    }
 
 public:
     Wakeup(const std::string &name, bool server)
+        : incoming_(Open("/" + name + (server ? "_wake_req" : "_wake_rep"), server)),
+          outgoing_(Open("/" + name + (server ? "_wake_rep" : "_wake_req"), server))
     {
-        const auto req = name + "_wake_req", rep = name + "_wake_rep";
-        if (server) {
-            incoming_ = std::make_unique<bip::named_semaphore>(bip::create_only, req.c_str(), 0);
-            outgoing_ = std::make_unique<bip::named_semaphore>(bip::create_only, rep.c_str(), 0);
-        } else {
-            incoming_ = std::make_unique<bip::named_semaphore>(bip::open_only, rep.c_str());
-            outgoing_ = std::make_unique<bip::named_semaphore>(bip::open_only, req.c_str());
-        }
     }
     static void cleanup(const std::string &name)
     {
-        bip::named_semaphore::remove((name + "_wake_req").c_str());
-        bip::named_semaphore::remove((name + "_wake_rep").c_str());
+        for (const auto *suffix : { "_wake_req", "_wake_rep" }) {
+            const auto key = name + suffix;
+            removeShm(key);  // The original Boost notification was a message queue.
+            if (::sem_unlink(("/" + key).c_str()) == -1 && errno != ENOENT)
+                throw std::system_error(errno, std::generic_category(), "sem_unlink " + key);
+        }
     }
     void clear()
     {
-        while (incoming_->try_wait()) {
+        while (::sem_trywait(incoming_.get()) == 0 || errno == EINTR) {
         }
+        if (errno != EAGAIN)
+            throw std::system_error(errno, std::generic_category(), "sem_trywait");
     }
     void notify_peer()
     {
-        outgoing_->post();
+        Post(outgoing_.get());
     }
     void wake_self()
     {
-        incoming_->post();
+        Post(incoming_.get());
     }
     void wait(lab::Clock::time_point until)
     {
-        const auto remaining = until - lab::Clock::now();
-        if (remaining > lab::Clock::duration::zero())
-            incoming_->timed_wait(std::chrono::system_clock::now() + remaining);
+        // On Linux steady_clock and CLOCK_MONOTONIC share the same epoch.
+        const auto sinceEpoch = until.time_since_epoch();
+        const auto sec = std::chrono::duration_cast<std::chrono::seconds>(sinceEpoch);
+        const timespec deadline{ sec.count(),
+                                 std::chrono::duration_cast<std::chrono::nanoseconds>(sinceEpoch - sec).count() };
+        while (::sem_clockwait(incoming_.get(), CLOCK_MONOTONIC, &deadline) == -1) {
+            if (errno == ETIMEDOUT)
+                return;
+            if (errno != EINTR)
+                throw std::system_error(errno, std::generic_category(), "sem_clockwait");
+        }
     }
 };
 #elif defined(IPC_IOX)

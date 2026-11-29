@@ -57,6 +57,26 @@ def require(condition, message):
         raise RuntimeError(message)
 
 
+def check_legacy_cleanup(binary):
+    name = "rpc_ipc_" + uuid.uuid4().hex
+    shm = Path("/dev/shm")
+    # Unlinking Linux Boost MQ objects depends only on their POSIX names.
+    queue_names = [f"{i}_{kind}" for i in range(2) for kind in ("req", "rep")]
+    queue_names += ["w0_wake_req", "w0_wake_rep"]
+    queues = [shm / f"{name}_{suffix}" for suffix in queue_names]
+    neighbor = shm / f"{name}0_0_req"
+    try:
+        for path in [*queues, neighbor]:
+            path.touch(exist_ok=False)
+        for _ in range(2):
+            subprocess.run([binary, name, "2", "cleanup"], check=True, timeout=5)
+            require(not any(path.exists() for path in queues), "legacy cleanup left queue names behind")
+            require(neighbor.exists(), "legacy cleanup removed a neighboring namespace")
+    finally:
+        for path in [*queues, neighbor]:
+            path.unlink(missing_ok=True)
+
+
 def check(bin_dir, output, strategy):
     output.mkdir(parents=True, exist_ok=False)
     rows = []
@@ -70,6 +90,8 @@ def check(bin_dir, output, strategy):
     for family in ("boost", "iox"):
         binary = (bin_dir / f"ipc-{family}-{strategy}").resolve()
         prefix = [str(binary), "rpc_ipc_" + uuid.uuid4().hex, "128"]
+        if family == "boost":
+            check_legacy_cleanup(binary)
         for attempt in range(2):
             with server(prefix, workers, env, output, f"{family}-{attempt}") as (proc, log):
                 time.sleep(0.2)
