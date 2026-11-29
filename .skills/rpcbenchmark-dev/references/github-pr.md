@@ -45,4 +45,6 @@
    gh pr view "$pr_url" --json url,baseRefName,headRefName,headRefOid,mergeable,statusCheckRollup,closingIssuesReferences
    ```
 
-参见 [GitHub 创建 PR](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request) · [GitHub 关联 Issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) · [GitHub CLI 创建](https://cli.github.com/manual/gh_pr_create) · [GitHub CLI 检查](https://cli.github.com/manual/gh_pr_checks)。
+提交前复核及结果记录参考 DataSystem，提交和关联操作使用 GitHub。[DataSystem 创建 PR 技能](https://gitcode.com/openeuler/yuanrong-datasystem/blob/691515644560a7f09e491acd3828e146cc4f656c/.skills/ds-create-pr/SKILL.md) · [DataSystem 中文 PR 模板](https://gitcode.com/openeuler/yuanrong-datasystem/blob/691515644560a7f09e491acd3828e146cc4f656c/.gitee/PULL_REQUEST_TEMPLATE/PULL_REQUEST_TEMPLATE.zh-cn.md)
+
+GitHub 的提交和核对参数见官方文档。[GitHub 创建 PR](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request) · [GitHub 关联 Issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) · [GitHub CLI 创建](https://cli.github.com/manual/gh_pr_create) · [GitHub CLI 检查](https://cli.github.com/manual/gh_pr_checks)

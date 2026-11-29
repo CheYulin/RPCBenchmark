@@ -1,6 +1,6 @@
 ---
 name: rpcbenchmark-dev
-description: 用于 RPCBenchmark 的功能开发、重构、Linux 构建与实验验证、yche.me 报告发布和 GitHub PR。先定位源码与实验契约，再按改动范围留存可追溯证据。
+description: 用于 RPCBenchmark 的开发、代码风格检查、RFC 设计、Linux 实验验证、yche.me 报告和 GitHub PR。先定位源码与实验契约，再按改动范围留存可追溯证据。
 ---
 
 # RPCBenchmark 开发
@@ -10,6 +10,10 @@ description: 用于 RPCBenchmark 的功能开发、重构、Linux 构建与实�
 1. 检查工作区和当前提交。按 [Repo Index](../../.repo_context/index.md) 读取相关入口，核对 [开发约定](../../agent.md)。
 2. 找到受影响的 C++ 或 Python 模块、调用方和 UT/ST。复用现有 runner、校验和测试夹具。涉及热路径时写清改变的是拷贝、编解码、I/O、调度还是等待策略，以及保持可比的输入与资源。涉及复现闭包时核对材料和哈希。
 3. 完成后审阅本次 diff，核对受影响的调用与重放入口。按实际结果记录已执行的命令、版本和验证范围。
+
+## 代码风格
+
+修改或检视代码时读 [代码规范](../../docs/CODE_STYLE.md)，使用仓库的 [`.clang-format`](../../.clang-format) 和 [`.clang-format-ignore`](../../.clang-format-ignore)。日常检查本次变更的 C/C++ 和 BPF 源文件，沿用模块命名和现有 ABI、CLI、配置字段。批量格式化独立提交，复验受影响的构建和测试，核对复现锁定文件的字节身份。DataSystem 的规则来源和验证命令见代码规范。
 
 ## 构建与实验验证
 
@@ -24,6 +28,8 @@ description: 用于 RPCBenchmark 的功能开发、重构、Linux 构建与实�
 
 发布已确认的结论、图表和可公开引用的证据。设计方案按用户约定控制在六个正文主章节以内。按站点规则注册入口与索引，保留既有页面和站点改动，通过线上地址检查桌面和移动导航、关键交互与证据链接。回报 URL 和对应证据。
 
-## GitHub PR
+## RFC、Issue 与 GitHub PR
 
-准备、创建或复核 PR 时，读取 [GitHub PR 流程](references/github-pr.md)。使用项目的 GitHub `master` 作为默认 base，并按请求确认目标。提交、推送、创建 PR 和合并分别按当前授权执行。
+- 编写或修改设计时使用 [RFC 模板](references/rfc-template.md)，将文档放在 `docs/rfc/`。RFC Issue 概括需求范围与可验证的目标，已有设计文档时互相链接。缺陷修复可以直接用 Bugfix Issue 记录最小复现和验收条件。
+- 准备、创建或复核 PR 时使用 [PR 模板](../../.github/pull_request_template.md) 和 [GitHub PR 流程](references/github-pr.md)。每个 PR 关联本仓 RFC 或 Bugfix Issue，默认 base 为 `master`。按实际交付范围选择关闭关键词或交叉引用。
+- 创建 Issue、提交、推送、创建 PR 和合并分别按当前授权执行。
