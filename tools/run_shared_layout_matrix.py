@@ -118,6 +118,9 @@ def summarize(records):
             entry[name] = statistics.median(row[name] for row in samples)
         entry["image_over_logical"] = entry["image_bytes"] / entry["logical_bytes"]
         entry["scan_ns_per_row"] = statistics.median(row["scan_ns"] / (row["scan_repeats"] * rows) for row in samples)
+        entry["checked_reopen_ns_per_image"] = statistics.median(
+            row["reopen_ns"] / row["reopen_repeats"] for row in samples
+        )
         entry["clock_p50_ns"] = statistics.median(row["clock"]["p50_ns"] for row in samples)
         for operation in ("first_lookup", "lookup", "update"):
             for metric in ("p50_ns", "p99_ns", "p999_ns", "minor_faults"):
