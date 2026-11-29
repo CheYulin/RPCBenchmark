@@ -49,4 +49,4 @@ python3 tools/check_modules.py list
 python3 tools/check_modules.py check --require-workspace
 ```
 
-功能模块、测试归属及常用命令见 [开发视图](docs/DEVELOPMENT.md) 和 [Repo Index](.repo_context/index.md)。历史依赖版本、完整实验输入与证据见 [复现索引](docs/reproduction/README.md)。
+功能模块、测试归属及常用命令见 [开发视图](docs/DEVELOPMENT.md) 和 [Repo Index](.repo_context/index.md)。格式化与代码检视见 [代码规范](docs/CODE_STYLE.md)，设计提案见 [RFC](docs/rfc/)。历史依赖版本、完整实验输入与证据见 [复现索引](docs/reproduction/README.md)。
