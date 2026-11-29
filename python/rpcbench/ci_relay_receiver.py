@@ -1,6 +1,7 @@
 """Run one approved core CI request received over a forced SSH command."""
 
 import argparse
+import ctypes
 from contextlib import contextmanager
 import fcntl
 import hashlib
@@ -18,9 +19,9 @@ from tempfile import TemporaryDirectory
 from xml.etree import ElementTree
 
 if __package__:
-    from .ci_relay import validate_receipt
+    from .ci_relay import validate_build_receipt, validate_receipt
 else:
-    from ci_relay import validate_receipt
+    from ci_relay import validate_build_receipt, validate_receipt
 
 
 MAX_HEADER = 1024
@@ -118,12 +119,19 @@ def checkout(directory, bundle, expected_sha, source_ref=APPROVED_PR_REF):
         raise ValueError("checkout identity mismatch")
 
 
-def read_file(path, limit=MAX_EVIDENCE_FILE):
+def read_file(path, limit=MAX_EVIDENCE_FILE, *, log_tail=False):
     descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     with os.fdopen(descriptor, "rb") as stream:
         attributes = os.fstat(stream.fileno())
-        if not stat.S_ISREG(attributes.st_mode) or attributes.st_size > limit:
+        if not stat.S_ISREG(attributes.st_mode):
             raise ValueError("invalid state or evidence file")
+        if attributes.st_size > limit:
+            if not log_tail:
+                raise ValueError("state or evidence file exceeded its limit")
+            marker = f"[truncated log: original size {attributes.st_size} bytes; tail follows]\n".encode()
+            keep = limit - len(marker)
+            stream.seek(attributes.st_size - keep)
+            return marker + stream.read(keep)
         data = stream.read(limit + 1)
     if len(data) > limit:
         raise ValueError("state or evidence file exceeded its limit")
@@ -216,8 +224,8 @@ def phase_outcomes(files, sha, exit_code):
             if failure is not None:
                 return phase("failed", failure), skipped, 0, 0
         build = json.loads(files["build-receipt.json"])
+        validate_build_receipt(build, "core", sha)
         if (not all(passed_step(steps.get(name, {})) for name in build_steps)
-                or build["status"] != "passed" or build["profile"] != "core" or build["source_revision"] != sha
                 or verification["build_receipt"]["sha256"] != sha256(files["build-receipt.json"])):
             raise ValueError("core build evidence did not establish a pass")
     except (AttributeError, ValueError, KeyError, TypeError):
@@ -239,7 +247,7 @@ def phase_outcomes(files, sha, exit_code):
 def read_evidence(evidence, files, names, limit):
     for name in names:
         try:
-            files[name] = read_file(evidence / name, limit)
+            files[name] = read_file(evidence / name, limit, log_tail=name.endswith(".log"))
         except FileNotFoundError:
             continue
         except (OSError, ValueError):
@@ -274,7 +282,39 @@ def collect_evidence(job, sha, exit_code):
     return build, verify, offline, ctest, archive_evidence(job, files)
 
 
-def verify(source, scratch, job, lock):
+def supervise_job():
+    # This single-job Linux receiver adopts orphaned descendants, including setsid workers.
+    pr_set_child_subreaper = 36
+    libc = ctypes.CDLL(None, use_errno=True)
+    if libc.prctl(pr_set_child_subreaper, 1, 0, 0, 0) == -1:
+        code = ctypes.get_errno()
+        raise OSError(code, os.strerror(code))
+
+
+def reap_job_children():
+    # The top-level process has exited. Wait for each generation to be adopted and reaped.
+    children = Path("/proc/thread-self/children")
+    while True:
+        try:
+            pid, _ = os.waitpid(-1, os.WNOHANG)
+        except ChildProcessError:
+            return
+        if pid:
+            continue
+        child_pids = children.read_text().split()
+        for child in child_pids:
+            try:
+                os.kill(int(child), signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        # Wait only for a child actually signalled in this snapshot. A concurrent exit
+        # can change the list while procfs is enumerating it.
+        if child_pids:
+            os.waitpid(int(child_pids[0]), 0)
+
+
+def verify(source, scratch, job, lock, *, timeout=600):
+    supervise_job()
     with (job / "verify.log").open("xb") as log:
         process = subprocess.Popen(
             ["bash", "./verify.sh", "--profile", "core", "--preset", "tiantiyun",
@@ -283,7 +323,7 @@ def verify(source, scratch, job, lock):
             pass_fds=(lock.fileno(),), env=dict(os.environ, RPCBENCH_VERIFY_BUILD_FIRST="1"),
         )
         try:
-            code = process.wait(timeout=600)
+            code = process.wait(timeout=timeout)
         except subprocess.TimeoutExpired:
             try:
                 os.killpg(process.pid, signal.SIGKILL)
@@ -291,6 +331,8 @@ def verify(source, scratch, job, lock):
                 pass
             process.wait()
             return 124
+        finally:
+            reap_job_children()
     return code if code >= 0 else 128 - code
 
 

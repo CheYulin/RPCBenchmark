@@ -13,6 +13,7 @@ import time
 import uuid
 
 from rpcbench.build.entry import args_parser as build_args_parser
+from rpcbench.ci_relay import validate_build_receipt
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -120,19 +121,21 @@ class Verification:
     def flush(self):
         write_json(self.manifest_path, self.manifest)
 
-    def archive_build_receipt(self, build_dir):
+    def archive_build_receipt(self, build_dir, validated_profile=None):
         receipt_path = build_dir / "build-receipt.json"
         if not receipt_path.is_file():
             raise RuntimeError(f"Missing build receipt: {receipt_path}")
         receipt_data = receipt_path.read_bytes()
         (self.out / receipt_path.name).write_bytes(receipt_data)
+        receipt = json.loads(receipt_data)
+        if not isinstance(receipt, dict) or receipt["status"] != "passed":
+            raise RuntimeError("Build receipt not marked passed")
+        if validated_profile is not None:
+            validate_build_receipt(receipt, validated_profile, self.manifest["source"]["commit"])
         self.manifest["build_receipt"] = {
             "path": receipt_path.name,
             "sha256": hashlib.sha256(receipt_data).hexdigest(),
         }
-        receipt = json.loads(receipt_data)
-        if not isinstance(receipt, dict) or receipt["status"] != "passed":
-            raise RuntimeError("Build receipt not marked passed")
         return receipt
 
     def step(self, name, purpose, argv):
@@ -211,17 +214,10 @@ def verify(args, build_args):
             run.finish("failed", "Native build failed. Native tests and benchmarks require a successful build.")
             return 1
 
-        build_receipt = run.archive_build_receipt(build_dir)
-        runtime_environment = build_receipt["runtime_environment"]
+        build_receipt = run.archive_build_receipt(build_dir, build_profile if build_first else None)
         if build_first:
-            if (build_receipt.get("schema_version") != 1 or build_receipt.get("profile") != build_profile
-                    or build_receipt.get("source_revision") != run.manifest["source"]["commit"]):
-                raise RuntimeError("Build receipt does not match the requested build and source revision")
-            if not isinstance(runtime_environment, dict) or any(
-                    not isinstance(value, str) for value in runtime_environment.values()):
-                raise RuntimeError("Build receipt contains an invalid runtime environment")
             offline = run.step(*offline_step)
-        run.environment.update(runtime_environment)
+        run.environment.update(build_receipt["runtime_environment"])
         native_ut = run.step("ut-cpp", "Check native contracts, histograms and negative controls",
                              [*ctest_command, "-L", "^UT$", "--output-junit", output_dir / "ut-cpp.xml"])
         native_st = core or run.step("st", "Exercise real RPC/IPC endpoints and lifecycle under CTest",

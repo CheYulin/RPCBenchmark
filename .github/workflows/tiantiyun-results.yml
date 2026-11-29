@@ -27,7 +27,7 @@ jobs:
         github.event.pull_request.user.id == 11263398 &&
         github.event.pull_request.draft == false))
     runs-on: ubuntu-24.04
-    timeout-minutes: 9
+    timeout-minutes: 65
     permissions:
       contents: read
       statuses: read

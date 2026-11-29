@@ -19,9 +19,11 @@ comment_id=7252686559
 sudo cat "/var/lib/rpcbench-dispatch/state/$comment_id.json"
 ```
 
+Linux 接收端以 child subreaper 身份接管退出进程的后代。回收所有残余 worker 后才归档并释放作业锁，覆盖另起会话的测试进程。
+
 接收端按 `verification.json` 的 schema 判定构建步骤。v1 要求模块检查、历史归档检查和构建，v2 要求模块检查和构建。升级移除历史归档检查的验证入口前，先安装支持 v2 的接收端。
 
-xqyun 保存按评论 ID 命名的调度记录和回执。tiantiyun 在 `/home/ci/rpcbench-ingest/<comment-id>/` 保存 `receipt.json`、`verify.log` 和核对后的 `evidence.tar.gz`。失败时保留可用的阶段证据和限长日志。如果 xqyun 已有 `.sent` 标记且缺少 JSON 回执，先查 tiantiyun 同一 ID 的状态，确认结果后再用新评论发起再次验收。
+xqyun 保存按评论 ID 命名的调度记录和回执。tiantiyun 在 `/home/ci/rpcbench-ingest/<comment-id>/` 保存 `receipt.json`、`verify.log` 和核对后的 `evidence.tar.gz`。失败日志超过 128 KiB 时，归档保留原大小标记和末尾诊断。源码包只用于当次传输。发送前的临时错误和回执回写遇到的临时错误会在后续轮询中重试，已取得回执时复用该回执。如果 xqyun 已有 `.sent` 标记且缺少 JSON 回执，先查 tiantiyun 同一 ID 的状态，确认结果后再用新评论发起再次验收。
 
 新版回执分别记录 Build 与 Verify。Build 覆盖源码预检、编译和构建回执校验。构建成功后执行 Verify 的离线 UT 与 CTest。构建失败时 Verify 为 `skipped`，证据不完整时对应阶段为 `error`。旧的一阶段回执可原样查询或补报。
 
@@ -86,7 +88,7 @@ Environment=RPCBENCH_STATUS_FLAGS=--status-token-file=%d/github-status-token
 
 [`tiantiyun Core results`](../../.github/workflows/tiantiyun-results.yml) 接收新版终态，显示 Build 和 Verify 两个 job。摘要附受测 SHA、批准评论及测试数，构建失败时 Verify 在 Actions 中跳过。状态事件从默认分支加载工作流。[GitHub status 事件](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#status)
 
-改动工作流本身的同仓 PR 可以在合入前预览。Build 等待当前 head SHA 的回执，Verify 使用同一份结果。若预览 PR 还叠在前置分支上，管理员可在下方单次命令附 `--base-branch <实际目标分支>`，保留仓库所有者、完整 SHA 和同仓校验。日常定时轮询仍使用 `master`。
+改动工作流本身的同仓 PR 可以在合入前预览。Build 最多等待 60 分钟，覆盖一个在运行的作业、定时轮询及本次执行。按当前 PR 和 head SHA 匹配回执，Verify 使用同一份结果。若预览 PR 还叠在前置分支上，管理员可在下方单次命令附 `--base-branch <实际目标分支>`，保留仓库所有者、完整 SHA 和同仓校验。日常定时轮询仍使用 `master`。
 
 ```bash
 sudo systemd-run --unit=rpcbenchmark-pr-status-retry --wait --pipe --collect --uid=rpcbench-dispatch \

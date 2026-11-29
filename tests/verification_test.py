@@ -147,6 +147,7 @@ class VerificationTest(unittest.TestCase):
             (None, "{", "Expecting property name"),
             (None, "[]", "Build receipt not marked passed"),
             (None, json.dumps({**receipt, "status": "failed"}), "Build receipt not marked passed"),
+            (None, json.dumps({**receipt, "schema_version": 9}), "requested build and source revision"),
             (None, json.dumps({**receipt, "profile": "core"}), "requested build and source revision"),
             (None, json.dumps({**receipt, "source_revision": "b" * 40}), "requested build and source revision"),
             (None, json.dumps({**receipt, "runtime_environment": {"LD_LIBRARY_PATH": 42}}),
@@ -175,6 +176,7 @@ class VerificationTest(unittest.TestCase):
                 manifest = json.loads((out / "verification.json").read_text())
                 self.assertEqual(manifest["status"], "failed")
                 self.assertIn(diagnostic, manifest["error"])
+                self.assertNotIn("build_receipt", manifest)
 
     def test_default_mode_keeps_offline_diagnostics_when_build_fails(self):
         with tempfile.TemporaryDirectory() as folder, \

@@ -123,6 +123,30 @@ def status_description(receipt):
     return f"Core failed (exit {receipt['exit_code']})"
 
 
+def matching_status(sha, pr_number, token, version):
+    approval = re.compile(rf"https://github\.com/{re.escape(SOURCE_REPO)}/pull/{pr_number}#issuecomment-([1-9][0-9]*)")
+    page = 1
+    while True:
+        if version == 1:
+            view = github(f"/commits/{sha}/status", token=token)
+            if view["sha"] != sha:
+                raise ValueError("unexpected status SHA")
+            statuses = view["statuses"]
+        else:
+            statuses = github(f"/commits/{sha}/statuses?per_page=100&page={page}", token=token)
+        for item in statuses:
+            if item["context"] != STATUS_CONTEXT or (version == 2 and (
+                    (item.get("creator") or {}).get("id") != OWNER_ID or
+                    item.get("state") not in ("success", "failure", "error"))):
+                continue
+            match = approval.fullmatch(item.get("target_url") or "")
+            if match:
+                return item, int(match.group(1))
+        if version == 1 or len(statuses) < 100:
+            return {}, 0
+        page += 1
+
+
 def publish_status(token_file, pr_number, receipt, marker):
     if marker.exists():
         return
@@ -136,29 +160,23 @@ def publish_status(token_file, pr_number, receipt, marker):
     except OSError:
         raise ValueError("status token file could not be read") from None
     try:
-        if receipt["version"] == 2:
-            statuses = github(f"/commits/{sha}/statuses?per_page=100", token=token)
-        else:
-            view = github(f"/commits/{sha}/status", token=token)
-            if view["sha"] != sha:
-                raise ValueError("unexpected status SHA")
-            statuses = view["statuses"]
-        current = next((item for item in statuses if item["context"] == STATUS_CONTEXT), {})
-        match = re.fullmatch(rf"https://github\.com/{re.escape(SOURCE_REPO)}/pull/[1-9][0-9]*"
-                             r"#issuecomment-([1-9][0-9]{0,19})", current.get("target_url") or "")
-        trusted = receipt["version"] == 1 or (current.get("creator") or {}).get("id") == OWNER_ID
-        if trusted and match is not None and int(match.group(1)) > int(request_id):
-            durable_write(marker, (json.dumps({"superseded": match.group(1)}) + "\n").encode())
+        current, current_id = matching_status(sha, pr_number, token, receipt["version"])
+        if current_id > int(request_id):
+            durable_write(marker, (json.dumps({"superseded": str(current_id)}) + "\n").encode())
             return
-        if not trusted or any(current.get(key) != value for key, value in status.items()):
+        if any(current.get(key) != value for key, value in status.items()):
             response = github(f"/statuses/{sha}", token=token, body=status)
             if any(response.get(key) != value for key, value in status.items()):
                 raise ValueError("unconfirmed status")
             if receipt["version"] == 2 and (response.get("creator") or {}).get("id") != OWNER_ID:
                 raise ValueError("unexpected status publisher")
     except error.HTTPError as failure:
+        if failure.code in (408, 429) or failure.code >= 500:
+            raise ConnectionError(f"GitHub status API returned HTTP {failure.code}") from None
         raise ValueError(f"GitHub status API returned HTTP {failure.code}") from None
-    except (AttributeError, KeyError, OSError, TypeError, ValueError):
+    except OSError:
+        raise ConnectionError("GitHub status connection unavailable") from None
+    except (AttributeError, KeyError, TypeError, ValueError):
         raise ValueError("GitHub status connection or response unavailable") from None
     durable_write(marker, (json.dumps(status, indent=2) + "\n").encode())
 
@@ -166,7 +184,6 @@ def publish_status(token_file, pr_number, receipt, marker):
 def relay(args, *, base_branch="master"):
     request_id = str(args.comment_id)
     result_path = args.state_dir / f"{request_id}.json"
-    bundle_path = args.state_dir / f"{request_id}.bundle"
     sent_path = args.state_dir / f"{request_id}.sent"
 
     if result_path.exists():
@@ -183,7 +200,6 @@ def relay(args, *, base_branch="master"):
             bundle = make_bundle(Path(work), args.pr_number, sha)
         if approved_sha(args.pr_number, args.comment_id, base_branch=base_branch) != sha:
             raise ValueError("approval SHA changed during bundle preparation")
-        durable_write(bundle_path, bundle)
         durable_write(sent_path, (sha + "\n").encode())
         receipt = send_bundle(args.ssh_config, request_id, bundle, sha)
         durable_write(result_path, (json.dumps(receipt, indent=2) + "\n").encode())
@@ -192,7 +208,7 @@ def relay(args, *, base_branch="master"):
     if args.status_token_file is not None:
         try:
             publish_status(args.status_token_file, args.pr_number, receipt, args.state_dir / f"{request_id}.status.json")
-        except (OSError, ValueError) as failure:
+        except ValueError as failure:
             raise ValueError(f"{failure}. Saved receipt: {result_path}. Retry this PR and comment ID.") from None
     return 0 if receipt["status"] == "passed" else 1
 
@@ -218,8 +234,14 @@ def main():
         with (args.state_dir / "relay.lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             return relay(args, base_branch=args.base_branch)
-    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as error:
-        print(f"PR CI relay: {error}", file=sys.stderr)
+    except error.HTTPError as failure:
+        print(f"PR CI relay: HTTP {failure.code}", file=sys.stderr)
+        return os.EX_TEMPFAIL if failure.code in (408, 429) or failure.code >= 500 else 1
+    except (OSError, subprocess.SubprocessError) as failure:
+        print(f"PR CI relay: {failure}", file=sys.stderr)
+        return os.EX_TEMPFAIL
+    except (ValueError, KeyError, TypeError) as failure:
+        print(f"PR CI relay: {failure}", file=sys.stderr)
         return 1
 
 

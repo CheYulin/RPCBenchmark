@@ -7,6 +7,7 @@ from pathlib import Path
 import runpy
 import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -111,6 +112,97 @@ class PrRelayTests(unittest.TestCase):
                 run.assert_called_once()
                 self.assertEqual(run.call_args.args[0][-2:], ["--status-token-file", args.status_token_file])
 
+    def test_transient_watcher_retries_and_then_finishes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            args = argparse.Namespace(since=self.timestamp, state_dir=Path(directory), pr_number=None,
+                                      ssh_config=None, status_token_file=None)
+            with patch.object(ci_pr_watch, "github", return_value=[self.comment]), \
+                 patch.object(ci_pr_watch.subprocess, "run") as run, patch("builtins.print"):
+                run.return_value.returncode = os.EX_TEMPFAIL
+                self.assertEqual(ci_pr_watch.poll(args), os.EX_TEMPFAIL)
+                run.return_value.returncode = 0
+                self.assertEqual(ci_pr_watch.poll(args), 0)
+                self.assertIsNone(ci_pr_watch.poll(args))
+                self.assertEqual(run.call_count, 2)
+
+    def test_slow_preview_and_same_sha_multiple_prs(self):
+        script = runpy.run_path(str(WORKFLOW_REPORTER))
+        status = {"context": "tiantiyun/core", "state": "failure", "creator": {"id": ci_pr_relay.OWNER_ID},
+                  "description": "v2 build=passed verify=failed offline=0 ctest=0",
+                  "target_url": f"https://github.com/{ci_relay.SOURCE_REPO}/pull/7#issuecomment-1234"}
+        older = {**status, "state": "success", "target_url": status["target_url"].replace("1234", "1000")}
+        other_pr = {**status, "target_url": status["target_url"].replace("pull/7", "pull/8")}
+        now = [0]
+
+        def read_page(req, **_):
+            if now[0] < 450:
+                return io.BytesIO(b"[]")
+            page = [other_pr] * 100 if "page=2" not in req.full_url else [status, older]
+            return io.BytesIO(json.dumps(page).encode())
+
+        with patch("time.monotonic", side_effect=lambda: now[0]), \
+             patch("time.sleep", side_effect=lambda t: now.__setitem__(0, now[0] + t)), \
+             patch("urllib.request.urlopen", side_effect=read_page):
+            record = script["wait_for_status"](self.sha, 7, "unit_test_token")
+        self.assertEqual(now[0], 450)
+        self.assertEqual(record["state"], "failure")
+        self.assertEqual(record["target_url"], status["target_url"])
+        with patch.object(ci_pr_relay, "github", side_effect=[[other_pr] * 100, [status, older]]):
+            current, identifier = ci_pr_relay.matching_status(self.sha, 7, "unit_test_token", 2)
+        self.assertEqual((current, identifier), (status, 1234))
+
+    def test_receiver_rejects_invalid_bound_receipt(self):
+        passed = {"status": "passed", "exit_code": 0}
+        build = {"schema_version": 1, "runtime_environment": {}, "status": "passed",
+                 "profile": "core", "source_revision": self.sha}
+        for change in ({"schema_version": 2}, {"runtime_environment": {"CC": 42}}):
+            raw = json.dumps({**build, **change}).encode()
+            manifest = {"schema_version": 2, "profile": "core", "status": "failed",
+                        "source": {"commit": self.sha, "worktree": ""},
+                        "steps": [{"id": name, **passed} for name in ("catalog", "build")],
+                        "build_receipt": {"sha256": ci_relay_receiver.sha256(raw)}}
+            files = {"build-receipt.json": raw, "verification.json": json.dumps(manifest).encode()}
+            build_phase, verify_phase, _, _ = ci_relay_receiver.phase_outcomes(files, self.sha, 1)
+            self.assertEqual((build_phase["status"], verify_phase["status"]), ("error", "skipped"))
+
+    def test_failure_archive_keeps_bounded_log_tail(self):
+        with tempfile.TemporaryDirectory() as directory:
+            job = Path(directory)
+            evidence = job / "evidence"
+            evidence.mkdir()
+            limit = ci_relay_receiver.MAX_FAILURE_LOG
+            original = b"x" * limit + b"final diagnostic"
+            (evidence / "build.log").write_bytes(original)
+            ci_relay_receiver.collect_evidence(job, self.sha, 1)
+            with tarfile.open(job / "evidence.tar.gz") as archive:
+                tail = archive.extractfile("build.log").read()
+            self.assertEqual(len(tail), limit)
+            self.assertTrue(tail.startswith(f"[truncated log: original size {len(original)} bytes".encode()))
+            self.assertTrue(tail.endswith(b"final diagnostic"))
+            with self.assertRaises(ValueError):
+                ci_relay_receiver.read_file(evidence / "build.log", limit)
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "receiver runs on Linux")
+    def test_timeout_reaps_detached_worker_before_returning(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "verify.sh").write_text(
+                "echo $$ > main.pid\n"
+                "setsid sh -c 'echo $$ > worker.pid; while :; do echo tick >> heartbeat; sleep .02; done' &\n"
+                "wait\n"
+            )
+            # The real receiver is a dedicated single-job process.
+            harness = ("from pathlib import Path\nfrom rpcbench.ci_relay_receiver import verify\n"
+                       "p = Path.cwd()\nwith open('lock', 'wb') as lock:\n"
+                       "    raise SystemExit(verify(p, p, p, lock, timeout=1))\n")
+            env = dict(os.environ, PYTHONPATH=str(Path(ci_relay.__file__).resolve().parents[1]))
+            result = subprocess.run([sys.executable, "-B", "-c", harness], cwd=root, env=env, timeout=10)
+            self.assertEqual(result.returncode, 124)
+            self.assertTrue((root / "heartbeat").stat().st_size)
+            for name in ("main.pid", "worker.pid"):
+                pid = int((root / name).read_text())
+                self.assertFalse(Path(f"/proc/{pid}").exists())
+
     def test_ambiguous_send_requires_reconciliation(self):
         with tempfile.TemporaryDirectory() as directory:
             args = argparse.Namespace(
@@ -160,7 +252,8 @@ class PrRelayTests(unittest.TestCase):
         passed = {"status": "passed", "exit_code": 0}
         failed = {"status": "failed", "exit_code": 1}
         skipped = {"status": "skipped", "exit_code": None}
-        receipt = json.dumps({"status": "passed", "profile": "core", "source_revision": self.sha}).encode()
+        receipt = json.dumps({"schema_version": 1, "runtime_environment": {}, "status": "passed",
+                              "profile": "core", "source_revision": self.sha}).encode()
         manifest = {
             "schema_version": 1, "profile": "core", "source": {"commit": self.sha, "worktree": ""},
             "status": "failed", "build_receipt": {"sha256": ci_relay_receiver.sha256(receipt)},
@@ -179,7 +272,8 @@ class PrRelayTests(unittest.TestCase):
 
     def test_receiver_uses_required_steps_for_each_verification_schema(self):
         passed = {"status": "passed", "exit_code": 0}
-        receipt = json.dumps({"status": "passed", "profile": "core", "source_revision": self.sha}).encode()
+        receipt = json.dumps({"schema_version": 1, "runtime_environment": {}, "status": "passed",
+                              "profile": "core", "source_revision": self.sha}).encode()
         manifest = {
             "profile": "core", "source": {"commit": self.sha, "worktree": ""},
             "status": "passed", "build_receipt": {"sha256": ci_relay_receiver.sha256(receipt)},
@@ -330,11 +424,15 @@ class PrRelayTests(unittest.TestCase):
                  patch.object(ci_pr_relay, "github", side_effect=rejected_status), patch("builtins.print"):
                 with self.assertRaisesRegex(ValueError, r"HTTP 403.*Saved receipt"):
                     ci_pr_relay.relay(args)
+                with patch.object(ci_pr_relay, "github", side_effect=HTTPError(None, 503, "", None, None)):
+                    with self.assertRaisesRegex(ConnectionError, "HTTP 503"):
+                        ci_pr_relay.relay(args)
                 with patch.object(ci_pr_relay, "publish_status") as publish:
                     self.assertEqual(ci_pr_relay.relay(args), 0)
                     publish.assert_called_once()
                 self.assertEqual(approval.call_count, 2)
-                old_approval.assert_called_once()
+                self.assertEqual(old_approval.call_count, 2)
+                self.assertFalse(list(state_dir.glob("*.bundle")))
                 bundle.assert_called_once()
                 send.assert_called_once()
 

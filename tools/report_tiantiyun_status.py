@@ -14,7 +14,8 @@ SOURCE_REPO = "CheYulin/RPCBenchmark"
 PUBLISHER_ID = 11263398
 STATUS_CONTEXT = "tiantiyun/core"
 TERMINAL_STATES = ("success", "failure", "error")
-PREVIEW_WAIT_SECONDS = 420
+# Allow one running 25-minute relay job, two timer intervals and this job.
+PREVIEW_WAIT_SECONDS = 60 * 60
 POLL_SECONDS = 15
 FULL_SHA = re.compile(r"[0-9a-f]{40}")
 APPROVAL_URL = re.compile(
@@ -74,25 +75,30 @@ def select_status(statuses, sha, pr_number):
             and approval["pr"] == str(pr_number)
         ):
             return status_record(status, sha)
-        return None
     return None
 
 
 def wait_for_status(sha, pr_number, token):
     endpoint = f"https://api.github.com/repos/{SOURCE_REPO}/commits/{sha}/statuses?per_page=100"
-    fetch = request.Request(endpoint, headers={"Accept": "application/vnd.github+json"})
-    fetch.add_unredirected_header("Authorization", f"Bearer {token}")
     deadline = time.monotonic() + PREVIEW_WAIT_SECONDS
     while (remaining := deadline - time.monotonic()) > 0:
-        try:
-            with request.urlopen(fetch, timeout=min(8, remaining)) as response:
-                payload = json.load(response)
-        except OSError:
-            pass
-        else:
+        page = 1
+        while remaining > 0:
+            url = endpoint if page == 1 else f"{endpoint}&page={page}"
+            fetch = request.Request(url, headers={"Accept": "application/vnd.github+json"})
+            fetch.add_unredirected_header("Authorization", f"Bearer {token}")
+            try:
+                with request.urlopen(fetch, timeout=min(8, remaining)) as response:
+                    payload = json.load(response)
+            except OSError:
+                break
             record = select_status(payload, sha, pr_number)
             if record is not None:
                 return record
+            if len(payload) < 100:
+                break
+            page += 1
+            remaining = deadline - time.monotonic()
         time.sleep(max(0, min(POLL_SECONDS, deadline - time.monotonic())))
     raise TimeoutError(
         f"No matching tiantiyun Core receipt for PR #{pr_number} at `{sha}` "

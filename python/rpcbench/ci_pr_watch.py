@@ -30,7 +30,6 @@ def select_comment(comments, since, state, target_pr):
     for comment in comments:
         identifier = comment["id"]
         if (type(identifier) is not int or not 0 < identifier < 10 ** 20 or
-                (state / f"{identifier}.observed").exists() or
                 (comment["user"] or {}).get("id") != OWNER_ID or comment["author_association"] != "OWNER" or
                 comment["created_at"] != comment["updated_at"] or comment["created_at"] < since or
                 APPROVAL.fullmatch(comment["body"]) is None):
@@ -40,8 +39,15 @@ def select_comment(comments, since, state, target_pr):
             continue
         pr_number = int(issue.group(1))
         if target_pr is None or pr_number == target_pr:
-            eligible.append((identifier, pr_number))
-    return min(eligible, default=None)
+            marker = state / f"{identifier}.observed"
+            last_attempt = 0
+            if marker.exists():
+                record = json.loads(marker.read_text())
+                if record.get("state") == "finished" or record.get("exit_code") == 0:
+                    continue
+                last_attempt = marker.stat().st_mtime_ns
+            eligible.append((last_attempt, identifier, pr_number))
+    return min(eligible)[1:] if eligible else None
 
 
 def poll(args):
@@ -53,16 +59,21 @@ def poll(args):
         return None
     comment_id, pr = selected
     marker = args.state_dir / f"{comment_id}.observed"
-    durable_write(marker, (json.dumps({"pr": pr, "state": "dispatching"}) + "\n").encode())
     print(f"Dispatching PR #{pr} owner approval {comment_id}", flush=True)
     relay = Path(__file__).with_name("ci_pr_relay.py")
     command = [sys.executable, str(relay), "--pr-number", str(pr), "--comment-id", str(comment_id),
                "--state-dir", args.state_dir, "--ssh-config", args.ssh_config]
     if args.status_token_file is not None:
         command.extend(["--status-token-file", args.status_token_file])
-    result = subprocess.run(command, timeout=1400)
-    durable_write(marker, (json.dumps({"pr": pr, "exit_code": result.returncode}) + "\n").encode())
-    return result.returncode
+    try:
+        code = subprocess.run(command, timeout=1400).returncode
+    except subprocess.TimeoutExpired:
+        code = os.EX_TEMPFAIL
+    # Only the relay holding relay.lock may dispatch. On retry it reconciles .sent
+    # and the receipt before touching SSH, including after an interrupted send.
+    state = "retry" if code == os.EX_TEMPFAIL else "finished"
+    durable_write(marker, (json.dumps({"pr": pr, "state": state, "exit_code": code}) + "\n").encode())
+    return code
 
 
 def main():

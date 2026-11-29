@@ -21,6 +21,17 @@ def valid_hex(value, pattern):
     return isinstance(value, str) and pattern.fullmatch(value) is not None
 
 
+def validate_build_receipt(receipt, profile, sha):
+    if not isinstance(receipt, dict) or receipt.get("status") != "passed":
+        raise ValueError("Build receipt not marked passed")
+    if (type(receipt.get("schema_version")) is not int or receipt["schema_version"] != 1
+            or receipt.get("profile") != profile or receipt.get("source_revision") != sha):
+        raise ValueError("Build receipt does not match the requested build and source revision")
+    environment = receipt.get("runtime_environment")
+    if not isinstance(environment, dict) or any(not isinstance(value, str) for value in environment.values()):
+        raise ValueError("Build receipt contains an invalid runtime environment")
+
+
 def validate_phases(receipt):
     phases = receipt["phases"]
     allowed = {"build": ("passed", "failed", "error"), "verify": ("passed", "failed", "error", "skipped")}
