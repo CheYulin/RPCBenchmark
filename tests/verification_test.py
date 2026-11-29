@@ -130,7 +130,7 @@ class VerificationTest(unittest.TestCase):
                     self.assertEqual(verification.main(["--profile", "core", "--out", str(out),
                                                         "-B", str(build_dir)]), 0)
                 self.assertEqual([call.args[1] for call in step.call_args_list],
-                                 ["catalog", "reproduction", "build", "ut-python", "ut-cpp"])
+                                 ["catalog", "build", "ut-python", "ut-cpp"])
                 manifest = json.loads((out / "verification.json").read_text())
                 self.assertEqual(manifest["build_receipt"], {
                     "path": archived.name, "sha256": hashlib.sha256(receipt).hexdigest(),
@@ -141,8 +141,7 @@ class VerificationTest(unittest.TestCase):
         receipt = {"schema_version": 1, "status": "passed", "profile": "full",
                    "source_revision": revision, "runtime_environment": {}}
         cases = (
-            ("catalog", None, "Source layout or reproduction identities failed validation."),
-            ("reproduction", None, "Source layout or reproduction identities failed validation."),
+            ("catalog", None, "Module catalog validation failed."),
             ("build", None, "Native build failed."),
             (None, None, "Missing build receipt"),
             (None, "{", "Expecting property name"),
@@ -169,7 +168,7 @@ class VerificationTest(unittest.TestCase):
                      redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
                     self.assertEqual(verification.main(["--profile", "smoke", "--out", str(out),
                                                         "-B", str(build_dir)]), 1)
-                expected = ["catalog", "reproduction"]
+                expected = ["catalog"]
                 if failed_step not in expected:
                     expected.append("build")
                 self.assertEqual([call.args[0] for call in step.call_args_list], expected)
@@ -185,7 +184,7 @@ class VerificationTest(unittest.TestCase):
             out = Path(folder) / "out"
             self.assertEqual(verification.main(["--profile", "core", "--out", str(out)]), 1)
             self.assertEqual([call.args[0] for call in step.call_args_list],
-                             ["catalog", "reproduction", "build", "ut-python"])
+                             ["catalog", "build", "ut-python"])
             manifest = json.loads((out / "verification.json").read_text())
             self.assertEqual(manifest["error"],
                              "Native build failed. Native tests and benchmarks require a successful build.")
