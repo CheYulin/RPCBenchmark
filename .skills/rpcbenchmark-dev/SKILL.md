@@ -33,5 +33,20 @@ description: 用于 RPCBenchmark 的开发、代码风格检查、RFC 设计、G
 - 起草或更新 GitHub Issue 时，按 [网页表单与 Markdown 正文指南](references/github-issues.md) 使用 RFC 或缺陷格式，优先复用范围匹配的 Issue。
 - 编写设计时使用 [RFC 文档模板](references/rfc-template.md)，文档放在 `docs/rfc/`。Issue 与设计文档互相链接。
 - 准备、创建或复核 PR 时使用 [PR 模板](../../.github/pull_request_template.md) 和 [GitHub PR 流程](references/github-pr.md)。每个 PR 关联本仓 RFC 或 Bugfix Issue，默认 base 为 `master`。按实际交付范围选择关闭关键词或交叉引用。
-- PR 验证的格式检查在 GitHub Actions 运行。需要 tiantiyun Core 验收时，按 [后端验收手册](../../docs/ci/xqyun-relay.md) 使用当前完整 SHA 触发并核对回执。
+- 审查改动、敏感信息或发布行内评论时，使用 [PR 审查技能](../rpcbenchmark-pr-review/SKILL.md)。
 - 创建 Issue、提交、推送、创建 PR 和合并分别按当前授权执行。
+
+## 触发 PR CI
+
+PR 创建、重新打开或推送新提交时，GitHub Actions 自动运行 `PR quality / C/C++ format`。
+
+触发 tiantiyun Core 时，确认 PR 来自本仓、已开放、非草稿且目标为 `master`。由仓库所有者在 PR 的 **Conversation** 新发一条顶层评论，正文仅一行 `/tiantiyun core <当前 PR head 的完整 40 位小写 SHA>`。推送或 rebase 改变 head 后，按新 SHA 另发评论；中继会跳过编辑过的评论。
+
+已用所有者账号登录 GitHub CLI 时，将 `pr_url` 设为目标 PR 地址，执行以下命令。
+
+```bash
+head_sha=$(gh pr view "$pr_url" --json headRefOid --jq '.headRefOid') &&
+  gh pr comment "$pr_url" --body "/tiantiyun core $head_sha"
+```
+
+保存评论链接。`xqyun-32c32g` 轮询批准并派发至 `tiantiyun-80c128g`。在受测提交上核对 `tiantiyun/core` 的状态和详情链接是否指向本次评论；在 Actions 的 `tiantiyun Core results` 中看 **Build** 和 **Verify**。Core 覆盖构建、离线测试和核心 CTest，完整 smoke 使用上文的 `verify.sh` 入口。等待超时或状态缺失时，按评论 ID 核对中继和接收端回执。[后端验收手册](../../docs/ci/xqyun-relay.md)
