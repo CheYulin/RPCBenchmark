@@ -123,6 +123,22 @@ private:
 
 std::size_t BuildArrow(std::span<std::uint8_t> bytes, Shape shape)
 {
+    return BuildPreparedArrow(bytes, shape, {});
+}
+
+std::size_t BuildPreparedArrow(std::span<std::uint8_t> bytes, Shape shape, std::span<const Record> records)
+{
+    if (!records.empty()) {
+        if (records.size() != shape.rows) {
+            throw std::invalid_argument("prepared row count does not match shape");
+        }
+        for (std::uint32_t row = 0; row < shape.rows; ++row) {
+            if (records[row].payload.size() != PayloadLength(shape, row)) {
+                throw std::invalid_argument("prepared payload length does not match shape");
+            }
+        }
+    }
+
     arrow::UInt64Builder ids;
     arrow::UInt64Builder values;
     arrow::BinaryBuilder payloads;
@@ -131,16 +147,20 @@ std::size_t BuildArrow(std::span<std::uint8_t> bytes, Shape shape)
     if (shape.max_payload != 0) {
         Check(payloads.Reserve(shape.rows));
     }
-    std::vector<std::uint8_t> payload(shape.max_payload);
+    std::vector<std::uint8_t> payload(records.empty() ? shape.max_payload : 0);
     for (std::uint32_t row = 0; row < shape.rows; ++row) {
-        Check(ids.Append(IdAt(row)));
-        Check(values.Append(ValueAt(row)));
+        Check(ids.Append((records.empty() ? IdAt(row) : records[row].id)));
+        Check(values.Append((records.empty() ? ValueAt(row) : records[row].value)));
         if (shape.max_payload != 0) {
             const auto length = PayloadLength(shape, row);
-            for (std::uint32_t i = 0; i < length; ++i) {
-                payload[i] = PayloadByte(row, i);
+            if (records.empty()) {
+                for (std::uint32_t i = 0; i < length; ++i) {
+                    payload[i] = PayloadByte(row, i);
+                }
             }
-            Check(payloads.Append(payload.data(), length));
+            Check(payloads.Append(
+                records.empty() ? payload.data() : reinterpret_cast<const std::uint8_t *>(records[row].payload.data()),
+                length));
         }
     }
     auto schema = Schema(shape);

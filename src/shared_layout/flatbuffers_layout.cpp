@@ -82,6 +82,22 @@ private:
 
 std::size_t BuildFlatbuffers(std::span<std::uint8_t> bytes, Shape shape)
 {
+    return BuildPreparedFlatbuffers(bytes, shape, {});
+}
+
+std::size_t BuildPreparedFlatbuffers(std::span<std::uint8_t> bytes, Shape shape, std::span<const Record> records)
+{
+    if (!records.empty()) {
+        if (records.size() != shape.rows) {
+            throw std::invalid_argument("prepared row count does not match shape");
+        }
+        for (std::uint32_t row = 0; row < shape.rows; ++row) {
+            if (records[row].payload.size() != PayloadLength(shape, row)) {
+                throw std::invalid_argument("prepared payload length does not match shape");
+            }
+        }
+    }
+
     flatbuffers::FlatBufferBuilder builder;
     builder.ForceDefaults(true);
     flatbuffers::Offset<fbs::Image> image;
@@ -89,20 +105,26 @@ std::size_t BuildFlatbuffers(std::span<std::uint8_t> bytes, Shape shape)
         std::vector<fbs::Counter> counters;
         counters.reserve(shape.rows);
         for (std::uint32_t row = 0; row < shape.rows; ++row) {
-            counters.emplace_back(IdAt(row), ValueAt(row));
+            counters.emplace_back((records.empty() ? IdAt(row) : records[row].id),
+                                  (records.empty() ? ValueAt(row) : records[row].value));
         }
         image = fbs::CreateImage(builder, builder.CreateVectorOfStructs(counters), {});
     } else {
         std::vector<flatbuffers::Offset<fbs::Event>> events;
         events.reserve(shape.rows);
-        std::vector<std::uint8_t> payload(shape.max_payload);
+        std::vector<std::uint8_t> payload(records.empty() ? shape.max_payload : 0);
         for (std::uint32_t row = 0; row < shape.rows; ++row) {
             const auto length = PayloadLength(shape, row);
-            for (std::uint32_t i = 0; i < length; ++i) {
-                payload[i] = PayloadByte(row, i);
+            if (records.empty()) {
+                for (std::uint32_t i = 0; i < length; ++i) {
+                    payload[i] = PayloadByte(row, i);
+                }
             }
-            const auto data = builder.CreateVector(payload.data(), length);
-            events.push_back(fbs::CreateEvent(builder, IdAt(row), ValueAt(row), data));
+            const auto data = builder.CreateVector(
+                records.empty() ? payload.data() : reinterpret_cast<const std::uint8_t *>(records[row].payload.data()),
+                length);
+            events.push_back(fbs::CreateEvent(builder, (records.empty() ? IdAt(row) : records[row].id),
+                                              (records.empty() ? ValueAt(row) : records[row].value), data));
         }
         image = fbs::CreateImage(builder, {}, builder.CreateVector(events));
     }

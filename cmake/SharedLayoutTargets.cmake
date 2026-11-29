@@ -33,16 +33,20 @@ add_custom_command(OUTPUT "${shared_layout_header}"
   DEPENDS "${shared_layout_source}/records.fbs" "${RPC_LAB_FLATC}"
   VERBATIM)
 
-add_executable(rpc_shared_layout
-  "${shared_layout_source}/main.cpp"
+add_library(rpc_shared_layout_formats OBJECT
   "${shared_layout_source}/boost_layout.cpp"
   "${shared_layout_source}/arrow_layout.cpp"
   "${shared_layout_source}/flatbuffers_layout.cpp"
   "${shared_layout_header}")
-target_include_directories(rpc_shared_layout PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src" "${shared_layout_generated}")
-target_include_directories(rpc_shared_layout SYSTEM PRIVATE
+target_include_directories(rpc_shared_layout_formats PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src" "${shared_layout_generated}")
+target_include_directories(rpc_shared_layout_formats SYSTEM PRIVATE
   "${BOOST_HEADERS}" "${RPC_LAB_ARROW_INCLUDE}" "${RPC_LAB_FLATBUFFERS_INCLUDE}")
-target_link_libraries(rpc_shared_layout PRIVATE Threads::Threads rt "${RPC_LAB_ARROW_LIBRARY}")
+add_executable(rpc_shared_layout "${shared_layout_source}/main.cpp")
+add_executable(rpc_shared_layout_workload "${shared_layout_source}/workload.cpp")
+foreach(target IN ITEMS rpc_shared_layout rpc_shared_layout_workload)
+  target_include_directories(${target} SYSTEM PRIVATE "${BOOST_HEADERS}")
+  target_link_libraries(${target} PRIVATE rpc_shared_layout_formats Threads::Threads rt "${RPC_LAB_ARROW_LIBRARY}")
+endforeach()
 
 if(BUILD_TESTING)
   foreach(layout IN ITEMS boost-rows boost-columns arrow flatbuffers)

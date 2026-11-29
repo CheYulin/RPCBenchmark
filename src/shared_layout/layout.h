@@ -59,15 +59,20 @@ public:
 };
 
 using Build = std::size_t (*)(std::span<std::uint8_t>, Shape);
+using PreparedBuild = std::size_t (*)(std::span<std::uint8_t>, Shape, std::span<const Record>);
 using Open = std::unique_ptr<View> (*)(std::span<std::uint8_t>, Shape);
 
 std::size_t BuildBoostRows(std::span<std::uint8_t>, Shape);
+std::size_t BuildPreparedBoostRows(std::span<std::uint8_t>, Shape, std::span<const Record>);
 std::unique_ptr<View> OpenBoostRows(std::span<std::uint8_t>, Shape);
 std::size_t BuildBoostColumns(std::span<std::uint8_t>, Shape);
+std::size_t BuildPreparedBoostColumns(std::span<std::uint8_t>, Shape, std::span<const Record>);
 std::unique_ptr<View> OpenBoostColumns(std::span<std::uint8_t>, Shape);
 std::size_t BuildArrow(std::span<std::uint8_t>, Shape);
+std::size_t BuildPreparedArrow(std::span<std::uint8_t>, Shape, std::span<const Record>);
 std::unique_ptr<View> OpenArrow(std::span<std::uint8_t>, Shape);
 std::size_t BuildFlatbuffers(std::span<std::uint8_t>, Shape);
+std::size_t BuildPreparedFlatbuffers(std::span<std::uint8_t>, Shape, std::span<const Record>);
 std::unique_ptr<View> OpenFlatbuffers(std::span<std::uint8_t>, Shape);
 
 }  // namespace rpcbench::shared_layout

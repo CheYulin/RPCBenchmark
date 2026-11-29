@@ -13,6 +13,7 @@ on:
       - 'experiments/*shared-memory-layouts*.json'
       - 'experiments/modules.json'
       - 'tools/run_shared_layout_matrix.py'
+      - 'tools/run_shared_layout_workloads.py'
       - 'tests/unit/benchmark/test_shared_layout_runner.py'
 
 permissions:
@@ -62,3 +63,6 @@ jobs:
           python3 -B tools/run_shared_layout_matrix.py --binary "$build/rpc_shared_layout" \
             --config experiments/shared-memory-layouts-small.json --cpu "$cpu" \
             --dependencies "$build/build-receipt.json" --out "$RUNNER_TEMP/layout-results"
+          python3 -B tools/run_shared_layout_workloads.py --binary "$build/rpc_shared_layout_workload" \
+            --dependencies "$build/build-receipt.json" --cpus "$cpu" "$cpu" --samples 64 --rounds 1 \
+            --out "$RUNNER_TEMP/layout-workload-check"

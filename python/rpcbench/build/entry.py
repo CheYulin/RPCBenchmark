@@ -304,7 +304,7 @@ def main(argv=None):
             if cache_values(build_dir / "CMakeCache.txt").get("RPC_LAB_BUILD_SHARED_LAYOUT", "").upper() in (
                 "1", "ON", "YES", "TRUE", "Y",
             ):
-                names += ("rpc_shared_layout",)
+                names += ("rpc_shared_layout", "rpc_shared_layout_workload")
             missing = [name for name in names if not (build_dir / name).is_file()]
             if missing:
                 receipt["error"] = f"Expected binaries missing from {build_dir}: {', '.join(missing)}"

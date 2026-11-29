@@ -822,7 +822,8 @@
         "experiments/shared-memory-layouts.json",
         "experiments/shared-memory-layouts-small.json",
         "python/rpcbench/runners/shared_layout.py",
-        "tools/run_shared_layout_matrix.py"
+        "tools/run_shared_layout_matrix.py",
+        "tools/run_shared_layout_workloads.py"
       ],
       "docs": [
         "docs/benchmark/shared-memory-layouts.md"

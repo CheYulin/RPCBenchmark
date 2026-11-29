@@ -83,13 +83,13 @@ def shapes(config):
     return points
 
 
-def validate_build_receipt(data, source_revision, source_status, binary_sha256):
+def validate_build_receipt(data, source_revision, source_status, binary_sha256, *, target="rpc_shared_layout"):
     receipt = json.loads(data)
     if receipt["status"] != "passed" or receipt["source_revision"] != source_revision:
         raise ValueError("Build receipt must describe a successful build of this checkout")
     if source_status or receipt["source_status"]:
         raise ValueError("Verified source provenance requires clean build and runner checkouts")
-    binary = receipt["binaries"].get("rpc_shared_layout")
+    binary = receipt["binaries"].get(target)
     if binary is None or binary["sha256"] != binary_sha256:
         raise ValueError("Build receipt does not match the shared layout binary")
     return source_revision

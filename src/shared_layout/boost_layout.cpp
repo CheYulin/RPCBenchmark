@@ -208,23 +208,46 @@ std::size_t OffsetCount(Shape shape)
 
 std::size_t BuildBoostRows(std::span<std::uint8_t> bytes, Shape shape)
 {
+    return BuildPreparedBoostRows(bytes, shape, {});
+}
+
+std::size_t BuildPreparedBoostRows(std::span<std::uint8_t> bytes, Shape shape, std::span<const Record> records)
+{
+    if (!records.empty()) {
+        if (records.size() != shape.rows) {
+            throw std::invalid_argument("prepared row count does not match shape");
+        }
+        for (std::uint32_t row = 0; row < shape.rows; ++row) {
+            if (records[row].payload.size() != PayloadLength(shape, row)) {
+                throw std::invalid_argument("prepared payload length does not match shape");
+            }
+        }
+    }
+
     CheckShape(shape);
     Image image(bytes);
     new (image.Take<Header>(1).data()) Header{ shape, Layout::rows };
     if (shape.max_payload == 0) {
         auto rows = image.Take<CounterRow>(shape.rows);
         for (std::uint32_t row = 0; row < shape.rows; ++row) {
-            new (&rows[row]) CounterRow{ IdAt(row), ValueAt(row) };
+            new (&rows[row]) CounterRow{ (records.empty() ? IdAt(row) : records[row].id),
+                                         (records.empty() ? ValueAt(row) : records[row].value) };
         }
     } else {
         auto rows = image.Take<PayloadRow>(shape.rows);
         for (std::uint32_t row = 0; row < shape.rows; ++row) {
             const auto length = PayloadLength(shape, row);
             auto slot = image.Take<char>(length + kGrowthBytes);
-            FillPayload(slot.first(length), row);
+            if (records.empty()) {
+                FillPayload(slot.first(length), row);
+            } else {
+                std::memcpy(slot.first(length).data(), records[row].payload.data(), length);
+            }
             std::memset(slot.data() + length, 0, kGrowthBytes);
-            new (&rows[row]) PayloadRow{ IdAt(row), ValueAt(row), boost::interprocess::offset_ptr<char>(slot.data()),
-                                         length, length + kGrowthBytes };
+            new (&rows[row])
+                PayloadRow{ (records.empty() ? IdAt(row) : records[row].id),
+                            (records.empty() ? ValueAt(row) : records[row].value),
+                            boost::interprocess::offset_ptr<char>(slot.data()), length, length + kGrowthBytes };
         }
     }
     return image.Used();
@@ -259,6 +282,22 @@ std::unique_ptr<View> OpenBoostRows(std::span<std::uint8_t> bytes, Shape shape)
 
 std::size_t BuildBoostColumns(std::span<std::uint8_t> bytes, Shape shape)
 {
+    return BuildPreparedBoostColumns(bytes, shape, {});
+}
+
+std::size_t BuildPreparedBoostColumns(std::span<std::uint8_t> bytes, Shape shape, std::span<const Record> records)
+{
+    if (!records.empty()) {
+        if (records.size() != shape.rows) {
+            throw std::invalid_argument("prepared row count does not match shape");
+        }
+        for (std::uint32_t row = 0; row < shape.rows; ++row) {
+            if (records[row].payload.size() != PayloadLength(shape, row)) {
+                throw std::invalid_argument("prepared payload length does not match shape");
+            }
+        }
+    }
+
     CheckShape(shape);
     Image image(bytes);
     new (image.Take<Header>(1).data()) Header{ shape, Layout::columns };
@@ -266,8 +305,8 @@ std::size_t BuildBoostColumns(std::span<std::uint8_t> bytes, Shape shape)
     auto values = image.Take<std::uint64_t>(shape.rows);
     auto offsets = image.Take<std::uint32_t>(OffsetCount(shape));
     for (std::uint32_t row = 0; row < shape.rows; ++row) {
-        new (&ids[row]) std::uint64_t{ IdAt(row) };
-        new (&values[row]) std::uint64_t{ ValueAt(row) };
+        new (&ids[row]) std::uint64_t{ (records.empty() ? IdAt(row) : records[row].id) };
+        new (&values[row]) std::uint64_t{ (records.empty() ? ValueAt(row) : records[row].value) };
     }
     if (!offsets.empty()) {
         std::uint32_t offset = 0;
@@ -275,7 +314,11 @@ std::size_t BuildBoostColumns(std::span<std::uint8_t> bytes, Shape shape)
         for (std::uint32_t row = 0; row < shape.rows; ++row) {
             const auto length = PayloadLength(shape, row);
             offset = AddLength(offset, length);
-            FillPayload(image.Take<char>(length), row);
+            if (records.empty()) {
+                FillPayload(image.Take<char>(length), row);
+            } else {
+                std::memcpy(image.Take<char>(length).data(), records[row].payload.data(), length);
+            }
             new (&offsets[row + 1]) std::uint32_t{ offset };
         }
         auto tail = image.Take<char>(kGrowthBytes);
