@@ -31,6 +31,7 @@ constexpr std::array<Build, 4> kBuild{BuildBoostRows, BuildBoostColumns, BuildAr
 constexpr std::array<Open, 4> kOpen{OpenBoostRows, OpenBoostColumns, OpenArrow, OpenFlatbuffers};
 constexpr std::uint64_t kControlMagic = 0x5250434c41594f55;
 constexpr std::uint32_t kScanRepeats = 64;
+constexpr std::uint32_t kReopenRepeats = 256;
 
 void Require(bool valid, const char* message)
 {
@@ -67,7 +68,7 @@ struct alignas(64) Control {
     std::uint32_t engine{};
     std::uint32_t operations{};
     std::uint64_t image_bytes{}, logical_bytes{}, producer_address{}, consumer_address{};
-    std::uint64_t verify_open_ns{}, scan_ns{}, materialize_ns{}, growth_ns{};
+    std::uint64_t verify_open_ns{}, reopen_ns{}, scan_ns{}, materialize_ns{}, growth_ns{};
     Timing clock, first_lookup, lookup, update;
     Growth growth;
 };
@@ -186,6 +187,14 @@ void RunConsumer(Control& control, Bytes image)
         batch_observed += MixRecord(view->Read(indices[i]));
     });
     Require(batch_observed == expected, "batch lookup checksum mismatch");
+
+    std::uint64_t reopened = 0;
+    start = Clock::now();
+    for (std::uint32_t i = 0; i < kReopenRepeats; ++i) {
+        reopened += kOpen.at(control.engine)(image, shape)->Read(0).value;
+    }
+    control.reopen_ns = Elapsed(start);
+    Require(reopened == kReopenRepeats * ValueAt(0), "reopened view checksum mismatch");
 
     std::uint64_t observed = 0;
     start = Clock::now();
@@ -333,7 +342,9 @@ void Produce(std::uint32_t engine, Shape shape, std::uint32_t operations)
               << ",\"max_payload\":" << shape.max_payload << ",\"operations\":" << operations
               << ",\"logical_bytes\":" << control.logical_bytes << ",\"image_bytes\":" << control.image_bytes
               << ",\"mapped_capacity_bytes\":" << capacity << ",\"build_ns\":" << build_ns
-              << ",\"checked_open_ns\":" << control.verify_open_ns << ",\"materialize_ns\":" << control.materialize_ns
+              << ",\"checked_open_ns\":" << control.verify_open_ns
+              << ",\"reopen_ns\":" << control.reopen_ns << ",\"reopen_repeats\":" << kReopenRepeats
+              << ",\"materialize_ns\":" << control.materialize_ns
               << ",\"scan_ns\":" << control.scan_ns << ",\"scan_repeats\":" << kScanRepeats
               << ",\"verified_rows\":" << shape.rows << ",\"independent_mapping\":true";
     PrintTiming("clock", control.clock);
