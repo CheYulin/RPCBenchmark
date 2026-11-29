@@ -28,9 +28,18 @@ Boost MQ 在这组满载测试中吞吐最高、尾延迟最低。Boost 阻塞�
 
 ## 可写共享内存布局
 
-四种布局使用相同小对象，在独立进程跨地址映射后读写并回读校验。1 KiB 以内的镜像在预触页后的热读 P99 为 25–36 ns、P999 为 39–52 ns。Boost 紧凑列式适合频繁打开和等长更新，Boost 行式可用预留空间增长 payload，避免搬移后续记录。
+在 tiantiyun-80c128g 绑定 CPU 16，四种布局跨进程映射并回读校验。下表取 8 条短记录（payload 上限 16 B）的 3 轮中位数，每轮读写各采样 20 万次。热读在校验并预触页后测量。
 
-启用可选 CMake 目标 `rpc_shared_layout`，通过专用矩阵对比 Boost 行式与列式、Arrow IPC 和 FlatBuffers。[构建与复现](docs/benchmark/shared-memory-layouts.md#4-复现) · [性能对比图](https://yche.me/perf/rpcbenchmark-shared-layout-20261129.html)
+| 布局 | 镜像（B） | 热读 P99 / P999（ns） | 原位写 P99 / P999（ns） | 批量读 / 写 CPU（ns/操作） | 重复校验打开（µs/镜像） |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Boost 行式 | 468 | 37 / 63 | 45 / 67 | 4.1 / 10.5 | 0.064 |
+| Boost 紧凑列式 | 264 | 31 / 72 | 36 / 75 | 5.1 / 12.1 | 0.068 |
+| Arrow IPC | 1002 | 33 / 57 | 36 / 70 | 4.6 / 11.0 | 10.011 |
+| FlatBuffers | 408 | 41 / 65 | 43 / 71 | 7.1 / 12.6 | 0.137 |
+
+在此输入下，Boost 紧凑列式的镜像比行式小约 44%。需要在预留槽内增长时，Boost 行式可避免搬移后续记录。Arrow IPC 已打开后的读写延迟接近 Boost，重复校验打开约为 10 µs。
+
+复测源码为 `7bd07ac`，运行标识为 `6b4401cb03c44f07ba9e01481a819343`。192 组全部通过，108 组镜像不超过 1 KiB，最大 15,992 B。相关 PR 自动执行回执契约、跨进程 CTest 和镜像预算检查。[构建与复现](docs/benchmark/shared-memory-layouts.md#4-复现) · [复测记录](https://github.com/CheYulin/RPCBenchmark/pull/5) · [历史性能图](https://yche.me/perf/rpcbenchmark-shared-layout-20261129.html)
 
 ## 验证覆盖
 
