@@ -20,7 +20,7 @@ namespace {
 
 lab::microseconds handlerDuration{};
 
-std::string Echo(const std::string& payload)
+std::string Echo(const std::string &payload)
 {
     lab::handlerWork(handlerDuration);
     return payload;
@@ -28,8 +28,13 @@ std::string Echo(const std::string& payload)
 
 class PooledHandler {
 public:
-    explicit PooledHandler(int workers) : pool_(workers) {}
-    ~PooledHandler() { pool_.join(); }
+    explicit PooledHandler(int workers) : pool_(workers)
+    {
+    }
+    ~PooledHandler()
+    {
+        pool_.join();
+    }
 
     async_simple::coro::Lazy<std::string> handle(std::string payload)
     {
@@ -42,7 +47,7 @@ private:
     asio::thread_pool pool_;
 };
 
-int serve(const lab::Options& options)
+int serve(const lab::Options &options)
 {
     lab::blockShutdownSignals();
     handlerDuration = lab::microseconds(options.handler_us);
@@ -67,7 +72,9 @@ int serve(const lab::Options& options)
 }
 
 struct ClientRuntime {
-    explicit ClientRuntime(int workers) : pool(workers), runner([this] { pool.run(); }) {}
+    explicit ClientRuntime(int workers) : pool(workers), runner([this] { pool.run(); })
+    {
+    }
 
     ~ClientRuntime()
     {
@@ -80,7 +87,10 @@ struct ClientRuntime {
 };
 
 struct Lane {
-    Lane(coro_io::ExecutorWrapper<>* executor, int timeoutMs) : executor(executor), client(executor, makeConfig(timeoutMs)) {}
+    Lane(coro_io::ExecutorWrapper<> *executor, int timeoutMs)
+        : executor(executor), client(executor, makeConfig(timeoutMs))
+    {
+    }
 
     static coro_rpc::coro_rpc_client::config makeConfig(int timeoutMs)
     {
@@ -90,37 +100,39 @@ struct Lane {
         return config;
     }
 
-    coro_io::ExecutorWrapper<>* executor;
+    coro_io::ExecutorWrapper<> *executor;
     coro_rpc::coro_rpc_client client;
 };
 
-async_simple::coro::Lazy<void> runLane(
-    Lane& lane, const std::string& payload, const lab::Phase& phase, lab::Stats& stats)
+async_simple::coro::Lazy<void> runLane(Lane &lane, const std::string &payload, const lab::Phase &phase,
+                                       lab::Stats &stats)
 {
     for (auto now = lab::Clock::now(); now < phase.start; now = lab::Clock::now()) {
         co_await coro_io::sleep_for(phase.start - now, lane.executor);
     }
     for (auto sent = lab::Clock::now(); sent < phase.end; sent = lab::Clock::now()) {
         auto reply = co_await lane.client.call<Echo>(payload);
-        const auto result = !reply ? lab::Result::RpcError
-            : reply.value() == payload ? lab::Result::Success : lab::Result::Mismatch;
+        const auto result = !reply                     ? lab::Result::RpcError
+                            : reply.value() == payload ? lab::Result::Success
+                                                       : lab::Result::Mismatch;
         stats.record(result, sent, lab::Clock::now(), phase);
     }
 }
 
-void runPhase(const std::vector<std::unique_ptr<Lane>>& lanes, const std::string& payload,
-              const lab::Phase& phase, std::vector<lab::Stats>& stats)
+void runPhase(const std::vector<std::unique_ptr<Lane>> &lanes, const std::string &payload, const lab::Phase &phase,
+              std::vector<lab::Stats> &stats)
 {
     std::vector<std::future<void>> running;
     running.reserve(lanes.size());
     std::exception_ptr firstError;
     try {
         for (std::size_t i = 0; i < lanes.size(); ++i) {
-            auto& lane = *lanes[i];
+            auto &lane = *lanes[i];
             std::promise<void> completed;
             auto result = completed.get_future();
-            runLane(lane, payload, phase, stats[i]).via(lane.executor).start(
-                [completed = std::move(completed)](async_simple::Try<void>&& outcome) mutable {
+            runLane(lane, payload, phase, stats[i])
+                .via(lane.executor)
+                .start([completed = std::move(completed)](async_simple::Try<void> &&outcome) mutable {
                     if (outcome.hasError()) {
                         completed.set_exception(outcome.getException());
                     } else {
@@ -132,7 +144,7 @@ void runPhase(const std::vector<std::unique_ptr<Lane>>& lanes, const std::string
     } catch (...) {
         firstError = std::current_exception();
     }
-    for (auto& result : running) {
+    for (auto &result : running) {
         try {
             result.get();
         } catch (...) {
@@ -146,7 +158,7 @@ void runPhase(const std::vector<std::unique_ptr<Lane>>& lanes, const std::string
     }
 }
 
-int exercise(const lab::Options& options)
+int exercise(const lab::Options &options)
 {
     ClientRuntime runtime(options.workers);
     auto payload = lab::makePayload(options.payload);
@@ -174,12 +186,12 @@ int exercise(const lab::Options& options)
 
 }  // namespace
 
-int main(int argc, char** argv)
+int main(int argc, char **argv)
 {
     try {
         const auto options = lab::parse(argc, argv);
         return options.server ? serve(options) : exercise(options);
-    } catch (const std::exception& error) {
+    } catch (const std::exception &error) {
         std::cerr << error.what() << '\n';
         return 1;
     }

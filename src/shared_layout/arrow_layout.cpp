@@ -14,7 +14,7 @@
 namespace rpcbench::shared_layout {
 namespace {
 
-void Check(const arrow::Status& status)
+void Check(const arrow::Status &status)
 {
     if (!status.ok()) {
         throw std::runtime_error(status.ToString());
@@ -28,24 +28,25 @@ T Unwrap(arrow::Result<T> result)
     return std::move(result).ValueOrDie();
 }
 
-const std::shared_ptr<arrow::Schema>& Schema(Shape shape)
+const std::shared_ptr<arrow::Schema> &Schema(Shape shape)
 {
     static const auto counters = arrow::schema({
         arrow::field("id", arrow::uint64(), false),
         arrow::field("value", arrow::uint64(), false),
     });
     static const auto events = arrow::schema({
-        counters->field(0), counters->field(1), arrow::field("payload", arrow::binary(), false),
+        counters->field(0),
+        counters->field(1),
+        arrow::field("payload", arrow::binary(), false),
     });
     return shape.max_payload == 0 ? counters : events;
 }
 
-std::uint8_t* WritableAddress(std::span<std::uint8_t> bytes, const void* data, std::size_t size)
+std::uint8_t *WritableAddress(std::span<std::uint8_t> bytes, const void *data, std::size_t size)
 {
     const auto mapping = reinterpret_cast<std::uintptr_t>(bytes.data());
     const auto address = reinterpret_cast<std::uintptr_t>(data);
-    if (address < mapping || address - mapping > bytes.size() ||
-        size > bytes.size() - (address - mapping)) {
+    if (address < mapping || address - mapping > bytes.size() || size > bytes.size() - (address - mapping)) {
         throw std::runtime_error("Arrow value buffer is outside the writable shared image");
     }
     return bytes.data() + (address - mapping);
@@ -66,21 +67,21 @@ public:
         if (batch_->num_rows() != shape.rows) {
             throw std::runtime_error("Unexpected Arrow IPC row count");
         }
-        for (const auto& column : batch_->columns()) {
+        for (const auto &column : batch_->columns()) {
             if (column->null_count() != 0) {
                 throw std::runtime_error("Unexpected null in Arrow IPC image");
             }
         }
-        ids_ = static_cast<const arrow::UInt64Array&>(*batch_->column(0)).raw_values();
-        values_ = static_cast<const arrow::UInt64Array&>(*batch_->column(1)).raw_values();
+        ids_ = static_cast<const arrow::UInt64Array &>(*batch_->column(0)).raw_values();
+        values_ = static_cast<const arrow::UInt64Array &>(*batch_->column(1)).raw_values();
         const auto values_size = shape.rows * sizeof(std::uint64_t);
         WritableAddress(bytes, ids_, values_size);
         writable_values_ = WritableAddress(bytes, values_, values_size);
         if (shape.max_payload != 0) {
-            payloads_ = &static_cast<const arrow::BinaryArray&>(*batch_->column(2));
-            const auto& data = payloads_->value_data();
+            payloads_ = &static_cast<const arrow::BinaryArray &>(*batch_->column(2));
+            const auto &data = payloads_->value_data();
             writable_payload_ = WritableAddress(bytes, data->data(), data->size());
-            const auto& offsets = payloads_->value_offsets();
+            const auto &offsets = payloads_->value_offsets();
             WritableAddress(bytes, offsets->data(), offsets->size());
         }
     }
@@ -88,15 +89,15 @@ public:
     Record Read(std::uint32_t row) const override
     {
         if (payloads_ == nullptr) {
-            return {ids_[row], values_[row], {}};
+            return { ids_[row], values_[row], {} };
         }
         const auto payload = payloads_->GetView(row);
-        return {ids_[row], values_[row], {payload.data(), payload.size()}};
+        return { ids_[row], values_[row], { payload.data(), payload.size() } };
     }
 
     std::uint64_t Scan() const override
     {
-        return std::accumulate(values_, values_ + batch_->num_rows(), std::uint64_t{0});
+        return std::accumulate(values_, values_ + batch_->num_rows(), std::uint64_t{ 0 });
     }
 
     void Update(std::uint32_t row, std::uint64_t value, std::uint8_t first_byte) override
@@ -111,11 +112,11 @@ public:
 
 private:
     std::shared_ptr<arrow::RecordBatch> batch_;
-    const std::uint64_t* ids_ = nullptr;
-    const std::uint64_t* values_ = nullptr;
-    const arrow::BinaryArray* payloads_ = nullptr;
-    std::uint8_t* writable_values_ = nullptr;
-    std::uint8_t* writable_payload_ = nullptr;
+    const std::uint64_t *ids_ = nullptr;
+    const std::uint64_t *values_ = nullptr;
+    const arrow::BinaryArray *payloads_ = nullptr;
+    std::uint8_t *writable_values_ = nullptr;
+    std::uint8_t *writable_payload_ = nullptr;
 };
 
 }  // namespace
@@ -143,7 +144,7 @@ std::size_t BuildArrow(std::span<std::uint8_t> bytes, Shape shape)
         }
     }
     auto schema = Schema(shape);
-    std::vector<std::shared_ptr<arrow::Array>> columns{Unwrap(ids.Finish()), Unwrap(values.Finish())};
+    std::vector<std::shared_ptr<arrow::Array>> columns{ Unwrap(ids.Finish()), Unwrap(values.Finish()) };
     if (shape.max_payload != 0) {
         columns.push_back(Unwrap(payloads.Finish()));
     }

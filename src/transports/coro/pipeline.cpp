@@ -40,53 +40,62 @@ int integer(std::string_view value)
     return result;
 }
 
-Options parse(int argc, char** argv)
+Options parse(int argc, char **argv)
 {
     int depth = 1;
     bool corrupt = false;
     bool synchronous = false;
-    std::vector<char*> forwarded;
+    std::vector<char *> forwarded;
     for (int i = 0; i < argc; ++i) {
         const std::string_view option(argv[i]);
         if (option == "--caller") {
-            if (++i == argc) throw std::invalid_argument("missing caller mode");
+            if (++i == argc)
+                throw std::invalid_argument("missing caller mode");
             const std::string_view mode(argv[i]);
-            if (mode != "sync" && mode != "coroutine") throw std::invalid_argument("invalid caller mode");
+            if (mode != "sync" && mode != "coroutine")
+                throw std::invalid_argument("invalid caller mode");
             synchronous = mode == "sync";
         } else if (option == "--pipeline" || option == "--corrupt-response") {
-            if (++i == argc) throw std::invalid_argument("missing pipeline option value");
+            if (++i == argc)
+                throw std::invalid_argument("missing pipeline option value");
             const auto value = integer(argv[i]);
-            if (option == "--pipeline") depth = value;
+            if (option == "--pipeline")
+                depth = value;
             else {
-                if (value != 0 && value != 1) throw std::invalid_argument("invalid corruption flag");
+                if (value != 0 && value != 1)
+                    throw std::invalid_argument("invalid corruption flag");
                 corrupt = value != 0;
             }
         } else {
             forwarded.push_back(argv[i]);
         }
     }
-    Options result{lab::parse(static_cast<int>(forwarded.size()), forwarded.data()), depth, corrupt, synchronous};
-    if (depth != 1 && depth != 8 && depth != 16) throw std::invalid_argument("pipeline must be 1, 8 or 16");
-    if (result.common.handler_workers != 0) throw std::invalid_argument("pipeline experiment uses native inline Echo");
+    Options result{ lab::parse(static_cast<int>(forwarded.size()), forwarded.data()), depth, corrupt, synchronous };
+    if (depth != 1 && depth != 8 && depth != 16)
+        throw std::invalid_argument("pipeline must be 1, 8 or 16");
+    if (result.common.handler_workers != 0)
+        throw std::invalid_argument("pipeline experiment uses native inline Echo");
     if (!result.common.server && (result.common.payload < 4 || result.common.concurrency % depth != 0 || corrupt)) {
         throw std::invalid_argument("client requires payload >= 4, divisible concurrency, and no server fault flags");
     }
-    if (synchronous && (result.common.server || depth != 1)) throw std::invalid_argument("sync callers require client depth 1");
+    if (synchronous && (result.common.server || depth != 1))
+        throw std::invalid_argument("sync callers require client depth 1");
     return result;
 }
 
 lab::microseconds handlerDuration{};
 bool corruptReplies = false;
 
-std::string Echo(const std::string& payload)
+std::string Echo(const std::string &payload)
 {
     lab::handlerWork(handlerDuration);
     auto reply = payload;
-    if (corruptReplies && !reply.empty()) reply.back() ^= 1;
+    if (corruptReplies && !reply.empty())
+        reply.back() ^= 1;
     return reply;
 }
 
-int serve(const Options& options)
+int serve(const Options &options)
 {
     lab::blockShutdownSignals();
     handlerDuration = lab::microseconds(options.common.handler_us);
@@ -94,7 +103,8 @@ int serve(const Options& options)
     coro_rpc::coro_rpc_server server(options.common.workers, options.common.port, "127.0.0.1");
     server.register_handler<Echo>();
     auto completion = server.async_start();
-    if (completion.hasResult()) throw std::runtime_error("pipeline server could not listen");
+    if (completion.hasResult())
+        throw std::runtime_error("pipeline server could not listen");
     lab::ready();
     lab::waitForShutdown();
     server.stop();
@@ -103,7 +113,10 @@ int serve(const Options& options)
 }
 
 struct Connection {
-    Connection(coro_io::ExecutorWrapper<>* executor, int timeoutMs) : executor(executor), client(executor, config(timeoutMs)) {}
+    Connection(coro_io::ExecutorWrapper<> *executor, int timeoutMs)
+        : executor(executor), client(executor, config(timeoutMs))
+    {
+    }
     static coro_rpc::coro_rpc_client::config config(int timeoutMs)
     {
         coro_rpc::coro_rpc_client::config result;
@@ -111,8 +124,11 @@ struct Connection {
         result.request_timeout_duration = lab::milliseconds(timeoutMs);
         return result;
     }
-    void resetPeaks() { peakLogical = peakNative = 0; }
-    coro_io::ExecutorWrapper<>* executor;
+    void resetPeaks()
+    {
+        peakLogical = peakNative = 0;
+    }
+    coro_io::ExecutorWrapper<> *executor;
     coro_rpc::coro_rpc_client client;
     // Request coroutines update counters on this executor; phase futures join before the control thread reads them.
     unsigned active = 0;
@@ -121,16 +137,19 @@ struct Connection {
 };
 
 struct Runtime {
-    explicit Runtime(int workers) : pool(workers), runner([this] { pool.run(); }) {}
+    explicit Runtime(int workers) : pool(workers), runner([this] { pool.run(); })
+    {
+    }
     ~Runtime()
     {
         // Join callbacks before destroying clients; keep executors alive through client destruction.
-        for (auto& connection : connections) connection->client.close();
+        for (auto &connection : connections)
+            connection->client.close();
         pool.stop();
         runner.join();
         connections.clear();
     }
-    Connection& addConnection(int timeoutMs)
+    Connection &addConnection(int timeoutMs)
     {
         connections.push_back(std::make_unique<Connection>(pool.get_executor(), timeoutMs));
         return *connections.back();
@@ -143,12 +162,13 @@ struct Runtime {
 std::string payloadFor(int bytes, unsigned lane)
 {
     auto payload = lab::makePayload(bytes);
-    for (unsigned i = 0; i < 4; ++i) payload[i] = static_cast<char>((lane >> (8 * i)) & 255);
+    for (unsigned i = 0; i < 4; ++i)
+        payload[i] = static_cast<char>((lane >> (8 * i)) & 255);
     return payload;
 }
 
 template <auto Route>
-Lazy<lab::Result> requestOnce(Connection& connection, const std::string& payload)
+Lazy<lab::Result> requestOnce(Connection &connection, const std::string &payload)
 {
     ++connection.active;
     connection.peakLogical = std::max(connection.peakLogical, connection.active);
@@ -158,8 +178,9 @@ Lazy<lab::Result> requestOnce(Connection& connection, const std::string& payload
         auto response = co_await connection.client.send_request<Route>(payload);
         connection.peakNative = std::max(connection.peakNative, connection.client.get_pipeline_size());
         auto reply = co_await std::move(response);
-        result = !reply ? lab::Result::RpcError
-            : reply->result() == payload ? lab::Result::Success : lab::Result::Mismatch;
+        result = !reply                       ? lab::Result::RpcError
+                 : reply->result() == payload ? lab::Result::Success
+                                              : lab::Result::Mismatch;
     } catch (...) {
         result = lab::Result::RpcError;
     }
@@ -167,7 +188,7 @@ Lazy<lab::Result> requestOnce(Connection& connection, const std::string& payload
     co_return result;
 }
 
-Lazy<void> runLane(Connection& connection, const std::string& payload, const lab::Phase& phase, lab::Stats& stats)
+Lazy<void> runLane(Connection &connection, const std::string &payload, const lab::Phase &phase, lab::Stats &stats)
 {
     for (auto now = lab::Clock::now(); now < phase.start; now = lab::Clock::now()) {
         co_await coro_io::sleep_for(phase.start - now, connection.executor);
@@ -175,32 +196,40 @@ Lazy<void> runLane(Connection& connection, const std::string& payload, const lab
     for (auto sent = lab::Clock::now(); sent < phase.end; sent = lab::Clock::now()) {
         auto result = co_await requestOnce<Echo>(connection, payload);
         stats.record(result, sent, lab::Clock::now(), phase);
-        if (result != lab::Result::Success) break;
+        if (result != lab::Result::Success)
+            break;
     }
 }
 
-std::future<void> launch(Lazy<void> task, coro_io::ExecutorWrapper<>* executor)
+std::future<void> launch(Lazy<void> task, coro_io::ExecutorWrapper<> *executor)
 {
     std::promise<void> completed;
     auto future = completed.get_future();
-    std::move(task).via(executor).start([completed = std::move(completed)](async_simple::Try<void>&& result) mutable {
-        if (result.hasError()) completed.set_exception(result.getException());
-        else completed.set_value();
+    std::move(task).via(executor).start([completed = std::move(completed)](async_simple::Try<void> &&result) mutable {
+        if (result.hasError())
+            completed.set_exception(result.getException());
+        else
+            completed.set_value();
     });
     return future;
 }
 
-void awaitAll(std::vector<std::future<void>>& tasks, std::exception_ptr error = {})
+void awaitAll(std::vector<std::future<void>> &tasks, std::exception_ptr error = {})
 {
-    for (auto& task : tasks) {
-        try { task.get(); }
-        catch (...) { if (!error) error = std::current_exception(); }
+    for (auto &task : tasks) {
+        try {
+            task.get();
+        } catch (...) {
+            if (!error)
+                error = std::current_exception();
+        }
     }
-    if (error) std::rethrow_exception(error);
+    if (error)
+        std::rethrow_exception(error);
 }
 
-void runPhase(std::vector<std::unique_ptr<Connection>>& connections, const std::vector<std::string>& payloads,
-              int depth, bool synchronous, const lab::Phase& phase, std::vector<lab::Stats>& stats)
+void runPhase(std::vector<std::unique_ptr<Connection>> &connections, const std::vector<std::string> &payloads,
+              int depth, bool synchronous, const lab::Phase &phase, std::vector<lab::Stats> &stats)
 {
     if (synchronous) {
         std::vector<std::thread> callers;
@@ -209,7 +238,7 @@ void runPhase(std::vector<std::unique_ptr<Connection>>& connections, const std::
         try {
             for (std::size_t i = 0; i < payloads.size(); ++i) {
                 callers.emplace_back([&, i] {
-                    auto& connection = *connections[i];
+                    auto &connection = *connections[i];
                     std::this_thread::sleep_until(phase.start);
                     for (auto sent = lab::Clock::now(); sent < phase.end; sent = lab::Clock::now()) {
                         auto result = lab::Result::RpcError;
@@ -219,13 +248,18 @@ void runPhase(std::vector<std::unique_ptr<Connection>>& connections, const std::
                         } catch (...) {
                         }
                         stats[i].record(result, sent, lab::Clock::now(), phase);
-                        if (result != lab::Result::Success) break;
+                        if (result != lab::Result::Success)
+                            break;
                     }
                 });
             }
-        } catch (...) { error = std::current_exception(); }
-        for (auto& caller : callers) caller.join();
-        if (error) std::rethrow_exception(error);
+        } catch (...) {
+            error = std::current_exception();
+        }
+        for (auto &caller : callers)
+            caller.join();
+        if (error)
+            std::rethrow_exception(error);
         return;
     }
     std::vector<std::future<void>> tasks;
@@ -233,46 +267,55 @@ void runPhase(std::vector<std::unique_ptr<Connection>>& connections, const std::
     std::exception_ptr error;
     try {
         for (std::size_t i = 0; i < payloads.size(); ++i) {
-            auto& connection = *connections[i / depth];
+            auto &connection = *connections[i / depth];
             tasks.push_back(launch(runLane(connection, payloads[i], phase, stats[i]), connection.executor));
         }
-    } catch (...) { error = std::current_exception(); }
+    } catch (...) {
+        error = std::current_exception();
+    }
     awaitAll(tasks, error);
 }
 
-void connect(Connection& connection, int port)
+void connect(Connection &connection, int port)
 {
     auto result = async_simple::coro::syncAwait(
         connection.client.connect("127.0.0.1", std::to_string(port)).via(connection.executor));
-    if (result) throw std::runtime_error("native pipeline connection failed");
+    if (result)
+        throw std::runtime_error("native pipeline connection failed");
 }
 
-int exercise(const Options& options)
+int exercise(const Options &options)
 {
-    const auto& common = options.common;
+    const auto &common = options.common;
     Runtime runtime(common.workers);
-    for (int i = 0; i < common.concurrency / options.depth; ++i) runtime.addConnection(common.timeout_ms);
-    auto& connections = runtime.connections;
-    for (auto& connection : connections) connect(*connection, common.port);
+    for (int i = 0; i < common.concurrency / options.depth; ++i)
+        runtime.addConnection(common.timeout_ms);
+    auto &connections = runtime.connections;
+    for (auto &connection : connections)
+        connect(*connection, common.port);
     std::vector<std::string> payloads;
-    for (int i = 0; i < common.concurrency; ++i) payloads.push_back(payloadFor(common.payload, i));
+    for (int i = 0; i < common.concurrency; ++i)
+        payloads.push_back(payloadFor(common.payload, i));
     std::vector<lab::Stats> stats(payloads.size());
-    runPhase(connections, payloads, options.depth, options.synchronous,
-             lab::schedulePhase(lab::seconds(common.warmup)), stats);
+    runPhase(connections, payloads, options.depth, options.synchronous, lab::schedulePhase(lab::seconds(common.warmup)),
+             stats);
     lab::Stats warmup;
-    for (const auto& lane : stats) warmup.merge(lane);
-    std::cerr << "WARMUP_COUNTERS {\"rpc_errors\":" << warmup.rpcErrors
-              << ",\"mismatches\":" << warmup.mismatches << ",\"success\":" << warmup.successes << "}\n";
+    for (const auto &lane : stats)
+        warmup.merge(lane);
+    std::cerr << "WARMUP_COUNTERS {\"rpc_errors\":" << warmup.rpcErrors << ",\"mismatches\":" << warmup.mismatches
+              << ",\"success\":" << warmup.successes << "}\n";
     lab::finishWarmup(stats);
-    for (auto& connection : connections) connection->resetPeaks();
+    for (auto &connection : connections)
+        connection->resetPeaks();
     stats.assign(payloads.size(), lab::Stats{});
     const auto phase = lab::schedulePhase(lab::seconds(common.duration));
     runPhase(connections, payloads, options.depth, options.synchronous, phase, stats);
-    std::cout << "{\"record\":\"pipeline\",\"pipeline\":" << options.depth
-              << ",\"caller\":\"" << (options.synchronous ? "sync" : "coroutine") << '"'
-              << ",\"connections\":" << connections.size() << ",\"peak_native\":[";
+    std::cout << "{\"record\":\"pipeline\",\"pipeline\":" << options.depth << ",\"caller\":\""
+              << (options.synchronous ? "sync" : "coroutine") << '"' << ",\"connections\":" << connections.size()
+              << ",\"peak_native\":[";
     for (std::size_t i = 0; i < connections.size(); ++i) {
-        if (i) std::cout << ',';
+        if (i)
+            std::cout << ',';
         std::cout << connections[i]->peakNative;
         if (connections[i]->active != 0 || connections[i]->peakLogical > static_cast<unsigned>(options.depth)) {
             throw std::runtime_error("pipeline did not drain or exceeded its logical bound");
@@ -284,25 +327,30 @@ int exercise(const Options& options)
 
 class BarrierService {
 public:
-    explicit BarrierService(unsigned depth) : depth_(depth) {}
+    explicit BarrierService(unsigned depth) : depth_(depth)
+    {
+    }
     void EchoAll(Context context, std::string payload)
     {
         std::vector<std::pair<Context, std::string>> ready;
         {
             std::lock_guard lock(mutex_);
-            auto& pending = pending_[context.get_context_info()->get_connection_id()];
+            auto &pending = pending_[context.get_context_info()->get_connection_id()];
             pending.emplace_back(std::move(context), std::move(payload));
-            if (pending.size() == depth_) ready.swap(pending);
+            if (pending.size() == depth_)
+                ready.swap(pending);
         }
-        for (auto it = ready.rbegin(); it != ready.rend(); ++it) it->first.response_msg(std::move(it->second));
+        for (auto it = ready.rbegin(); it != ready.rend(); ++it)
+            it->first.response_msg(std::move(it->second));
     }
+
 private:
     unsigned depth_;
     std::mutex mutex_;
     std::unordered_map<uint64_t, std::vector<std::pair<Context, std::string>>> pending_;
 };
 
-Lazy<void> verifyOnce(Connection& connection, const std::string& payload, lab::Result& result)
+Lazy<void> verifyOnce(Connection &connection, const std::string &payload, lab::Result &result)
 {
     result = co_await requestOnce<&BarrierService::EchoAll>(connection, payload);
 }
@@ -310,19 +358,21 @@ Lazy<void> verifyOnce(Connection& connection, const std::string& payload, lab::R
 int verify()
 {
     unsigned requests = 0;
-    for (unsigned depth : {1u, 8u, 16u}) {
-        for (int bytes : {4, 4096}) {
+    for (unsigned depth : { 1u, 8u, 16u }) {
+        for (int bytes : { 4, 4096 }) {
             BarrierService service(depth);
             coro_rpc::coro_rpc_server server(4, 0, "127.0.0.1");
             server.register_handler<&BarrierService::EchoAll>(&service);
             auto completion = server.async_start();
-            if (completion.hasResult()) throw std::runtime_error("barrier server failed");
+            if (completion.hasResult())
+                throw std::runtime_error("barrier server failed");
             {
                 Runtime runtime(4);
-                auto& connection = runtime.addConnection(1000);
+                auto &connection = runtime.addConnection(1000);
                 connect(connection, server.port());
                 std::vector<std::string> payloads;
-                for (unsigned i = 0; i < depth; ++i) payloads.push_back(payloadFor(bytes, i + 1));
+                for (unsigned i = 0; i < depth; ++i)
+                    payloads.push_back(payloadFor(bytes, i + 1));
                 for (int wave = 0; wave < 2; ++wave) {
                     std::vector<lab::Result> results(depth, lab::Result::RpcError);
                     std::vector<std::future<void>> tasks;
@@ -330,12 +380,16 @@ int verify()
                     std::exception_ptr error;
                     try {
                         for (unsigned i = 0; i < depth; ++i) {
-                            tasks.push_back(launch(verifyOnce(connection, payloads[i], results[i]), connection.executor));
+                            tasks.push_back(
+                                launch(verifyOnce(connection, payloads[i], results[i]), connection.executor));
                         }
-                    } catch (...) { error = std::current_exception(); }
+                    } catch (...) {
+                        error = std::current_exception();
+                    }
                     awaitAll(tasks, error);
                     for (auto result : results) {
-                        if (result != lab::Result::Success) throw std::runtime_error("pipeline barrier/data validation failed");
+                        if (result != lab::Result::Success)
+                            throw std::runtime_error("pipeline barrier/data validation failed");
                         ++requests;
                     }
                 }
@@ -350,34 +404,38 @@ int verify()
     std::cout << "{\"verified\":true,\"requests\":" << requests << ",\"waves\":12}" << std::endl;
     return 0;
 }
-int mixedExercise(const Options& options)
+int mixedExercise(const Options &options)
 {
-    const auto& common = options.common;
+    const auto &common = options.common;
     if (common.workers != 4 || common.concurrency != 32 || options.depth != 1 || options.synchronous) {
         throw std::invalid_argument("mixed requires four IO executors,32 connections,depth1,coroutine callers");
     }
     Runtime runtime(common.workers);
-    for (int i = 0; i < 32; ++i) runtime.addConnection(common.timeout_ms);
-    for (auto& connection : runtime.connections) connect(*connection, common.port);
+    for (int i = 0; i < 32; ++i)
+        runtime.addConnection(common.timeout_ms);
+    for (auto &connection : runtime.connections)
+        connect(*connection, common.port);
     std::vector<std::string> payloads;
     for (unsigned lane = 0; lane < 32; ++lane) {
         payloads.push_back(payloadFor(lane < 24 ? 4096 : 1048576, lane));
     }
     std::vector<lab::Stats> stats(32);
-    runPhase(runtime.connections, payloads, 1, false,
-             lab::schedulePhase(lab::seconds(common.warmup)), stats);
+    runPhase(runtime.connections, payloads, 1, false, lab::schedulePhase(lab::seconds(common.warmup)), stats);
     lab::Stats warmup;
-    for (const auto& lane : stats) warmup.merge(lane);
-    std::cerr << "WARMUP_COUNTERS {\"rpc_errors\":" << warmup.rpcErrors
-              << ",\"mismatches\":" << warmup.mismatches << ",\"success\":" << warmup.successes << "}\n";
+    for (const auto &lane : stats)
+        warmup.merge(lane);
+    std::cerr << "WARMUP_COUNTERS {\"rpc_errors\":" << warmup.rpcErrors << ",\"mismatches\":" << warmup.mismatches
+              << ",\"success\":" << warmup.successes << "}\n";
     lab::finishWarmup(stats);
-    for (auto& connection : runtime.connections) connection->resetPeaks();
+    for (auto &connection : runtime.connections)
+        connection->resetPeaks();
     stats.assign(32, lab::Stats{});
     const auto phase = lab::schedulePhase(lab::seconds(common.duration));
     runPhase(runtime.connections, payloads, 1, false, phase, stats);
     auto drainEnd = phase.end;
-    for (const auto& lane : stats) drainEnd = std::max(drainEnd, lane.lastCompletion);
-    const lab::Phase reportPhase{phase.start, drainEnd};
+    for (const auto &lane : stats)
+        drainEnd = std::max(drainEnd, lane.lastCompletion);
+    const lab::Phase reportPhase{ phase.start, drainEnd };
     const auto ticks = [](lab::Clock::time_point value) {
         return std::chrono::duration_cast<std::chrono::nanoseconds>(value.time_since_epoch()).count();
     };
@@ -386,11 +444,12 @@ int mixedExercise(const Options& options)
               << ",\"phase_start_ns\":" << ticks(phase.start) << ",\"phase_end_ns\":" << ticks(phase.end)
               << ",\"common_drain_end_ns\":" << ticks(drainEnd) << ",\"peak_native\":[";
     for (std::size_t i = 0; i < runtime.connections.size(); ++i) {
-        const auto& connection = *runtime.connections[i];
+        const auto &connection = *runtime.connections[i];
         if (connection.active != 0 || connection.peakLogical != 1 || connection.peakNative != 1) {
             throw std::runtime_error("mixed did not drain or did not exercise exactly one call per connection");
         }
-        if (i) std::cout << ',';
+        if (i)
+            std::cout << ',';
         std::cout << connection.peakNative;
     }
     std::cout << "]}" << std::endl;
@@ -408,16 +467,19 @@ int mixedExercise(const Options& options)
 }
 }  // namespace
 
-int rpcbench::runPipeline(int argc, char** argv, bool enableMixed)
+int rpcbench::runPipeline(int argc, char **argv, bool enableMixed)
 {
     try {
-        if (argc == 2 && std::string_view(argv[1]) == "verify") return verify();
+        if (argc == 2 && std::string_view(argv[1]) == "verify")
+            return verify();
         if (enableMixed) {
             bool mixed = false;
-            std::vector<char*> forwarded;
+            std::vector<char *> forwarded;
             for (int i = 0; i < argc; ++i) {
-                if (std::string_view(argv[i]) == "--mixed") mixed = true;
-                else forwarded.push_back(argv[i]);
+                if (std::string_view(argv[i]) == "--mixed")
+                    mixed = true;
+                else
+                    forwarded.push_back(argv[i]);
             }
             if (mixed) {
                 const auto options = parse(static_cast<int>(forwarded.size()), forwarded.data());
@@ -426,7 +488,7 @@ int rpcbench::runPipeline(int argc, char** argv, bool enableMixed)
         }
         const auto options = parse(argc, argv);
         return options.common.server ? serve(options) : exercise(options);
-    } catch (const std::exception& error) {
+    } catch (const std::exception &error) {
         std::cerr << error.what() << '\n';
         return 1;
     }

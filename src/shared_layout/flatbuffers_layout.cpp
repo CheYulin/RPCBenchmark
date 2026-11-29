@@ -17,7 +17,7 @@ public:
         if (!fbs::VerifyImageBuffer(verifier)) {
             throw std::runtime_error("Invalid FlatBuffers image");
         }
-        auto* image = fbs::GetMutableImage(bytes.data());
+        auto *image = fbs::GetMutableImage(bytes.data());
         if (shape.max_payload == 0) {
             counters_ = image->mutable_counters();
             if (counters_ == nullptr || counters_->size() != shape.rows || image->events() != nullptr) {
@@ -34,24 +34,23 @@ public:
     Record Read(std::uint32_t row) const override
     {
         if (counters_ != nullptr) {
-            const auto* counter = counters_->Get(row);
-            return {counter->id(), counter->value(), {}};
+            const auto *counter = counters_->Get(row);
+            return { counter->id(), counter->value(), {} };
         }
-        const auto* event = events_->Get(row);
-        const auto* payload = event->payload();
-        return {event->id(), event->value(),
-                {reinterpret_cast<const char*>(payload->data()), payload->size()}};
+        const auto *event = events_->Get(row);
+        const auto *payload = event->payload();
+        return { event->id(), event->value(), { reinterpret_cast<const char *>(payload->data()), payload->size() } };
     }
 
     std::uint64_t Scan() const override
     {
         std::uint64_t sum = 0;
         if (counters_ != nullptr) {
-            for (const auto* counter : *counters_) {
+            for (const auto *counter : *counters_) {
                 sum += counter->value();
             }
         } else {
-            for (const auto* event : *events_) {
+            for (const auto *event : *events_) {
                 sum += event->value();
             }
         }
@@ -64,19 +63,19 @@ public:
             counters_->GetMutableObject(row)->mutate_value(value);
             return;
         }
-        auto* event = events_->GetMutableObject(row);
+        auto *event = events_->GetMutableObject(row);
         if (!event->mutate_value(value)) {
             throw std::runtime_error("FlatBuffers event has no stored value field");
         }
-        auto* payload = event->mutable_payload();
+        auto *payload = event->mutable_payload();
         if (payload->size() != 0) {
             payload->Mutate(0, first_byte);
         }
     }
 
 private:
-    flatbuffers::Vector<const fbs::Counter*>* counters_ = nullptr;
-    flatbuffers::Vector<flatbuffers::Offset<fbs::Event>>* events_ = nullptr;
+    flatbuffers::Vector<const fbs::Counter *> *counters_ = nullptr;
+    flatbuffers::Vector<flatbuffers::Offset<fbs::Event>> *events_ = nullptr;
 };
 
 }  // namespace
