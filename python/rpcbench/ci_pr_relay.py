@@ -136,16 +136,20 @@ def publish_status(token_file, pr_number, receipt, marker):
     except OSError:
         raise ValueError("status token file could not be read") from None
     try:
-        view = github(f"/commits/{sha}/status", token=token)
-        if view["sha"] != sha:
-            raise ValueError("unexpected status SHA")
-        current = next((item for item in view["statuses"] if item["context"] == STATUS_CONTEXT), {})
+        if receipt["version"] == 2:
+            statuses = github(f"/commits/{sha}/statuses?per_page=100", token=token)
+        else:
+            view = github(f"/commits/{sha}/status", token=token)
+            if view["sha"] != sha:
+                raise ValueError("unexpected status SHA")
+            statuses = view["statuses"]
+        current = next((item for item in statuses if item["context"] == STATUS_CONTEXT), {})
         match = re.fullmatch(rf"https://github\.com/{re.escape(SOURCE_REPO)}/pull/[1-9][0-9]*"
                              r"#issuecomment-([1-9][0-9]{0,19})", current.get("target_url") or "")
-        if match is not None and int(match.group(1)) > int(request_id):
+        trusted = receipt["version"] == 1 or (current.get("creator") or {}).get("id") == OWNER_ID
+        if trusted and match is not None and int(match.group(1)) > int(request_id):
             durable_write(marker, (json.dumps({"superseded": match.group(1)}) + "\n").encode())
             return
-        trusted = receipt["version"] == 1 or (current.get("creator") or {}).get("id") == OWNER_ID
         if not trusted or any(current.get(key) != value for key, value in status.items()):
             response = github(f"/statuses/{sha}", token=token, body=status)
             if any(response.get(key) != value for key, value in status.items()):

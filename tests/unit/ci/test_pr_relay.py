@@ -1,8 +1,10 @@
 import argparse
 from datetime import datetime, timezone
+import io
 import json
 import os
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -11,6 +13,8 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 
 from rpcbench import ci_pr_relay, ci_pr_watch, ci_relay, ci_relay_receiver
+
+WORKFLOW_REPORTER = Path(ci_pr_relay.__file__).parents[2] / "tools/report_tiantiyun_status.py"
 
 
 class PrRelayTests(unittest.TestCase):
@@ -188,7 +192,6 @@ class PrRelayTests(unittest.TestCase):
             "context": "tiantiyun/core", "state": "success", "target_url": approval,
             "description": "v2 build=passed verify=passed offline=5 ctest=2",
         }
-        script = Path(ci_pr_relay.__file__).parents[2] / "tools/report_tiantiyun_status.py"
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)
             event_path, output, summary = (path / name for name in ("event.json", "output", "summary"))
@@ -196,7 +199,7 @@ class PrRelayTests(unittest.TestCase):
             env = dict(os.environ, GITHUB_EVENT_PATH=str(event_path), GITHUB_EVENT_NAME="status",
                        GITHUB_OUTPUT=str(output), GITHUB_STEP_SUMMARY=str(summary))
             for stage in ("build", "verify"):
-                result = subprocess.run([sys.executable, "-B", script, stage], env=env, capture_output=True,
+                result = subprocess.run([sys.executable, "-B", WORKFLOW_REPORTER, stage], env=env, capture_output=True,
                                         text=True, timeout=10)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 if stage == "build":
@@ -205,10 +208,28 @@ class PrRelayTests(unittest.TestCase):
             self.assertIn("Offline tests | 5", summary.read_text())
 
             event_path.write_text(json.dumps({**event, "sender": {"id": ci_pr_relay.OWNER_ID + 1}}))
-            result = subprocess.run([sys.executable, "-B", script, "build"], env=env, capture_output=True,
+            result = subprocess.run([sys.executable, "-B", WORKFLOW_REPORTER, "build"], env=env, capture_output=True,
                                     text=True, timeout=10)
             self.assertEqual(result.returncode, 2, result.stderr)
             self.assertIn("unexpected status publisher", result.stderr)
+
+    def test_pr_preview_reads_status_list_with_creator(self):
+        script = runpy.run_path(str(WORKFLOW_REPORTER))
+        status = {
+            "context": "tiantiyun/core", "state": "success", "creator": {"id": ci_pr_relay.OWNER_ID},
+            "description": "v2 build=passed verify=passed offline=5 ctest=2",
+            "target_url": f"https://github.com/{ci_relay.SOURCE_REPO}/pull/{self.pr_number}"
+                          f"#issuecomment-{self.comment_id}",
+        }
+
+        def read_statuses(fetch, **_kwargs):
+            self.assertEqual(fetch.full_url, f"{ci_pr_relay.API_REPO}/commits/{self.sha}/statuses?per_page=100")
+            return io.BytesIO(json.dumps([status]).encode())
+
+        with patch("urllib.request.urlopen", side_effect=read_statuses):
+            result = script["wait_for_status"](self.sha, self.pr_number, "unit_test_token")
+        self.assertEqual(result["sha"], self.sha)
+        self.assertEqual(result["target_url"], status["target_url"])
 
     def test_writeback_posts_terminal_status_on_receipt_sha(self):
         with tempfile.TemporaryDirectory() as directory:

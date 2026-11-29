@@ -59,15 +59,15 @@ def read_result(record):
     return result
 
 
-def select_status(payload, sha, pr_number):
-    if payload["sha"] != sha:
-        raise ValueError("GitHub returned a different commit SHA")
-    for status in payload["statuses"]:
+def select_status(statuses, sha, pr_number):
+    if not isinstance(statuses, list):
+        raise ValueError("GitHub did not return a commit status list")
+    for status in statuses:
         if status["context"] != STATUS_CONTEXT:
             continue
         approval = APPROVAL_URL.fullmatch(status["target_url"] or "")
         if (
-            status["creator"]["id"] == PUBLISHER_ID
+            (status.get("creator") or {}).get("id") == PUBLISHER_ID
             and status["state"] in TERMINAL_STATES
             and (status["description"] or "").startswith("v2 ")
             and approval
@@ -79,7 +79,7 @@ def select_status(payload, sha, pr_number):
 
 
 def wait_for_status(sha, pr_number, token):
-    endpoint = f"https://api.github.com/repos/{SOURCE_REPO}/commits/{sha}/status"
+    endpoint = f"https://api.github.com/repos/{SOURCE_REPO}/commits/{sha}/statuses?per_page=100"
     fetch = request.Request(endpoint, headers={"Accept": "application/vnd.github+json"})
     fetch.add_unredirected_header("Authorization", f"Bearer {token}")
     deadline = time.monotonic() + PREVIEW_WAIT_SECONDS
