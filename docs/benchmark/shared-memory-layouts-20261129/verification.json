@@ -1,0 +1,51 @@
+{
+  "revision": "7f926130f1dc0e77c26797c6bc1945213d49b25b",
+  "host": "tiantiyun-80c128g",
+  "kernel": "5.14.0-514.el9.x86_64",
+  "cpu": 16,
+  "cpu_siblings": "16,56",
+  "compiler": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+  "flatc": "flatc version 25.2.10",
+  "git_status": "",
+  "run_id": "22dc94f1a2454905bf63481480641566",
+  "started_utc": "2026-11-29T05:27:40.442875+00:00",
+  "finished_utc": "2026-11-29T05:28:03.610341+00:00",
+  "stages": {
+    "build": 0,
+    "ctest": 0,
+    "matrix": 0
+  },
+  "ctest": [
+    "shared_layout_boost-rows_counters",
+    "shared_layout_boost-rows_records",
+    "shared_layout_boost-columns_counters",
+    "shared_layout_boost-columns_records",
+    "shared_layout_arrow_counters",
+    "shared_layout_arrow_records",
+    "shared_layout_flatbuffers_counters",
+    "shared_layout_flatbuffers_records",
+    "rpc_histogram_test",
+    "rpc_core_contract_test",
+    "rpc_result_contracts"
+  ],
+  "case_count": 192,
+  "images_at_most_1KiB": 108,
+  "maximum_image_bytes": 15992,
+  "operations_per_lookup_or_update_phase_per_case": 200000,
+  "verified_raw_hashes": 192,
+  "remote_run": "/opt/rpcbench-shared-layout-7f92613.9CsSEI",
+  "binary_sha256": "f45a20a36bb4135e0e19f0112a41bcbcde2052a44c46aeb2cc95a796aa3bcee6",
+  "config_sha256": "171d30cf56e657fc231d67400d11098c338adedbcbc502dc21d147ade791f461",
+  "raw_summary_sha256": "3605c26642f3051988a07941d0dbc87b876491b808f8455d2712e7e91653b0df",
+  "summary_sha256": "4670ba2c8f8a9daf8a7f5a3172b10a92c3bd9191ba884a019c151a96d8a15788",
+  "archive_sha256": "b44892c6c0009cb2920062f3e9de685b4de85ccc84031a515ba89893b8c3d30b",
+  "dependency_sha256": {
+    "libarrow.so.2100": "d38dd6781f5185ee1d013fb903e2b9558f319e8cbedce63541810650f04a9809",
+    "flatc": "c54db5e5a303a0ffcc435cf4abba658e0a400deb2dc8027e146d3465da04fded",
+    "version.hpp": "de3c73716db521194a767801a45f78f466e83e06cbae476fa2492be39d820252",
+    "compile_commands.json": "cec027deb203f5aa555227900b01bb825ae82f7480a9badb865426de8ef450a1",
+    "build-receipt.json": "2207b6284f9b966ff780ef0a3ca7adf99137b2de4606a01908b948e42b59eba7",
+    "pyarrow-21.0.0-cp39-cp39-manylinux_2_28_x86_64.whl": "898afce396b80fdda05e3086b4256f8677c671f7b1d27a6976fa011d3fd0a86e",
+    "flatbuffers-v25.2.10.tar.gz": "b9c2df49707c57a48fc0923d52b8c73beb72d675f9d44b2211e4569be40a7421"
+  }
+}

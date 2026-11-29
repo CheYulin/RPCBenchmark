@@ -2,6 +2,8 @@
 
 入口为仓库根目录的 `bench.py`。它复用现有 runner，提供配置校验、执行计划、串行运行、证据归档和离线 HTML 对比报告。实际运行需要 Linux、预先编译的二进制、cgroup v2 和相应权限；JSON 不需要额外 Python 包。YAML 可安装 `requirements-benchmark-yaml.txt`。
 
+共享内存小对象另有专用配置和 runner，见 [可写共享内存布局对比](shared-memory-layouts.md)。
+
 ```bash
 python3 bench.py catalog
 python3 bench.py plan experiments/ipc-c32.json
