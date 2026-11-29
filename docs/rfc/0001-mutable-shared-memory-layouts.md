@@ -37,7 +37,7 @@ sequenceDiagram
 | 进程内 `View` | `Read(row)` 返回 ID、值及借用的 payload，`Scan()` 扫描 value 列，`Update(row, value, first_byte)` 更新已有字段，`Grow(row)` 返回追加支持情况与搬移量。 |
 | 运行和校验 | `rpc_shared_layout` 管理共享对象和进程生命周期。`run_shared_layout_matrix.py` 调度用例并记录命令、回执及汇总。 |
 
-接收进程按名称映射同一共享对象，镜像中的引用使用相对地址或偏移。映射地址以及 `View` 中的引用都属于本进程。借用的 payload 依赖映射生命周期，涉及搬移的 `Grow` 后须重新获取记录。[布局接口](../../src/shared_layout/layout.h) · [跨进程入口](../../src/shared_layout/main.cpp)
+接收进程通过继承的描述符映射同一匿名共享对象，镜像中的引用使用相对地址或偏移。映射地址以及 `View` 中的引用都属于本进程。借用的 payload 依赖映射生命周期，涉及搬移的 `Grow` 后须重新获取记录。[布局接口](../../src/shared_layout/layout.h) · [跨进程入口](../../src/shared_layout/main.cpp)
 
 ## 4. 布局选择
 

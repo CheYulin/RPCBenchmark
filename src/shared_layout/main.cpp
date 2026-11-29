@@ -1,20 +1,22 @@
 #include "layout.h"
 
-#include <boost/interprocess/mapped_region.hpp>
-#include <boost/interprocess/shared_memory_object.hpp>
-
 #include <algorithm>
 #include <array>
 #include <cerrno>
 #include <charconv>
 #include <chrono>
 #include <iostream>
+#include <limits>
 #include <new>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <vector>
 
+#include <fcntl.h>
+#include <sys/mman.h>
 #include <sys/resource.h>
+#include <sys/stat.h>
 #include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
@@ -24,7 +26,6 @@ namespace {
 
 using Clock = std::chrono::steady_clock;
 using Bytes = std::span<std::uint8_t>;
-namespace bip = boost::interprocess;
 
 constexpr std::array<std::string_view, 4> kNames{ "boost-rows", "boost-columns", "arrow", "flatbuffers" };
 constexpr std::array<Build, 4> kBuild{ BuildBoostRows, BuildBoostColumns, BuildArrow, BuildFlatbuffers };
@@ -74,12 +75,59 @@ struct alignas(64) Control {
     Growth growth;
 };
 
-struct SharedName {
-    std::string name;
-    ~SharedName()
+class SharedFd {
+public:
+    explicit SharedFd(int fd) : fd_(fd)
     {
-        bip::shared_memory_object::remove(name.c_str());
+        Require(fd_ >= 0, "shared image descriptor unavailable");
     }
+    ~SharedFd()
+    {
+        close(fd_);
+    }
+    SharedFd(const SharedFd &) = delete;
+    SharedFd &operator=(const SharedFd &) = delete;
+
+    int Get() const
+    {
+        return fd_;
+    }
+
+private:
+    int fd_;
+};
+
+class SharedMapping {
+public:
+    explicit SharedMapping(int fd)
+    {
+        struct stat status{};
+        Require(fstat(fd, &status) == 0 && status.st_size >= static_cast<off_t>(sizeof(Control)),
+                "missing shared control header");
+        const auto size = static_cast<std::size_t>(status.st_size);
+        auto *data = mmap(nullptr, size, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+        Require(data != MAP_FAILED, "shared image mmap failed");
+        bytes_ = { static_cast<std::uint8_t *>(data), size };
+    }
+    ~SharedMapping()
+    {
+        munmap(bytes_.data(), bytes_.size());
+    }
+    SharedMapping(const SharedMapping &) = delete;
+    SharedMapping &operator=(const SharedMapping &) = delete;
+
+    Control &Header() const
+    {
+        return *reinterpret_cast<Control *>(bytes_.data());
+    }
+
+    Bytes Image() const
+    {
+        return bytes_.subspan(sizeof(Control));
+    }
+
+private:
+    Bytes bytes_;
 };
 
 std::uint64_t MixRecord(Record record)
@@ -240,37 +288,24 @@ void RunConsumer(Control &control, Bytes image)
     }
 }
 
-Control &Header(bip::mapped_region &region)
+void Consume(int inherited_fd)
 {
-    Require(region.get_size() >= sizeof(Control), "missing shared control header");
-    return *static_cast<Control *>(region.get_address());
-}
-
-Bytes Image(bip::mapped_region &region)
-{
-    return { static_cast<std::uint8_t *>(region.get_address()) + sizeof(Control), region.get_size() - sizeof(Control) };
-}
-
-void Consume(const char *name)
-{
-    Require(std::string_view(name).starts_with("rpcbench_layout_"), "unexpected shared memory name");
-    bip::shared_memory_object object(bip::open_only, name, bip::read_write);
-    bip::mapped_region first(object, bip::read_write);
-    bip::mapped_region alternate;
+    const SharedFd fd(inherited_fd);
+    Require(fcntl(fd.Get(), F_GET_SEALS) >= 0, "expected an anonymous shared image");
+    SharedMapping first(fd.Get());
+    std::optional<SharedMapping> alternate;
     auto *region = &first;
-    if (reinterpret_cast<std::uintptr_t>(first.get_address()) == Header(first).producer_address) {
-        alternate = bip::mapped_region(object, bip::read_write);
-        region = &alternate;
+    if (reinterpret_cast<std::uintptr_t>(&first.Header()) == first.Header().producer_address) {
+        alternate.emplace(fd.Get());
+        region = &*alternate;
     }
-    auto &control = Header(*region);
-    auto image = Image(*region);
+    auto &control = region->Header();
+    auto image = region->Image();
     Require(control.magic == kControlMagic && control.engine < kOpen.size()
                 && ValidSize(control.shape, control.operations) && control.image_bytes <= image.size(),
             "invalid shared control header");
-    control.consumer_address = reinterpret_cast<std::uintptr_t>(region->get_address());
+    control.consumer_address = reinterpret_cast<std::uintptr_t>(&control);
     Require(control.consumer_address != control.producer_address, "same virtual address in both processes");
-    // Both processes hold mappings. Release the name before timing so it cannot outlive a terminated run.
-    Require(bip::shared_memory_object::remove(name), "shared memory unlink failed");
     RunConsumer(control, image.first(control.image_bytes));
 }
 
@@ -306,23 +341,18 @@ void PrintTiming(const char *label, Timing timing)
 
 void Produce(std::uint32_t engine, Shape shape, std::uint32_t operations)
 {
-    const auto stamp = Clock::now().time_since_epoch().count();
-    auto name = std::string("rpcbench_layout_") + std::to_string(getpid()) + "_" + std::to_string(stamp);
-    bip::permissions permissions;
-    permissions.set_permissions(0600);
-    bip::shared_memory_object object(bip::create_only, name.c_str(), bip::read_write, permissions);
-    const SharedName cleanup{ std::move(name) };
+    const SharedFd fd(memfd_create("rpcbench_layout", MFD_CLOEXEC));
     const std::size_t capacity = 4096 + static_cast<std::size_t>(shape.rows) * (128 + shape.max_payload);
-    object.truncate(sizeof(Control) + capacity);
-    bip::mapped_region region(object, bip::read_write);
-    auto &control = *new (region.get_address()) Control{};
+    Require(ftruncate(fd.Get(), sizeof(Control) + capacity) == 0, "shared image truncate failed");
+    SharedMapping region(fd.Get());
+    auto &control = *new (&region.Header()) Control{};
     control.shape = shape;
     control.engine = engine;
     control.operations = operations;
-    control.producer_address = reinterpret_cast<std::uintptr_t>(region.get_address());
+    control.producer_address = reinterpret_cast<std::uintptr_t>(&control);
 
     const auto start = Clock::now();
-    auto image = Image(region);
+    auto image = region.Image();
     control.image_bytes = kBuild.at(engine)(image, shape);
     const auto build_ns = Elapsed(start);
     Require(control.image_bytes > 0 && control.image_bytes <= image.size(), "invalid image extent");
@@ -330,10 +360,14 @@ void Produce(std::uint32_t engine, Shape shape, std::uint32_t operations)
     for (std::uint32_t row = 0; row < shape.rows; ++row)
         control.logical_bytes += PayloadLength(shape, row);
 
+    const auto worker_fd = std::to_string(fd.Get());
     const auto child = fork();
     Require(child >= 0, "fork failed");
     if (child == 0) {
-        execl("/proc/self/exe", "rpc_shared_layout", "--worker", cleanup.name.c_str(), static_cast<char *>(nullptr));
+        // Only the worker inherits the anonymous image across exec.
+        if (fcntl(fd.Get(), F_SETFD, 0) == 0) {
+            execl("/proc/self/exe", "rpc_shared_layout", "--worker", worker_fd.c_str(), static_cast<char *>(nullptr));
+        }
         _exit(127);
     }
     int status = 0;
@@ -383,7 +417,9 @@ std::uint32_t Parse(std::string_view text)
 void Run(int argc, char **argv)
 {
     if (argc == 3 && std::string_view(argv[1]) == "--worker") {
-        Consume(argv[2]);
+        const auto fd = Parse(argv[2]);
+        Require(fd <= static_cast<std::uint32_t>(std::numeric_limits<int>::max()), "invalid shared image descriptor");
+        Consume(static_cast<int>(fd));
         return;
     }
     Require(argc == 5, "usage: rpc_shared_layout LAYOUT ROWS MAX_PAYLOAD OPERATIONS");
