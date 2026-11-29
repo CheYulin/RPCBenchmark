@@ -21,17 +21,37 @@ static Poll compare(const void *data, std::size_t size, const std::string &expec
 }
 
 #if defined(IPC_BOOST)
+#include <boost/atomic/ipc_atomic.hpp>
 #include <boost/interprocess/ipc/message_queue.hpp>
+#include <boost/interprocess/mapped_region.hpp>
+#include <boost/interprocess/shared_memory_object.hpp>
+#include <boost/interprocess/sync/named_semaphore.hpp>
+#include <new>
 namespace bip = boost::interprocess;
-constexpr auto engine = "boost_mq_notification";
+constexpr auto engine = "boost_mq_handoff";
 class Transport {
+    // One client, one server and at most one outstanding request per lane.
+    // Only the owner enters Boost MQ, whose try operations also take a shared mutex.
+    enum class Turn : unsigned char { Idle, Request, Reply };
+    using SharedTurn = boost::ipc_atomic<Turn>;
+    static_assert(SharedTurn::is_always_lock_free);
+    bip::mapped_region control_;
+    SharedTurn *turn_;
     std::unique_ptr<bip::message_queue> in_, out_;
     std::string buffer_ = std::string(maxBytes, '\0');
 
 public:
     Transport(const std::string &name, bool server)
     {
-        const auto req = name + "_req", rep = name + "_rep";
+        const auto ctl = name + "_turn", req = name + "_req_v2", rep = name + "_rep_v2";
+        auto object = server ? bip::shared_memory_object(bip::create_only, ctl.c_str(), bip::read_write)
+                             : bip::shared_memory_object(bip::open_only, ctl.c_str(), bip::read_write);
+        if (server)
+            object.truncate(sizeof(SharedTurn));
+        control_ = bip::mapped_region(object, bip::read_write);
+        turn_ = static_cast<SharedTurn *>(control_.get_address());
+        if (server)
+            ::new (turn_) SharedTurn(Turn::Idle);
         if (server) {
             in_ = std::make_unique<bip::message_queue>(bip::create_only, req.c_str(), 1, maxBytes);
             out_ = std::make_unique<bip::message_queue>(bip::create_only, rep.c_str(), 1, maxBytes);
@@ -42,29 +62,36 @@ public:
     }
     static void cleanup(const std::string &n)
     {
-        bip::message_queue::remove((n + "_req").c_str());
-        bip::message_queue::remove((n + "_rep").c_str());
+        bip::shared_memory_object::remove((n + "_turn").c_str());
+        bip::message_queue::remove((n + "_req_v2").c_str());
+        bip::message_queue::remove((n + "_rep_v2").c_str());
     }
     void send(const std::string &p)
     {
+        check(turn_->load(boost::memory_order_acquire) == Turn::Idle, "Boost lane has an outstanding request");
         check(out_->try_send(p.data(), p.size(), 0), "Boost queue full");
+        turn_->store(Turn::Request, boost::memory_order_release);
     }
     Poll poll(const std::string &p)
     {
+        if (turn_->load(boost::memory_order_acquire) != Turn::Reply)
+            return Poll::Pending;
         bip::message_queue::size_type size{};
         unsigned priority{};
-        if (!in_->try_receive(buffer_.data(), buffer_.size(), size, priority))
-            return Poll::Pending;
+        check(in_->try_receive(buffer_.data(), buffer_.size(), size, priority), "Boost reply missing");
+        turn_->store(Turn::Idle, boost::memory_order_release);
         return compare(buffer_.data(), size, p);
     }
     bool echo(lab::microseconds work)
     {
+        if (turn_->load(boost::memory_order_acquire) != Turn::Request)
+            return false;
         bip::message_queue::size_type size{};
         unsigned priority{};
-        if (!in_->try_receive(buffer_.data(), buffer_.size(), size, priority))
-            return false;
+        check(in_->try_receive(buffer_.data(), buffer_.size(), size, priority), "Boost request missing");
         lab::handlerWork(work);
         check(out_->try_send(buffer_.data(), size, 0), "Boost response queue full");
+        turn_->store(Turn::Reply, boost::memory_order_release);
         return true;
     }
 };
@@ -156,52 +183,43 @@ public:
 // notify(). Notification counts are hints, never treated as message counts.
 #if defined(IPC_BOOST)
 class Wakeup {
-    std::unique_ptr<bip::message_queue> incoming_, outgoing_;
+    std::unique_ptr<bip::named_semaphore> incoming_, outgoing_;
 
 public:
     Wakeup(const std::string &name, bool server)
     {
-        const auto a = name + "_wake_req", b = name + "_wake_rep";
+        const auto req = name + "_wake_req", rep = name + "_wake_rep";
         if (server) {
-            incoming_ = std::make_unique<bip::message_queue>(bip::create_only, a.c_str(), 1, 1);
-            outgoing_ = std::make_unique<bip::message_queue>(bip::create_only, b.c_str(), 1, 1);
+            incoming_ = std::make_unique<bip::named_semaphore>(bip::create_only, req.c_str(), 0);
+            outgoing_ = std::make_unique<bip::named_semaphore>(bip::create_only, rep.c_str(), 0);
         } else {
-            incoming_ = std::make_unique<bip::message_queue>(bip::open_only, b.c_str());
-            outgoing_ = std::make_unique<bip::message_queue>(bip::open_only, a.c_str());
+            incoming_ = std::make_unique<bip::named_semaphore>(bip::open_only, rep.c_str());
+            outgoing_ = std::make_unique<bip::named_semaphore>(bip::open_only, req.c_str());
         }
     }
     static void cleanup(const std::string &name)
     {
-        bip::message_queue::remove((name + "_wake_req").c_str());
-        bip::message_queue::remove((name + "_wake_rep").c_str());
+        bip::named_semaphore::remove((name + "_wake_req").c_str());
+        bip::named_semaphore::remove((name + "_wake_rep").c_str());
     }
     void clear()
     {
-        char token;
-        bip::message_queue::size_type n;
-        unsigned priority;
-        incoming_->try_receive(&token, 1, n, priority);
+        while (incoming_->try_wait()) {
+        }
     }
     void notify_peer()
     {
-        const char token = 1;
-        outgoing_->try_send(&token, 1, 0);
+        outgoing_->post();
     }
     void wake_self()
     {
-        const char token = 1;
-        incoming_->try_send(&token, 1, 0);
+        incoming_->post();
     }
     void wait(lab::Clock::time_point until)
     {
         const auto remaining = until - lab::Clock::now();
-        if (remaining <= lab::Clock::duration::zero())
-            return;
-        char token;
-        bip::message_queue::size_type n;
-        unsigned priority;
-        // Boost POSIX conditions use an absolute system-clock deadline.
-        incoming_->timed_receive(&token, 1, n, priority, std::chrono::system_clock::now() + remaining);
+        if (remaining > lab::Clock::duration::zero())
+            incoming_->timed_wait(std::chrono::system_clock::now() + remaining);
     }
 };
 #elif defined(IPC_IOX)

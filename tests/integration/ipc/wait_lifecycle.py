@@ -103,8 +103,11 @@ def check(bin_dir, output, strategy):
                 (output / f"{family}-timeout.client.json").write_bytes(raw)
                 client.communicate(timeout=6)
                 stats = json.loads(raw)
-                require(client.returncode == 2 and stats["rpc_errors"] > 0 and report_s < 1,
+                require(client.returncode == 2 and report_s < 1,
                         f"{family}: timeout or exit contract failed")
+                require(stats["rpc_errors"] == stats["active_lanes"] == int(prefix[2])
+                        and stats["mismatches"] == 0 and stats["attempts"] == stats["success"] + stats["rpc_errors"],
+                        f"{family}: incomplete per-lane timeout accounting: {stats}")
                 rows.append({"engine": family, "test": "idle stopped-peer request timeout", "exit": client.returncode,
                              "result_s": report_s, "exit_s": time.monotonic()-started, "rpc_errors": stats["rpc_errors"]})
             finally:

@@ -2,6 +2,8 @@
 
 [adaptive_main.cpp](../../../src/transports/ipc/adaptive_main.cpp) 构建为独立目标 `ipc-boost-adaptive` 和 `ipc-iox-adaptive`。每端一个 worker 直接收发，数据路径和校验沿用阻塞实验的驱动。仅在完整扫描无进展时考虑退让；有进展立即继续，避免每请求强制休眠。
 
+当前 Boost 适配器的队列访问权与通知协议见[阻塞实现](BLOCKING.md#通知协议与线程)。历史结果按报告的提交重放。
+
 在仓库根目录使用 [五库矩阵](MATRIX.md#最小集成与复现) 的 `build-concurrent` 构建目录。替换 `NAME` 为两端共用的测试名称。
 
 ```bash
