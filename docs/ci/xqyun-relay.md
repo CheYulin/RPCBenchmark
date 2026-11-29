@@ -80,11 +80,11 @@ Environment=RPCBENCH_STATUS_FLAGS=--status-token-file=%d/github-status-token
 中继保存回执后，才按其中的精确 SHA 写入 `tiantiyun/core`，状态为 `success` 或 `failure`，详情指向批准评论。若日志显示已保存回执且回写失败，管理员可用同一 PR 和评论 ID 重试回写。已有回执会复用，接收端无须重跑。
 
 ```bash
-sudo systemd-run --wait --pipe --collect --uid=rpcbench-dispatch \
+sudo systemd-run --unit=rpcbenchmark-pr-status-retry --wait --pipe --collect --uid=rpcbench-dispatch \
   --property=LoadCredential=github-status-token:/etc/rpcbenchmark-ci/github-status-token \
   /usr/bin/python3 /usr/local/libexec/rpcbenchmark-ci/ci_pr_relay.py \
   --pr-number "$pr_number" --comment-id "$comment_id" \
   --state-dir /var/lib/rpcbench-dispatch/state \
   --ssh-config /usr/local/libexec/rpcbenchmark-ci/ssh_config \
-  --status-token-file=%d/github-status-token
+  --status-token-file=/run/credentials/rpcbenchmark-pr-status-retry.service/github-status-token
 ```
