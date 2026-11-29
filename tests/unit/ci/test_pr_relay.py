@@ -162,10 +162,11 @@ class PrRelayTests(unittest.TestCase):
         skipped = {"status": "skipped", "exit_code": None}
         receipt = json.dumps({"status": "passed", "profile": "core", "source_revision": self.sha}).encode()
         manifest = {
-            "profile": "core", "source": {"commit": self.sha, "worktree": ""},
+            "schema_version": 1, "profile": "core", "source": {"commit": self.sha, "worktree": ""},
             "status": "failed", "build_receipt": {"sha256": ci_relay_receiver.sha256(receipt)},
         }
         for stages, build, verify in (
+            ({"catalog": passed, "reproduction": failed}, failed, skipped),
             ({"catalog": passed, "reproduction": passed, "build": failed}, failed, skipped),
             ({"catalog": passed, "reproduction": passed, "build": passed, "ut-python": failed}, passed, failed),
         ):
@@ -175,6 +176,35 @@ class PrRelayTests(unittest.TestCase):
                 self.assertEqual(ci_relay_receiver.phase_outcomes(files, self.sha, 1), (build, verify, 0, 0))
                 self.assertEqual(ci_relay_receiver.phase_outcomes(files, "b" * 40, 1),
                                  ({"status": "error", "exit_code": 1}, skipped, 0, 0))
+
+    def test_receiver_uses_required_steps_for_each_verification_schema(self):
+        passed = {"status": "passed", "exit_code": 0}
+        receipt = json.dumps({"status": "passed", "profile": "core", "source_revision": self.sha}).encode()
+        manifest = {
+            "profile": "core", "source": {"commit": self.sha, "worktree": ""},
+            "status": "passed", "build_receipt": {"sha256": ci_relay_receiver.sha256(receipt)},
+        }
+        files = {
+            "build-receipt.json": receipt,
+            "ut-python/summary.json": b'{"status": "passed", "tests": 10}',
+            "ut-cpp.xml": b'<testsuite><testcase name="core"/></testsuite>',
+        }
+        steps = ("catalog", "build", "ut-python", "ut-cpp")
+        for version, stages, valid in (
+            (1, ("catalog", "reproduction", *steps[1:]), True),
+            (1, steps, False),
+            (2, steps, True),
+            (2, ("catalog", "reproduction", *steps[1:]), False),
+            (2, steps[1:], False),
+            (3, steps, False),
+        ):
+            with self.subTest(version=version, stages=stages):
+                record = {**manifest, "schema_version": version,
+                          "steps": [{"id": name, **passed} for name in stages]}
+                evidence = {**files, "verification.json": json.dumps(record).encode()}
+                expected = ((passed, passed, 10, 1) if valid else
+                            ({"status": "error", "exit_code": 1}, {"status": "skipped", "exit_code": None}, 0, 0))
+                self.assertEqual(ci_relay_receiver.phase_outcomes(evidence, self.sha, 0), expected)
 
     def test_phase_status_description_identifies_build_and_verification(self):
         description = ci_pr_relay.status_description({

@@ -31,7 +31,10 @@ MAX_ARCHIVE = 17 * 1024 * 1024
 APPROVED_PR_REF = "refs/heads/ci-approved"
 REQUEST_FIELDS = {"version", "request_id", "sha", "profile", "bundle_bytes", "bundle_sha256"}
 EVIDENCE_FILES = ("verification.json", "build-receipt.json", "ut-python/summary.json", "ut-cpp.xml")
-BUILD_STEPS = ("catalog", "reproduction", "build")
+BUILD_STEPS_BY_SCHEMA = {
+    1: ("catalog", "reproduction", "build"),
+    2: ("catalog", "build"),
+}
 VERIFY_STEPS = ("ut-python", "ut-cpp")
 
 
@@ -181,10 +184,14 @@ def core_manifest(files, sha):
     if (verification["profile"] != "core" or verification["source"]["commit"] != sha
             or verification["source"]["worktree"] != ""):
         raise ValueError("verification source or profile mismatch")
+    schema = verification["schema_version"]
+    if type(schema) is not int or schema not in BUILD_STEPS_BY_SCHEMA:
+        raise ValueError("unsupported core verification schema")
+    build_steps = BUILD_STEPS_BY_SCHEMA[schema]
     steps = {step["id"]: step for step in verification["steps"]}
-    if len(steps) != len(verification["steps"]) or steps.keys() - set(BUILD_STEPS + VERIFY_STEPS):
+    if len(steps) != len(verification["steps"]) or steps.keys() - set(build_steps + VERIFY_STEPS):
         raise ValueError("unexpected core verification steps")
-    return verification, steps
+    return verification, steps, build_steps
 
 
 def test_counts(files):
@@ -203,13 +210,13 @@ def phase_outcomes(files, sha, exit_code):
     skipped = phase("skipped", None)
     passed = phase("passed", 0)
     try:
-        verification, steps = core_manifest(files, sha)
+        verification, steps, build_steps = core_manifest(files, sha)
         if exit_code and verification["status"] == "failed":
-            failure = failed_step_code(steps, BUILD_STEPS)
+            failure = failed_step_code(steps, build_steps)
             if failure is not None:
                 return phase("failed", failure), skipped, 0, 0
         build = json.loads(files["build-receipt.json"])
-        if (not all(passed_step(steps.get(name, {})) for name in BUILD_STEPS)
+        if (not all(passed_step(steps.get(name, {})) for name in build_steps)
                 or build["status"] != "passed" or build["profile"] != "core" or build["source_revision"] != sha
                 or verification["build_receipt"]["sha256"] != sha256(files["build-receipt.json"])):
             raise ValueError("core build evidence did not establish a pass")
@@ -262,7 +269,7 @@ def collect_evidence(job, sha, exit_code):
     read_evidence(evidence, files, EVIDENCE_FILES, MAX_EVIDENCE_FILE)
     build, verify, offline, ctest = phase_outcomes(files, sha, exit_code)
     if verify["status"] != "passed":
-        read_evidence(evidence, files, (f"{name}.log" for name in BUILD_STEPS + VERIFY_STEPS), MAX_FAILURE_LOG)
+        read_evidence(evidence, files, (f"{name}.log" for name in BUILD_STEPS_BY_SCHEMA[1] + VERIFY_STEPS), MAX_FAILURE_LOG)
         read_evidence(job, files, ("verify.log",), MAX_FAILURE_LOG)
     return build, verify, offline, ctest, archive_evidence(job, files)
 

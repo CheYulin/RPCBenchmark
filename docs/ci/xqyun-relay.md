@@ -19,6 +19,8 @@ comment_id=7252686559
 sudo cat "/var/lib/rpcbench-dispatch/state/$comment_id.json"
 ```
 
+接收端按 `verification.json` 的 schema 判定构建步骤。v1 要求模块检查、历史归档检查和构建，v2 要求模块检查和构建。升级移除历史归档检查的验证入口前，先安装支持 v2 的接收端。
+
 xqyun 保存按评论 ID 命名的调度记录和回执。tiantiyun 在 `/home/ci/rpcbench-ingest/<comment-id>/` 保存 `receipt.json`、`verify.log` 和核对后的 `evidence.tar.gz`。失败时保留可用的阶段证据和限长日志。如果 xqyun 已有 `.sent` 标记且缺少 JSON 回执，先查 tiantiyun 同一 ID 的状态，确认结果后再用新评论发起再次验收。
 
 新版回执分别记录 Build 与 Verify。Build 覆盖源码预检、编译和构建回执校验。构建成功后执行 Verify 的离线 UT 与 CTest。构建失败时 Verify 为 `skipped`，证据不完整时对应阶段为 `error`。旧的一阶段回执可原样查询或补报。
