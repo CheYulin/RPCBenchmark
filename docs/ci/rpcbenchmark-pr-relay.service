@@ -1,0 +1,14 @@
+[Unit]
+Description=RPCBenchmark approved PR relay
+
+[Service]
+Type=oneshot
+User=rpcbench-dispatch
+EnvironmentFile=/etc/rpcbenchmark-ci/relay.env
+ExecStart=/usr/bin/python3 /usr/local/libexec/rpcbenchmark-ci/ci_pr_watch.py --since ${RPCBENCH_RELAY_SINCE} --state-dir /var/lib/rpcbench-dispatch/state --ssh-config /usr/local/libexec/rpcbenchmark-ci/ssh_config
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/rpcbench-dispatch
+TimeoutStartSec=25min

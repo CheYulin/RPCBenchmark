@@ -690,6 +690,10 @@
         "bench.py",
         "repro/frozen-sources",
         "python/rpcbench/benchmark",
+        "python/rpcbench/ci_pr_relay.py",
+        "python/rpcbench/ci_pr_watch.py",
+        "python/rpcbench/ci_relay.py",
+        "python/rpcbench/ci_relay_receiver.py",
         "experiments",
         "tests",
         "tools",
@@ -711,6 +715,7 @@
       ],
       "docs": [
         "docs/benchmark/README.md",
+        "docs/ci/xqyun-relay.md",
         "tests/README.md"
       ],
       "profiles": [
@@ -721,6 +726,18 @@
         "history"
       ],
       "offline_suites": [
+        {
+          "id": "ci-pr-relay-contracts",
+          "path": "tests/unit/ci",
+          "pattern": "test_pr_relay.py",
+          "pythonpath": [
+            "python"
+          ],
+          "requires": [],
+          "timeout_seconds": 30,
+          "level": "UT",
+          "purpose": "校验 PR 批准来源、精确提交绑定、评论去重及中继回执。"
+        },
         {
           "id": "benchmark-report-contracts",
           "path": "tests",

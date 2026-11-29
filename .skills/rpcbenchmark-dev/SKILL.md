@@ -32,4 +32,5 @@ description: 用于 RPCBenchmark 的开发、代码风格检查、RFC 设计、L
 
 - 编写或修改设计时使用 [RFC 模板](references/rfc-template.md)，将文档放在 `docs/rfc/`。RFC Issue 概括需求范围与可验证的目标，已有设计文档时互相链接。缺陷修复可以直接用 Bugfix Issue 记录最小复现和验收条件。
 - 准备、创建或复核 PR 时使用 [PR 模板](../../.github/pull_request_template.md) 和 [GitHub PR 流程](references/github-pr.md)。每个 PR 关联本仓 RFC 或 Bugfix Issue，默认 base 为 `master`。按实际交付范围选择关闭关键词或交叉引用。
+- PR 验证的格式检查在 GitHub Actions 运行。需要 tiantiyun Core 验收时，按 [后端验收手册](../../docs/ci/xqyun-relay.md) 使用当前完整 SHA 触发并核对回执。
 - 创建 Issue、提交、推送、创建 PR 和合并分别按当前授权执行。
