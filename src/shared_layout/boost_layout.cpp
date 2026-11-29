@@ -211,8 +211,11 @@ std::size_t BuildBoostRows(std::span<std::uint8_t> bytes, Shape shape)
     return BuildPreparedBoostRows(bytes, shape, {});
 }
 
-std::size_t BuildPreparedBoostRows(std::span<std::uint8_t> bytes, Shape shape, std::span<const Record> records)
+std::size_t BuildPreparedBoostRows(std::span<std::uint8_t> bytes, Shape shape, std::span<const Record> records,
+                                   std::size_t *temporary_peak)
 {
+    if (temporary_peak)
+        *temporary_peak = 0;
     if (!records.empty()) {
         if (records.size() != shape.rows) {
             throw std::invalid_argument("prepared row count does not match shape");
@@ -285,8 +288,11 @@ std::size_t BuildBoostColumns(std::span<std::uint8_t> bytes, Shape shape)
     return BuildPreparedBoostColumns(bytes, shape, {});
 }
 
-std::size_t BuildPreparedBoostColumns(std::span<std::uint8_t> bytes, Shape shape, std::span<const Record> records)
+std::size_t BuildPreparedBoostColumns(std::span<std::uint8_t> bytes, Shape shape, std::span<const Record> records,
+                                      std::size_t *temporary_peak)
 {
+    if (temporary_peak)
+        *temporary_peak = 0;
     if (!records.empty()) {
         if (records.size() != shape.rows) {
             throw std::invalid_argument("prepared row count does not match shape");

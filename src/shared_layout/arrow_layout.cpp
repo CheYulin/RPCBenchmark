@@ -126,7 +126,8 @@ std::size_t BuildArrow(std::span<std::uint8_t> bytes, Shape shape)
     return BuildPreparedArrow(bytes, shape, {});
 }
 
-std::size_t BuildPreparedArrow(std::span<std::uint8_t> bytes, Shape shape, std::span<const Record> records)
+std::size_t BuildPreparedArrow(std::span<std::uint8_t> bytes, Shape shape, std::span<const Record> records,
+                               std::size_t *temporary_peak)
 {
     if (!records.empty()) {
         if (records.size() != shape.rows) {
@@ -139,9 +140,11 @@ std::size_t BuildPreparedArrow(std::span<std::uint8_t> bytes, Shape shape, std::
         }
     }
 
-    arrow::UInt64Builder ids;
-    arrow::UInt64Builder values;
-    arrow::BinaryBuilder payloads;
+    arrow::ProxyMemoryPool accounting(arrow::default_memory_pool());
+    auto *pool = temporary_peak ? &accounting : arrow::default_memory_pool();
+    arrow::UInt64Builder ids(pool);
+    arrow::UInt64Builder values(pool);
+    arrow::BinaryBuilder payloads(pool);
     Check(ids.Reserve(shape.rows));
     Check(values.Reserve(shape.rows));
     if (shape.max_payload != 0) {
@@ -169,8 +172,10 @@ std::size_t BuildPreparedArrow(std::span<std::uint8_t> bytes, Shape shape, std::
         columns.push_back(Unwrap(payloads.Finish()));
     }
     auto batch = arrow::RecordBatch::Make(schema, shape.rows, std::move(columns));
-    auto output = Unwrap(arrow::io::BufferOutputStream::Create());
-    auto writer = Unwrap(arrow::ipc::MakeFileWriter(output, schema));
+    auto output = Unwrap(arrow::io::BufferOutputStream::Create(4096, pool));
+    auto options = arrow::ipc::IpcWriteOptions::Defaults();
+    options.memory_pool = pool;
+    auto writer = Unwrap(arrow::ipc::MakeFileWriter(output, schema, options));
     Check(writer->WriteRecordBatch(*batch));
     Check(writer->Close());
     auto image = Unwrap(output->Finish());
@@ -179,6 +184,8 @@ std::size_t BuildPreparedArrow(std::span<std::uint8_t> bytes, Shape shape, std::
         throw std::runtime_error("Arrow IPC image exceeds shared region capacity");
     }
     std::memcpy(bytes.data(), image->data(), size);
+    if (temporary_peak)
+        *temporary_peak = static_cast<std::size_t>(accounting.max_memory());
     return size;
 }
 

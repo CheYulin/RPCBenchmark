@@ -2,6 +2,7 @@
 #include "records_generated.h"
 
 #include <cstdint>
+#include <algorithm>
 #include <cstring>
 #include <stdexcept>
 #include <vector>
@@ -78,6 +79,26 @@ private:
     flatbuffers::Vector<flatbuffers::Offset<fbs::Event>> *events_ = nullptr;
 };
 
+class BuilderBufferAccounting final : public flatbuffers::Allocator {
+public:
+    std::uint8_t *allocate(std::size_t size) override
+    {
+        auto *bytes = new std::uint8_t[size];
+        active_ += size;
+        peak = std::max(peak, active_);
+        return bytes;
+    }
+    void deallocate(std::uint8_t *bytes, std::size_t size) override
+    {
+        delete[] bytes;
+        active_ -= size;
+    }
+    std::size_t peak{};
+
+private:
+    std::size_t active_{};
+};
+
 }  // namespace
 
 std::size_t BuildFlatbuffers(std::span<std::uint8_t> bytes, Shape shape)
@@ -85,7 +106,8 @@ std::size_t BuildFlatbuffers(std::span<std::uint8_t> bytes, Shape shape)
     return BuildPreparedFlatbuffers(bytes, shape, {});
 }
 
-std::size_t BuildPreparedFlatbuffers(std::span<std::uint8_t> bytes, Shape shape, std::span<const Record> records)
+std::size_t BuildPreparedFlatbuffers(std::span<std::uint8_t> bytes, Shape shape, std::span<const Record> records,
+                                     std::size_t *temporary_peak)
 {
     if (!records.empty()) {
         if (records.size() != shape.rows) {
@@ -98,7 +120,8 @@ std::size_t BuildPreparedFlatbuffers(std::span<std::uint8_t> bytes, Shape shape,
         }
     }
 
-    flatbuffers::FlatBufferBuilder builder;
+    BuilderBufferAccounting accounting;
+    flatbuffers::FlatBufferBuilder builder(1024, temporary_peak ? &accounting : nullptr);
     builder.ForceDefaults(true);
     flatbuffers::Offset<fbs::Image> image;
     if (shape.max_payload == 0) {
@@ -134,6 +157,8 @@ std::size_t BuildPreparedFlatbuffers(std::span<std::uint8_t> bytes, Shape shape,
         throw std::runtime_error("FlatBuffers image exceeds shared region capacity");
     }
     std::memcpy(bytes.data(), builder.GetBufferPointer(), size);
+    if (temporary_peak)
+        *temporary_peak = accounting.peak;
     return size;
 }
 

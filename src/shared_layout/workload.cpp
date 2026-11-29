@@ -44,13 +44,21 @@ enum Phase {
     Expand,
     InsertErase,
     FinalTraverse,
+    ReadComplete,
+    Publish,
+    RequestHandoff,
+    WorkerWall,
+    ResponseHandoff,
     EndToEnd,
+    ReadbackVerify,
     PhaseCount
 };
-constexpr std::array<std::string_view, PhaseCount> kPhases{ "encode",          "open",          "decode_owned",
-                                                            "traverse",        "lookup32",      "update",
-                                                            "append_reserved", "expand_append", "insert_erase_32",
-                                                            "final_traverse",  "end_to_end" };
+constexpr std::array<std::string_view, PhaseCount> kPhases{
+    "encode",          "open",          "decode_owned",     "traverse",       "lookup32",       "update",
+    "append_reserved", "expand_append", "insert_erase_32",  "final_traverse", "read_complete",  "publish",
+    "request_handoff", "worker_wall",   "response_handoff", "end_to_end",     "readback_verify"
+};
+enum class Mode { Combined, Direct, Owned };
 
 void Check(bool condition, const char *message)
 {
@@ -68,6 +76,11 @@ template <class T>
 void Observe(const T &value)
 {
     asm volatile("" : : "g"(&value) : "memory");
+}
+
+Number Stamp()
+{
+    return std::chrono::duration_cast<std::chrono::nanoseconds>(Time::now().time_since_epoch()).count();
 }
 
 Number Cpu()
@@ -137,11 +150,18 @@ T Receive(int fd)
 }
 
 struct Result {
+    Number arrived{}, completed{};
     std::array<Number, PhaseCount> durations{};
-    std::size_t bytes{}, peak{};
+    std::size_t bytes{}, shared_peak{}, rebuild_temporary_peak{};
     Number read_sum{}, lookup_sum{}, update_sum{}, final_sum{};
     unsigned image{};
 };
+
+void CompleteRead(Result &result, std::size_t bytes, Time::time_point start)
+{
+    result.durations[ReadComplete] = Ns(start);
+    result.bytes = result.shared_peak = bytes;
+}
 
 struct Entry {
     Number id{}, value{};
@@ -291,30 +311,49 @@ template <bool Linked>
 struct SequenceWorkload {
     SequenceInput input;
 
-    std::size_t Write(SharedImages &images)
+    std::size_t Write(SharedImages &images, std::size_t &temporary_peak)
     {
+        temporary_peak = 0;
         auto view = NewSequence(images.bytes[0], kRows + 1);
         for (unsigned i = 0; i < kRows; ++i)
             AppendRow<Linked>(view, input.rows[i]);
         return Extent(view);
     }
 
-    Result Work(SharedImages &images, std::size_t bytes)
+    Result Work(SharedImages &images, std::size_t bytes, Mode mode)
     {
         Result r;
-        auto start = Time::now();
+        const auto read_start = Time::now();
+        auto start = read_start;
         auto view = SequenceAt(images.bytes[0], kRows + 1);
         Check(view.header.count == kRows && view.header.capacity == view.rows.size() && bytes == Extent(view),
               "sequence metadata mismatch");
         r.durations[OpenImage] = Ns(start);
+        if (mode == Mode::Direct) {
+            start = Time::now();
+            r.read_sum = ProcessSequence<Linked>(view);
+            Observe(r.read_sum);
+            r.durations[Traverse] = Ns(start);
+            CompleteRead(r, bytes, read_start);
+            return r;
+        }
         start = Time::now();
         const auto decoded = ReadSequence<Linked>(view);
         Observe(decoded);
         r.durations[Decode] = Ns(start);
         start = Time::now();
-        r.read_sum = ProcessSequence<Linked>(view);
+        if (mode == Mode::Owned) {
+            for (unsigned i = 0; i < kRows; ++i)
+                r.read_sum += Sum(decoded[i].Read());
+        } else {
+            r.read_sum = ProcessSequence<Linked>(view);
+        }
         Observe(r.read_sum);
         r.durations[Traverse] = Ns(start);
+        if (mode == Mode::Owned) {
+            CompleteRead(r, bytes, read_start);
+            return r;
+        }
         Number decoded_sum = 0;
         for (unsigned i = 0; i < kRows; ++i)
             decoded_sum += Sum(decoded[i].Read());
@@ -333,13 +372,17 @@ struct SequenceWorkload {
         AppendRow<Linked>(grown, input.rows[kRows + 1]);
         r.durations[Expand] = Ns(start);
         r.bytes = Extent(grown);
-        r.peak = bytes + r.bytes;
+        r.shared_peak = bytes + r.bytes;
         r.image = 1;
         return r;
     }
 
-    void Verify(SharedImages &images, const Result &r)
+    void Verify(SharedImages &images, const Result &r, Mode mode)
     {
+        if (mode != Mode::Combined) {
+            Check(r.read_sum == ExpectedSequence(), "sequence read checksum");
+            return;
+        }
         auto view = SequenceAt(images.bytes[r.image], 2 * (kRows + 1));
         Check(view.header.count == kFinalRows && r.read_sum == ExpectedSequence(), "sequence result mismatch");
         VerifyRows(ReadSequence<Linked>(view));
@@ -351,17 +394,27 @@ struct FormatWorkload {
     Open open;
     SequenceInput input;
 
-    std::size_t Write(SharedImages &images)
+    std::size_t Write(SharedImages &images, std::size_t &temporary_peak)
     {
-        return build(images.bytes[0], { kRows, kPayload }, std::span(input.views).first(kRows));
+        return build(images.bytes[0], { kRows, kPayload }, std::span(input.views).first(kRows), &temporary_peak);
     }
 
-    Result Work(SharedImages &images, std::size_t bytes)
+    Result Work(SharedImages &images, std::size_t bytes, Mode mode)
     {
         Result r;
-        auto start = Time::now();
+        const auto read_start = Time::now();
+        auto start = read_start;
         auto view = open(std::span(images.bytes[0]).first(bytes), { kRows, kPayload });
         r.durations[OpenImage] = Ns(start);
+        if (mode == Mode::Direct) {
+            start = Time::now();
+            for (unsigned i = 0; i < kRows; ++i)
+                r.read_sum += Sum(view->Read(i));
+            Observe(r.read_sum);
+            r.durations[Traverse] = Ns(start);
+            CompleteRead(r, bytes, read_start);
+            return r;
+        }
         start = Time::now();
         std::array<Row, kFinalRows> decoded{};
         for (unsigned i = 0; i < kRows; ++i)
@@ -370,9 +423,13 @@ struct FormatWorkload {
         r.durations[Decode] = Ns(start);
         start = Time::now();
         for (unsigned i = 0; i < kRows; ++i)
-            r.read_sum += Sum(view->Read(i));
+            r.read_sum += Sum(mode == Mode::Owned ? decoded[i].Read() : view->Read(i));
         Observe(r.read_sum);
         r.durations[Traverse] = Ns(start);
+        if (mode == Mode::Owned) {
+            CompleteRead(r, bytes, read_start);
+            return r;
+        }
         Number decoded_sum = 0;
         for (unsigned i = 0; i < kRows; ++i)
             decoded_sum += Sum(decoded[i].Read());
@@ -389,15 +446,19 @@ struct FormatWorkload {
         std::array<Record, kFinalRows> records{};
         for (unsigned i = 0; i < kFinalRows; ++i)
             records[i] = decoded[i].Read();
-        r.bytes = build(images.bytes[1], { kFinalRows, kPayload }, records);
+        r.bytes = build(images.bytes[1], { kFinalRows, kPayload }, records, &r.rebuild_temporary_peak);
         r.durations[Expand] = Ns(start);
-        r.peak = bytes + r.bytes;
+        r.shared_peak = bytes + r.bytes;
         r.image = 1;
         return r;
     }
 
-    void Verify(SharedImages &images, const Result &r)
+    void Verify(SharedImages &images, const Result &r, Mode mode)
     {
+        if (mode != Mode::Combined) {
+            Check(r.read_sum == ExpectedSequence(), "format read checksum");
+            return;
+        }
         auto view = open(std::span(images.bytes[r.image]).first(r.bytes), { kFinalRows, kPayload });
         std::array<Row, kFinalRows> final{};
         for (unsigned i = 0; i < kFinalRows; ++i)
@@ -559,8 +620,9 @@ struct MapWorkload {
         return *reinterpret_cast<Image *>(images.bytes[0].data());
     }
 
-    std::size_t Write(SharedImages &images)
+    std::size_t Write(SharedImages &images, std::size_t &temporary_peak)
     {
+        temporary_peak = 0;
         static_assert(sizeof(Image) <= kLimit);
         auto &map = *new (images.bytes[0].data()) Image{};
         for (auto entry : input)
@@ -568,13 +630,22 @@ struct MapWorkload {
         return sizeof(Image);
     }
 
-    Result Work(SharedImages &images, std::size_t bytes)
+    Result Work(SharedImages &images, std::size_t bytes, Mode mode)
     {
         Result r;
-        auto start = Time::now();
+        const auto read_start = Time::now();
+        auto start = read_start;
         auto &map = Read(images);
         Check(bytes == sizeof(Image) && map.count == kKeys, "map shape");
         r.durations[OpenImage] = Ns(start);
+        if (mode == Mode::Direct) {
+            start = Time::now();
+            map.VisitAll([&](Entry entry) { r.read_sum += entry.id + entry.value; });
+            Observe(r.read_sum);
+            r.durations[Traverse] = Ns(start);
+            CompleteRead(r, bytes, read_start);
+            return r;
+        }
         start = Time::now();
         std::array<Entry, kKeys> decoded{};
         unsigned used = 0;
@@ -582,9 +653,18 @@ struct MapWorkload {
         Observe(decoded);
         r.durations[Decode] = Ns(start);
         start = Time::now();
-        map.VisitAll([&](Entry entry) { r.read_sum += entry.id + entry.value; });
+        if (mode == Mode::Owned) {
+            for (auto entry : decoded)
+                r.read_sum += entry.id + entry.value;
+        } else {
+            map.VisitAll([&](Entry entry) { r.read_sum += entry.id + entry.value; });
+        }
         Observe(r.read_sum);
         r.durations[Traverse] = Ns(start);
+        if (mode == Mode::Owned) {
+            CompleteRead(r, bytes, read_start);
+            return r;
+        }
         Number decoded_sum = 0;
         for (auto row : decoded)
             decoded_sum += row.id + row.value;
@@ -612,12 +692,16 @@ struct MapWorkload {
         map.VisitAll([&](Entry entry) { r.final_sum += entry.id + entry.value; });
         Observe(r.final_sum);
         r.durations[FinalTraverse] = Ns(start);
-        r.bytes = r.peak = bytes;
+        r.bytes = r.shared_peak = bytes;
         return r;
     }
 
-    void Verify(SharedImages &images, const Result &r)
+    void Verify(SharedImages &images, const Result &r, Mode mode)
     {
+        if (mode != Mode::Combined) {
+            Check(r.read_sum == expected_sum, "map read checksum");
+            return;
+        }
         auto &map = Read(images);
         Check(map.count == kKeys && r.read_sum == expected_sum && r.lookup_sum == expected_matches
                   && r.update_sum == expected_matches + kKeys,
@@ -634,7 +718,7 @@ struct MapWorkload {
 };
 
 template <class Workload>
-void Run(Workload workload, unsigned iterations, unsigned producer_cpu, unsigned worker_cpu)
+void Run(Workload workload, unsigned iterations, unsigned producer_cpu, unsigned worker_cpu, Mode mode)
 {
     Pin(producer_cpu);
     const Descriptor mem{ memfd_create("rpcbench_layout_workload", MFD_CLOEXEC) };
@@ -657,9 +741,12 @@ void Run(Workload workload, unsigned iterations, unsigned producer_cpu, unsigned
                 if (i == kWarmup)
                     cpu = Cpu();
                 const auto bytes = Receive<std::size_t>(rx.fd);
-                Check(bytes <= kLimit && bytes > 0, "input image size");
-                const auto r = workload.Work(*worker.images, bytes);
-                Check(r.bytes <= kLimit && r.bytes > 0 && r.peak <= sizeof(SharedImages), "output image budget");
+                const auto received = Stamp();
+                Check(bytes <= kLimit, "input image size");
+                auto r = workload.Work(*worker.images, bytes, mode);
+                Check(r.bytes <= kLimit && r.shared_peak <= sizeof(SharedImages), "output image budget");
+                r.arrived = received;
+                r.completed = Stamp();
                 Send(rx.fd, r);
             }
             Send(rx.fd, std::array<Number, 2>{ Cpu() - cpu, Rss() });
@@ -674,26 +761,49 @@ void Run(Workload workload, unsigned iterations, unsigned producer_cpu, unsigned
     std::array<std::vector<Number>, PhaseCount> samples;
     for (auto &s : samples)
         s.reserve(iterations);
+    using Paired = std::array<Number, 5>;
+    std::vector<Paired> paired;
+    paired.reserve(iterations);
     std::size_t max_initial = 0, max_final = 0, peak = 0;
+    std::size_t write_temporary_peak = 0, rebuild_temporary_peak = 0, combined_bound = 0;
     Number cpu = 0;
     try {
         for (unsigned i = 0; i < iterations + kWarmup; ++i) {
             if (i == kWarmup)
                 cpu = Cpu();
-            const auto start = Time::now();
-            const auto bytes = workload.Write(*parent.images);
-            const auto encode = Ns(start);
-            Check(bytes <= kLimit && bytes > 0, "encoded image budget");
+            std::size_t temporary_peak = 0;
+            const auto start = Stamp();
+            const auto bytes = workload.Write(*parent.images, temporary_peak);
+            const auto encode = Stamp() - start;
+            Check(bytes <= kLimit, "encoded image budget");
+            const auto sent = Stamp();
             Send(tx.fd, bytes);
             auto r = Receive<Result>(tx.fd);
-            r.durations[EndToEnd] = Ns(start);
+            const auto ack = Stamp();
+            Check(start <= sent && sent <= r.arrived && r.arrived <= r.completed && r.completed <= ack,
+                  "cross-process monotonic timestamps");
+            const Paired item{ ack - start, sent - start, r.arrived - sent, r.completed - r.arrived,
+                               ack - r.completed };
+            Check(item[0] == item[1] + item[2] + item[3] + item[4], "paired latency boundaries");
+            r.durations[EndToEnd] = item[0];
+            r.durations[Publish] = item[1];
+            r.durations[RequestHandoff] = item[2];
+            r.durations[WorkerWall] = item[3];
+            r.durations[ResponseHandoff] = item[4];
             r.durations[Encode] = encode;
-            workload.Verify(*parent.images, r);
+            const auto verify_start = Time::now();
+            workload.Verify(*parent.images, r, mode);
+            r.durations[ReadbackVerify] = Ns(verify_start);
             if (i < kWarmup)
                 continue;
             max_initial = std::max(max_initial, bytes);
             max_final = std::max(max_final, r.bytes);
-            peak = std::max(peak, r.peak);
+            peak = std::max(peak, r.shared_peak);
+            write_temporary_peak = std::max(write_temporary_peak, temporary_peak);
+            rebuild_temporary_peak = std::max(rebuild_temporary_peak, r.rebuild_temporary_peak);
+            combined_bound =
+                std::max({ combined_bound, bytes + temporary_peak, r.shared_peak + r.rebuild_temporary_peak });
+            paired.push_back(item);
             for (unsigned phase = 0; phase < PhaseCount; ++phase) {
                 if (r.durations[phase] != 0)
                     samples[phase].push_back(r.durations[phase]);
@@ -716,7 +826,10 @@ void Run(Workload workload, unsigned iterations, unsigned producer_cpu, unsigned
     } while (exited < 0 && errno == EINTR);
     Check(exited == pid && WIFEXITED(status) && WEXITSTATUS(status) == 0, "worker did not exit successfully");
     std::cout << "{\"samples\":" << iterations << ",\"initial_bytes\":" << max_initial
-              << ",\"final_bytes\":" << max_final << ",\"peak_image_bytes\":" << peak
+              << ",\"final_bytes\":" << max_final << ",\"shared_image_peak_bytes\":" << peak
+              << ",\"write_encoding_temporary_peak_bytes\":" << write_temporary_peak
+              << ",\"rebuild_encoding_temporary_peak_bytes\":" << rebuild_temporary_peak
+              << ",\"shared_plus_encoding_peak_bound_bytes\":" << combined_bound
               << ",\"shared_mapping_bytes\":" << sizeof(SharedImages) << ",\"producer_cpu_ns\":" << producer_time
               << ",\"worker_cpu_ns\":" << resources[0] << ",\"producer_peak_rss_kib\":" << Rss()
               << ",\"worker_peak_rss_kib\":" << resources[1] << ",\"phases\":{";
@@ -733,6 +846,18 @@ void Run(Workload workload, unsigned iterations, unsigned producer_cpu, unsigned
         std::cout << '"' << kPhases[phase] << "\":{\"p50\":" << at(500) << ",\"p99\":" << at(990)
                   << ",\"p999\":" << at(999) << '}';
     }
+    std::sort(paired.begin(), paired.end(), [](const auto &a, const auto &b) { return a[0] < b[0]; });
+    const auto tail_count = (paired.size() + 99) / 100;
+    std::array<Number, 5> tail{};
+    for (auto i = paired.size() - tail_count; i < paired.size(); ++i) {
+        for (unsigned j = 0; j < tail.size(); ++j)
+            tail[j] += paired[i][j];
+    }
+    std::cout << "},\"tail_samples\":" << tail_count << ",\"tail_sum_ns\":{";
+    constexpr std::array<std::string_view, 5> names{ "end_to_end", "publish", "request_handoff", "worker_wall",
+                                                     "response_handoff" };
+    for (unsigned j = 0; j < tail.size(); ++j)
+        std::cout << (j == 0 ? "" : ",") << '"' << names[j] << "\":" << tail[j];
     std::cout << "}}\n";
 }
 
@@ -745,30 +870,57 @@ unsigned Parse(std::string_view text)
     return value;
 }
 
+struct EmptyWorkload {
+    std::size_t Write(SharedImages &, std::size_t &temporary_peak)
+    {
+        temporary_peak = 0;
+        return 0;
+    }
+    Result Work(SharedImages &, std::size_t, Mode)
+    {
+        return {};
+    }
+    void Verify(SharedImages &, const Result &, Mode)
+    {
+    }
+};
+
 void Dispatch(int argc, char **argv)
 {
-    Check(argc == 5, "usage: rpc_shared_layout_workload LAYOUT ITERATIONS PRODUCER_CPU WORKER_CPU");
+    Check(argc == 5 || argc == 6,
+          "usage: rpc_shared_layout_workload LAYOUT ITERATIONS PRODUCER_CPU WORKER_CPU [combined|direct|owned]");
     const std::string_view name = argv[1];
     const auto iterations = Parse(argv[2]), producer = Parse(argv[3]), worker = Parse(argv[4]);
+    Mode mode = Mode::Combined;
+    if (argc == 6) {
+        const std::string_view value = argv[5];
+        Check(value == "combined" || value == "direct" || value == "owned", "unknown workload mode");
+        if (value == "direct")
+            mode = Mode::Direct;
+        else if (value == "owned")
+            mode = Mode::Owned;
+    }
     Check(iterations > 0 && iterations <= 100'000, "iterations out of range");
-    if (name == "vector")
-        Run(SequenceWorkload<false>{}, iterations, producer, worker);
+    if (name == "empty")
+        Run(EmptyWorkload{}, iterations, producer, worker, mode);
+    else if (name == "vector")
+        Run(SequenceWorkload<false>{}, iterations, producer, worker, mode);
     else if (name == "list")
-        Run(SequenceWorkload<true>{}, iterations, producer, worker);
+        Run(SequenceWorkload<true>{}, iterations, producer, worker, mode);
     else if (name == "boost-rows")
-        Run(FormatWorkload{ BuildPreparedBoostRows, OpenBoostRows, {} }, iterations, producer, worker);
+        Run(FormatWorkload{ BuildPreparedBoostRows, OpenBoostRows, {} }, iterations, producer, worker, mode);
     else if (name == "boost-columns")
-        Run(FormatWorkload{ BuildPreparedBoostColumns, OpenBoostColumns, {} }, iterations, producer, worker);
+        Run(FormatWorkload{ BuildPreparedBoostColumns, OpenBoostColumns, {} }, iterations, producer, worker, mode);
     else if (name == "arrow")
-        Run(FormatWorkload{ BuildPreparedArrow, OpenArrow, {} }, iterations, producer, worker);
+        Run(FormatWorkload{ BuildPreparedArrow, OpenArrow, {} }, iterations, producer, worker, mode);
     else if (name == "flatbuffers")
-        Run(FormatWorkload{ BuildPreparedFlatbuffers, OpenFlatbuffers, {} }, iterations, producer, worker);
+        Run(FormatWorkload{ BuildPreparedFlatbuffers, OpenFlatbuffers, {} }, iterations, producer, worker, mode);
     else if (name == "sorted-map")
-        Run(MapWorkload<MapKind::Sorted>{}, iterations, producer, worker);
+        Run(MapWorkload<MapKind::Sorted>{}, iterations, producer, worker, mode);
     else if (name == "inline-hash")
-        Run(MapWorkload<MapKind::Inline>{}, iterations, producer, worker);
+        Run(MapWorkload<MapKind::Inline>{}, iterations, producer, worker, mode);
     else if (name == "dense-hash")
-        Run(MapWorkload<MapKind::Indexed>{}, iterations, producer, worker);
+        Run(MapWorkload<MapKind::Indexed>{}, iterations, producer, worker, mode);
     else
         throw std::runtime_error("unknown layout");
 }
