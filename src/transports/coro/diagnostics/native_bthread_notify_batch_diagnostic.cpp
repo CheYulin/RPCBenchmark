@@ -43,8 +43,8 @@ NativeBthreadNotifyBatch::~NativeBthreadNotifyBatch()
 
 bool NativeBthreadNotifyBatch::Eligible(asio::io_context *target) noexcept
 {
-    return target && *coro_io::get_current() == target
-           && target->get_executor().running_in_this_thread() && bthread_self() == INVALID_BTHREAD;
+    return target && *coro_io::get_current() == target && target->get_executor().running_in_this_thread()
+           && bthread_self() == INVALID_BTHREAD;
 }
 
 void NativeBthreadNotifyBatch::BindFlush() noexcept

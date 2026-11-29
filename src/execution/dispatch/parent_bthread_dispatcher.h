@@ -57,12 +57,9 @@ public:
     template <typename Factory>
     StatusCode TrySubmit(Factory &&factory)
     {
-        auto make = [&factory]() -> std::unique_ptr<Job> {
-            return std::invoke(std::forward<Factory>(factory));
-        };
-        return SubmitFactory(&make, [](void *pointer) -> std::unique_ptr<Job> {
-            return (*static_cast<decltype(make) *>(pointer))();
-        });
+        auto make = [&factory]() -> std::unique_ptr<Job> { return std::invoke(std::forward<Factory>(factory)); };
+        return SubmitFactory(
+            &make, [](void *pointer) -> std::unique_ptr<Job> { return (*static_cast<decltype(make) *>(pointer))(); });
     }
 
 private:
@@ -71,4 +68,4 @@ private:
     struct Impl;
     std::unique_ptr<Impl> impl_;
 };
-}
+}  // namespace datasystem::coro_unary::diagnostic

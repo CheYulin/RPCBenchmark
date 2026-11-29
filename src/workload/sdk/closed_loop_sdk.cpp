@@ -39,7 +39,8 @@ std::uint64_t NowNs()
 int PositiveInteger(const char *text, int maximum)
 {
     int value = 0;
-    if (!text) throw std::invalid_argument("required integer missing");
+    if (!text)
+        throw std::invalid_argument("required integer missing");
     const std::string_view input(text);
     const auto result = std::from_chars(input.data(), input.data() + input.size(), value);
     if (result.ec != std::errc{} || result.ptr != input.data() + input.size() || value <= 0 || value > maximum)
@@ -49,12 +50,14 @@ int PositiveInteger(const char *text, int maximum)
 
 void RequireStatus(const datasystem::Status &status, const char *operation)
 {
-    if (!status.IsOk()) throw std::runtime_error(std::string(operation) + " status=" + std::to_string(status.GetCode()));
+    if (!status.IsOk())
+        throw std::runtime_error(std::string(operation) + " status=" + std::to_string(status.GetCode()));
 }
 
 void Require(bool value, const char *message)
 {
-    if (!value) throw std::runtime_error(message);
+    if (!value)
+        throw std::runtime_error(message);
 }
 
 struct CpuSample {
@@ -65,16 +68,21 @@ std::uint64_t CpuTicks(int pid)
 {
     std::ifstream stream("/proc/" + std::to_string(pid) + "/stat");
     std::string line;
-    if (!std::getline(stream, line)) throw std::runtime_error("owned process CPU unavailable");
+    if (!std::getline(stream, line))
+        throw std::runtime_error("owned process CPU unavailable");
     const auto close = line.rfind(')');
-    if (close == std::string::npos || close + 2 >= line.size()) throw std::runtime_error("invalid process stat");
+    if (close == std::string::npos || close + 2 >= line.size())
+        throw std::runtime_error("invalid process stat");
     std::istringstream fields(line.substr(close + 2));
     std::string token;
     std::uint64_t user = 0, system = 0;
     for (unsigned index = 0; index <= 12; ++index) {
-        if (!(fields >> token)) throw std::runtime_error("short process stat");
-        if (index == 11) user = std::stoull(token);
-        if (index == 12) system = std::stoull(token);
+        if (!(fields >> token))
+            throw std::runtime_error("short process stat");
+        if (index == 11)
+            user = std::stoull(token);
+        if (index == 12)
+            system = std::stoull(token);
     }
     return user + system;
 }
@@ -117,14 +125,23 @@ struct Aggregate {
 
 class ClientShutdown {
 public:
-    explicit ClientShutdown(KVClient &client) : client_(client) {}
+    explicit ClientShutdown(KVClient &client) : client_(client)
+    {
+    }
     ~ClientShutdown()
     {
         if (active_) {
-            try { client_.ShutDown(); } catch (...) {}
+            try {
+                client_.ShutDown();
+            } catch (...) {
+            }
         }
     }
-    void Complete() { active_ = false; }
+    void Complete()
+    {
+        active_ = false;
+    }
+
 private:
     KVClient &client_;
     bool active_ = true;
@@ -132,14 +149,15 @@ private:
 
 [[noreturn]] void Fatal(benchmark_capture::Session *capture, const char *reason) noexcept
 {
-    if (capture) capture->Partial("driver-fatal-partial");
+    if (capture)
+        capture->Partial("driver-fatal-partial");
     std::cerr << "CLOSED_LOOP_DRIVER_FATAL " << reason << std::endl;
     std::_Exit(2);
 }
 
 void RunPhase(std::uint32_t callerIndex, std::uint32_t phase, bool write, KVClient &client,
-              const std::array<std::string, KeyCount> &keys, const std::string &payload,
-              Caller &caller, benchmark_capture::Session &capture)
+              const std::array<std::string, KeyCount> &keys, const std::string &payload, Caller &caller,
+              benchmark_capture::Session &capture)
 {
     auto &stats = caller.phases[phase - 1];
     std::string actual;
@@ -149,7 +167,8 @@ void RunPhase(std::uint32_t callerIndex, std::uint32_t phase, bool write, KVClie
         const auto id = ArrivalId(phase, callerIndex, ordinal);
         const bool selected = Selected(phase, id);
         const auto begin = NowNs();
-        if (!ordinal) stats.first = begin;
+        if (!ordinal)
+            stats.first = begin;
         capture.Begin(callerIndex, phase, id, begin, begin, methods);
         const auto status = write ? client.Set(keys[callerIndex], payload)
                                   : client.Get(keys[(ordinal + callerIndex) % KeyCount], actual);
@@ -169,14 +188,15 @@ void RunPhase(std::uint32_t callerIndex, std::uint32_t phase, bool write, KVClie
         stats.mismatches += mismatch;
         if (!write && status.IsOk()) {
             stats.returned_bytes += actual.size();
-            if (!mismatch) stats.validated_bytes += actual.size();
+            if (!mismatch)
+                stats.validated_bytes += actual.size();
         }
         stats.selected += selected;
         const bool failed = !status.IsOk() || mismatch;
         if (selected || failed) {
             Require(caller.used < caller.ledger.size(), "bounded ledger capacity exceeded");
-            caller.ledger[caller.used++] = {id, begin, end, validated, observedEnd, phase, callerIndex,
-                                            caller.tid, statusCode, selected, mismatch};
+            caller.ledger[caller.used++] = { id,          begin,      end,        validated, observedEnd, phase,
+                                             callerIndex, caller.tid, statusCode, selected,  mismatch };
             stats.error_rows += failed;
         }
         stats.last = observedEnd;
@@ -205,8 +225,8 @@ Aggregate Combine(const std::array<Caller, Callers> &callers, std::uint32_t phas
         Require(source.attempts == PhaseCalls(phase), "caller attempt count");
     }
     const auto &s = aggregate.stats;
-    Require(s.attempts == PhaseCalls(phase) * Callers && s.api.Count() == s.attempts
-                && s.observed.Count() == s.attempts && s.successes + s.errors + s.mismatches == s.attempts,
+    Require(s.attempts == PhaseCalls(phase) * Callers && s.api.Count() == s.attempts && s.observed.Count() == s.attempts
+                && s.successes + s.errors + s.mismatches == s.attempts,
             "full cohort or histogram count mismatch");
     Require(s.last > s.first && aggregate.first_finish >= s.first, "phase timing invalid");
     return aggregate;
@@ -218,8 +238,10 @@ void WriteHistogram(std::ostream &out, const Histogram &histogram)
     out << '[';
     for (std::size_t bucket = 0; bucket < Histogram::Buckets; ++bucket) {
         const auto count = histogram.Bins()[bucket];
-        if (!count) continue;
-        if (comma) out << ',';
+        if (!count)
+            continue;
+        if (comma)
+            out << ',';
         comma = true;
         out << '[' << Histogram::BucketUpper(bucket) << ',' << count << ']';
     }
@@ -236,13 +258,13 @@ void WritePhase(std::ostream &out, const Aggregate &aggregate, std::uint32_t pha
 {
     const auto &s = aggregate.stats;
     Require(aggregate.after.sdk_ticks >= aggregate.before.sdk_ticks
-                && aggregate.after.worker_ticks >= aggregate.before.worker_ticks, "CPU counters reversed");
+                && aggregate.after.worker_ticks >= aggregate.before.worker_ticks,
+            "CPU counters reversed");
     const auto sdkCpu = double(aggregate.after.sdk_ticks - aggregate.before.sdk_ticks) / clockTicks;
     const auto workerCpu = double(aggregate.after.worker_ticks - aggregate.before.worker_ticks) / clockTicks;
     const auto elapsed = double(s.last - s.first) / 1e9;
-    out << "{\"phase_id\":" << phase << ",\"planned\":" << PhaseCalls(phase) * Callers
-        << ",\"attempts\":" << s.attempts << ",\"success\":" << s.successes
-        << ",\"errors\":" << s.errors << ",\"mismatches\":" << s.mismatches
+    out << "{\"phase_id\":" << phase << ",\"planned\":" << PhaseCalls(phase) * Callers << ",\"attempts\":" << s.attempts
+        << ",\"success\":" << s.successes << ",\"errors\":" << s.errors << ",\"mismatches\":" << s.mismatches
         << ",\"returned_bytes\":" << s.returned_bytes << ",\"validated_bytes\":" << s.validated_bytes
         << ",\"selected_ledger_rows\":" << s.selected << ",\"error_ledger_rows\":" << s.error_rows
         << ",\"first_api_begin_ns\":" << s.first << ",\"first_caller_finish_ns\":" << aggregate.first_finish
@@ -250,10 +272,12 @@ void WritePhase(std::ostream &out, const Aggregate &aggregate, std::uint32_t pha
         << ",\"elapsed_s\":" << elapsed << ",\"qps\":" << s.attempts / elapsed
         << ",\"api_p50_upper_us\":" << s.api.Upper(50) << ",\"api_p99_upper_us\":" << s.api.Upper(99)
         << ",\"observer_p50_upper_us\":" << s.observed.Upper(50)
-        << ",\"observer_p99_upper_us\":" << s.observed.Upper(99)
-        << ",\"sdk_cpu_s\":" << sdkCpu << ",\"worker_cpu_s\":" << workerCpu
-        << ",\"CPU_us_per_success\":";
-    if (s.successes) out << (sdkCpu + workerCpu) * 1e6 / s.successes; else out << "null";
+        << ",\"observer_p99_upper_us\":" << s.observed.Upper(99) << ",\"sdk_cpu_s\":" << sdkCpu
+        << ",\"worker_cpu_s\":" << workerCpu << ",\"CPU_us_per_success\":";
+    if (s.successes)
+        out << (sdkCpu + workerCpu) * 1e6 / s.successes;
+    else
+        out << "null";
     out << ",\"cpu_before\":";
     WriteCpuSample(out, aggregate.before);
     out << ",\"cpu_after\":";
@@ -272,10 +296,10 @@ void SaveLedger(const std::filesystem::path &output, const std::array<Caller, Ca
         for (std::size_t row = 0; row < caller.used; ++row) {
             const auto &s = caller.ledger[row];
             ledger << "{\"caller\":" << s.caller << ",\"tid\":" << s.tid << ",\"phase_id\":" << s.phase
-                   << ",\"arrival_id\":" << s.arrival << ",\"scheduled_ns\":" << s.begin << ",\"api_begin_ns\":" << s.begin
-                   << ",\"api_end_ns\":" << s.end << ",\"validation_end_ns\":" << s.validated
-                   << ",\"observer_end_ns\":" << s.observed_end << ",\"status\":" << s.status
-                   << ",\"selected\":" << (s.selected ? "true" : "false")
+                   << ",\"arrival_id\":" << s.arrival << ",\"scheduled_ns\":" << s.begin
+                   << ",\"api_begin_ns\":" << s.begin << ",\"api_end_ns\":" << s.end
+                   << ",\"validation_end_ns\":" << s.validated << ",\"observer_end_ns\":" << s.observed_end
+                   << ",\"status\":" << s.status << ",\"selected\":" << (s.selected ? "true" : "false")
                    << ",\"mismatch\":" << (s.mismatch ? "true" : "false") << "}\n";
         }
     }
@@ -296,17 +320,19 @@ int Run(int argc, char **argv)
     const char *rawMode = std::getenv("DS_BENCH_RPC_CAPTURE_MODE");
     const std::string mode = rawMode ? rawMode : "off";
     Require(mode == "off" || mode == "enabled", "only off or enabled capture is supported");
-    Require(PositiveInteger(std::getenv("DS_BENCH_RPC_CAPTURE_MODULUS"), std::numeric_limits<int>::max())
-                == SampleModulus, "capture modulus must match frozen ledger selector");
-    Require(PositiveInteger(std::getenv("DS_BENCH_RPC_CAPTURE_SEED"), std::numeric_limits<int>::max())
-                == Seed, "capture seed must match frozen ledger selector");
+    Require(
+        PositiveInteger(std::getenv("DS_BENCH_RPC_CAPTURE_MODULUS"), std::numeric_limits<int>::max()) == SampleModulus,
+        "capture modulus must match frozen ledger selector");
+    Require(PositiveInteger(std::getenv("DS_BENCH_RPC_CAPTURE_SEED"), std::numeric_limits<int>::max()) == Seed,
+            "capture seed must match frozen ledger selector");
     const std::filesystem::path output(argv[4]);
     Require(std::filesystem::create_directory(output), "output directory must be new");
     const std::string payload(PayloadBytes, 'v');
     const std::string seedPayload(PayloadBytes, write ? 's' : 'v');
     const std::string warmPayload(PayloadBytes, write ? 'w' : 'v');
     std::array<std::string, KeyCount> keys;
-    for (std::size_t index = 0; index < KeyCount; ++index) keys[index] = "rpc-closed-loop-" + std::to_string(index);
+    for (std::size_t index = 0; index < KeyCount; ++index)
+        keys[index] = "rpc-closed-loop-" + std::to_string(index);
 
     datasystem::ConnectOptions options{};
     const char *host = std::getenv("DS_BENCH_WORKER_HOST");
@@ -316,12 +342,14 @@ int Run(int argc, char **argv)
     options.connectTimeoutMs = ConnectTimeoutMs;
     options.requestTimeoutMs = RequestTimeoutMs;
     datasystem::KVClientConfig config;
-    RequireStatus(datasystem::KVClientConfig::Builder().LogDir(argv[3]).MinLogLevel(2).LogMonitorEnable(false).Build(config),
-                  "configure SDK");
+    RequireStatus(
+        datasystem::KVClientConfig::Builder().LogDir(argv[3]).MinLogLevel(2).LogMonitorEnable(false).Build(config),
+        "configure SDK");
     KVClient client(options);
     RequireStatus(client.Init(config), "initialize SDK");
     ClientShutdown shutdown(client);
-    for (const auto &key : keys) RequireStatus(client.Set(key, seedPayload), "seed key");
+    for (const auto &key : keys)
+        RequireStatus(client.Set(key, seedPayload), "seed key");
     benchmark_capture::Session capture(output, Callers, WarmCalls * Callers, MeasureCalls * Callers, true);
     auto callers = std::make_unique<std::array<Caller, Callers>>();
     std::uint64_t totalSelected = 0, ledgerBytes = 0;
@@ -353,7 +381,8 @@ int Run(int argc, char **argv)
                     auto &caller = (*callers)[index];
                     caller.tid = static_cast<std::uint32_t>(syscall(SYS_gettid));
                     std::string actual;
-                    if (write) RequireStatus(client.Set(keys[index], seedPayload), "caller prime set");
+                    if (write)
+                        RequireStatus(client.Set(keys[index], seedPayload), "caller prime set");
                     RequireStatus(client.Get(keys[index], actual), "caller prime get");
                     Require(actual == seedPayload, "caller prime bytes");
                     Require(capture.Register(index, caller.tid), "capture caller registration");
@@ -375,9 +404,11 @@ int Run(int argc, char **argv)
         }
         gate.arrive_and_wait();
         std::ofstream ready(output / "ready.json");
-        ready << "{\"pid\":" << getpid() << ",\"worker_pid\":" << workerPid << ",\"callers\":" << Callers << ",\"capture_mode\":\"" << mode << "\",\"tids\":[";
+        ready << "{\"pid\":" << getpid() << ",\"worker_pid\":" << workerPid << ",\"callers\":" << Callers
+              << ",\"capture_mode\":\"" << mode << "\",\"tids\":[";
         for (std::uint32_t index = 0; index < Callers; ++index) {
-            if (index) ready << ',';
+            if (index)
+                ready << ',';
             ready << (*callers)[index].tid;
         }
         ready << "],\"lent_capture_bytes\":" << (capture.Active() ? CaptureBytes(totalSelected) : 0)
@@ -410,13 +441,16 @@ int Run(int argc, char **argv)
         capture.BeforeStop(true);
         rpcAvailable = capture.RpcAvailable();
         gate.arrive_and_wait();
-        for (auto &thread : threads) thread.join();
+        for (auto &thread : threads)
+            thread.join();
         threadsLive = false;
     } catch (const std::exception &error) {
-        if (threadsLive) Fatal(&capture, error.what());
+        if (threadsLive)
+            Fatal(&capture, error.what());
         throw;
     } catch (...) {
-        if (threadsLive) Fatal(&capture, "main unknown exception");
+        if (threadsLive)
+            Fatal(&capture, "main unknown exception");
         throw;
     }
     std::size_t readbackErrors = 0;
@@ -430,25 +464,24 @@ int Run(int argc, char **argv)
     shutdown.Complete();
     const bool captureClosed = capture.Close();
     SaveLedger(output, *callers);
-    const bool good = shutdownStatus.IsOk() && captureClosed && !readbackErrors
-        && !phases[0].stats.errors && !phases[0].stats.mismatches
-        && !phases[1].stats.errors && !phases[1].stats.mismatches;
+    const bool good = shutdownStatus.IsOk() && captureClosed && !readbackErrors && !phases[0].stats.errors
+                      && !phases[0].stats.mismatches && !phases[1].stats.errors && !phases[1].stats.mismatches;
     std::ostringstream json;
     json.precision(17);
-    json << "{\"scope\":\"FINITE_CLOSED_LOOP_CAPTURE_DIAGNOSTIC_NOT_RPC30_ACCEPTANCE\",\"operation\":\""
-         << operation << "\",\"capture_mode\":\"" << mode << "\",\"callers\":" << Callers
-         << ",\"payload_bytes\":" << PayloadBytes << ",\"clock_ticks_per_second\":" << clockTicks
-         << ",\"sdk_pid\":" << getpid() << ",\"worker_pid\":" << workerPid
-         << ",\"warm_calls_per_caller\":" << WarmCalls << ",\"measure_calls_per_caller\":" << MeasureCalls
-         << ",\"ledger_bytes\":" << ledgerBytes << ",\"ledger_row_bytes\":" << sizeof(LedgerRow)
-         << ",\"caller_state_bytes\":" << sizeof(*callers) << ",\"capture_lent_bytes\":"
-         << (capture.Active() ? CaptureBytes(totalSelected) : 0)
+    json << "{\"scope\":\"FINITE_CLOSED_LOOP_CAPTURE_DIAGNOSTIC_NOT_RPC30_ACCEPTANCE\",\"operation\":\"" << operation
+         << "\",\"capture_mode\":\"" << mode << "\",\"callers\":" << Callers << ",\"payload_bytes\":" << PayloadBytes
+         << ",\"clock_ticks_per_second\":" << clockTicks << ",\"sdk_pid\":" << getpid()
+         << ",\"worker_pid\":" << workerPid << ",\"warm_calls_per_caller\":" << WarmCalls
+         << ",\"measure_calls_per_caller\":" << MeasureCalls << ",\"ledger_bytes\":" << ledgerBytes
+         << ",\"ledger_row_bytes\":" << sizeof(LedgerRow) << ",\"caller_state_bytes\":" << sizeof(*callers)
+         << ",\"capture_lent_bytes\":" << (capture.Active() ? CaptureBytes(totalSelected) : 0)
          << ",\"readback_keys\":" << KeyCount << ",\"readback_errors\":" << readbackErrors
          << ",\"sdk_shutdown_ok\":" << (shutdownStatus.IsOk() ? "true" : "false")
          << ",\"capture_close_ok\":" << (captureClosed ? "true" : "false")
          << ",\"rpc_capture_available\":" << (rpcAvailable ? "true" : "false")
          << ",\"quality_valid\":" << (good ? "true" : "false")
-         << ",\"RPC30_accepted\":false,\"fixed_offered_load\":false,\"scheduled_equals_api_begin\":true,\"arrival_E2E_available\":false,\"phases\":[";
+         << ",\"RPC30_accepted\":false,\"fixed_offered_load\":false,\"scheduled_equals_api_begin\":true,\"arrival_E2E_"
+            "available\":false,\"phases\":[";
     WritePhase(json, phases[0], WarmPhase, clockTicks);
     json << ',';
     WritePhase(json, phases[1], MeasurePhase, clockTicks);
@@ -457,7 +490,8 @@ int Run(int argc, char **argv)
     for (std::uint32_t index = 0; index < Callers; ++index) {
         const auto &caller = (*callers)[index];
         for (std::uint32_t phase = WarmPhase; phase <= MeasurePhase; ++phase) {
-            if (comma) json << ',';
+            if (comma)
+                json << ',';
             comma = true;
             const auto &stats = caller.phases[phase - 1];
             json << "{\"caller\":" << index << ",\"tid\":" << caller.tid << ",\"phase_id\":" << phase
@@ -474,7 +508,7 @@ int Run(int argc, char **argv)
     std::cout << "RESULT " << json.str() << std::endl;
     return good ? 0 : 1;
 }
-} // namespace
+}  // namespace
 
 int main(int argc, char **argv)
 {

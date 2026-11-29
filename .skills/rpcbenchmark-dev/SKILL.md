@@ -1,6 +1,6 @@
 ---
 name: rpcbenchmark-dev
-description: 用于 RPCBenchmark 的功能开发、重构、Linux 构建与实验验证、yche.me 报告发布和 GitHub PR。先定位源码与实验契约，再按改动范围留存可追溯证据。
+description: 用于 RPCBenchmark 的功能开发、重构、代码风格检查、Linux 构建与实验验证、yche.me 报告发布和 GitHub PR。先定位源码与实验契约，再按改动范围留存可追溯证据。
 ---
 
 # RPCBenchmark 开发
@@ -10,6 +10,10 @@ description: 用于 RPCBenchmark 的功能开发、重构、Linux 构建与实�
 1. 检查工作区和当前提交。按 [Repo Index](../../.repo_context/index.md) 读取相关入口，核对 [开发约定](../../agent.md)。
 2. 找到受影响的 C++ 或 Python 模块、调用方和 UT/ST。复用现有 runner、校验和测试夹具。涉及热路径时写清改变的是拷贝、编解码、I/O、调度还是等待策略，以及保持可比的输入与资源。涉及复现闭包时核对材料和哈希。
 3. 完成后审阅本次 diff，核对受影响的调用与重放入口。按实际结果记录已执行的命令、版本和验证范围。
+
+## 代码风格
+
+修改或检视代码时读 [代码规范](../../docs/CODE_STYLE.md)，使用仓库的 [`.clang-format`](../../.clang-format)。用 `bash tools/check_cpp_format.sh` 检查整个仓库内由 Git 跟踪的 C/C++ 和 BPF 普通文件。沿用模块命名和现有 ABI、CLI、配置字段。批量格式化独立提交，复验受影响的构建和测试，核对历史实验归档的字节身份。
 
 ## 构建与实验验证
 

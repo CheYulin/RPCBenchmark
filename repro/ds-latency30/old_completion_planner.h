@@ -6,8 +6,14 @@
 inline std::vector<std::int64_t> oldCompletionTimes(std::int64_t serviceNs)
 {
     struct FakeClock {
-        std::int64_t now() const { return time; }
-        void rpc(std::int64_t service) { time += service; }
+        std::int64_t now() const
+        {
+            return time;
+        }
+        void rpc(std::int64_t service)
+        {
+            time += service;
+        }
         std::int64_t time = 0;
     } clock;
     const std::int64_t measureEnd = 1000000000;

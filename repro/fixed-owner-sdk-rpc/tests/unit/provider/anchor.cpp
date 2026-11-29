@@ -1,3 +1,1 @@
-#include "datasystem/kv_client.h"
-__attribute__((visibility("default")))
-void datasystem::KVClient::RegisterCudaFuncs(const datasystem::CudaFuncs &funcs) { (void)funcs; }
+../../../../frozen-sources/49abe4bc937b303aa971745d79aa853adc18769f9946097d821235a2969c241e.source

@@ -12,7 +12,7 @@ std::size_t histogramIndex(std::uint64_t us)
         return us - 1;
     }
     const auto exponent = std::bit_width(us - 1) - 1;
-    const auto base = std::uint64_t{1} << exponent;
+    const auto base = std::uint64_t{ 1 } << exponent;
     const auto offset = (us - 1 - base) >> (exponent - 6);
     return Stats::fineBuckets + (exponent - 10) * Stats::subdivisions + offset;
 }
@@ -22,7 +22,7 @@ std::uint64_t ceilUs(std::uint64_t ns)
     return std::max<std::uint64_t>(1, (ns + 999) / 1000);
 }
 
-}
+}  // namespace
 
 std::uint64_t Stats::bucketUpperBound(std::size_t index)
 {
@@ -32,17 +32,18 @@ std::uint64_t Stats::bucketUpperBound(std::size_t index)
     const auto coarse = index - Stats::fineBuckets;
     const auto exponent = 10 + coarse / Stats::subdivisions;
     const auto part = 1 + coarse % Stats::subdivisions;
-    if (exponent == 63 && part == Stats::subdivisions) return UINT64_MAX;
-    return (std::uint64_t{1} << exponent) + part * (std::uint64_t{1} << (exponent - 6));
+    if (exponent == 63 && part == Stats::subdivisions)
+        return UINT64_MAX;
+    return (std::uint64_t{ 1 } << exponent) + part * (std::uint64_t{ 1 } << (exponent - 6));
 }
 
 Phase schedulePhase(seconds length)
 {
     const auto start = Clock::now() + startLead;
-    return {start, start + length};
+    return { start, start + length };
 }
 
-void Stats::record(Result result, Clock::time_point sent, Clock::time_point received, const Phase& phase)
+void Stats::record(Result result, Clock::time_point sent, Clock::time_point received, const Phase &phase)
 {
     ++attempts;
     lastCompletion = received;
@@ -53,14 +54,15 @@ void Stats::record(Result result, Clock::time_point sent, Clock::time_point rece
         ++mismatches;
     } else {
         ++successes;
-        const auto ns = static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(received - sent).count());
+        const auto ns =
+            static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(received - sent).count());
         totalNs += static_cast<double>(ns);
         maximumNs = std::max(maximumNs, ns);
         ++histogram[histogramIndex(ceilUs(ns))];
     }
 }
 
-void Stats::merge(const Stats& lane)
+void Stats::merge(const Stats &lane)
 {
     attempts += lane.attempts;
     rpcErrors += lane.rpcErrors;
@@ -87,6 +89,5 @@ std::uint64_t Stats::quantile(double fraction) const
     }
     return 0;
 }
-
 
 }  // namespace lab

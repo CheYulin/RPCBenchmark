@@ -53,8 +53,8 @@
 #error "Private request markers require GNU15 or newer"
 #endif
 #include "private_request_marker.h"
-extern "C" __attribute__((noipa, used, visibility("default")))
-void DSPrivateCoroServerRequestPhase(std::uint32_t requestId, std::uint32_t phase) noexcept
+extern "C" __attribute__((noipa, used, visibility("default"))) void DSPrivateCoroServerRequestPhase(
+    std::uint32_t requestId, std::uint32_t phase) noexcept
 {
     asm volatile("" : : "r"(requestId), "r"(phase) : "memory");
 }
@@ -63,9 +63,9 @@ void DSPrivateCoroServerRequestPhase(std::uint32_t requestId, std::uint32_t phas
 namespace datasystem::coro_unary {
 namespace {
 using Clock = std::chrono::steady_clock;
-using std::chrono::milliseconds;
-using std::chrono::microseconds;
 using async_simple::coro::Lazy;
+using std::chrono::microseconds;
+using std::chrono::milliseconds;
 
 constexpr size_t K_IO_THREADS = 4;
 constexpr size_t K_CLEANUP_BATCH = 32;
@@ -205,8 +205,8 @@ struct BoundedProtocol : YltProtocol {
 
     template <typename Socket>
     static Lazy<std::error_code> read_payload(Socket &socket, req_header &header, std::string &body,
-                                             coro_io::heterogeneous_buffer &attachment,
-                                             coro_rpc::context_info_t<BoundedProtocol> *context)
+                                              coro_io::heterogeneous_buffer &attachment,
+                                              coro_rpc::context_info_t<BoundedProtocol> *context)
     {
         if (header.length > K_MAX_FRAME_BYTES || header.attach_length > kMaxAttachmentBytes) {
             co_return std::make_error_code(std::errc::message_size);
@@ -312,8 +312,13 @@ public:
             Respond(std::move(context), Failure(wire.remainingUs == 0 ? K_RPC_DEADLINE_EXCEEDED : K_INVALID));
             return;
         }
-        Request request{ wire.workerPort, NowUs() + static_cast<int64_t>(wire.remainingUs), std::move(wire.traceId),
-                         std::move(wire.protobuf), wire.logSampleState, std::move(wire.method), {} };
+        Request request{ wire.workerPort,
+                         NowUs() + static_cast<int64_t>(wire.remainingUs),
+                         std::move(wire.traceId),
+                         std::move(wire.protobuf),
+                         wire.logSampleState,
+                         std::move(wire.method),
+                         {} };
         auto code = CheckRequest(request);
         if (code != K_OK) {
             Respond(std::move(context), Failure(code));
@@ -332,25 +337,29 @@ public:
                 request.attachment = info->release_request_attachment();
             }
 #if DS_PRIVATE_CORO_REQUEST_MARKERS == 1
-            const auto privateRequestId = private_diagnostic::NextRequestId(
-                g_privateServerRequestId, private_diagnostic::kRequestIdCeiling);
+            const auto privateRequestId =
+                private_diagnostic::NextRequestId(g_privateServerRequestId, private_diagnostic::kRequestIdCeiling);
             DSPrivateCoroServerRequestPhase(privateRequestId, private_diagnostic::kSubmission);
 #endif
-            if (StartBackgroundTask(nullptr, [this, context, request = std::move(request)
+            if (StartBackgroundTask(
+                    nullptr,
+                    [this, context, request = std::move(request)
 #if DS_PRIVATE_CORO_REQUEST_MARKERS == 1
-                , privateRequestId
+                                        ,
+                     privateRequestId
 #endif
             ]() mutable {
 #if DS_PRIVATE_CORO_REQUEST_MARKERS == 1
-                DSPrivateCoroServerRequestPhase(privateRequestId, private_diagnostic::kLambdaEntry);
-                auto reply = Run(std::move(request));
-                DSPrivateCoroServerRequestPhase(privateRequestId, private_diagnostic::kReplyReady);
-                Respond(std::move(context), std::move(reply));
+                        DSPrivateCoroServerRequestPhase(privateRequestId, private_diagnostic::kLambdaEntry);
+                        auto reply = Run(std::move(request));
+                        DSPrivateCoroServerRequestPhase(privateRequestId, private_diagnostic::kReplyReady);
+                        Respond(std::move(context), std::move(reply));
 #else
-                Respond(std::move(context), Run(std::move(request)));
+                        Respond(std::move(context), Run(std::move(request)));
 #endif
-                Finish();
-            }) == 0) {
+                        Finish();
+                    })
+                == 0) {
                 return;
             }
             code = K_RPC_UNAVAILABLE;
@@ -569,8 +578,9 @@ private:
         try {
             state = std::make_shared<CallState>();
             auto &lane = lanes_[laneId];
-            Invoke(lane, std::move(request), state, RequestDeadlineOwner::Transport).via(lane.executor).start(
-                [this, laneId, state](async_simple::Try<StatusCode> &&result) {
+            Invoke(lane, std::move(request), state, RequestDeadlineOwner::Transport)
+                .via(lane.executor)
+                .start([this, laneId, state](async_simple::Try<StatusCode> &&result) {
                     {
                         std::lock_guard lock(state->mutex);
                         state->status = result.hasError() ? K_RUNTIME_ERROR : result.value();
@@ -641,9 +651,8 @@ private:
         try {
             StartOwned(owned, std::move(request));
             const auto end = Clock::time_point(microseconds(deadline));
-            const auto result = detail::PumpCallerUntil(owned.context, end, [&owned] {
-                return owned.complete.load(std::memory_order_acquire);
-            });
+            const auto result = detail::PumpCallerUntil(
+                owned.context, end, [&owned] { return owned.complete.load(std::memory_order_acquire); });
             if (result != detail::CallerPumpResult::Complete || deadline <= NowUs()) {
                 failure = result == detail::CallerPumpResult::NoWork ? K_RUNTIME_ERROR : K_RPC_DEADLINE_EXCEEDED;
             }
@@ -671,8 +680,8 @@ private:
     {
         try {
             Invoke(owned.lane, std::move(request), owned.state, RequestDeadlineOwner::CallerPump)
-                .via(&owned.executor).start(
-                [&owned](async_simple::Try<StatusCode> &&result) {
+                .via(&owned.executor)
+                .start([&owned](async_simple::Try<StatusCode> &&result) {
                     owned.state->status = result.hasError() || !owned.executor.currentThreadInExecutor()
                                                   || owned.runner != std::this_thread::get_id()
                                               ? K_RUNTIME_ERROR
@@ -700,10 +709,10 @@ private:
         if (owned.retirement == Retirement::Ready) {
             // Close must dispatch inline: its YLT closed flag is committed before dispatch can allocate.
             asio::post(owned.context, asio::bind_allocator(CloseAllocator<std::byte>(owned.closeStorage), [&owned] {
-                if (owned.lane.client) {
-                    owned.lane.client->close();
-                }
-            }));
+                           if (owned.lane.client) {
+                               owned.lane.client->close();
+                           }
+                       }));
             owned.retirement = Retirement::Closing;
         }
         if (owned.context.stopped()) {
@@ -821,7 +830,7 @@ private:
     }
 
     Lazy<StatusCode> Invoke(Lane &lane, Request request, std::shared_ptr<CallState> state,
-                          RequestDeadlineOwner deadlineOwner)
+                            RequestDeadlineOwner deadlineOwner)
     {
         try {
             co_return co_await Exchange(lane, request, *state, deadlineOwner);
@@ -878,8 +887,8 @@ private:
                                               ? milliseconds(-1)
                                               : std::chrono::ceil<milliseconds>(microseconds(remainingUs));
         config.request_attachment = request.attachment;
-        WireRequest wire{ request.workerPort, static_cast<uint64_t>(remainingUs), request.logSampleState,
-                          std::move(request.method), std::move(request.traceId), std::move(request.protobuf) };
+        WireRequest wire{ request.workerPort,        static_cast<uint64_t>(remainingUs), request.logSampleState,
+                          std::move(request.method), std::move(request.traceId),         std::move(request.protobuf) };
         lane.lastSendUs = sendUs;
         if (deadlineOwner == RequestDeadlineOwner::CallerPump) {
             auto result = co_await lane.client->call_singleflight<&Dispatcher::InvokeV2>(config, wire);
@@ -899,8 +908,8 @@ private:
         return StoreReply(result, state);
     }
 
-    static std::unique_ptr<YltClient> CreateClient(
-        coro_io::ExecutorWrapper<> *executor, RequestDeadlineOwner deadlineOwner = RequestDeadlineOwner::Transport)
+    static std::unique_ptr<YltClient> CreateClient(coro_io::ExecutorWrapper<> *executor,
+                                                   RequestDeadlineOwner deadlineOwner = RequestDeadlineOwner::Transport)
     {
         YltClient::config config;
         config.max_response_body_bytes = K_MAX_FRAME_BYTES;

@@ -14,9 +14,9 @@ int parseInt(std::string_view name, std::string_view input, int min, int max)
     return value;
 }
 
-}
+}  // namespace
 
-Options parse(int argc, char** argv)
+Options parse(int argc, char **argv)
 {
     if (argc < 2 || (std::string_view(argv[1]) != "server" && std::string_view(argv[1]) != "client")) {
         throw std::invalid_argument(
@@ -24,7 +24,7 @@ Options parse(int argc, char** argv)
             "       rpc_{brpc,coro} client --port N --workers N --concurrency N --payload N "
             "--warmup N --seconds N [--timeout-ms N]");
     }
-    Options options{std::string_view(argv[1]) == "server"};
+    Options options{ std::string_view(argv[1]) == "server" };
     for (int i = 2; i < argc; i += 2) {
         const std::string_view name(argv[i]);
         if (i + 1 == argc) {
@@ -55,6 +55,5 @@ Options parse(int argc, char** argv)
     }
     return options;
 }
-
 
 }  // namespace lab

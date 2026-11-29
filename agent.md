@@ -11,6 +11,7 @@
 
 ## 代码与模块
 
+- 仓库内全部维护中的 C/C++（含 BPF C）使用 DataSystem 的 `.clang-format`。格式检查、命名和检视约定见 [代码规范](docs/CODE_STYLE.md)。
 - `src/` 只放 C/C++、BPF C 与 Proto，按功能划分。Python 实现统一放入 `python/rpcbench/`，公共校验由生产模块提供，生产代码独立于 `tests/`。
 - `tests/unit` 测契约，`tests/integration` 测真实协作，`tests/support` 共享夹具；参数化输入，不复制测试或同时注册新旧兼容入口。
 - 冻结输入、补丁、专用脚本和原始证据按闭包归入 `repro/`；复现指南按实验领域放在 [docs/reproduction](docs/reproduction/README.md)。迁移保持锁定字节和旧实验参数，CMake/Bazel 对支持目标同步维护。

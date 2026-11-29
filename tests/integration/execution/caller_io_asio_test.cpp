@@ -12,7 +12,7 @@ int main()
 {
     using namespace std::chrono_literals;
     unsigned failures = 0;
-    auto check = [&](bool condition, const char* name) {
+    auto check = [&](bool condition, const char *name) {
         std::cout << (condition ? "PASS " : "FAIL ") << name << '\n';
         failures += !condition;
     };
@@ -20,7 +20,10 @@ int main()
     const auto owner = std::this_thread::get_id();
     unsigned callbacks = 0;
     bool correctThread = true;
-    auto touched = [&] { ++callbacks; correctThread &= std::this_thread::get_id() == owner; };
+    auto touched = [&] {
+        ++callbacks;
+        correctThread &= std::this_thread::get_id() == owner;
+    };
     bool done = false;
     asio::post(context, [&] {
         done = true;
@@ -33,7 +36,10 @@ int main()
     check(result == caller_io::DrainResult::Idle && callbacks == 2, "real followup drained");
     asio::steady_timer timer(context, 1h);
     bool canceled = false;
-    timer.async_wait([&](const std::error_code& error) { canceled = error == asio::error::operation_aborted; touched(); });
+    timer.async_wait([&](const std::error_code &error) {
+        canceled = error == asio::error::operation_aborted;
+        touched();
+    });
     timer.cancel();
     result = caller_io::drain(context, std::chrono::steady_clock::now() + 1s, [] { return true; });
     check(result == caller_io::DrainResult::Idle && canceled && callbacks == 3, "real timer cancel handler drained");
@@ -41,7 +47,7 @@ int main()
     result = caller_io::drain(context, std::chrono::steady_clock::now() + 1s, [] { return true; });
     check(result == caller_io::DrainResult::Idle && callbacks == 4, "restart after natural stop");
     timer.expires_after(1h);
-    timer.async_wait([&](const std::error_code&) { touched(); });
+    timer.async_wait([&](const std::error_code &) { touched(); });
     result = caller_io::drain(context, std::chrono::steady_clock::now() + 1ms, [] { return true; });
     check(result == caller_io::DrainResult::Deadline && !context.stopped(), "unresolved timer is not idle");
     timer.cancel();
@@ -52,7 +58,8 @@ int main()
     std::function<void()> followup;
     followup = [&] {
         ++chain;
-        if (keepPosting) asio::post(context, followup);
+        if (keepPosting)
+            asio::post(context, followup);
     };
     asio::post(context, followup);
     result = caller_io::drain(context, std::chrono::steady_clock::now() + 1ms, [] { return true; });

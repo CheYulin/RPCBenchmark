@@ -6,7 +6,7 @@
 
 namespace lab {
 void ready();
-void finishWarmup(const std::vector<Stats>& lanes);
-int report(std::string_view framework, const Options& options, const Phase& phase, const std::vector<Stats>& lanes);
+void finishWarmup(const std::vector<Stats> &lanes);
+int report(std::string_view framework, const Options &options, const Phase &phase, const std::vector<Stats> &lanes);
 
 }  // namespace lab

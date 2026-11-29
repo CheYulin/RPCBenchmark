@@ -15,7 +15,7 @@
 
 ## 源码与复现材料
 
-根 CMake 和 Bazel 直接引用 `src/` 的实现和 `tests/` 的用例。冻结输入、补丁、专用脚本和原始证据保存在 `repro/`。其中部分 SDK 和组件 staging 按旧文件名读取源文件，所以仍通过符号链接定位到 `src/`、`python/` 或 `tests/` 中的唯一维护版本。`verify.sh` 在构建前检查归档身份和链接，离线契约还会验证 SDK staging。[模块归属与验证](../DEVELOPMENT.md) · [源码及文档迁移映射](../../repro/relocation.json)
+根 CMake 和 Bazel 直接引用 `src/` 的实现和 `tests/` 的用例。冻结输入、补丁、专用脚本和原始证据保存在 `repro/`。历史实验锁定的 C/C++ 字节保存在 `repro/frozen-sources/`，文件名为 SHA-256。旧路径链接到对应的归档对象，SDK staging 和组件构建可以继续通过旧文件名读取原始字节。维护中的 C/C++ 使用 [统一格式检查](../CODE_STYLE.md)，`verify.sh` 在构建前另外校验归档字节和链接目标。[模块归属与验证](../DEVELOPMENT.md) · [源码及文档迁移映射](../../repro/relocation.json)
 
 运行旧实验时，先用迁移映射定位输入，再按指南指定的目录运行命令。旧路径 `supplemental/<实验>/<文件>` 通常先映射到 `repro/<实验>/<文件>`。文档的新路径见 `documentation_paths`，特殊执行入口见 `active_entrypoints`，已移除的转发路径在 `retired_paths` 指向规范源码。需要原路径和字节时，按历史回执的源版本检出；本次清理前的完整目录在提交 `d84f09f`。
 

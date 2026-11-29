@@ -14,14 +14,21 @@ struct RpcObservation {
     SpanState processing_state = SpanState::Missing, execution_state = SpanState::Missing;
 };
 
-__attribute__((visibility("hidden"))) void Observe(const RpcObservation&) noexcept;
+__attribute__((visibility("hidden"))) void Observe(const RpcObservation &) noexcept;
 
 #ifdef DS_CAPTURE_TESTING
-enum class TestPoint { BeforeRecordPublish = 1, ErrorLocked = 2, BeginBeforeActive = 3,
-                       BeginAfterActive = 4, SnapshotFrozen = 5, AfterRecordPublish = 6, ErrorAdmitted = 7 };
-using TestHook = void (*)(TestPoint, void*);
-__attribute__((visibility("hidden"))) void InstallTestHook(TestHook, void*) noexcept;
-__attribute__((visibility("hidden"))) void ObserveFromSlotForTest(const RpcObservation&, const void*) noexcept;
+enum class TestPoint {
+    BeforeRecordPublish = 1,
+    ErrorLocked = 2,
+    BeginBeforeActive = 3,
+    BeginAfterActive = 4,
+    SnapshotFrozen = 5,
+    AfterRecordPublish = 6,
+    ErrorAdmitted = 7
+};
+using TestHook = void (*)(TestPoint, void *);
+__attribute__((visibility("hidden"))) void InstallTestHook(TestHook, void *) noexcept;
+__attribute__((visibility("hidden"))) void ObserveFromSlotForTest(const RpcObservation &, const void *) noexcept;
 #endif
-}
+}  // namespace ds_bench_capture
 #endif

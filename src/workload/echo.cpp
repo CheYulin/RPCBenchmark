@@ -19,5 +19,4 @@ std::string makePayload(int bytes)
     return data;
 }
 
-
 }  // namespace lab
