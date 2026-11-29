@@ -1,12 +1,12 @@
 # bthread initialization order: source checkpoint
 
-The [experiment directory](../../../repro/bthread-init-order/) contains a standalone Linux diagnostic and a private opt-in Factory patch. It does not add a benchmark runner, product flag, production default, or SDK performance result. The [accompanying report](https://yche.me/design/yalanting-coro-rpc-adaptation-20261111.html#native500-wall-spans-init-order) separates the observed initialization-order behavior from the existing SDK comparison, whose performance target remains unmet.
+The [experiment directory](../../../repro/bthread-init-order/) holds the private opt-in Factory patch for the standalone Linux diagnostic. It does not add a benchmark runner, product flag, production default, or SDK performance result. The [accompanying report](https://yche.me/design/yalanting-coro-rpc-adaptation-20261111.html#native500-wall-spans-init-order) separates the observed initialization-order behavior from the existing SDK comparison, whose performance target remains unmet.
 
 The files do not certify SDK/Worker smoke results. The historical Factory producer inside earlier binary archives is unknown, so the patch also does not establish an exact historical source delta or a causal old/new scheduler improvement.
 
 ## Standalone diagnostic
 
-`bthread_concurrency_probe.cpp` accepts `early8` or `late8` and a fresh absolute destination for a **private copy of its own** `/proc/self/maps`:
+The [concurrency probe](../../../src/runtime/diagnostics/bthread_concurrency_probe.cpp) accepts `early8` or `late8` and a fresh absolute destination for a **private copy of its own** `/proc/self/maps`:
 
 - `early8` requests eight before this program initializes a channel or starts its warm bthread.
 - `late8` initializes the channel and joins a warm bthread before requesting eight.
@@ -28,7 +28,7 @@ From the repository root, use a C++17 compiler and a compatible external bRPC bu
   -I"<BRPC_INCLUDE_DIRECTORY>" \
   -I"<GFLAGS_INCLUDE_DIRECTORY>" \
   -I"<PROTOBUF_INCLUDE_DIRECTORY>" \
-  repro/bthread-init-order/bthread_concurrency_probe.cpp \
+  src/runtime/diagnostics/bthread_concurrency_probe.cpp \
   "<MATCHED_BRPC_LIBRARY>" \
   "<MATCHED_SSL_LIBRARY>" "<MATCHED_CRYPTO_LIBRARY>" \
   "<MATCHED_GFLAGS_LIBRARY>" "<MATCHED_PROTOBUF_LIBRARY>" \

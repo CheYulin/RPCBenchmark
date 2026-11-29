@@ -631,11 +631,6 @@
   ],
   "source_aliases": [
     {
-      "previous": "supplemental/bthread-init-order/bthread_concurrency_probe.cpp",
-      "path": "repro/bthread-init-order/bthread_concurrency_probe.cpp",
-      "sha256": "9641123c907b6ed404fef697e4a5c9108026966d9217c2012227cfd896d4fb69"
-    },
-    {
       "previous": "supplemental/coro-core-component/core_closed_probe.cpp",
       "path": "repro/coro-core-component/core_closed_probe.cpp",
       "sha256": "1e8b45ca7b90e7cfee1cd33267f7a63f3581717fb798c4fdae878c2a9dc8cf11"
@@ -711,11 +706,6 @@
       "sha256": "077de531fd9df05b6bbc29ab8739f989c2bea1bedf84c9832f431a5b8ccf9522"
     },
     {
-      "previous": "supplemental/ds-latency30/paced_sdk.cpp",
-      "path": "repro/ds-latency30/paced_sdk.cpp",
-      "sha256": "7f5dc78a56d66b6f9d02ca3fb4f71e226a5523c923b734ffff8c3f128e38540e"
-    },
-    {
       "previous": "supplemental/ds-latency30/pacer.h",
       "path": "repro/ds-latency30/pacer.h",
       "sha256": "627eb465b2029b2cbadf95134f3f5ab7d30bcce9b101c173aaf9829c91f16722"
@@ -754,36 +744,6 @@
       "previous": "supplemental/ds-rpc-capture/observe-pod/observe.bpf.c",
       "path": "repro/ds-rpc-capture/observe-pod/observe.bpf.c",
       "sha256": "8641e4355d225a6a7090559ae62dff0f006de581b3aa3065b77f2a5e4168933f"
-    },
-    {
-      "previous": "supplemental/finite-sdk-rpc-diagnostic/analyze_closed.py",
-      "path": "repro/finite-sdk-rpc-diagnostic/analyze_closed.py",
-      "sha256": "2741f25301bb7820dbf701dfb61669715a264ecbb838b0109ab3eaab71350e92"
-    },
-    {
-      "previous": "supplemental/finite-sdk-rpc-diagnostic/anchor_probe.cpp",
-      "path": "repro/finite-sdk-rpc-diagnostic/anchor_probe.cpp",
-      "sha256": "51091d8cd1fbe97b779e1b419b5bbffe9644170e48596d73bbe71a0e2355945e"
-    },
-    {
-      "previous": "supplemental/finite-sdk-rpc-diagnostic/calibration.py",
-      "path": "repro/finite-sdk-rpc-diagnostic/calibration.py",
-      "sha256": "b00ce10bd75c02f12869aa42d275687056ae6fdfa6fb97c6a45cc1a60163faf3"
-    },
-    {
-      "previous": "supplemental/finite-sdk-rpc-diagnostic/closed_loop_plan.h",
-      "path": "repro/finite-sdk-rpc-diagnostic/closed_loop_plan.h",
-      "sha256": "14f40725eabf048816b6b92aa3b6ac604aab3d274588c77acee2f496978dc22d"
-    },
-    {
-      "previous": "supplemental/finite-sdk-rpc-diagnostic/closed_loop_sdk.cpp",
-      "path": "repro/finite-sdk-rpc-diagnostic/closed_loop_sdk.cpp",
-      "sha256": "976cc1f992685e1a86afd55b1367c447de0f440a3a877036b4966a01c631f209"
-    },
-    {
-      "previous": "supplemental/finite-sdk-rpc-diagnostic/plan_test.cpp",
-      "path": "repro/finite-sdk-rpc-diagnostic/plan_test.cpp",
-      "sha256": "cd784cee4b7fed4f8ddb28a3ac7aa5ebb201d55f6c8630362f84a07288156cdd"
     },
     {
       "previous": "supplemental/fixed-owner-sdk-rpc/arrival_loop.h",
@@ -879,11 +839,6 @@
       "previous": "supplemental/server-request-markers/private_request_marker.h",
       "path": "repro/server-request-markers/private_request_marker.h",
       "sha256": "83bb0bb70b16ec82f7358ac47a8be3dfc7f2f6cc1ae35e4286b2b2b6d373ec2e"
-    },
-    {
-      "previous": "supplemental/server-request-markers/test_private_request_marker.cpp",
-      "path": "repro/server-request-markers/test_private_request_marker.cpp",
-      "sha256": "6c2ac587787bf2b5c6fa4581b88e4a4544f705af1c97d1513dcd2d1278ff326a"
     }
   ],
   "documentation_paths": {
@@ -926,5 +881,46 @@
     "repro/perf-usercpu/README.md": "docs/reproduction/observability/perf-usercpu.md",
     "repro/sampled-api-scheduler/README.md": "docs/reproduction/observability/sampled-scheduler.md",
     "repro/server-request-markers/README.md": "docs/reproduction/observability/server-request-markers.md"
+  },
+  "retired_paths": {
+    "repro/bthread-init-order/bthread_concurrency_probe.cpp": "src/runtime/diagnostics/bthread_concurrency_probe.cpp",
+    "repro/caller-owned-io/client.cpp": "src/transports/coro/caller_owned_main.cpp",
+    "repro/ds-latency30/paced_sdk.cpp": "src/workload/sdk/paced_sdk.cpp",
+    "repro/ds-rpc-capture/observe-pod/contracts.py": "python/rpcbench/analysis/pod.py",
+    "repro/ds-rpc-capture/observe-pod/observer.py": "python/rpcbench/observe/pod.py",
+    "repro/ds-rpc-capture/observe-pod/selection.py": "python/rpcbench/analysis/selection.py",
+    "repro/ds-rpc-capture/run_tests.py": "tests/integration/capture/run_dso.py",
+    "repro/finite-sdk-rpc-diagnostic/analyze_closed.py": "python/rpcbench/validation/sdk/finite_analysis.py",
+    "repro/finite-sdk-rpc-diagnostic/anchor_probe.cpp": "src/workload/sdk/anchor_probe.cpp",
+    "repro/finite-sdk-rpc-diagnostic/calibration.py": "python/rpcbench/validation/sdk/finite_calibration.py",
+    "repro/finite-sdk-rpc-diagnostic/closed_loop_plan.h": "src/workload/sdk/closed_loop_plan.h",
+    "repro/finite-sdk-rpc-diagnostic/closed_loop_sdk.cpp": "src/workload/sdk/closed_loop_sdk.cpp",
+    "repro/finite-sdk-rpc-diagnostic/plan_test.cpp": "tests/unit/sdk/finite/plan_test.cpp",
+    "repro/finite-sdk-rpc-diagnostic/validate_case.py": "python/rpcbench/validation/sdk/finite_case.py",
+    "repro/fixed-owner-sdk-rpc/full-sched-get/analyze_full_sched.py": "python/rpcbench/analysis/full_sched.py",
+    "repro/fixed-owner-sdk-rpc/full-sched-get/owned_sched8.py": "python/rpcbench/observe/owned_sched8.py",
+    "repro/fixed-owner-sdk-rpc/owner8/queued/campaign.py": "python/rpcbench/workload/queued_campaign.py",
+    "repro/fixed-owner-sdk-rpc/owner8/queued/qualification_refs.py": "python/rpcbench/validation/sdk/queued_refs.py",
+    "repro/fixed-owner-sdk-rpc/validate_bounded_arrival.py": "python/rpcbench/validation/sdk/bounded32.py",
+    "repro/fixed-owner-sdk-rpc/validate_bounded_case.py": "python/rpcbench/validation/sdk/bounded_case.py",
+    "repro/ipc/adaptive.cpp": "src/transports/ipc/adaptive_main.cpp",
+    "repro/ipc/blocking.cpp": "src/transports/ipc/blocking_main.cpp",
+    "repro/ipc/boost-mq.cpp": "src/transports/ipc/boost_probe_main.cpp",
+    "repro/ipc/check_adaptive.py": "tests/integration/ipc/wait_lifecycle.py",
+    "repro/ipc/check_blocking.py": "tests/integration/ipc/wait_lifecycle.py",
+    "repro/ipc/concurrent.cpp": "src/transports/ipc/polling_main.cpp",
+    "repro/ipc/cpp-ipc.cpp": "src/transports/ipc/cpp_probe_main.cpp",
+    "repro/ipc/run_adaptive.py": "tools/run_ipc_adaptive.py",
+    "repro/ipc/run_blocking.py": "tools/run_ipc_blocking.py",
+    "repro/ipc/run_concurrency.py": "python/rpcbench/runners/ipc/concurrency.py",
+    "repro/ipc/run_linux.py": "python/rpcbench/runners/ipc/linux.py",
+    "repro/ipc/run_probe.py": "python/rpcbench/runners/ipc/probe.py",
+    "repro/perf-usercpu/parse_perf_script.py": "python/rpcbench/analysis/perf.py",
+    "repro/sampled-api-scheduler/exact_profile.py": "python/rpcbench/observe/exact_profile.py",
+    "repro/sampled-api-scheduler/interval_model.py": "python/rpcbench/analysis/intervals.py",
+    "repro/sampled-api-scheduler/sampled_observer.py": "python/rpcbench/observe/sampled.py",
+    "repro/sampled-api-scheduler/selection.py": "python/rpcbench/analysis/selection.py",
+    "repro/sampled-api-scheduler/wait_join.py": "python/rpcbench/analysis/wait_join.py",
+    "repro/server-request-markers/test_private_request_marker.cpp": "tests/unit/reporting/private_request_marker_test.cpp"
   }
 }

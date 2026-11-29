@@ -4,8 +4,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from campaign import planned_rows
-from qualification_refs import ADMISSION_PROFILE, _case, load_qualification, store_qualification
+from rpcbench.validation.sdk.queued_refs import ADMISSION_PROFILE, _case, load_qualification, store_qualification
+from rpcbench.workload.queued_campaign import planned_rows
 
 
 SYNTHETIC_BASELINE_SHA = '56' * 32

@@ -1,6 +1,6 @@
 # Offline user-CPU sample aggregation
 
-The standard-library parser lives in `rpcbench.analysis.perf`. The [reproduction wrapper](../../../repro/perf-usercpu/parse_perf_script.py) retains the compatibility import and field layout. It does not record events, attach to processes, launch a workload, or validate a profiler's ownership and cleanup. No actual profiles, identities, runtime images, or environment-specific manifests are included. Synthetic path/address strings in the tests exercise redaction; they are not captured data.
+The standard-library parser lives in [rpcbench.analysis.perf](../../../python/rpcbench/analysis/perf.py). It does not record events, attach to processes, launch a workload, or validate a profiler's ownership and cleanup. No actual profiles, identities, runtime images, or environment-specific manifests are included. Synthetic path/address strings in the tests exercise redaction; they are not captured data.
 
 The output describes sampled user-mode CPU stacks. It cannot explain wall waits or RPC P99 by itself, establish a causal latency change, or promise a Get/Set optimization. A complete record stream and a successful workload are separate from performance acceptance.
 

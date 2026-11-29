@@ -4,7 +4,7 @@ import hashlib
 from pathlib import Path
 import unittest
 
-import validate_bounded_arrival as new
+from rpcbench.validation.sdk import bounded32 as new
 import validate_fixed_arrival as old
 
 HERE = Path(__file__).resolve().parent

@@ -98,15 +98,15 @@ run an event loop or implement that SDK shutdown path. No caller should dlclose 
 ## 4. Standalone TDD recipe and acceptance limits
 
 The maintained core and ABI declarations now live in [src/capture](../../../../src/capture/README.md).
-The standalone runner builds the canonical core and the fixtures in
+The [standalone runner](../../../../tests/integration/capture/run_dso.py) builds the canonical core and the fixtures in
 `tests/integration/capture`, plus the C11 header contract in `tests/unit/capture`.
-The [compatibility command](../../../../repro/ds-rpc-capture/run_tests.py) forwards to the [maintained runner](../../../../tests/integration/capture/run_dso.py). The 2026-11-11 source paths
+The 2026-11-11 source paths
 and digests refer to the frozen revision documented in the refactor report.
 
 After an exclusive BUILD authorization, run from the repository root with GNU11 and an existing absolute `EVIDENCE` directory. Use a fresh output path.
 
 ```sh
-CC=/usr/bin/gcc CXX=/usr/bin/g++ python3 repro/ds-rpc-capture/run_tests.py --out "$EVIDENCE/capture-core"
+CC=/usr/bin/gcc CXX=/usr/bin/g++ python3 tests/integration/capture/run_dso.py --out "$EVIDENCE/capture-core"
 ```
 
 The runner compiles the C11 header, real fixture DSOs and the same driver. A TEST-only old-admission fixture

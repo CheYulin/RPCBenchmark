@@ -1,1 +1,0 @@
-../../src/workload/sdk/anchor_probe.cpp

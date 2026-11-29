@@ -29,7 +29,7 @@ The validation workload fixes the caller affinity to CPUs 3,5,7,9,11,13,15. The 
 
 ## Interpretation and recorded result
 
-Join rows by PID, TID, task generation, phase and arrival to that same selected API's RPC endpoints. `wait_join.py` clips disjoint intervals to each RPC's half-open span, conserves known blocked, known runnable and unknown split time, and rejects overlapping intervals. A missing wake is unknown rather than zero. First verify complete capture coverage, stable counters, no outstanding intervals, actual SDK ledger conservation and original generator quality.
+Join rows by PID, TID, task generation, phase and arrival to that same selected API's RPC endpoints. `rpcbench.analysis.wait_join.join_waits` clips disjoint intervals to each RPC's half-open span, conserves known blocked, known runnable and unknown split time, and rejects overlapping intervals. A missing wake is unknown rather than zero. First verify complete capture coverage, stable counters, no outstanding intervals, actual SDK ledger conservation and original generator quality.
 
 The [sanitized diagnostic](../../../repro/sampled-api-scheduler/diagnostic-20261113.json) records two independent Get/Publish windows: 200,000 successful API calls each, with 3,056 selected APIs each. Measured selected RPC P99 was 311.135µs for Get and 427.882µs for Publish; known wake-to-run P99 was 3.883µs and 4.569µs. These are descriptive diagnostics, with uncalibrated observer overhead and no matched bRPC reference. They establish neither a 30% improvement nor full population quantiles.
 

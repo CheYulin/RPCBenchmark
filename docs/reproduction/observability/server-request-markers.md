@@ -10,15 +10,19 @@ The request number joins server-side phases within one process lifetime. It does
 
 ## Standard-only unit seam
 
-`invoke_admitted_seam.inc` is an exact extraction of the candidate admitted-dispatch block. `test_private_request_marker.cpp` compiles that block and the actual counter helper with small task, reply, and observation seams. It does not compile the complete RPC translation unit or run YLT, an SDK, a Worker, or a BPF probe. The test marker has an observable implementation for assertions; it is not the production marker implementation.
+`invoke_admitted_seam.inc` is an exact extraction of the candidate admitted-dispatch block. The [marker unit test](../../../tests/unit/reporting/private_request_marker_test.cpp) compiles that block and the actual counter helper with small task, reply, and observation seams. It does not compile the complete RPC translation unit or run YLT, an SDK, a Worker, or a BPF probe. The test marker has an observable implementation for assertions; it is not the production marker implementation.
 
-From the repository root, change to `repro/server-request-markers/` and run with a C++20 compiler and thread support.
+Run from the repository root with a C++20 compiler and thread support. Set `OUTPUT` to an existing private output directory.
 
 ```sh
-c++ -std=c++20 -O2 -pthread -DDS_PRIVATE_CORO_REQUEST_MARKERS=1 test_private_request_marker.cpp -o marker-unit-enabled
-./marker-unit-enabled
-c++ -std=c++20 -O2 -pthread -DDS_PRIVATE_CORO_REQUEST_MARKERS=0 test_private_request_marker.cpp -o marker-unit-off
-./marker-unit-off
+c++ -std=c++20 -O2 -pthread -DDS_PRIVATE_CORO_REQUEST_MARKERS=1 \
+  -Isrc/reporting/diagnostics -Irepro/server-request-markers \
+  tests/unit/reporting/private_request_marker_test.cpp -o "$OUTPUT/marker-unit-enabled"
+"$OUTPUT/marker-unit-enabled"
+c++ -std=c++20 -O2 -pthread -DDS_PRIVATE_CORO_REQUEST_MARKERS=0 \
+  -Isrc/reporting/diagnostics -Irepro/server-request-markers \
+  tests/unit/reporting/private_request_marker_test.cpp -o "$OUTPUT/marker-unit-off"
+"$OUTPUT/marker-unit-off"
 ```
 
 An actual GNU C++ 15 standard-only run passed seven enabled cases and one default-off business-seam case. The default-off object had neither the marker nor the diagnostic counter symbol. Two semantic mutations, changing finite-counter bounds and replacing captured request identity with the latest global value, each compiled and failed assertions. That evidence validates the unit contract only. It does not establish selected Worker execution, live argument capture, BPF verification, performance improvement, or CPU and tail-latency acceptance.

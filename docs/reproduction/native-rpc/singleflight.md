@@ -16,10 +16,11 @@ The tests require caller-owned arguments and executor/client lifetimes through c
 
 ## Reproduction
 
-From this repository's root, use a fresh output directory and the exact prepared YLT include tree:
+Use the pre-module checkout for the historical build. Its builder stages whole `src/lab.cpp` and `src/coro.cpp` sources. The current mainline files forward to separate modules that the archived builder does not stage. With the exact prepared YLT include tree, run:
 
 ```bash
-python3 repro/native-singleflight/build_native.py \
+git worktree add --detach /path/to/singleflight-replay 71db04e
+python3 /path/to/singleflight-replay/supplemental/native-singleflight/build_native.py \
   --ylt-include /path/to/prepared/ylt/include --out /path/to/new-build --cxx g++
 /path/to/new-build/singleflight_test
 ```

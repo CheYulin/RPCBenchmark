@@ -16,7 +16,11 @@ def check(repo):
     missing = []
     modified = []
     alias_drift = []
-    moved_paths = (*manifest["active_entrypoints"].values(), *manifest.get("documentation_paths", {}).values())
+    moved_paths = (
+        *manifest["active_entrypoints"].values(),
+        *manifest.get("documentation_paths", {}).values(),
+        *manifest.get("retired_paths", {}).values(),
+    )
     for destination in moved_paths:
         if not (repo / destination).is_file():
             missing.append(destination)

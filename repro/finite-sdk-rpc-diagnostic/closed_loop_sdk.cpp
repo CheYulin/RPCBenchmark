@@ -1,1 +1,0 @@
-../../src/workload/sdk/closed_loop_sdk.cpp

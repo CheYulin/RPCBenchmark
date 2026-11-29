@@ -2,8 +2,13 @@ import copy
 import struct
 import unittest
 
-from analyze_closed import (analyze_rows, decode_pod_rows, expected_selected_keys,
-                            merge_prefix_rows, nearest_rank_stats)
+from rpcbench.validation.sdk.finite_analysis import (
+    analyze_rows,
+    decode_pod_rows,
+    expected_selected_keys,
+    merge_prefix_rows,
+    nearest_rank_stats,
+)
 
 
 def fixture(operation='get'):

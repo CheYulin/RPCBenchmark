@@ -3,9 +3,9 @@
 ## Contract and scope
 
 The existing driver and validator keep their strict max-1-ms default. Select
-`--admission-profile bounded-v1` explicitly to build this separate protocol;
-`bounded_callers_sdk.cpp` and `validate_bounded_arrival.py` do not replace
-`paced_callers_sdk.cpp` or `validate_fixed_arrival.py`.
+`--admission-profile bounded-v1` explicitly to build the separate
+`bounded_callers_sdk.cpp` driver. Its arrival policy is in
+`rpcbench.validation.sdk.bounded32`.
 
 The nominal load remains 500 API/s, 32 fixed callers, 4 KiB values, 64 keys,
 128/1,024 warm/measured calls per caller, a 250 ms phase lead, modulus 1 and
@@ -58,14 +58,15 @@ Omitting the new option retains the original strict sources and image names.
 ## Validate and reproduce scoped tests
 
 ```sh
-python3 -B -m unittest -v test_build_bounded_profile \
+PYTHONPATH=../../python python3 -B -m unittest -v test_build_bounded_profile \
   test_validate_bounded_arrival test_bounded_case_ready
 python3 -B -m unittest -v test_build_local test_validate_fixed_arrival \
   test_validate_fixed_case test_fixed_case_cli
 c++ -std=c++20 -O2 -pthread -Wall -Wextra -Werror \
   bounded_admission_test.cpp -o /path/to/new-bounded-unit-test
 timeout 8s /path/to/new-bounded-unit-test
-python3 validate_bounded_case.py --case /path/to/driver-output \
+PYTHONPATH=../../python python3 -B -m rpcbench.validation.sdk.bounded_case \
+  --case /path/to/driver-output \
   --operation get --backend brpc --smoke \
   --expected-sdk-path /path/to/sdk/libdatasystem.so \
   --expected-sdk-sha256 EXPECTED_SHA256 --output /path/to/new-validation.json

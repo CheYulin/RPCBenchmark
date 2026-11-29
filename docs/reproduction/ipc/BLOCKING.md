@@ -58,18 +58,22 @@ client 有在途请求时按最早请求超时、下一发送时刻和阶段结�
 - burst：64 B、C128，预热 1 s、测量 3 s，共 12 轮。
 
 ```bash
-python3 repro/ipc/run_blocking.py --ipc-bin "$PWD/build-concurrent" \
+python3 tools/run_ipc_blocking.py --ipc-bin "$PWD/build-concurrent" \
   --output results/blocking-full --profile full --concurrencies 1,8,32,128 --repeats 3 --seconds 2
-python3 repro/ipc/run_blocking.py --ipc-bin "$PWD/build-concurrent" \
+python3 tools/run_ipc_blocking.py --ipc-bin "$PWD/build-concurrent" \
   --output results/blocking-idle --profile idle --payloads 64 --concurrencies 128 --repeats 3 --seconds 3
-python3 repro/ipc/run_blocking.py --ipc-bin "$PWD/build-concurrent" \
+python3 tools/run_ipc_blocking.py --ipc-bin "$PWD/build-concurrent" \
   --output results/blocking-paced --profile paced --payloads 64 --concurrencies 1,128 --repeats 3 --seconds 10
-python3 repro/ipc/run_blocking.py --ipc-bin "$PWD/build-concurrent" \
+python3 tools/run_ipc_blocking.py --ipc-bin "$PWD/build-concurrent" \
   --output results/blocking-burst --profile burst --payloads 64 --concurrencies 128 --repeats 3 --seconds 3
 python3 repro/ipc/aggregate_blocking.py results results/blocking-summary.json
 ```
 
-独立正确性检查由 [check_blocking.py](../../../repro/ipc/check_blocking.py) 运行，覆盖空闲 server SIGTERM、worker 唤醒、完整退出、同 namespace 清理重建；预热排空后 SIGSTOP server，验证 300 ms 请求超时并恢复 server 正常清理。通知竞态窗口另外通过 200 µs 数据到通知延迟、两库 C1/C128 四轮检查。故意延迟和故障轮不进入性能曲线。
+独立正确性检查覆盖空闲 server SIGTERM、worker 唤醒、完整退出和同 namespace 清理重建。预热排空后 SIGSTOP server，验证 300 ms 请求超时并恢复 server 正常清理。历史通知竞态验证另用 200 µs 数据到通知延迟运行两库 C1/C128 四轮。故意延迟和故障轮不进入性能曲线。
+
+```bash
+python3 tests/integration/ipc/wait_lifecycle.py build-concurrent --strategy blocking
+```
 
 RTT 从实际发送到全量校验，不包含发送前的节拍调度延误。P999 每轮不足 10000 样本时标注尾部样本不足；三轮指标中位数不代表长期尾延迟收敛。CPU 窗口含 lead-in、排空、报告输出；内存包含适配器统计/缓冲区/通知对象，PSS 是时点而非峰值。
 
@@ -90,7 +94,7 @@ RTT 从实际发送到全量校验，不包含发送前的节拍调度延误。P
 C++ 端已有 `--workers N`，Python 驱动现也开放同名参数（默认 4，范围 1…128），并记录 configured_workers / effective_workers；实际 worker 数为 min(N, lanes)。两端必须配置相同数量。`IPC_WAIT_MODE=poll` 下 worker 直接扫描、收发与校验，不通知、不唤醒其他处理线程。
 
 ```bash
-python3 repro/ipc/run_blocking.py --ipc-bin "$PWD/build-concurrent" \
+python3 tools/run_ipc_blocking.py --ipc-bin "$PWD/build-concurrent" \
   --output single-poll-v1/blocking-full --workers 1 \
   --engines boost-poll,iox-poll --concurrencies 1,8,32,128 --repeats 3 --seconds 2
 ```

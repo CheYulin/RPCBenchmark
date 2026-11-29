@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from validate_case import validate_metric
+from rpcbench.validation.sdk.finite_case import validate_metric
 
 
 def write(path, value):

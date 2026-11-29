@@ -258,7 +258,9 @@
           "id": "finite-contracts",
           "path": "repro/finite-sdk-rpc-diagnostic",
           "pattern": "test_*.py",
-          "pythonpath": [],
+          "pythonpath": [
+            "python"
+          ],
           "requires": [],
           "timeout_seconds": 180,
           "purpose": "验证有限 closed-loop、计数守恒与 capture 身份。",
@@ -268,7 +270,9 @@
           "id": "fixed32-contracts",
           "path": "repro/fixed-owner-sdk-rpc",
           "pattern": "test_*.py",
-          "pythonpath": [],
+          "pythonpath": [
+            "python"
+          ],
           "requires": [
             "patch"
           ],
@@ -295,6 +299,7 @@
           "path": "repro/fixed-owner-sdk-rpc/owner8/queued",
           "pattern": "test_*.py",
           "pythonpath": [
+            "python",
             "repro/fixed-owner-sdk-rpc"
           ],
           "requires": [
@@ -450,7 +455,6 @@
         "repro/ds-rpc-capture/observe-pod",
         "repro/sampled-api-scheduler",
         "repro/fixed-owner-sdk-rpc/full-sched-get",
-        "repro/perf-usercpu",
         "repro/server-request-markers",
         "python/rpcbench/analysis",
         "python/rpcbench/observe",
@@ -790,18 +794,13 @@
     "tests/pipeline_lifecycle.py": "tests/integration/rpc/pipeline_lifecycle.py",
     "tests/pipeline_smoke.py": "tests/integration/rpc/pipeline_smoke.py",
     "tests/smoke.py": "tests/integration/rpc/smoke.py",
-    "repro/ipc/check_adaptive.py": "tests/integration/ipc/wait_lifecycle.py",
-    "repro/ipc/check_blocking.py": "tests/integration/ipc/wait_lifecycle.py",
-    "repro/ds-rpc-capture/run_tests.py": "tests/integration/capture/run_dso.py",
     "repro/ds-latency30/pacer_test.cpp": "tests/unit/sdk/paced/pacer_test.cpp",
     "repro/ds-latency30/planner_contract_test.cpp": "tests/unit/sdk/paced/planner_contract_test.cpp",
     "repro/ds-latency30/priming_gate_test.cpp": "tests/unit/sdk/paced/priming_gate_test.cpp",
-    "repro/finite-sdk-rpc-diagnostic/plan_test.cpp": "tests/unit/sdk/finite/plan_test.cpp",
     "repro/fixed-owner-sdk-rpc/bounded_admission_test.cpp": "tests/unit/sdk/fixed/bounded_admission_test.cpp",
     "repro/fixed-owner-sdk-rpc/owner8/owner8_profile_test.cpp": "tests/unit/sdk/owner8/owner8_profile_test.cpp",
     "repro/fixed-owner-sdk-rpc/owner8/queued/owner8_queued_admission_test.cpp": "tests/unit/sdk/queued/owner8_queued_admission_test.cpp",
     "repro/coro-core-component/parent-dispatch/parent_bthread_dispatcher_test.cpp": "tests/integration/execution/parent_bthread_dispatcher_test.cpp",
-    "repro/coro-core-component/native-notify/native_bthread_notify_batch_test.cpp": "tests/integration/execution/native_bthread_notify_batch_test.cpp",
-    "repro/server-request-markers/test_private_request_marker.cpp": "tests/unit/reporting/private_request_marker_test.cpp"
+    "repro/coro-core-component/native-notify/native_bthread_notify_batch_test.cpp": "tests/integration/execution/native_bthread_notify_batch_test.cpp"
   }
 }

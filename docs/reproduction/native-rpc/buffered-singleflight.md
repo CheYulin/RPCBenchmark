@@ -14,10 +14,11 @@ Only the header is read through the cache. Payload reads first consume bytes alr
 
 Thirty-nine release and ASan/UBSan tests passed, including leak and stack-after-return detection; FD counts returned to baseline. New tests cover rejecting connect during a live call, rejecting concurrent connects, fragmented header/body/attachment, large-to-small reuse, a 1 MiB response, tiny positive limits and empty values, cancellation during partial cache fill, and reconnect after a coalesced malformed response. The active-connect regression failed on the prior implementation. Deliberately removing cache destruction from reset failed the unread-cache regression before another read was attempted.
 
-Run from the repository root with the exact prepared base include tree described in the preceding experiment, a fresh output directory, and GCC 15 with C++20.
+Use the pre-module checkout for the historical build with the exact prepared base include tree, a fresh output directory, and GCC 15 with C++20. See the [singleflight reproduction notes](singleflight.md#reproduction) for the archived source layout.
 
 ```bash
-python3 repro/native-buffered-singleflight/build_native.py \
+git worktree add --detach /path/to/buffered-replay ba2b5fa
+python3 /path/to/buffered-replay/supplemental/native-buffered-singleflight/build_native.py \
   --ylt-include /path/to/prepared/ylt/include --out /path/to/new-build --cxx g++
 /path/to/new-build/singleflight_test
 ```

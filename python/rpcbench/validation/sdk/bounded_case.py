@@ -10,3 +10,7 @@ PROFILE = case.CaseProfile(
 )
 validate_case = partial(case.validate_case, profile=PROFILE)
 main = partial(case.main, PROFILE)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

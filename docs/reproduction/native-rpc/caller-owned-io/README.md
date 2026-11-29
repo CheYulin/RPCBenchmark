@@ -2,7 +2,7 @@
 
 2026-11-25 development layout: maintained source is now in
 `src/transports/coro/caller_owned_main.cpp` and
-`src/execution/caller_owned_io/drain.h`. The old paths are forwarding entries.
+`src/execution/caller_owned_io/drain.h`.
 See [development view](../../../DEVELOPMENT.md). Historical hashes and Memcheck
 results below describe the historical source/build; they do not automatically
 qualify this refactor. New CMake lifecycle checks are recorded separately.

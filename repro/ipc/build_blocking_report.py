@@ -49,7 +49,7 @@ body=f'''<main class="content-area ipc-report">
 <li>两库空闲服务端均通过 SIGTERM 唤醒 worker、完成退出和同 namespace 重建。5 ms 采样粒度下 worker 停止标记约 6 ms 内观察到；端点析构另计，iceoryx2 的完整进程退出明显更长。</li>
 <li>预热排空后 SIGSTOP 服务端，客户端使用 300 ms 请求超时，128 lane 错开后约 0.45 s 输出超时结果；iceoryx2 进程随后仍有约 3 s 析构。测试结束恢复服务端并正常清理。这不是持锁崩溃或自动恢复测试。</li>
 <li>直方图仍为 us1_then_log64_v2：1024 µs 内 1 µs 桶，之后每翻倍区间 64 桶。P99/P999 是三轮分位数中位数，不是池化分位数。</li></ul>
-<p>源码：RPCBenchmark 的 <code>repro/ipc/blocking.cpp</code>、<code>run_blocking.py</code>、<code>check_blocking.py</code>。<code>IPC_WAIT_MODE=block|poll</code>；<code>IPC_PROFILE=full|idle|paced|burst</code>。独立目标为 <code>ipc-boost-blocking</code> / <code>ipc-iox-blocking</code>；旧的 <code>concurrent.cpp</code> 和五库二进制不变。</p>
+<p>现行源码位于 <code>src/transports/ipc/blocking_main.cpp</code>。运行入口为 <code>tools/run_ipc_blocking.py</code>，生命周期用例为 <code>tests/integration/ipc/wait_lifecycle.py --strategy blocking</code>。通过 <code>IPC_WAIT_MODE=block|poll</code> 选择等待策略，通过 <code>IPC_PROFILE=full|idle|paced|burst</code> 选择负载。独立目标为 <code>ipc-boost-blocking</code> / <code>ipc-iox-blocking</code>。</p>
 <p>原始结果保留在实验机 <code>/opt/rpc-ipc-validation-20261111/blocking-v2/</code>；<a href="./checks.json">退出/超时检查</a>、<a href="./race.json">通知延迟注入摘要</a>、<a href="./summary.json">指标与逐轮 SHA256</a>。未做多 client 进程竞争同一 service、动态扩缩容、长时负载、满队列慢消费者、任意时刻崩溃恢复或混合自旋策略验证。</p>
 </main>'''
 a.output.mkdir(parents=True,exist_ok=False)

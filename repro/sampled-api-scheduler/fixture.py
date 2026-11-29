@@ -1,7 +1,9 @@
 from pathlib import Path
 import ctypes as ct,json,os,subprocess,sys,time,select,hashlib
-from interval_model import split
-from selection import selected
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'python'))
+from rpcbench.analysis.intervals import split
+from rpcbench.analysis.selection import selected_scheduler_phase as selected
 from bcc import BPF
 j=Path(__file__).resolve().parent
 write=lambda n,v:(j/n).write_text(json.dumps(v,indent=2))

@@ -5,7 +5,7 @@ import tempfile
 from fixed_case_fixture import create_case
 import unittest
 
-from validate_bounded_arrival import ADMISSION_PROFILE
+from rpcbench.validation.sdk.bounded32 import ADMISSION_PROFILE
 from rpcbench.validation.sdk.case import validate_ready as validate_ready_profile
 
 with tempfile.TemporaryDirectory(prefix='bounded-ready-fixture-') as directory:

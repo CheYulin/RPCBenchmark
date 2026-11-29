@@ -73,17 +73,17 @@ printf '%s  %s\n' af57be25cb4c4f4b413ed692fe378affb4352ea50fbe294a11ef548f4d527d
 tar -xjf build-ipc/deps/boost_1_87_0.tar.bz2 -C build-ipc/deps boost_1_87_0/boost boost_1_87_0/LICENSE_1_0.txt
 tar -xzf build-ipc/deps/cpp-ipc.tar.gz -C build-ipc/deps
 CXX=g++ bash repro/ipc/build.sh build-ipc/deps build-ipc
-python3 repro/ipc/run_probe.py build-ipc/bin/boost-mq results/boost-functional
+PYTHONPATH=python python3 -m rpcbench.runners.ipc.probe build-ipc/bin/boost-mq results/boost-functional
 ```
 
-`run_probe.py` 验证 Boost 的 0、64、4096、65536、1048576 B，每组 3 次；不设亲和性，只作功能验证。每次唯一 namespace，create_only/open_only 双队列，容量各 1，最大消息 1 MiB。正常退出和异常退出后均由 harness 删除自己的资源。cpp-ipc 探针不支持空 payload，因为其接收 API 用空 buffer 表示无消息。
+探针验证 Boost 的 0、64、4096、65536、1048576 B，每组 3 次。功能验证不设亲和性。每次唯一 namespace，create_only/open_only 双队列，容量各 1，最大消息 1 MiB。正常退出和异常退出后均由 harness 删除自己的资源。cpp-ipc 探针不支持空 payload，因为其接收 API 用空 buffer 表示无消息。
 
 Boost 1.87 POSIX 条件变量的绝对超时参数使用 `system_clock`；阶段和延迟统计使用 `steady_clock`。初版适配曾把单调时钟传给该 API，导致预热失败，修正后重跑；错误轮次不纳入比较。系统时钟大幅调整或进程在持有非 robust 锁时被杀，仍可能突破普通操作超时；harness 另设进程级 watchdog。
 
 Linux 比较脚本需要对 cgroup v2 创建子组的权限：
 
 ```bash
-python3 repro/ipc/run_linux.py --rpc-bin /path/to/rpc/bin \
+PYTHONPATH=python python3 -m rpcbench.runners.ipc.linux --rpc-bin /path/to/rpc/bin \
   --ipc-bin build-ipc/bin --output results/ipc-c1 --cpp-ipc \
   --server-cpus 16,18,20,22 --client-cpus 24,26,28,30
 ```

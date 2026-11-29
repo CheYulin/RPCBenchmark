@@ -36,7 +36,7 @@ cmake -S repro/ipc -B build-concurrent -DCMAKE_BUILD_TYPE=Release \
   -DCPP_IPC_SOURCE=/opt/rpc-ipc-validation-20261111/deps/cpp-ipc-2e28547cd32b22c2e1f2c85d22d0882810838503 \
   -DCPP_IPC_LIBRARY=/opt/rpc-ipc-validation-20261111/build-gcc11/cpp-ipc/lib/libipc.a
 cmake --build build-concurrent -j4
-python3 repro/ipc/run_concurrency.py --rpc-bin "$PWD/build-rpc-v2" \
+PYTHONPATH=python python3 -m rpcbench.runners.ipc.concurrency --rpc-bin "$PWD/build-rpc-v2" \
   --ipc-bin "$PWD/build-concurrent" --output results/new-matrix --seconds 2 --repeats 3
 python3 repro/ipc/aggregate_matrix.py results/new-matrix summary.json
 python3 repro/ipc/plot_matrix.py summary.json exported-plots
