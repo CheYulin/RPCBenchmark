@@ -16,7 +16,8 @@ inline std::uint64_t IdAt(std::uint32_t row) { return static_cast<std::uint64_t>
 inline std::uint64_t ValueAt(std::uint32_t row) { return IdAt(row) * 3; }
 inline std::uint32_t PayloadLength(Shape shape, std::uint32_t row)
 {
-    return shape.max_payload == 0 ? 0 : 1 + (row * 13u) % shape.max_payload;
+    if (shape.max_payload == 0 || shape.rows == 1) return shape.max_payload;
+    return 1 + (row * 13u) % shape.max_payload;
 }
 inline std::uint8_t PayloadByte(std::uint32_t row, std::uint32_t offset)
 {

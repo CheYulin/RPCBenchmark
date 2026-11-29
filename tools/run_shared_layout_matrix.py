@@ -43,25 +43,46 @@ def options():
 
 def load_config(path):
     config = json.loads(path.read_text())
-    allowed = {"schema_version", "layouts", "rows", "max_payloads", "operations", "repeats"}
-    if set(config) != allowed or config["schema_version"] != 1:
+    required = {"schema_version", "layouts", "operations", "repeats"}
+    input_fields = set(config) - required
+    if not required <= set(config) or config["schema_version"] != 1 or input_fields not in (
+        {"rows", "max_payloads"}, {"inputs"}
+    ):
         raise ValueError("Unexpected layout experiment schema")
     layouts = config["layouts"]
     if not layouts or set(layouts) - LAYOUTS or len(layouts) != len(set(layouts)):
         raise ValueError("Choose a nonempty, unique list of supported layouts")
-    for name, low, high in [("rows", 1, 131072), ("max_payloads", 0, 256)]:
-        values = config[name]
-        if not values or any(type(value) is not int or not low <= value <= high for value in values):
-            raise ValueError(f"Invalid {name}")
-        if len(values) != len(set(values)):
-            raise ValueError(f"Duplicate {name}")
     for name, high in [("operations", 1_000_000), ("repeats", 50)]:
         if type(config[name]) is not int or not 1 <= config[name] <= high:
             raise ValueError(f"Invalid {name}")
     return config
 
 
-def run_case(args, folder, layout, rows, payload, operations):
+def shapes(config):
+    if "inputs" in config:
+        points = []
+        for item in config["inputs"]:
+            if set(item) != {"rows", "max_payload", "max_image_bytes"}:
+                raise ValueError("Each input requires rows, max_payload and max_image_bytes")
+            limit = item["max_image_bytes"]
+            if type(limit) is not int or limit <= 0:
+                raise ValueError("Invalid image budget")
+            points.append((item["rows"], item["max_payload"], limit))
+    else:
+        points = [(rows, payload, None) for rows, payload in product(config["rows"], config["max_payloads"])]
+    keys = set()
+    for rows, payload, _ in points:
+        if type(rows) is not int or not 1 <= rows <= 131072 or type(payload) is not int or not 0 <= payload <= 1024:
+            raise ValueError("Invalid rows or max_payload")
+        if (rows, payload) in keys:
+            raise ValueError("Duplicate input")
+        keys.add((rows, payload))
+    if not points:
+        raise ValueError("At least one benchmark input is required")
+    return points
+
+
+def run_case(args, folder, layout, rows, payload, operations, image_limit):
     folder.mkdir()
     command = ["taskset", "-c", str(args.cpu), str(args.binary), layout, str(rows), str(payload), str(operations)]
     started = now()
@@ -81,6 +102,8 @@ def run_case(args, folder, layout, rows, payload, operations):
         raise ValueError(f"Unverified layout result in {folder}")
     if (row["growth"] is not None) != (layout.startswith("boost-") and payload > 0):
         raise ValueError(f"Unexpected growth contract in {folder}")
+    if image_limit is not None and row["image_bytes"] > image_limit:
+        raise ValueError(f"Shared image exceeds {image_limit} bytes in {folder}")
     return row
 
 
@@ -102,6 +125,10 @@ def summarize(records):
             entry[f"{operation}_cpu_ns_per_op"] = statistics.median(
                 row[operation]["cpu_ns"] / row["operations"] for row in samples
             )
+            if operation != "first_lookup":
+                entry[f"{operation}_batch_cpu_ns_per_op"] = statistics.median(
+                    row[operation]["batch_cpu_ns"] / row["operations"] for row in samples
+                )
         for name in ("wall_ns", "moved_bytes", "rewritten_offsets"):
             entry[f"growth_{name}"] = None if samples[0]["growth"] is None else statistics.median(
                 row["growth"][name] for row in samples
@@ -116,6 +143,7 @@ def main():
     if args.cpu not in os.sched_getaffinity(0):
         raise ValueError("Requested CPU is not permitted by this process affinity")
     config = load_config(args.config)
+    points = shapes(config)
     args.out.mkdir(parents=True, exist_ok=False)
     write(args.out / "config.json", config)
     if args.dependencies:
@@ -139,12 +167,12 @@ def main():
     records = []
     try:
         layouts = config["layouts"]
-        for rows, payload in product(config["rows"], config["max_payloads"]):
+        for rows, payload, image_limit in points:
             for repeat in range(config["repeats"]):
                 rotation = repeat % len(layouts)
                 for layout in layouts[rotation:] + layouts[:rotation]:
                     case = f"{rows}-{payload}-{repeat + 1}-{layout}"
-                    row = run_case(args, args.out / case, layout, rows, payload, config["operations"])
+                    row = run_case(args, args.out / case, layout, rows, payload, config["operations"], image_limit)
                     records.append(row)
                     manifest["cases"].append({"id": case, "sha256": sha(args.out / case / "stdout.json")})
                     print(case, flush=True)
