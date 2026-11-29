@@ -27,7 +27,7 @@ inline constexpr bool IsSetHotKey(std::size_t key) noexcept
     return key < FrozenWriteHotKeys;
 }
 
-template<class Clock>
+template <class Clock>
 void WaitUntil(Clock &clock, std::uint64_t target)
 {
     static_assert(noexcept(clock.NowNs()));
@@ -41,4 +41,4 @@ void WaitUntil(Clock &clock, std::uint64_t target)
     while (clock.NowNs() < target) {
     }
 }
-} // namespace owner8_profile
+}  // namespace owner8_profile

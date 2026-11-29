@@ -19,12 +19,13 @@ inline bool ObserverWithinPeriod(const fixed_arrival::Row &row) noexcept
     return row.observer_ns >= row.scheduled_ns && row.observer_ns - row.scheduled_ns < OwnerPeriodNs;
 }
 
-template<class Clock, class Call>
+template <class Clock, class Call>
 void Execute(std::span<fixed_arrival::Row> rows, std::atomic<bool> &abort, Clock &clock, Call &&call)
 {
     fixed_arrival::Execute(rows, abort, clock, HardLatenessNs, [&](fixed_arrival::Row &row) {
         call(row);
-        if (!ObserverWithinPeriod(row)) abort.store(true, std::memory_order_release);
+        if (!ObserverWithinPeriod(row))
+            abort.store(true, std::memory_order_release);
     });
 }
-} // namespace bounded_admission
+}  // namespace bounded_admission

@@ -3,8 +3,7 @@
 namespace native_poll_test {
 void Phase(const void *, int, std::chrono::steady_clock::time_point);
 }
-#define DS_CORO_IO_NATIVE_POLL_TEST_PHASE(context, phase, deadline) \
-    ::native_poll_test::Phase(context, phase, deadline)
+#define DS_CORO_IO_NATIVE_POLL_TEST_PHASE(context, phase, deadline) ::native_poll_test::Phase(context, phase, deadline)
 #include <ylt/coro_io/io_context_pool.hpp>
 
 #include <asio/defer.hpp>
@@ -51,7 +50,7 @@ struct Control {
     bool stopReturned = false;
 };
 
-std::atomic<Control *> observer{nullptr};
+std::atomic<Control *> observer{ nullptr };
 
 void Phase(const void *context, int phase, Clock::time_point deadline)
 {
@@ -60,7 +59,7 @@ void Phase(const void *context, int phase, Clock::time_point deadline)
         return;
     }
     std::lock_guard lock(state->mutex);
-    state->phases.push_back({context, phase, deadline, Clock::now()});
+    state->phases.push_back({ context, phase, deadline, Clock::now() });
     state->changed.notify_all();
 }
 
@@ -91,15 +90,12 @@ struct NativeLifetime {
 };
 thread_local NativeLifetime nativeLifetime;
 
-void ObserveIdentity(const std::shared_ptr<Control> &state,
-                     coro_io::ExecutorWrapper<> *executor, unsigned index)
+void ObserveIdentity(const std::shared_ptr<Control> &state, coro_io::ExecutorWrapper<> *executor, unsigned index)
 {
     const auto identity = std::this_thread::get_id();
     std::lock_guard lock(state->mutex);
-    if (*coro_io::get_current() != &executor->context()
-        || executor->checkout() != &executor->context()
-        || !executor->currentThreadInExecutor()
-        || !executor->context().get_executor().running_in_this_thread()
+    if (*coro_io::get_current() != &executor->context() || executor->checkout() != &executor->context()
+        || !executor->currentThreadInExecutor() || !executor->context().get_executor().running_in_this_thread()
         || (state->callbacks[index] != 0 && state->nativeIds[index] != identity)) {
         ++state->badIdentity;
     }
@@ -119,8 +115,7 @@ struct Marker {
     ~Marker()
     {
         std::lock_guard lock(state->mutex);
-        if (*coro_io::get_current() != &executor->context()
-            || !executor->currentThreadInExecutor()) {
+        if (*coro_io::get_current() != &executor->context() || !executor->currentThreadInExecutor()) {
             ++state->badIdentity;
         }
         ++state->markerDestructors;
@@ -130,7 +125,9 @@ struct Marker {
 
 class StopperJoin {
 public:
-    StopperJoin(std::thread &thread, std::shared_ptr<Control> state) : thread_(thread), state_(std::move(state)) {}
+    StopperJoin(std::thread &thread, std::shared_ptr<Control> state) : thread_(thread), state_(std::move(state))
+    {
+    }
     ~StopperJoin()
     {
         {
@@ -145,6 +142,7 @@ public:
             thread_.join();
         }
     }
+
 private:
     std::thread &thread_;
     std::shared_ptr<Control> state_;
@@ -218,16 +216,14 @@ void IdentityAndOwnedData()
         auto *executor = owned.get();
         asio::post(executor->context(), [state, executor, index] {
             ObserveIdentity(state, executor, index);
-            executor->set_data("native-poll-lifetime",
-                std::make_shared<Marker>(state, executor));
-            asio::defer(executor->context(), [state, executor, index] {
-                ObserveIdentity(state, executor, index);
-            });
+            executor->set_data("native-poll-lifetime", std::make_shared<Marker>(state, executor));
+            asio::defer(executor->context(), [state, executor, index] { ObserveIdentity(state, executor, index); });
         });
         ++index;
     }
-    Wait(state, [&] { return state->callbacks[0] == 2 && state->callbacks[1] == 2; },
-         "deferred real Asio tasks did not drain");
+    Wait(
+        state, [&] { return state->callbacks[0] == 2 && state->callbacks[1] == 2; },
+        "deferred real Asio tasks did not drain");
     fixture.Finish();
     std::lock_guard lock(state->mutex);
     Check(state->badIdentity == 0, "context/executor/native TLS identity changed");
@@ -253,15 +249,18 @@ void FixedIdleBudgetThenBlocking()
             state->changed.notify_all();
         });
     });
-    Wait(state, [&] {
-        unsigned blocking = 0;
-        bool ended = false;
-        for (const auto &row : state->phases) {
-            blocking += row.phase == 1;
-            ended |= row.phase == 3;
-        }
-        return ended && blocking >= 2;
-    }, "nonzero fixed idle window did not end and return to run_one");
+    Wait(
+        state,
+        [&] {
+            unsigned blocking = 0;
+            bool ended = false;
+            for (const auto &row : state->phases) {
+                blocking += row.phase == 1;
+                ended |= row.phase == 3;
+            }
+            return ended && blocking >= 2;
+        },
+        "nonzero fixed idle window did not end and return to run_one");
     {
         std::lock_guard lock(state->mutex);
         std::vector<Observation> begin, end;
@@ -283,8 +282,7 @@ void FixedIdleBudgetThenBlocking()
     Wait(state, [&] { return state->callbacks[0] == 2; }, "blocking run_one did not resume for newly posted work");
     fixture.Finish();
     std::lock_guard lock(state->mutex);
-    Check(state->badIdentity == 0 && state->nativeDestructors == 1,
-          "idle/wakeup shutdown changed native ownership");
+    Check(state->badIdentity == 0 && state->nativeDestructors == 1, "idle/wakeup shutdown changed native ownership");
 }
 
 void StopWaitsForHeldCallbackAndTimer()
@@ -329,7 +327,8 @@ void StopWaitsForHeldCallbackAndTimer()
     fixture.Release();
     stopper.join();
     std::lock_guard lock(state->mutex);
-    Check(state->badIdentity == 0 && state->callbacks[0] == 2, "pending real timer was abandoned or canceled by normal stop");
+    Check(state->badIdentity == 0 && state->callbacks[0] == 2,
+          "pending real timer was abandoned or canceled by normal stop");
     Check(state->releaseSequence < state->timerSequence && state->timerSequence < state->stopSequence,
           "stop returned before the held callback and pending timer drained");
     Check(state->stopReturned && state->nativeDestructors == 1, "stop did not join its native worker/TLS teardown");

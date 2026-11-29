@@ -29,8 +29,17 @@ def check(repo):
             path = repo / item["path"]
             if not path.is_file() or (kind == "source_aliases" and not path.is_symlink()):
                 missing.append(item["path"])
-            elif hashlib.sha256(path.read_bytes()).hexdigest() != item["sha256"]:
-                (alias_drift if kind == "source_aliases" else modified).append(item["path"])
+                continue
+            if "archive" in item:
+                archive_name = f"repro/frozen-sources/{item['sha256']}.source"
+                archive = repo / archive_name
+                if (item["archive"] != archive_name or not path.is_symlink() or archive.is_symlink()
+                        or path.resolve() != archive):
+                    modified.append(item["path"])
+                    continue
+            if hashlib.sha256(path.read_bytes()).hexdigest() != item["sha256"]:
+                changes = alias_drift if kind == "source_aliases" and "archive" not in item else modified
+                changes.append(item["path"])
     return {
         "baseline": manifest["previous_revision"],
         "frozen_files": len(manifest["frozen_artifacts"]),

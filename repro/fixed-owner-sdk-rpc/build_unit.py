@@ -140,7 +140,9 @@ def build_unit(args):
         if name.is_absolute() or ".." in name.parts or name.parts[:2] != ("tests", "unit"):
             raise ValueError("unit source binding is outside tests/unit")
         path = HERE.joinpath(*name.parts)
-        if path.is_symlink() or not path.is_file() or sha(path) != digest:
+        archive = HERE.parent / "frozen-sources" / (digest + ".source")
+        if (path.is_symlink() and (archive.is_symlink() or path.resolve() != archive)
+                or not path.is_file() or sha(path) != digest):
             raise ValueError("unit source binding changed")
         unit_sources[path] = digest
     output = args.output.resolve()

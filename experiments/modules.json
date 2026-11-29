@@ -688,6 +688,7 @@
       "title": "配置、验证编排与报告",
       "paths": [
         "bench.py",
+        "repro/frozen-sources",
         "python/rpcbench/benchmark",
         "experiments",
         "tests",

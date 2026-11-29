@@ -19,7 +19,7 @@ inline bool ObserverWithinPeriod(const fixed_arrival::Row &row) noexcept
     return row.observer_ns >= row.scheduled_ns && row.observer_ns - row.scheduled_ns < OwnerPeriodNs;
 }
 
-template<class Clock, class Call>
+template <class Clock, class Call>
 void Execute(std::span<fixed_arrival::Row> rows, std::atomic<bool> &abort, Clock &clock, Call &&call)
 {
     fixed_arrival::Execute(rows, abort, clock, HardLatenessNs, [&](fixed_arrival::Row &row) {
@@ -29,4 +29,4 @@ void Execute(std::span<fixed_arrival::Row> rows, std::atomic<bool> &abort, Clock
         }
     });
 }
-} // namespace owner8_admission
+}  // namespace owner8_admission
