@@ -13,7 +13,7 @@ description: 用于 RPCBenchmark 的开发、代码风格检查、RFC 设计、L
 
 ## 代码风格
 
-修改或检视代码时读 [代码规范](../../docs/CODE_STYLE.md)，使用仓库的 [`.clang-format`](../../.clang-format) 和 [`.clang-format-ignore`](../../.clang-format-ignore)。日常检查本次变更的 C/C++ 和 BPF 源文件，沿用模块命名和现有 ABI、CLI、配置字段。批量格式化独立提交，复验受影响的构建和测试，核对复现锁定文件的字节身份。DataSystem 的规则来源和验证命令见代码规范。
+修改或检视代码时读 [代码规范](../../docs/CODE_STYLE.md)，使用仓库的 [`.clang-format`](../../.clang-format)。用 `bash tools/check_cpp_format.sh` 检查整个仓库内由 Git 跟踪的 C/C++ 和 BPF 普通文件，GitHub CI 按同一退出码判定。沿用模块命名和现有 ABI、CLI、配置字段。批量格式化独立提交，复验受影响的构建和测试，核对历史实验归档的字节身份。
 
 ## 构建与实验验证
 

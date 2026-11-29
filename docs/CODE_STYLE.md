@@ -2,19 +2,16 @@
 
 ## C/C++ 格式
 
-仓库根目录的 [`.clang-format`](../.clang-format) 与 DataSystem 配置逐字一致。使用 4 空格缩进、120 列上限，函数定义的左花括号另起一行，指针和引用符号靠变量名。配置保留 `#include` 顺序。命令检查 `src/` 与 `tests/` 中由 Git 跟踪的 C/C++ 源文件、头文件及 `.inc`，涵盖 BPF C。[`.clang-format-ignore`](../.clang-format-ignore) 排除历史复现材料和复现实验锁定哈希的源码目标。
+仓库根目录的 [`.clang-format`](../.clang-format) 与 DataSystem 配置逐字一致。使用 4 空格缩进、120 列上限，函数定义的左花括号另起一行，指针和引用符号靠变量名。配置保留 `#include` 顺序。命令检查整个仓库内由 Git 跟踪的 C/C++ 普通文件，包含 `repro/` 中未冻结的源码、头文件、`.inc` 和 BPF C。历史实验锁定的原始字节另存为归档输入，沿用既有复现路径和 SHA-256。[复现材料](reproduction/README.md#源码与复现材料)
 
 在仓库根目录执行。用 `clang-format` 23.1.5 验证过这套配置，命令通过 `PATH` 选择格式化工具。
 
 ```bash
-clang-format --version
-
-git ls-files -z -- 'src/*.[ch]' 'src/*.[ch]pp' 'src/*.inc' \
-  'tests/*.[ch]' 'tests/*.[ch]pp' 'tests/*.inc' |
-  xargs -0 clang-format --style=file --dry-run --Werror
+bash tools/check_cpp_format.sh
+bash tools/check_cpp_format.sh --fix
 ```
 
-修复时将同一命令中的 `--dry-run --Werror` 换成 `-i`，日常开发可以直接传入本次改动的文件。批量调整格式时单独提交，便于核对功能差异。复核冻结材料及锁定源码字节时，运行 `PYTHONPATH=python python3 -B -m rpcbench.build.check_reproduction --check-alias-bytes`。
+可用 `CLANG_FORMAT` 指定 `clang-format` 可执行文件。GitHub CI 使用同一脚本，`clang-format --dry-run --Werror` 的非零退出码直接令 `C/C++ format` 检查失败。批量调整格式时单独提交，便于核对功能差异。复核冻结材料及锁定源码字节时，运行 `PYTHONPATH=python python3 -B -m rpcbench.build.check_reproduction --check-alias-bytes`。[GitHub workflow](../.github/workflows/quality.yml)
 
 ## 编写与检视
 
