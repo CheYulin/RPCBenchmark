@@ -82,3 +82,24 @@ python3 tools/run_shared_layout_matrix.py --binary build/shared-layout/rpc_share
 同一应用内部的频繁打开和等长更新优先用 Boost 紧凑列式。payload 经常在预留容量内增长时用 Boost 行式。需要 schema 和生成的原位更新接口时可用 FlatBuffers。Arrow IPC 适合以批为单位交付给列式计算工具，并在打开后复用视图。这里的 Arrow 写入是实验中的独占字节更新协议。[FlatBuffers 可写访问器](https://flatbuffers.dev/languages/cpp/#direct-memory-access) · [Arrow C++ 数组](https://arrow.apache.org/docs/cpp/arrays.html)
 
 验证源码为 `7f926130f1dc0e77c26797c6bc1945213d49b25b`，运行标识 `22dc94f1a2454905bf63481480641566`。原始 JSON、构建和测试日志位于 `tiantiyun-80c128g:/opt/rpcbench-shared-layout-7f92613.9CsSEI`，本地副本在 `results/shared-layout-7f92613/`。
+
+### 1 KiB 内的跨进程组合负载
+
+`rpc_shared_layout_workload` 从已准备好的原生记录生成镜像。生产者和 worker 在不同虚拟地址映射同一个匿名共享区，用 Unix socket 交换请求和完成信号。发送方在收到完成信号后回读，核对记录 ID、值、payload 和索引。显式计时端到端从序列化开始，到收到完成信号结束。双端 CPU 统计包含计时、握手和正确性检查。
+
+- **顺序容器**使用 6 条短记录，每条含 64 位 ID、64 位 value 和最多 16 B payload。依次编码、校验打开、物化为固定大小的原生记录、遍历 ID/value/全部 payload 字节、原位更新全部 value，再追加到 8 条。紧凑 vector 和索引链表从 7 个预留槽开始，分别计一次预留槽追加和一次满容量扩容追加。四种既有格式用第二个缓冲区重建 8 条记录镜像。
+- **键值容器**使用相同的 16 个 64 位键值对。对照有序数组、32 桶内联开放寻址和密集记录数组加 32 个单字节索引槽。每次处理完整编码和物化、初遍历、32 次查找（16 次命中）、16 次更新、32 对连续插入与删除、最终遍历。插删保持活动规模在 16 和 17 之间。
+- 初始和最终单个镜像各自受 1,024 B 硬限制。峰值镜像字节累计同一阶段同时存活的镜像，另外记录两块缓冲的映射容量和双端进程峰值 RSS。解码使用预留的固定大小原生记录，编码中的格式自身分配照常计时。
+
+按本页的依赖和构建命令启用共享布局目标。使用匹配的构建回执，从干净 checkout 运行。
+
+```bash
+python3 -B tools/run_shared_layout_workloads.py \
+  --binary build/shared-layout/rpc_shared_layout_workload \
+  --dependencies build/shared-layout/build-receipt.json \
+  --cpus 16 17 --samples 50000 --rounds 5 --out results/shared-layout-workloads-new
+```
+
+预热 256 次后每轮取 50,000 个对象样本，重复 5 轮。报告为逐轮 P50、P99 和 P999 的中位数，同时保留 P99 的轮间范围。每个组合负载直接计时端到端，阶段分位数分别统计。
+
+本轮正式回归见 [各阶段分位数与空间、CPU 数据](shared-memory-workloads-20261130/summary.csv) 和 [受测版本与摘要回执](shared-memory-workloads-20261130/verification.json)。

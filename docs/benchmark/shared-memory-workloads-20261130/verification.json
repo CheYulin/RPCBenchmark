@@ -1,0 +1,204 @@
+{
+  "run_id": "585ff86c6738409fafa2f705ff8c678c",
+  "source_revision": "2c2722b702ade953fe378d0b98de4e0c99c3524a",
+  "binary_sha256": "ad22140b67a6540b115fa21cd9ee93c402dbe2c7b5feaf322c303e632ea92e8c",
+  "build_receipt_sha256": "775791f1698b5dd5dc9b86cf61eded5d6688e98faa7929d239503877d1fc2a63",
+  "cpus": [
+    16,
+    17
+  ],
+  "samples": 50000,
+  "rounds": 5,
+  "started_utc": "2026-11-29T16:02:52.420548+00:00",
+  "finished_utc": "2026-11-29T16:03:57.118384+00:00",
+  "kernel": "5.14.0-514.el9.x86_64",
+  "host": "tiantiyun-80c128g",
+  "remote_directory": "/home/ci/rpcbench-layout-workload-formal.5PyE77/formal",
+  "cases": 45,
+  "raw_case_sha256": [
+    {
+      "id": "1-vector",
+      "sha256": "aa3ef154ad736e6b777c3ae48bb65942dcd498d91b0b665fcf1918a4901f05d8"
+    },
+    {
+      "id": "1-list",
+      "sha256": "cf01cf40f21046b852a7f84cfa462ca576e120f1d37c5f4cde7aaeaa98f93a0d"
+    },
+    {
+      "id": "1-boost-rows",
+      "sha256": "0bbbd85754c2b1de8cc2e2d0489c4a262b92d8b1625c001b7d2ecf3d619a2374"
+    },
+    {
+      "id": "1-boost-columns",
+      "sha256": "b725112baf67565adcef2c069406140ef02281c8daed4b8512b261d30df13af3"
+    },
+    {
+      "id": "1-arrow",
+      "sha256": "cf010f2b73b5743e585349e6e8e0a8e7185b18395cd5c5a498c03172926b2c6d"
+    },
+    {
+      "id": "1-flatbuffers",
+      "sha256": "6fda3b42543ee30ed0ffc44a49c81ddaeee10e69aecc017fb4189535bd3593c6"
+    },
+    {
+      "id": "1-sorted-map",
+      "sha256": "fed94e1c88842431656e81062f864658f9061f2024c04bb1170e02e7ee326bcc"
+    },
+    {
+      "id": "1-inline-hash",
+      "sha256": "c6ac48f1c49221c4639583181a7cf35a43493b87bb5c72e7b8039ae5cf4ff838"
+    },
+    {
+      "id": "1-dense-hash",
+      "sha256": "14133c143089c41fb4f52e7dcd0779ef56bfc73c6fd9447d3f9616dd557bbcda"
+    },
+    {
+      "id": "2-list",
+      "sha256": "9593c575b8106c12546d894d27c052e590a7a2da0e6be9cb1ca28c9b52a80585"
+    },
+    {
+      "id": "2-boost-rows",
+      "sha256": "6470313c148366e9d63510c979286e117125eddeccce4b90fbbde2a7cac28769"
+    },
+    {
+      "id": "2-boost-columns",
+      "sha256": "89d5a5a437d5910ee2c8dfea10d25cd3ee42d0933dbb294d1be91d8b35b0621d"
+    },
+    {
+      "id": "2-arrow",
+      "sha256": "cfea9ff577dbe86bd31fed8974c7772f702bdb999b8372844e78669a14dbcd5f"
+    },
+    {
+      "id": "2-flatbuffers",
+      "sha256": "4f5a98145fa0c73001490c12dd080f45068e7fbc683925a3ab7e4d85cdbca9cc"
+    },
+    {
+      "id": "2-sorted-map",
+      "sha256": "a09a1c826c5ad2e7064349593193fb37546c1559995b9e2896612152558439db"
+    },
+    {
+      "id": "2-inline-hash",
+      "sha256": "5e7c416bfb8654b4981e6b9c68b9dddd0db50ec944936ee17b9d4759588d6a6b"
+    },
+    {
+      "id": "2-dense-hash",
+      "sha256": "ef8554c7c8fe64388d2628092d24417f34c693d88ecc91f2aa3205dc431e601c"
+    },
+    {
+      "id": "2-vector",
+      "sha256": "cfda8c19a5c16cde7e6eac150cba663cc9ae46a4b7c895fadea81b56b13d75d2"
+    },
+    {
+      "id": "3-boost-rows",
+      "sha256": "4d7dce1b4979325469aeac8170565387c7775233ef230f84d30abf4db787855a"
+    },
+    {
+      "id": "3-boost-columns",
+      "sha256": "51384207f87c3d12d080c52852b21df0f52557e322574c38e6f53f5e761e0b31"
+    },
+    {
+      "id": "3-arrow",
+      "sha256": "72895c8bcbad68a824f94e9a9042955fec56bb5cddc3e9033897abc0cc5ecd5f"
+    },
+    {
+      "id": "3-flatbuffers",
+      "sha256": "4ce701a185c6eeca6bf9f6e641145f4e7ab675a5399ac42c1231ee2983539f40"
+    },
+    {
+      "id": "3-sorted-map",
+      "sha256": "5160678d213028909c500c16c712b52e557c850735822b3fcb24486addccba41"
+    },
+    {
+      "id": "3-inline-hash",
+      "sha256": "2633657e56cdc58c254170e9cc87e556ed99342c6a72204e085fbf02f218675b"
+    },
+    {
+      "id": "3-dense-hash",
+      "sha256": "a7791cb0e8f5462640c874d39e09567cbc42f8843031ba83eed40c8e6ba38d85"
+    },
+    {
+      "id": "3-vector",
+      "sha256": "e909684d4ad16287dbb3da6de27312a60c50fde4fdd2a3ed9b246647314d44ce"
+    },
+    {
+      "id": "3-list",
+      "sha256": "8877401a06cec7784dc3170f9355e6f09a1a5893a1e0c89c33ad6152e81bf07a"
+    },
+    {
+      "id": "4-boost-columns",
+      "sha256": "608dcec0ab4d24d4a7bc2b1e7b842c8e664324391e5b21dd6f0a2a50015618f6"
+    },
+    {
+      "id": "4-arrow",
+      "sha256": "64cb3ba77d240ec2031e7d46198ae921935a46e65a49193412425aab5015ca11"
+    },
+    {
+      "id": "4-flatbuffers",
+      "sha256": "093a09e4798009a4a9723e822e514cd8c3355425630c636bf89350a356ddee8a"
+    },
+    {
+      "id": "4-sorted-map",
+      "sha256": "ce1ad7649c9aacedc865a6100eeb141ef92b4bfef734ed49fcc17799d40913ac"
+    },
+    {
+      "id": "4-inline-hash",
+      "sha256": "e3b6d2b24e3c926c7f0ec66e4a6033e77bec93a2371637ebe3ec0e3246eb4d65"
+    },
+    {
+      "id": "4-dense-hash",
+      "sha256": "4f1abb6ab6b8c312df97d7688f48be1ea6216cfee37d16a444e3dd78432643e2"
+    },
+    {
+      "id": "4-vector",
+      "sha256": "f8a0ba9b50abbef0be6dedf9f2f18f5d9399a5e81d36c4bde44a8e0c29b94cd0"
+    },
+    {
+      "id": "4-list",
+      "sha256": "668b7178057f151ec1260416cb3a8a5b3ce33e76180a5bdfd62c0d11a2a6da8c"
+    },
+    {
+      "id": "4-boost-rows",
+      "sha256": "ee5fb75dd6a348c675b34223db5cc953efb3f2cf2c94cfb2b6dff0d56323f541"
+    },
+    {
+      "id": "5-arrow",
+      "sha256": "830c1b55e4a48126203560ab05e6f2d93e2f61c1f5b906552abf83a7b5c21d79"
+    },
+    {
+      "id": "5-flatbuffers",
+      "sha256": "23fe1a41fca3bf5a3f75795df92f58734f6e884fc74651bee00ba77ba7a1c26a"
+    },
+    {
+      "id": "5-sorted-map",
+      "sha256": "98c58b2d168b66d89decad8f285f35b812df828c3997a760151860501a76eb94"
+    },
+    {
+      "id": "5-inline-hash",
+      "sha256": "982ebb09cfe4f50ed88422255894a0f5c8b79113cd4f05a334285442e25f96fd"
+    },
+    {
+      "id": "5-dense-hash",
+      "sha256": "451aefe77c0a8ecb5aa54749029f76a5d26a297274e588ee727e3b5e64530e2e"
+    },
+    {
+      "id": "5-vector",
+      "sha256": "55ff1f85c43ffb8be11f09c15968ea6836af9dfe1789a5526b0ad6dd52e39d31"
+    },
+    {
+      "id": "5-list",
+      "sha256": "263f1145f8d4a1b71d5b25e26ccd237a75874d5054d2ec053f5d40dc8b9962ac"
+    },
+    {
+      "id": "5-boost-rows",
+      "sha256": "faa03c44d4c2ddc30d07ffbfd24e1cde4ba5229405f840fe6256ab6824de28ed"
+    },
+    {
+      "id": "5-boost-columns",
+      "sha256": "c2707071ca7e1b80a302248a98979336e6e79977020f040aa04c85ebfae0cc62"
+    }
+  ],
+  "summary_csv_sha256": "c4439ceef09fdffa3b5344dc27b0a6d62cf1a5f5c82525e9b1fb3386f0e42f33",
+  "offline": 400,
+  "ctest": 11,
+  "published_summary_csv_sha256": "a237f331aafd146906a4ed193e89a378d5cb7be9c538b4f33325ff7a75b88e2b"
+}
