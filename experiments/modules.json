@@ -812,6 +812,40 @@
           "expected_exit": 0
         }
       ]
+    },
+    {
+      "id": "shared-memory-layouts",
+      "title": "共享内存数据布局",
+      "paths": [
+        "src/shared_layout",
+        "cmake/SharedLayoutTargets.cmake",
+        "experiments/shared-memory-layouts.json",
+        "tools/run_shared_layout_matrix.py"
+      ],
+      "docs": [
+        "docs/benchmark/shared-memory-layouts.md"
+      ],
+      "profiles": [
+        "counters",
+        "variable-records"
+      ],
+      "offline_suites": [],
+      "depends_on": [],
+      "availability": "main",
+      "external_suites": [
+        {
+          "id": "shared-layout-cross-process",
+          "level": "ST",
+          "sources": [
+            "src/shared_layout/main.cpp",
+            "cmake/SharedLayoutTargets.cmake"
+          ],
+          "purpose": "验证独立进程映射、读取、更新、增长和逐字节回读。",
+          "command": "ctest --test-dir build/shared-layout -L '^shared-layout$' --output-on-failure --no-tests=error",
+          "prerequisites": "Linux 和开启 RPC_LAB_BUILD_SHARED_LAYOUT 的 CMake 构建。",
+          "expected_exit": 0
+        }
+      ]
     }
   ],
   "manual_python_tests": [
