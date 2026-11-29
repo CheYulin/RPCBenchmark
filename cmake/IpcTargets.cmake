@@ -59,10 +59,10 @@ if(BUILD_TESTING)
   target_link_options(ipc_boost_wait_clock_test PRIVATE "LINKER:--wrap=sem_clockwait")
   add_test(NAME ipc_boost_wait_clock COMMAND ipc_boost_wait_clock_test)
   set_tests_properties(ipc_boost_wait_clock PROPERTIES LABELS UT TIMEOUT 5)
-  foreach(strategy blocking adaptive)
+  foreach(strategy blocking adaptive hybrid)
     add_test(NAME "ipc_${strategy}_lifecycle"
       COMMAND "${Python3_EXECUTABLE}" "${rpcbench_root}/tests/integration/ipc/wait_lifecycle.py"
-              "$<TARGET_FILE_DIR:ipc-boost-${strategy}>" --strategy "${strategy}")
+              "$<TARGET_FILE_DIR:ipc-boost-adaptive>" --strategy "${strategy}")
     set_tests_properties("ipc_${strategy}_lifecycle" PROPERTIES LABELS ST TIMEOUT 150 RUN_SERIAL TRUE)
   endforeach()
 endif()

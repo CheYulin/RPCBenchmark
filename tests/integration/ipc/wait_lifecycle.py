@@ -83,12 +83,15 @@ def check(bin_dir, output, strategy):
     env = dict(os.environ, IPC_WAIT_MODE="block", IPC_PROFILE="paced", IPC_RATE="1000",
                IPC_NOTIFY_DELAY_US="0")
     workers = "4"
-    if strategy == "adaptive":
-        env.update(IPC_WAIT_MODE="poll", IPC_BACKOFF="sleep", IPC_SPIN_US="20",
+    binary_strategy = strategy
+    if strategy in ("adaptive", "hybrid"):
+        binary_strategy = "adaptive"
+        backoff = "hybrid" if strategy == "hybrid" else "sleep"
+        env.update(IPC_WAIT_MODE="poll", IPC_BACKOFF=backoff, IPC_SPIN_US="20",
                    IPC_SLEEP_NS="1000", IPC_TIMER_SLACK_NS="1")
         workers = "1"
     for family in ("boost", "iox"):
-        binary = (bin_dir / f"ipc-{family}-{strategy}").resolve()
+        binary = (bin_dir / f"ipc-{family}-{binary_strategy}").resolve()
         prefix = [str(binary), "rpc_ipc_" + uuid.uuid4().hex, "128"]
         if family == "boost":
             check_legacy_cleanup(binary)
@@ -142,7 +145,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("bin_dir", type=Path)
     parser.add_argument("output", nargs="?", type=Path)
-    parser.add_argument("--strategy", choices=["blocking", "adaptive"], default="blocking")
+    parser.add_argument("--strategy", choices=["blocking", "adaptive", "hybrid"], default="blocking")
     args = parser.parse_args()
     output = args.output or (Path.cwd() / "st-results" / f"{args.strategy}-{uuid.uuid4().hex}")
     check(args.bin_dir, output, args.strategy)

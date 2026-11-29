@@ -672,7 +672,7 @@
             "tests/integration/ipc/wait_lifecycle.py"
           ],
           "purpose": "核对等待与唤醒、退出时延、名称复用及对端暂停后的请求超时。",
-          "command": "python3 tests/integration/ipc/wait_lifecycle.py BUILD NEW_EVIDENCE --strategy blocking 或 adaptive",
+          "command": "python3 tests/integration/ipc/wait_lifecycle.py BUILD NEW_EVIDENCE --strategy blocking、adaptive 或 hybrid",
           "prerequisites": "Linux 与对应的 Boost MQ、iceoryx2 产物",
           "expected_exit": 0,
           "negative_cases": [
