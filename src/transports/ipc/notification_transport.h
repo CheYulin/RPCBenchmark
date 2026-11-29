@@ -192,7 +192,13 @@ public:
 // notify(). Notification counts are hints, never treated as message counts.
 #if defined(IPC_BOOST)
 class Wakeup {
-    using Semaphore = std::unique_ptr<sem_t, decltype([](sem_t *sem) { ::sem_close(sem); })>;
+    struct CloseSemaphore {
+        void operator()(sem_t *semaphore) const noexcept
+        {
+            ::sem_close(semaphore);
+        }
+    };
+    using Semaphore = std::unique_ptr<sem_t, CloseSemaphore>;
     Semaphore incoming_, outgoing_;
 
     static Semaphore Open(const std::string &name, bool server)
